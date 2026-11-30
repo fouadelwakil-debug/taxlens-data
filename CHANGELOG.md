@@ -41,3 +41,7 @@ Format: `version` · date · CR · summary · IDs affected.
 ## 202611301345 · 2026-11-30 · CR-2026-013
 - New «حكاية الرصد» (monitoring story): button on the monitoring page plays a 7-day narrated story (volume, mood, topics, top issues, sources, official-page comments, alerts, response status). Aggregates only, no names. New module `web/tl_monstory.js`; `tl_story.js` gains a `mon` branch. Story audio for this story is not pre-recorded yet. IDs: FR-MON-06.
 - Data: re-recorded 42 stale narrated scenes (tsrf, reta, lead) in `story/*.json`.
+
+## 202611301430 · 2026-11-30 · CR-2026-014
+- Fix: weekly simplified-regime registration-number report wrote the text "null" for SAP rows without a registration number. Now falls back to another registration-number column, drops rows still missing one with a warning count, and leaves the days-difference cell blank when a date is missing.
+- Monitoring story: excludes the unclassified issue «أخرى» from top issues; corrected single-alert wording. IDs: FR-MON-06.
