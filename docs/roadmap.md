@@ -4,7 +4,7 @@
 
 | # | Item | Addresses | Effort |
 |---|---|---|---|
-| 1 | Move sources, `build_single.js`, Python ETL and `TAX_Lens_Log.gs` into a **private** Git repo | RISK-01 | 0.5 day |
+| 1 | Recover the 34 missing scripts from the live `app.html` into source files; then put all sources, build scripts, ETL and `TAX_Lens_Log.gs` in a **private** Git repo (without `credentials.csv` / `keys.json`) | RISK-01 | 1 day |
 | 2 | Restrict the Google Maps key by referrer; scope and expire the GitHub token | RISK-04, RISK-02 | 0.5 day |
 | 3 | Verify `app.html` SHA-256 from `version.json` in the portal; branch protection | RISK-05 | 1 day |
 | 4 | Re-enable activity logging | RISK-08 | 0.5 day |
@@ -17,10 +17,10 @@
 
 ## Open questions for the owner (`<!-- VERIFY -->` items)
 
-1. Is logging intentionally off (`logUrl` empty)?
+1. Is logging intentionally off (`logUrl` empty)? Note: this also stops password-change requests and update e-mails.
 2. Are plaintext counts in `simpr/index.json`, `simpr20/index.json` and `simpx/meta.json` acceptable to publish?
 3. What is the password policy and who issues passwords?
-4. What is `lk` used for today?
+4. ~~What is `lk` used for?~~ Answered: it is the Apps Script `ADMIN_KEY`.
 5. What are the Supabase table names and RLS policies, and how long is chat kept?
 6. When will `pay` be released to users?
 7. Are the original Python scripts still used? If so, who keeps them identical with the in-browser ports?

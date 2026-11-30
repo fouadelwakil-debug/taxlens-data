@@ -54,7 +54,7 @@ vault.json
 | `k` | `{ platform: base64 AES key }` | All (only permitted platforms) |
 | `a` | Admin key | Admins |
 | `t` | GitHub token used to publish | Admins and uploaders **(sensitive, RISK-02)** |
-| `lk` | Log key | <!-- VERIFY --> |
+| `lk` | Apps Script `ADMIN_KEY`: reads the activity log, presence and password requests; sets e-mail recipients | Admins |
 | `el` | ElevenLabs API key | Story admins **(sensitive)** |
 | `s` | Allowed screens per platform `{tsrf:[tabIds], …}`; `null` = all | Per user |
 | `x` | Disabled features / grants (`grant_force`, `grant_announce`, `grant_mon_<plat>`) | Per user |

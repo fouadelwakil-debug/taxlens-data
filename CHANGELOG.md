@@ -4,3 +4,6 @@ Format: `version` · date · CR · summary · IDs affected.
 
 ## 202611300210 · 2026-11-30 · CR-2026-001
 - Documentation baseline v1.0 added (`docs/`, `tools/`, `.github/`). No code change.
+
+## 202611300210 · 2026-11-30 · CR-2026-002
+- Docs v1.1: source map (live bundle vs 16-Nov source), Apps Script integration confirmed from source; RISK-01 raised to Critical, RISK-08 to High. IDs: RISK-01, RISK-08, FR-AUTH-06.

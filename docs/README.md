@@ -16,7 +16,8 @@ TAX Lens بوابة تحليلات واحدة لمتابعة تشغيل المن
 - خدمات مساعدة: Supabase (المحادثات والرصد الإعلامي)، وGoogle Apps Script (السجل والبريد)، وElevenLabs (صوت الحكاية).
 
 **أهم المخاطر اللي محتاجة قرار:** (التفاصيل في [Threat Model](security/threat-model.md))
-1. الكود المصدري وسكريبت البناء (`build_single.js`) **مش موجودين في Git**. المنشور هو الناتج النهائي بس.
+1. الكود المصدري وسكريبت البناء **مش موجودين في Git**. وأحدث نسخة مصدر على جهاز المالك (16 نوفمبر) ناقصها 34 سكريبت من 95 شغالين في النسخة الحالية. يعني النسخة الحالية **ماينفعش تتبني تاني من المصدر**.
+5. سجل النشاط متوقف (`logUrl` فاضي). وده كمان بيوقف طلبات تغيير كلمة السر وإيميلات التحديث.
 2. توكن GitHub للنشر متخزن جوه حزمة الأدمن المشفّرة. لو كلمة سر أدمن اتسربت، المهاجم يقدر ينشر نسخة معدّلة لكل المستخدمين.
 3. صلاحية السوبر أدمن متحددة باسم المستخدم جوه الكود، وإخفاء منصة المرتبات بيتعمل في الواجهة بس.
 4. مفتاح Google Maps مكتوب بشكل مكشوف في ملف عام.
@@ -38,6 +39,7 @@ TAX Lens بوابة تحليلات واحدة لمتابعة تشغيل المن
 | 11 | [Traceability Matrix](governance/traceability.md) | Requirement → code anchor → verification | — |
 | 12 | [Glossary](glossary.md) | Shared vocabulary, Arabic ↔ English | — |
 | 13 | [Roadmap & Open Questions](roadmap.md) | Planned work, items needing owner confirmation | — |
+| 14 | [Source Map](architecture/source-map.md) | Each live script → its source file, or *missing* | — |
 
 ## How these docs are tied to the code
 
