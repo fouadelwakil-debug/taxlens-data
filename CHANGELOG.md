@@ -10,3 +10,6 @@ Format: `version` · date · CR · summary · IDs affected.
 
 ## 202611300210 · 2026-11-30 · CR-2026-003
 - Source recovered from live app into `TAX_Lens_source_2026-11-30.zip` (owner PC); byte-identical rebuild verified. RISK-01 → High; runbook §2 updated.
+
+## 202611300210 · 2026-11-30 · CR-2026-004
+- Source now in private repo `taxlens-src` (verified byte-identical from a fresh clone). RISK-01 → Medium.
