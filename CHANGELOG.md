@@ -28,3 +28,6 @@ Format: `version` · date · CR · summary · IDs affected.
 
 ## 202611300700 · 2026-11-30 · CR-2026-010
 - TAX Lens 2027 design (`tl_lux.js`), assignable per user (ui=lux). Unified platform header/toolbar, new home cards, motion system. No data or logic change. IDs: FR-UX-06, FR-UX-07, FR-UX-08, ADR-0009.
+
+## 202611300720 · 2026-11-30 · CR-2026-010 (fix)
+- 2027 design: home cards mapped to the real tile layout; KPI row adapts to 3 or 4 KPIs; reta daily report no longer duplicated in platform tools.
