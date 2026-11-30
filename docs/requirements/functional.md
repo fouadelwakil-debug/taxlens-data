@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202611300450`.
+Priority: all listed requirements are **implemented** in build `202611300520`.
 
 
 ## Portal
@@ -132,6 +132,7 @@ Priority: all listed requirements are **implemented** in build `202611300450`.
 
 | ID | Requirement | Acceptance check |
 |---|---|---|
+| **FR-GEO-02** | The interactive maps shall offer a true-3D view (WebGL) next to the current view, chosen once and remembered per device. The 3D view uses the same governorate boundaries, metric, timeline, forecast, what-if, selection, comparison and analysis colours; shapes built on special layers (dots, arcs, offices, foreign, heat, swipe, two-metric, twin) stay 2D with a notice. | Toggle 3D; change metric and mode; select a governorate; dots mode falls back to 2D |
 | **FR-GEO-01** | The system shall provide a directory of Egyptian Tax Authority and RETA offices by governorate with search and map links, and full-screen platform maps. | Search an office |
 
 ## Events

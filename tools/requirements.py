@@ -51,6 +51,7 @@ FR = [
 ("FR-UX-05","Experience","No chart shall render empty on any platform.","حارس الرسومات","Load platform with missing series"),
 ("FR-STORY-01","Story","Each platform shall have a narrated weekly story computed from the latest data, ending with the 'Egypt lights up' map scene, with an optional personal spoken welcome.","«مصر بتنوّر»","Play story"),
 ("FR-STORY-02","Story","Admins shall generate story narration with ElevenLabs and publish it encrypted with the platform key.","ضبط الحكاية + أصوات ElevenLabs","Generate voice; play as user"),
+("FR-GEO-02","Geography","The interactive maps shall offer a true-3D view (WebGL) next to the current view, chosen once and remembered per device. The 3D view uses the same governorate boundaries, metric, timeline, forecast, what-if, selection, comparison and analysis colours; shapes built on special layers (dots, arcs, offices, foreign, heat, swipe, two-metric, twin) stay 2D with a notice.","3D حقيقي","Toggle 3D; change metric and mode; select a governorate; dots mode falls back to 2D"),
 ("FR-GEO-01","Geography","The system shall provide a directory of Egyptian Tax Authority and RETA offices by governorate with search and map links, and full-screen platform maps.","دليل مقار الضرائب","Search an office"),
 ("FR-LAUNCH-01","Events","A launch-ceremony mode shall present the Ministry of Finance branding with 3-D scene and music that work offline.","وضع حفل الإطلاق","Start ceremony mode offline"),
 ]
