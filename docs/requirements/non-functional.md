@@ -17,7 +17,7 @@ Organised by ISO/IEC 25010 quality characteristics. **Status** gives today's mea
 | **NFR-SEC-05** | Revocation | Revoked user signed out ≤ 2 min; platform key rotated after revoking anyone who had it | Partial (sign-out met; key rotation not a documented step) |
 | **NFR-SEC-06** | Integrity of the app delivered to users | App release is verifiable (signed hash or protected branch + 2-person review) | Gap (RISK-05) |
 | **NFR-SEC-07** | Secrets not exposed in public files | No API keys or tokens in plaintext in the repo | Gap (Google Maps key, RISK-04) |
-| **NFR-SEC-08** | Accountability | Sign-in, publish and admin actions logged with user and time | Gap (`logUrl` empty, RISK-08); Git history covers publishes only |
+| **NFR-SEC-08** | Accountability | Sign-in, publish and admin actions logged with user and time | Met (activity log restored 2026-11-30; log kept 180 days in the Apps Script sheet) |
 
 ## Privacy
 

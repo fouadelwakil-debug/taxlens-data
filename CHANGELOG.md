@@ -13,3 +13,6 @@ Format: `version` · date · CR · summary · IDs affected.
 
 ## 202611300210 · 2026-11-30 · CR-2026-004
 - Source now in private repo `taxlens-src` (verified byte-identical from a fresh clone). RISK-01 → Medium.
+
+## 202611300450 · 2026-11-30 · CR-2026-005
+- Activity log, presence, password-change requests and update e-mails restored (`logUrl`). Fix: publishing from user management no longer erases `logUrl`. IDs: RISK-08, NFR-SEC-08, FR-AUTH-06.

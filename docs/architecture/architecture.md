@@ -212,7 +212,7 @@ sequenceDiagram
 | GitHub Pages `etax-taxlens.github.io` | Portal, service worker, manifest, icons, org logos | Changes rarely. Tells you which app file to load (v1/v2 via `localStorage.tl_ui`) |
 | GitHub repo `fouadelwakil-debug/taxlens-data` (public, `main`) | App bundle, encrypted data, geometry, audio, backups | Every publish is a commit, so Git history = audit trail of data releases |
 | Supabase project | Chat tables, `monitor_items`, edge functions `provision`, `monitor_ingest` | Separate trust zone, see [integrations](../integrations/integrations.md) |
-| Google Apps Script web app (`TAX_Lens_Log.gs` + Google Sheet) | Activity log, presence, password-change queue, e-mail notifications | `logUrl` is empty in the current vault, so all four functions are **off** (RISK-08) |
+| Google Apps Script web app (`TAX_Lens_Log.gs` + Google Sheet) | Activity log, presence, password-change queue, e-mail notifications | Deployment *TAX Lens* (v6, 9 Nov), access *Anyone*. Restored on 2026-11-30 (RISK-08) |
 | Client device | Cache Storage `tl-v1` (app, vault), `tl-shell-v3` (shell), localStorage, IndexedDB | Offline operation |
 
 **Build.** `build_single.js` concatenates the web sources (`web/`, `web2/`), `access.json`, `credentials.csv`, `keys.json` into one HTML file and an encrypted vault. **These sources are not in any repository.** The owner's PC (`Desktop\TAX_Lens\local`) holds older sources: `web/` (9 Nov), `tools/` (build, unlock, remote_admin, ETL scripts, Apps Script) and source snapshots dated 10 and 16 Nov. The live build (30 Nov) is newer than all of them. See the [source map](source-map.md) and [RISK-01](../security/threat-model.md).

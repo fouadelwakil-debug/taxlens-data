@@ -17,7 +17,7 @@
 2. Smoke test locally (Playwright or manually): sign in as one user per group; open every platform; generate one report; switch the language.
 3. Run `python3 tools/check_docs.py`. Fix any drift (update docs or anchors).
 4. Copy the build to `app.html` (and `app-v2.html`). Commit with message `version <YYYYMMDDHHmm>`.
-5. Update `version.json` → `{v, force, sha}`. Use `force:true` only for fixes users must get now.
+5. Update `version.json` → `{v, force, sha}`. `sha` must be the **commit that contains the new `app.html`**: the portal fetches the app pinned to that commit. So commit the app first, then `version.json` in a second commit. Use `force:true` only for fixes users must get now.
 6. Add a CHANGELOG entry referencing the CR.
 
 ## 3. User administration
