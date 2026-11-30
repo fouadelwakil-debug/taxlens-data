@@ -5,7 +5,7 @@
 | # | Item | Addresses | Effort |
 |---|---|---|---|
 | 1 | ✅ Done 2026-11-30: recovered. Pushed to private repo `fouadelwakil-debug/taxlens-src`. Recover the 34 missing scripts from the live `app.html` into source files; then put all sources, build scripts, ETL and `TAX_Lens_Log.gs` in a **private** Git repo (without `credentials.csv` / `keys.json`) | RISK-01 | 1 day |
-| 2 | Restrict the Google Maps key by referrer; scope and expire the GitHub token | RISK-04, RISK-02 | 0.5 day |
+| 2 | ✅ Checked 2026-11-30: Maps key already referrer- and API-restricted; GitHub tokens already scoped to `taxlens-data` contents with expiry. Open: stop the token from writing `app.html` (publish endpoint, item 8) | RISK-04, RISK-02 | — |
 | 3 | Verify `app.html` SHA-256 from `version.json` in the portal; branch protection | RISK-05 | 1 day |
 | 4 | ✅ Done 2026-11-30: activity logging re-enabled | RISK-08 | — |
 | 5 | Automated smoke tests (Playwright) + docs check in CI | RISK-06, NFR-MNT-03 | 2 days |

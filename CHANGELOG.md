@@ -16,3 +16,6 @@ Format: `version` · date · CR · summary · IDs affected.
 
 ## 202611300450 · 2026-11-30 · CR-2026-005
 - Activity log, presence, password-change requests and update e-mails restored (`logUrl`). Fix: publishing from user management no longer erases `logUrl`. IDs: RISK-08, NFR-SEC-08, FR-AUTH-06.
+
+## 202611300450 · 2026-11-30 · CR-2026-006
+- Security review of Google Maps key and GitHub tokens: both already minimal. RISK-04 → Low. Docs only.
