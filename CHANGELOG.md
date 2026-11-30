@@ -34,3 +34,6 @@ Format: `version` · date · CR · summary · IDs affected.
 
 ## 202611300730 · 2026-11-30 · CR-2026-011
 - Fix: the «3D حقيقي» toggle now also shows in the full-screen map bar (where the maps open by default). Rebuilt on top of CR-2026-010 (2027 design) after a release race briefly replaced app 202611300720 with 202611300625. IDs: FR-GEO-02.
+
+## 202611301120 · 2026-11-30 · CR-2026-012
+- Pre-demo fixes from the full smoke test: monitoring page no longer shows the RETA side menu; foreign and channels subtitles show the registrants date separately from the transactions date (`geo.regD`, set by the registrants update); 3D map lighter (no preserved buffer, 1024 shadows, pixel ratio 1.5) and drops shadows automatically on slow devices. IDs: FR-GEO-02, FR-MON-01.
