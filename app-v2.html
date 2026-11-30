@@ -9149,7 +9149,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612010005',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612010020',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -10415,7 +10415,7 @@ function modal(){if(!document.getElementById('mt-css')){var st=el('style');st.id
  function draw(){b.innerHTML='';b.appendChild(el('h3',null,'مواضيع الرصد'));b.appendChild(el('p','s','كل موضوع بياخد تاب في الرصد الإعلامي، والرصد الأوتوماتيك بيدوّر له في يوتيوب والأخبار بكلماته، الصبح والمسا.'));
   var L=el('div','mt-l');[['reta','الضريبة العقارية'],['tsrf','التصرفات العقارية'],['simp','التسهيلات الضريبية']].forEach(function(x){var r=el('div','mt-r');r.appendChild(el('b',null,x[1]));r.appendChild(el('span','g','موضوع أساسي'));L.appendChild(r)});
   T.forEach(function(t){var r=el('div','mt-r');r.appendChild(el('b',null,t.name));r.appendChild(el('span','g',t.viewers==='admin'?'الأدمن بس':'كل اللي عندهم الرصد'));r.appendChild(el('span','mt-p '+(t.active?'mt-on':'mt-off'),t.active?'شغال':'موقوف'));
-   var tg=el('button','mt-x',t.active?'وقّف':'شغّل');tg.type='button';tg.onclick=function(){tg.disabled=true;rest('monitor_topics?id=eq.'+t.id,{method:'PATCH',body:{active:!t.active},prefer:'return=minimal'}).then(function(){t.active=!t.active;apply();rebuild();draw();toast(t.active?'الموضوع رجع يترصد':'الموضوع اتوقف. اللي اترصد له محفوظ.')}).catch(function(e){tg.disabled=false;toast('مقدرتش أغيّر الحالة: '+e.message.slice(0,80),false)})};r.appendChild(tg);
+   var tg=el('button','mt-x',t.active?'وقّف':'شغّل');tg.type='button';tg.onclick=function(){tg.disabled=true;rest('monitor_topics?id=eq.'+t.id,{method:'PATCH',body:{active:!t.active},prefer:'return=representation'}).then(function(){t.active=!t.active;apply();rebuild();draw();toast(t.active?'الموضوع رجع يترصد':'الموضوع اتوقف. اللي اترصد له محفوظ.')}).catch(function(e){tg.disabled=false;toast('مقدرتش أغيّر الحالة: '+e.message.slice(0,80),false)})};r.appendChild(tg);
    var dl=el('button','mt-x d','حذف');dl.type='button';dl.onclick=function(){if(dl.dataset.c!=='1'){dl.dataset.c='1';dl.textContent='أكّد الحذف';setTimeout(function(){if(dl.isConnected){dl.dataset.c='';dl.textContent='حذف'}},4000);return}dl.disabled=true;rest('rpc/tl_mon_topic_delete',{method:'POST',body:{tid:t.id}}).then(function(j){T=T.filter(function(x){return x.id!==t.id});apply();rebuild();draw();toast('اتحذف «'+t.name+'» و'+((j&&j.items)||0)+' عنصر اترصد له')}).catch(function(e){dl.disabled=false;toast('مقدرتش أحذف: '+e.message.slice(0,80),false)})};r.appendChild(dl);L.appendChild(r)});
   b.appendChild(L);
   var f=el('div','mt-f');b.appendChild(f);f.appendChild(el('h3',null,'موضوع رصد جديد'));
@@ -10431,9 +10431,9 @@ function modal(){if(!document.getElementById('mt-css')){var st=el('style');st.id
    if(T.some(function(t){return t.name===n})){er.textContent='فيه موضوع بنفس الاسم.';nm.focus();return}
    if(!I.length){er.textContent='اكتب كلمة بحث واحدة على الأقل.';inc.focus();return}
    go.disabled=true;go.textContent='بيضيف…';var id=rid();
-   rest('monitor_topics',{method:'POST',body:{id:id,name:n,viewers:vw},prefer:'return=minimal'}).then(function(){
+   rest('monitor_topics',{method:'POST',body:{id:id,name:n,viewers:vw},prefer:'return=representation'}).then(function(){
     var K=I.map(function(x){return{plat:id,term:x,kind:'include',status:'active'}}).concat(E.map(function(x){return{plat:id,term:x,kind:'exclude',status:'active'}}));
-    return rest('monitor_keywords',{method:'POST',body:K,prefer:'return=minimal'})}).then(function(){
+    return rest('monitor_keywords',{method:'POST',body:K,prefer:'return=representation'})}).then(function(){
     T.push({id:id,name:n,active:true,viewers:vw});apply();rebuild();
     if(cb.checked&&window.TL_FBIN&&TL_FBIN.run)TL_FBIN.run();else toast('✓ اتضاف «'+n+'». هيترصد في الجولة الجاية.');
     close();try{if(window.TL_MON&&TL_MON.show)TL_MON.show(id,'mon')}catch(e){}
