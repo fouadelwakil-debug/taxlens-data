@@ -53,6 +53,7 @@
 | FR-UX-05 | Experience | `حارس الرسومات` | Load platform with missing series |  |
 | FR-STORY-01 | Story | `«مصر بتنوّر»` | Play story | RISK-02 |
 | FR-STORY-02 | Story | `ضبط الحكاية + أصوات ElevenLabs` | Generate voice; play as user | RISK-02 |
+| FR-STORY-03 | Story | `نطق الأرقام بالعامية المصرية` | Play story; check TL_STORY_TEXTS | RISK-02 |
 | FR-GEO-02 | Geography | `3D حقيقي` | Toggle 3D; change metric and mode; select a governorate; dots mode falls back to 2D |  |
 | FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |
 | FR-LAUNCH-01 | Events | `وضع حفل الإطلاق` | Start ceremony mode offline |  |
