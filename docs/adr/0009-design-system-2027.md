@@ -10,7 +10,8 @@ Each platform grew its own toolbar and header (tsrf `.ex-actions`, reta `.hbtn`,
 ## Decision
 Ship the design as `web/tl_lux.js`, a presentation layer over the v2 shell, active only when the user's bundle has `ui = "lux"` (set in user management) or the URL has `?lux`.
 - It never changes calculations, data, tabs or encryption. It restyles, and it injects one unified header per platform (`.tlx-hero`) whose buttons **click the platform's original controls**. Originals are hidden with `.tlx-dup`, not removed, so every existing handler keeps working.
-- One token set: platform hues (tsrf `#3B6BFF`, reta `#8B5CFF`, simp `#10B37C`, pay `#F08A12`, mon `#FF3355`) on a navy base, IBM Plex Sans Arabic + Cairo, radii 18–28 px.
+- One colour system, **60-30-10** (revised 2026-11-30, CR-2026-015): 60% white `#FFFFFF` and background `#F6F8FB`; 30% brand navy `#14306A` and text `#0F1B33` / `#475467` (16:1 and 7.6:1); 10% brand red `#D6202E` for the single primary action. Semantic colours only for meaning: up `#067647`, down `#B42318`, warning `#B54708`. Platform hues (tsrf `#2F6FEB`, reta `#7A5AF8`, simp `#0E9384`, pay `#DC6803`, mon `#D6202E`) identify a platform as a 4 px top stripe and a dot only, never as a background. The navy top bar is the only dark surface. No text on gradients; no gradient numbers.
+- Motion is calm: each home card enters once per page view; data refreshes update in place (the earlier blur entrance replayed on every refresh and made cards appear to close and open).
 - One motion set: spring press, staggered entrance, count-up, sheet, tilt; everything off under `prefers-reduced-motion`.
 - The logo is unchanged.
 

@@ -45,3 +45,6 @@ Format: `version` · date · CR · summary · IDs affected.
 ## 202611301430 · 2026-11-30 · CR-2026-014
 - Fix: weekly simplified-regime registration-number report wrote the text "null" for SAP rows without a registration number. Now falls back to another registration-number column, drops rows still missing one with a warning count, and leaves the days-difference cell blank when a date is missing.
 - Monitoring story: excludes the unclassified issue «أخرى» from top issues; corrected single-alert wording. IDs: FR-MON-06.
+
+## 202611302230 · 2026-11-30 · CR-2026-015
+- 2027 design: unified 60-30-10 colour system (light surfaces, navy top bar only dark area, platform colour as stripe+dot only, semantic green/red/amber), all text contrast >= 7:1 for body. Fix: home cards replayed their entrance on every data refresh. IDs: FR-UX-07, ADR-0009, NFR-ACC-01.

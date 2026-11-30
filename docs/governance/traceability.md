@@ -57,5 +57,5 @@
 | FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |
 | FR-LAUNCH-01 | Events | `وضع حفل الإطلاق` | Start ceremony mode offline |  |
 | FR-UX-06 | Experience | `رأس وشريط موحد لكل منصة` | Open each platform with ui=lux; same header and order; every button opens the original feature |  |
-| FR-UX-07 | Experience | `@keyframes tlxUp` | Watch entrance and press; enable Reduce Motion and reload: no animation |  |
+| FR-UX-07 | Experience | `@keyframes tlxIn` | Watch entrance and press; enable Reduce Motion and reload: no animation |  |
 | FR-UX-08 | Experience | `تصميم 2027 العالمي (ui=lux)` | Set ui=lux for one user; only that user gets the new design |  |
