@@ -37,3 +37,7 @@ Format: `version` · date · CR · summary · IDs affected.
 
 ## 202611301120 · 2026-11-30 · CR-2026-012
 - Pre-demo fixes from the full smoke test: monitoring page no longer shows the RETA side menu; foreign and channels subtitles show the registrants date separately from the transactions date (`geo.regD`, set by the registrants update); 3D map lighter (no preserved buffer, 1024 shadows, pixel ratio 1.5) and drops shadows automatically on slow devices. IDs: FR-GEO-02, FR-MON-01.
+
+## 202611301345 · 2026-11-30 · CR-2026-013
+- New «حكاية الرصد» (monitoring story): button on the monitoring page plays a 7-day narrated story (volume, mood, topics, top issues, sources, official-page comments, alerts, response status). Aggregates only, no names. New module `web/tl_monstory.js`; `tl_story.js` gains a `mon` branch. Story audio for this story is not pre-recorded yet. IDs: FR-MON-06.
+- Data: re-recorded 42 stale narrated scenes (tsrf, reta, lead) in `story/*.json`.

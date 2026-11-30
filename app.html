@@ -9142,7 +9142,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202611301120',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202611301345',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -10437,6 +10437,48 @@ function bar(){var w=document.querySelector('#plat-mon .tlfb-bar');if(!w||!windo
 function tick(){var P=document.getElementById('plat-mon');if(P&&!P.hidden){if(!loaded||Date.now()-loaded>300000)load().then(function(){var M=(window.TL_MONPLATS||[]).join();if(P.$built&&P.$built!==M)P.$built=null});bar()}}
 setInterval(tick,1500);
 window.TL_MONTOPICS={load:load,list:function(){return T},open:function(){load().then(modal)}};
+})();
+</script><script>/* حكاية الرصد: لمحة أسبوعية عن الرصد الإعلامي (أرقام مجمعة بس، من غير أسماء أشخاص) */
+(function(){
+function iso(d){return d.toISOString().slice(0,10)}
+function addD(s,n){var d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return iso(d)}
+function day(x){return x.posted_at?String(x.posted_at).slice(0,10):(x.run_date||String(x.collected_at||'').slice(0,10))}
+function fN(v){return Math.round(v||0).toLocaleString('en-US')}
+var MA=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function dA(s){var d=new Date(s+'T00:00:00');return d.getDate()+' '+MA[d.getMonth()]}
+var SRC={official:'الصفحة الرسمية',news:'صفحات الأخبار',group:'الجروبات',page:'الصفحات العامة',public:'حسابات عامة',video:'الفيديو',other:'مصادر تانية'};
+function plats(){return window.TL_MON&&TL_MON.mine?TL_MON.mine():[]}
+function name(p){return (TL_MON.TOP&&TL_MON.TOP[p])||p}
+window.TL_MONSTORY_READY=function(){var M=plats();return M.length&&M.every(function(p){return TL_MON.st[p]&&TL_MON.st[p].all})};
+window.TL_MONSTORY_LOAD=function(){return Promise.all(plats().map(function(p){return TL_MON.load(p).catch(function(){return[]})}))};
+window.TL_MONSTORY=function(add,s){var M=plats();if(!M.length)return false;
+  var t=iso(new Date()),a=addD(t,-6),b=addD(t,-13),ALL=[];M.forEach(function(p){(TL_MON.st[p].all||[]).forEach(function(x){ALL.push(x)})});
+  var L=ALL.filter(function(x){var d=day(x);return d&&d>=a&&d<=t}),P=ALL.filter(function(x){var d=day(x);return d&&d>=b&&d<a});
+  if(L.length<5)return false;
+  var neg=L.filter(function(x){return x.sentiment===-1}).length,pos=L.filter(function(x){return x.sentiment===1}).length,mid=L.length-neg-pos,nP=P.filter(function(x){return x.sentiment===-1}).length;
+  var pc=function(v,n){return n?v/n*100:0},ch=P.length?Math.round((L.length/P.length-1)*100):null;
+  add({id:'intro',kind:'intro',title:'الرصد الإعلامي',sub:'آخر 7 أيام · لحد '+dA(t),say:'أهلاً بيكم في حكاية الرصد الإعلامي، عن آخر سبع أيام لحد '+dA(t)+'.'});
+  add({id:'volume',kind:'big',label:'إجمالي الرصد في آخر 7 أيام',value:L.length,unit:'منشور وتعليق',note:ch==null?'':((ch>=0?'+':'')+ch+'% عن الأسبوع اللي قبله'),say:'رصدنا '+fN(L.length)+' منشور وتعليق في آخر أسبوع'+(ch==null?'.':(ch>=0?'، يعني زيادة '+ch+'%':'، يعني أقل بـ'+(-ch)+'%')+' عن الأسبوع اللي قبله.')});
+  add({id:'mood',kind:'kpis',title:'المزاج العام',items:[['سلبي',neg,null,null,Math.round(pc(neg,L.length))+'% من الرصد'],['محايد',mid,null,null,Math.round(pc(mid,L.length))+'% من الرصد'],['إيجابي',pos,null,null,Math.round(pc(pos,L.length))+'% من الرصد']],say:'الكلام السلبي '+Math.round(pc(neg,L.length))+'% من الرصد'+(P.length?'، وكان '+Math.round(pc(nP,P.length))+'% الأسبوع اللي قبله':'')+'.'});
+  if(M.length>1){var bp=M.map(function(p){return[name(p),L.filter(function(x){return x.plat===p}).length]}).filter(function(r){return r[1]}).sort(function(x,y){return y[1]-x[1]});
+    if(bp.length>1)add({id:'topics',kind:'rank',title:'الكلام عن أنهي موضوع؟',items:bp.slice(0,5),say:'أكتر موضوع اتكلم عنه '+bp[0][0]+' بـ'+fN(bp[0][1])+'، وبعده '+bp[1][0]+'.'})}
+  var I=window.TL_MONX?TL_MONX.issues(ALL).filter(function(o){return o.cur>0}).sort(function(x,y){return y.cur-x.cur}):[];
+  if(I.length)add({id:'issues',kind:'rank',head:'القضايا',title:'أكتر القضايا اللي اتكلم فيها',items:I.slice(0,5).map(function(o){return[o.k,o.cur]}),say:'أكتر قضية اتكلم فيها الناس «'+I[0].k+'» بـ'+fN(I[0].cur)+' مرة'+(I[1]?'، وبعدها «'+I[1].k+'»':'')+(I[2]?' و«'+I[2].k+'»':'')+'.'});
+  var g={};L.forEach(function(x){var k=x.source_type||'other';g[k]=(g[k]||0)+1});var gs=Object.keys(g).sort(function(x,y){return g[y]-g[x]});
+  if(gs.length)add({id:'sources',kind:'columns',title:'الكلام جاي منين؟',items:gs.slice(0,6).map(function(k){return[SRC[k]||k,g[k]]}),say:'أغلب الكلام جاي من '+(SRC[gs[0]]||gs[0])+' بنسبة '+Math.round(g[gs[0]]/L.length*100)+'%.'});
+  var O=L.filter(function(x){return x.source_type==='official'&&x.kind==='comment'});
+  if(O.length>=3){var oN=O.filter(function(x){return x.sentiment===-1}).length;add({id:'official',kind:'big',label:'تعليقات على الصفحات الرسمية',value:O.length,unit:'تعليق',note:Math.round(pc(oN,O.length))+'% منها سلبي',say:'وعلى الصفحات الرسمية جالنا '+fN(O.length)+' تعليق، '+Math.round(pc(oN,O.length))+'% منهم سلبي.'})}
+  var AL=window.TL_MONX?TL_MONX.alerts(ALL):[];
+  add({id:'alerts',kind:'alerts',items:AL.slice(0,4).map(function(x){return x.k+': '+x.t}),say:AL.length?('خلّي بالك: '+(AL.length===1?'فيه قضية':AL.length===2?'فيه قضيتين':'فيه '+AL.length+' قضايا')+' بتكبر بسرعة، أولها «'+AL[0].k+'».'):'مفيش إنذارات، الكلام ماشي في معدله الطبيعي.'});
+  var nd=ALL.filter(function(x){return x.resp_status==='need'}).length,dg=ALL.filter(function(x){return x.resp_status==='doing'}).length,dn=ALL.filter(function(x){return x.resp_status==='done'&&String(x.resp_at||'').slice(0,10)>=a}).length;
+  if(nd||dg||dn)add({id:'resp',kind:'kpis',title:'الرد على الناس',items:[['محتاج رد',nd,null,null,'لسه ما اتردش عليه'],['جاري الرد',dg,null,null,'حد ماسكه'],['اترد عليه',dn,null,null,'في آخر أسبوع']],say:nd?'فيه '+fN(nd)+' عنصر محتاج رد'+(dn?'، واتردّ على '+fN(dn)+' في آخر أسبوع.':'.'):'مفيش حاجة مستنية رد.'});
+  add({id:'outro',kind:'outro',items:[fN(L.length)+' منشور وتعليق',Math.round(pc(neg,L.length))+'% سلبي',I[0]?'«'+I[0].k+'» في الصدارة':''].filter(Boolean),say:'دي كانت حكاية الرصد الإعلامي. شكراً ليكم.'});
+  return true};
+/* زرار في رأس صفحة الرصد */
+function wire(){var P=document.getElementById('plat-mon');if(!P||P.hidden)return;var hd=P.querySelector('.mp-hd');if(!hd||hd.querySelector('.tlms-b'))return;if(!plats().length||!window.TL_STORY_PLAY)return;
+  var b=document.createElement('button');b.type='button';b.className='tlms-b';b.textContent='▶ حكاية الرصد';b.style.cssText='height:38px;border-radius:9px;border:0;background:#D6202E;color:#fff;font:700 13px Cairo,Tahoma,sans-serif;padding:0 14px;cursor:pointer;align-self:center';
+  b.onclick=function(){b.disabled=true;b.textContent='بيحمّل…';TL_MONSTORY_LOAD().then(function(){b.disabled=false;b.textContent='▶ حكاية الرصد';TL_STORY_PLAY('mon')})};hd.appendChild(b)}
+setInterval(wire,1500);
 })();
 </script><script>/* TAX Lens · الرصد الإعلامي — الطبقة البصرية (Newsroom): رأس داكن، خط Noto Kufi Arabic للعناوين والأرقام، فيد أخبار، النبرة باللون بس */
 (function(){
@@ -12183,7 +12225,7 @@ var SCENES={reta:[['intro','الافتتاحية'],['total','الرقم الكب
   simp:[['intro','الافتتاحية'],['total','إجمالي النماذج'],['kpis','القبول والرفض'],['both','المنظومتين'],['flow','مسار المستخدم'],['trend','النماذج أسبوع بأسبوع'],['types','فردي واعتباري'],['acts','أكبر الأنشطة'],['speed','سرعة الإجراء'],['outro','الختام']],
   pay:[['intro','الافتتاحية'],['total','المقدّمين'],['kpis','المسجلين والمقدّمين'],['flow','مسار الإلزام'],['split','المدمجة وغير المدمجة'],['trend','الزيادة أسبوع بأسبوع'],['regs','المناطق'],['rate','نسبة التقديم'],['tax','الضريبة والسداد'],['gov','القطاع الحكومي'],['emp','الموظفين'],['outro','الختام']],
   lead:[['intro','الافتتاحية'],['duo','المنظومات في لقطة واحدة'],['reta','فصل الضرائب العقارية (كل مشاهدها)'],['tsrf','فصل التصرفات العقارية (كل مشاهدها)'],['simp','فصل التسهيلات الضريبية (كل مشاهدها)'],['pay','فصل منظومة المرتبات (كل مشاهدها)'],['outro','الختام']]};
-var PN={reta:'الضرائب العقارية',tsrf:'التصرفات العقارية',simp:'التسهيلات الضريبية',pay:'منظومة المرتبات',lead:'القيادة العليا'};
+var PN={reta:'الضرائب العقارية',tsrf:'التصرفات العقارية',simp:'التسهيلات الضريبية',pay:'منظومة المرتبات',lead:'القيادة العليا',mon:'الرصد الإعلامي'};
 window.TL_STORY_DEF={scenes:SCENES,names:PN,defaults:DEF};
 
 /* ---------- بناء المشاهد من البيانات ---------- */
@@ -12241,6 +12283,7 @@ function build(p){var s=S(),out=[];var on=function(id){return!(s.scenes[p]&&s.sc
     var f2=mod('tsrf','forecast');if(f2){var hv=W.slice(-8).map(function(w){return+w.disposals||0}),n8=hv.length,sx=0,sy=0,sxy=0,sxx=0;hv.forEach(function(v,i){sx+=i;sy+=v;sxy+=i*v;sxx+=i*i});var bb=(n8*sxy-sx*sy)/Math.max(1e-9,n8*sxx-sx*sx),aa=(sy-bb*sx)/n8,pv=[1,2,3,4].map(function(k){return Math.max(0,aa+bb*(n8-1+k))});add({id:'forecast',kind:'text',title:'التوقع',text:f2,say:f2,bars:{hist:hv,labels:W.slice(-8).map(function(w){return w.week}),proj:pv}})}
     
     add({id:'outro',kind:'outro',items:[fN(Lw.disposals)+' عملية تصرف في '+Lw.week,'المتحصلات '+fC(tot+W.reduce(function(a,w){return a+(+w.penalty_paid||0)},0))+' جنيه من الإطلاق'],say:s.outro||'دي كانت حكاية التصرفات العقارية. شكراً ليكم.'})}
+  else if(p==='mon'){if(!window.TL_MONSTORY||!TL_MONSTORY(add,s))return null}
   else if(p==='lead'){if(!I.reta&&!I.tsrf&&!I.simp&&!I.pay)return null;
     add({id:'intro',kind:'intro',title:'حكاية القيادة',sub:'كل المنظومات · '+new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long'}),say:s.intro||'أهلاً بيكم في حكاية الأسبوع لكل منصات TAX Lens.'});
     var parts=[];if(I.tsrf)parts.push({t:'التصرفات العقارية',k:I.tsrf.k});if(I.reta)parts.push({t:'الضرائب العقارية',k:I.reta.k});if(I.simp)parts.push({t:'التسهيلات الضريبية',k:I.simp.k.slice(0,3)});if(I.pay)parts.push({t:'منظومة المرتبات',k:I.pay.k.slice(0,3)});
