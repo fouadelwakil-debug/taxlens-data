@@ -48,3 +48,6 @@ Format: `version` · date · CR · summary · IDs affected.
 
 ## 202611302230 · 2026-11-30 · CR-2026-015
 - 2027 design: unified 60-30-10 colour system (light surfaces, navy top bar only dark area, platform colour as stripe+dot only, semantic green/red/amber), all text contrast >= 7:1 for body. Fix: home cards replayed their entrance on every data refresh. IDs: FR-UX-07, ADR-0009, NFR-ACC-01.
+
+## 202611302240 · 2026-11-30 · CR-2026-016
+- Home weekly pill: colour now follows the figure it shows (tsrf collections, not disposals count; reta compares 6-day windows). All designs. IDs: FR-UX-09.

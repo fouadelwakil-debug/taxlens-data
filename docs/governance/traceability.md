@@ -59,3 +59,4 @@
 | FR-UX-06 | Experience | `رأس وشريط موحد لكل منصة` | Open each platform with ui=lux; same header and order; every button opens the original feature |  |
 | FR-UX-07 | Experience | `@keyframes tlxIn` | Watch entrance and press; enable Reduce Motion and reload: no animation |  |
 | FR-UX-08 | Experience | `تصميم 2027 العالمي (ui=lux)` | Set ui=lux for one user; only that user gets the new design |  |
+| FR-UX-09 | Experience | `اللون والخط من نفس الرقم المعروض` | tsrf +79.4 M with collections above last week shows green |  |
