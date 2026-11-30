@@ -25,3 +25,6 @@ Format: `version` · date · CR · summary · IDs affected.
 
 ## 202611300620 · 2026-11-30 · CR-2026-009
 - Interactive maps: «3D حقيقي» view (WebGL, three.js r128 bundled for offline use) beside the current view, applied to the same metrics, timeline, filters, selection and analysis modes; overlay-only modes stay 2D. New file `web/imap3d.js`, hooks in `web/tl_imap.js`. IDs: FR-GEO-02, FR-GEO-01.
+
+## 202611300700 · 2026-11-30 · CR-2026-010
+- TAX Lens 2027 design (`tl_lux.js`), assignable per user (ui=lux). Unified platform header/toolbar, new home cards, motion system. No data or logic change. IDs: FR-UX-06, FR-UX-07, FR-UX-08, ADR-0009.

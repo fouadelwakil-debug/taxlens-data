@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202611300520`.
+Priority: all listed requirements are **implemented** in build `202611300620`.
 
 
 ## Portal
@@ -140,3 +140,11 @@ Priority: all listed requirements are **implemented** in build `202611300520`.
 | ID | Requirement | Acceptance check |
 |---|---|---|
 | **FR-LAUNCH-01** | A launch-ceremony mode shall present the Ministry of Finance branding with 3-D scene and music that work offline. | Start ceremony mode offline |
+
+## Experience
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-UX-06** | With the 2027 design (ui=lux) every information platform shall open with the same unified header: breadcrumb, platform name, one-line summary, data freshness, four KPIs from TLX_INFO, and one toolbar in fixed order (story, ask the data, report, export, update data, platform tools). Each toolbar button triggers the platform's original control; platform-only tools live in a side sheet. | Open each platform with ui=lux; same header and order; every button opens the original feature |
+| **FR-UX-07** | The 2027 design shall use one motion system: spring press on buttons, staggered entrance, counting numbers, sliding sheet, 3D tilt on home cards; all motion stops when the device asks for reduced motion. | Watch entrance and press; enable Reduce Motion and reload: no animation |
+| **FR-UX-08** | Admins shall assign the 2027 design per user from user management (ui=lux); other users keep their current design; ?lux previews it. | Set ui=lux for one user; only that user gets the new design |

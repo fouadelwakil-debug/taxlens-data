@@ -59,7 +59,7 @@ vault.json
 | `s` | Allowed screens per platform `{tsrf:[tabIds], …}`; `null` = all | Per user |
 | `x` | Disabled features / grants (`grant_force`, `grant_announce`, `grant_mon_<plat>`) | Per user |
 | `r` | Can generate reports | Per user |
-| `ui` | Preferred UI version | Per user |
+| `ui` | Design for this user: `''` (current), `clean`, `pro`, `lux` (2027 design, ADR-0009) | Per user |
 
 ### 2.2 PlatformData (decrypted)
 
