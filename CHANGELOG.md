@@ -32,5 +32,5 @@ Format: `version` · date · CR · summary · IDs affected.
 ## 202611300720 · 2026-11-30 · CR-2026-010 (fix)
 - 2027 design: home cards mapped to the real tile layout; KPI row adapts to 3 or 4 KPIs; reta daily report no longer duplicated in platform tools.
 
-## 202611300625 · 2026-11-30 · CR-2026-010
-- Fix: the «3D حقيقي» toggle now also shows in the full-screen map bar (where the maps open by default). IDs: FR-GEO-02.
+## 202611300730 · 2026-11-30 · CR-2026-011
+- Fix: the «3D حقيقي» toggle now also shows in the full-screen map bar (where the maps open by default). Rebuilt on top of CR-2026-010 (2027 design) after a release race briefly replaced app 202611300720 with 202611300625. IDs: FR-GEO-02.
