@@ -19,3 +19,6 @@ Format: `version` · date · CR · summary · IDs affected.
 
 ## 202611300450 · 2026-11-30 · CR-2026-006
 - Security review of Google Maps key and GitHub tokens: both already minimal. RISK-04 → Low. Docs only.
+
+## 202611300520 · 2026-11-30 · CR-2026-008
+- Custom monitoring topics: admin «مواضيع الرصد» (add/pause/delete), a tab per topic, automatic YouTube + Google News search per topic. Supabase: new `monitor_topics` table + RLS, `plat` checks widened to `t_*`, `mon_can()` extended, `tl_mon_topic_delete` RPC; `monitor_ingest` updated (source now in `taxlens-src/backend/supabase`). IDs: FR-MON-05, FR-MON-04, ADR-0008.

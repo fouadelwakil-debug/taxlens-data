@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202611300210`.
+Priority: all listed requirements are **implemented** in build `202611300450`.
 
 
 ## Portal
@@ -88,6 +88,7 @@ Priority: all listed requirements are **implemented** in build `202611300210`.
 | **FR-MON-02** | Monitoring analysis shall provide early warning, sentiment and intent, narratives, rumours, sources, event impact and geography. | Open analysis tab |
 | **FR-MON-03** | Monitoring tools shall include reply follow-up, suggested reply, saved views, daily summary, weekly report and topic comparison, plus a video room. | Use each tool |
 | **FR-MON-04** | Authorised users shall trigger a monitoring run and receive comments through the ingest function. | Trigger run; counter progresses |
+| **FR-MON-05** | Admins shall add, pause and delete custom monitoring topics (name, include and exclude keywords, viewers: admins or everyone with monitoring). Each active topic gets its own tab and is searched by the automatic run on YouTube and Google News using the same rule-based classification; delete removes its items. | Add topic; tab appears; run counter lists the topic; pause hides tab |
 
 ## Collaboration
 

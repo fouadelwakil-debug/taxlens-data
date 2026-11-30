@@ -38,6 +38,7 @@
 | FR-MON-02 | Monitoring | `إنذار مبكر` | Open analysis tab | ADR-0008 |
 | FR-MON-03 | Monitoring | `أدوات الشغل` | Use each tool | ADR-0008 |
 | FR-MON-04 | Monitoring | `شغّل رصد الآن` | Trigger run; counter progresses | ADR-0008 |
+| FR-MON-05 | Monitoring | `مواضيع الرصد` | Add topic; tab appears; run counter lists the topic; pause hides tab | ADR-0008 |
 | FR-CHAT-01 | Collaboration | `المحادثات (Supabase)` | Send message between two users | ADR-0008, NFR-PRIV-02 |
 | FR-REP-01 | Reporting | `deck engine` | Generate; compare with original deck layout |  |
 | FR-REP-02 | Reporting | `Excel export for every table` | Export a table |  |

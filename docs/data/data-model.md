@@ -80,6 +80,7 @@ Every platform blob decrypts to `{ <dataId>: dataset }`. Each dataset is registe
 |---|---|---|
 | `monitor_items` | REST table (read) | Monitoring items: posts, comments, videos with tone and topic |
 | `provision` | Edge function | Creates or links the Supabase user for a TAX Lens user |
+| `monitor_topics` | REST table (admin write, RLS) | Custom monitoring topics (`t_xxxxxx` ids). `plat` on monitor tables accepts these ids; `mon_can()` lets everyone with monitoring see topics whose viewers = `mon`. Delete via RPC `tl_mon_topic_delete` (admin) |
 | `monitor_ingest` | Edge function | Receives monitoring runs and comments |
 | Chat tables | REST | Channels, messages, tasks <!-- VERIFY table names and RLS --> |
 
