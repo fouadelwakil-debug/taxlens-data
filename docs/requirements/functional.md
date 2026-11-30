@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202611302240`.
+Priority: all listed requirements are **implemented** in build `202612010120`.
 
 
 ## Portal
@@ -135,6 +135,10 @@ Priority: all listed requirements are **implemented** in build `202611302240`.
 | ID | Requirement | Acceptance check |
 |---|---|---|
 | **FR-GEO-02** | The interactive maps shall offer a true-3D view (WebGL) next to the current view, chosen once and remembered per device. The 3D view uses the same governorate boundaries, metric, timeline, forecast, what-if, selection, comparison and analysis colours; shapes built on special layers (dots, arcs, offices, foreign, heat, swipe, two-metric, twin) stay 2D with a notice. | Toggle 3D; change metric and mode; select a governorate; dots mode falls back to 2D |
+| **FR-GEO-03** | The interactive maps shall offer a narrated minister tour that flies over the five largest governorates with spoken Egyptian-colloquial captions. | Press the tour button on any map |
+| **FR-GEO-04** | Clicking a governorate shall fly to it and open a card with its rank, weekly trend, goal status and its tax offices, each office expandable for details. | Click a governorate; click an office |
+| **FR-GEO-05** | The goal mode shall colour governorates green/amber/red by expected goal attainment and show each governorate's expected date to reach its goal. | Open goal mode; hover a governorate |
+| **FR-GEO-06** | Playing the timeline shall show short captions at milestones: round totals crossed, a new leading governorate, and a record period. | Press play on the timeline |
 | **FR-GEO-01** | The system shall provide a directory of Egyptian Tax Authority and RETA offices by governorate with search and map links, and full-screen platform maps. | Search an office |
 
 ## Events

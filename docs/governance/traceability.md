@@ -55,6 +55,10 @@
 | FR-STORY-02 | Story | `ضبط الحكاية + أصوات ElevenLabs` | Generate voice; play as user | RISK-02 |
 | FR-STORY-03 | Story | `نطق الأرقام بالعامية المصرية` | Play story; check TL_STORY_TEXTS | RISK-02 |
 | FR-GEO-02 | Geography | `3D حقيقي` | Toggle 3D; change metric and mode; select a governorate; dots mode falls back to 2D |  |
+| FR-GEO-03 | Geography | `🎙 جولة الوزير` | Press the tour button on any map |  |
+| FR-GEO-04 | Geography | `im-gc-of` | Click a governorate; click an office |  |
+| FR-GEO-05 | Geography | `إشارة المرور للهدف` | Open goal mode; hover a governorate |  |
+| FR-GEO-06 | Geography | `بقت الأولى بدل` | Press play on the timeline |  |
 | FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |
 | FR-LAUNCH-01 | Events | `وضع حفل الإطلاق` | Start ceremony mode offline |  |
 | FR-UX-06 | Experience | `رأس وشريط موحد لكل منصة` | Open each platform with ui=lux; same header and order; every button opens the original feature |  |
