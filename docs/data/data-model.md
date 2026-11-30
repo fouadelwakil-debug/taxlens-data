@@ -1,0 +1,93 @@
+# Data Model and Data Dictionary
+
+All tax data is published as **encrypted JSON files** in `fouadelwakil-debug/taxlens-data`. This document defines each file. `tools/check_docs.py` fails if `vault.json` gains a top-level key or platform that is not listed here.
+
+## 1. File inventory
+
+| Path | Encrypted | Written by | Read by | Notes |
+|---|---|---|---|---|
+| `version.json` | No | Admin release / force update | Portal, app | `{v: "YYYYMMDDHHmm", force: bool, sha}` |
+| `app.html`, `app-v2.html` | No (code) | Build | Portal | Currently identical files; portal picks one by `tl_ui` |
+| `vault.json` | Partly (see §2) | Admin publish | App | Access list + platform data + settings |
+| `simpr/index.json` | No (metadata) | Data update centre | `simp` reports page | Last 12 weekly reports: date, file name, counts per status, size |
+| `simpr/<date>.json` | Yes | Data update centre | `simp` reports page | `{v, iv, ct}`: encrypted weekly Excel content |
+| `simpr20/index.json`, `simpr20/<date>_{all,ok,wait}.json` | Index no, files yes | Data update centre | `simp` | Subset of registrations above EGP 20 million |
+| `simpx/meta.json` | No | Data update centre | `simp` lookup | `{v, n:64, weeks[], asof, records}` |
+| `simpx/00..63.json` | Yes, gzip then AES-GCM (`z:1`) | Data update centre | `simp` lookup | Blind-index shards (ADR-0007) |
+| `story/<plat>.json` (`lead`, `tsrf`, `reta`, `simp`, `pay`) | Scene audio yes | Admin story tools | Story player | `{v, made, voice, scenes:{id:{h, iv, ct}}}`; `h` = text hash, which shows when narration is stale |
+| `story/audio/*.mp3` | No | Asset | Story player | Music and sound effects |
+| `geo/`, `geo2/` | No | Asset | Maps | Public geometry (HDX COD-AB Egypt 2017) + office jurisdictions |
+| `launch_*.mp3` | No | Asset | Launch mode | — |
+| `backup/` | Vault yes | Manual | Recovery | `app-v1-stable.html`, `vault-2026-11-09.json` |
+
+> **Note for the owner:** metadata files that are not encrypted (`simpr/index.json`, `simpr20/index.json`, `simpx/meta.json`) do publish **aggregate counts in plaintext**, for example weekly registrations by status. Confirm that this is acceptable. <!-- VERIFY -->
+
+## 2. `vault.json` schema
+
+```text
+vault.json
+├── built        string ISO-8601  time of last publish
+├── access
+│   ├── groups   { <groupId>: { name, platforms: [id|'*'], admin?: bool } }
+│   │            current: admin, ret_team (tsrf), reta_team (reta)
+│   └── users    { <SHA-256("tl:"+username) hex>: { salt, iv, ct, rev } }
+│                ct = AES-GCM(KEK, UserBundle); KEK = PBKDF2-SHA256(password, salt, 200 000)
+│                rev increments on every admin change → triggers sign-out of open sessions
+├── vault        { tsrf|reta|simp|pay: { iv, ct } }   AES-GCM(platformKey, PlatformData)
+├── admin        { iv, ct }   AES-GCM(adminKey, directory of users: name, group, platforms, …)
+├── pk           { iv, ct }   AES-GCM(adminKey, { <platform>: platformKey })  lets admins gain keys of new platforms
+├── pwPub        JWK RSA-OAEP-256 public key   for password-change requests
+├── pwPriv       { iv, ct }   private key wrapped with adminKey
+├── notices      [ { id, plat: <id>|'all', type: 'data'|'msg', at, text } ]   kept 30 days
+├── uiAll        'v1'|'v2'    default UI for everyone
+├── story        story settings (voices, enabled platforms)
+├── upd          update metadata
+├── layout       (optional) layout settings
+└── logUrl       Apps Script endpoint for the activity log ('' = off)
+```
+
+### 2.1 UserBundle (decrypted, in memory only)
+
+| Field | Meaning | Present for |
+|---|---|---|
+| `name`, `group` | Display name, group id | All |
+| `k` | `{ platform: base64 AES key }` | All (only permitted platforms) |
+| `a` | Admin key | Admins |
+| `t` | GitHub token used to publish | Admins and uploaders **(sensitive, RISK-02)** |
+| `lk` | Log key | <!-- VERIFY --> |
+| `el` | ElevenLabs API key | Story admins **(sensitive)** |
+| `s` | Allowed screens per platform `{tsrf:[tabIds], …}`; `null` = all | Per user |
+| `x` | Disabled features / grants (`grant_force`, `grant_announce`, `grant_mon_<plat>`) | Per user |
+| `r` | Can generate reports | Per user |
+| `ui` | Preferred UI version | Per user |
+
+### 2.2 PlatformData (decrypted)
+
+Every platform blob decrypts to `{ <dataId>: dataset }`. Each dataset is registered in `window.TL_DATA` and read by modules through `dash.data(id)`. Known data ids: `daily` (tsrf daily sheet), `tsrf_appts`, `reta_snapshots`, `reta_actions`, `geo`. <!-- VERIFY: complete list per platform by decrypting a sample in the admin console with `TL_PLATKEYS` -->
+
+## 3. Client-side storage
+
+| Store | Key | Content |
+|---|---|---|
+| Cache Storage `tl-v1` | `app-v1`, `app-v2`, `vault` | Cached app and last vault (offline) |
+| Cache Storage `tl-shell-v3` | portal shell files | Service worker |
+| localStorage | `tl_ui`, `tl_sz`, `tl_cv_<ui>`, `tlchat_rt_<uhash>`, dismissed notices | Preferences, cached version, chat refresh token |
+| IndexedDB | remember-me key + encrypted password; folder handle for data update centre; dismissed notices | Non-extractable keys |
+
+## 4. External data (Supabase)
+
+| Object | Type | Use |
+|---|---|---|
+| `monitor_items` | REST table (read) | Monitoring items: posts, comments, videos with tone and topic |
+| `provision` | Edge function | Creates or links the Supabase user for a TAX Lens user |
+| `monitor_ingest` | Edge function | Receives monitoring runs and comments |
+| Chat tables | REST | Channels, messages, tasks <!-- VERIFY table names and RLS --> |
+
+## 5. Source files (never published)
+
+| Platform | Source | Location |
+|---|---|---|
+| tsrf | `tasrofat.xlsx`, sheet "Daily Data"; `retr.xlsx`; "Appointments Detials" export | Admin "Data Source" folder |
+| simp | Weekly "ارقام_تسجيل_مقدمي_نموذج_المحاسبة_<date>.xlsx" | Same |
+| reta | RETA performance report `.pptx` | Same |
+| pay | Weekly "إحصائيات تشغيل المنظومة" PDF | Same |

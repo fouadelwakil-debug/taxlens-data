@@ -1,0 +1,55 @@
+# Traceability Matrix
+
+> Generated from `tools/requirements.py`. **Code anchor** is an exact string that must exist in `app.html` (or in the portal `index.html` when prefixed `index.html:`). `check_docs.py` fails if an anchor disappears, which means the code changed and this requirement must be reviewed.
+
+| Requirement | Area | Code anchor | Verification | NFR / ADR / RISK |
+|---|---|---|---|---|
+| FR-PORT-01 | Portal | `index.html:cache-first: re-download` | Open twice; the second open makes no app download | NFR-PERF-01, NFR-AVL-02, ADR-0004 |
+| FR-PORT-02 | Portal | `index.html:tl_ui` | Switch UI in admin; reload | NFR-PERF-01, NFR-AVL-02, ADR-0004 |
+| FR-PORT-03 | Portal | `index.html:manifest.webmanifest` | Install on Android/desktop; airplane mode | NFR-PERF-01, NFR-AVL-02, ADR-0004 |
+| FR-AUTH-01 | Access | `TL_UNLOCK=function` | Wrong password shows error; network tab shows no credential | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-02 | Access | `TAX Lens shell: sign-in, platform registry` | Sign in as single-platform user | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-03 | Access | `re-check every 2 minutes` | Disable a signed-in user; they are signed out within 2 min | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-04 | Access | `automatic sign-out after 30 idle minutes` | Leave idle 30 min | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-05 | Access | `Remember me: the password is kept encrypted` | Inspect IndexedDB; change password | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-06 | Access | `Change my password: the request is encrypted` | Request change; admin opens users; new password works | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-ADM-01 | Admin | `user management inside the shared file` | Create user; sign in as them | NFR-SEC-06, RISK-02, RISK-03 |
+| FR-ADM-02 | Admin | `دمج: اللي غيّرته انت بيتطبق` | Two admins edit different users; both changes kept | NFR-SEC-06, RISK-02, RISK-03 |
+| FR-ADM-03 | Admin | `admin force-update` | Set force; clients reload | NFR-SEC-06, RISK-02, RISK-03 |
+| FR-ADM-04 | Admin | `Interface version switch` | Set uiAll=v2 | NFR-SEC-06, RISK-02, RISK-03 |
+| FR-ADM-05 | Admin | `التقرير المجدول` | Open as manager after schedule | NFR-SEC-06, RISK-02, RISK-03 |
+| FR-NOT-01 | Notifications | `dismissed notifications are kept in localStorage and IndexedDB` | Publish notice; dismiss; sign in again |  |
+| FR-DATA-01 | Data update | `مركز تحديث البيانات` | Run update; inspect network: only encrypted payloads | NFR-PRIV-01, ADR-0005 |
+| FR-DATA-02 | Data update | `disposals data upload (tasrofat.xlsx)` | Upload sheet; weekly totals match source | NFR-PRIV-01, ADR-0005 |
+| FR-DATA-03 | Data update | `معالجة ملف حجز المواعيد` | Process file; output has counts only | NFR-PRIV-01, ADR-0005 |
+| FR-DATA-04 | Data update | `simp_prep.py + simp_xl.py` | Compare totals with Python output | NFR-PRIV-01, ADR-0005 |
+| FR-DATA-05 | Data update | `reta_update.js` | Load report; figures match slides | NFR-PRIV-01, ADR-0005 |
+| FR-DATA-06 | Data update | `run2.py/build.py` | Load PDF; figures match | NFR-PRIV-01, ADR-0005 |
+| FR-DATA-07 | Data update | `live data refresh` | Publish while signed in | NFR-PRIV-01, ADR-0005 |
+| FR-TSRF-01 | Disposals | `data-tab="readings"` | Each tab renders with data |  |
+| FR-TSRF-02 | Disposals | `الإجماليات الأسبوعية` | Sum check against daily.csv |  |
+| FR-RETA-01 | RETA | `RETA runtime adapter` | Open RETA; all sections render |  |
+| FR-RETA-02 | RETA | `النسخة الجديدة` | Compare one day manually |  |
+| FR-SIMP-01 | Simplified regime | `«التسهيلات الضريبية»: نماذج التسجيل` | Totals equal simpr/index.json st counts | NFR-PRIV-01, ADR-0007 |
+| FR-SIMP-02 | Simplified regime | `بحث مشفّر + حكاية الرقم` | Look up a known number | NFR-PRIV-01, ADR-0007 |
+| FR-SIMP-03 | Simplified regime | `صفحة التقارير الأسبوعية` | Download a week; opens in Excel | NFR-PRIV-01, ADR-0007 |
+| FR-PAY-01 | Payroll | `«منظومة المرتبات»` | Non-super user cannot see card | RISK-03 |
+| FR-MON-01 | Monitoring | `تبويب «رصد»` | Grant monitoring; tab appears | ADR-0008 |
+| FR-MON-02 | Monitoring | `إنذار مبكر` | Open analysis tab | ADR-0008 |
+| FR-MON-03 | Monitoring | `أدوات الشغل` | Use each tool | ADR-0008 |
+| FR-MON-04 | Monitoring | `شغّل رصد الآن` | Trigger run; counter progresses | ADR-0008 |
+| FR-CHAT-01 | Collaboration | `المحادثات (Supabase)` | Send message between two users | ADR-0008, NFR-PRIV-02 |
+| FR-REP-01 | Reporting | `deck engine` | Generate; compare with original deck layout |  |
+| FR-REP-02 | Reporting | `Excel export for every table` | Export a table |  |
+| FR-AN-01 | Analytics | `اسأل عن بياناتك` | Ask a supported question |  |
+| FR-AN-02 | Analytics | `موديلات التحليل العشرة` | Enable a model; output shown |  |
+| FR-AN-03 | Analytics | `freshness, leadership summary and alerts` | Stale data produces an alert |  |
+| FR-UX-01 | Experience | `ملخص الصباح، لوحتي` | Use each |  |
+| FR-UX-02 | Experience | `زرار اللغة في أول كل صفحة` | Switch to English |  |
+| FR-UX-03 | Experience | `TAX Lens v2 shell` | Press Ctrl+K |  |
+| FR-UX-04 | Experience | `metric help` | Hover ⓘ |  |
+| FR-UX-05 | Experience | `حارس الرسومات` | Load platform with missing series |  |
+| FR-STORY-01 | Story | `«مصر بتنوّر»` | Play story | RISK-02 |
+| FR-STORY-02 | Story | `ضبط الحكاية + أصوات ElevenLabs` | Generate voice; play as user | RISK-02 |
+| FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |
+| FR-LAUNCH-01 | Events | `وضع حفل الإطلاق` | Start ceremony mode offline |  |

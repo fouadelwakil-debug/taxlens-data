@@ -1,0 +1,21 @@
+# External Integrations
+
+| System | Direction | Purpose | Auth | Data sent | Failure behaviour | Owner of credential |
+|---|---|---|---|---|---|---|
+| **GitHub Pages** (`etax-taxlens.github.io`) | Read | Portal, PWA shell | None | — | Service worker serves cached shell | Org `etax-taxlens` |
+| **GitHub contents API** (`api.github.com/repos/fouadelwakil-debug/taxlens-data`) | Read | App, vault, data (fresh) | Anonymous | — | Falls back to raw host, then cache | — |
+| **GitHub raw** (`raw.githubusercontent.com`) | Read | Fallback, `version.json` | None | — | Cache | — |
+| **GitHub contents API** | Write (PUT) | Admin publishing: vault, sidecar data, story, `version.json` | Token from admin bundle (`t`) | Ciphertext + version | Error shown; publish verified by re-read | Repo owner (RISK-02) |
+| **Supabase** (project `swyxtnlzbyhowjxppspg`) | Read/write | Chat, tasks, announcements; monitoring items; monitoring run | Anon key + user session (refresh token per user hash); `provision` edge function | Chat content, shared figures | Chat/monitoring hidden if offline | Owner |
+| **Google Apps Script** web app | Write | Activity log (`doPost`), e-mail notifications (`autoNotify_`, at most 1 per platform per 10 min) to recipients with access to that platform | Log key (`lk`) <!-- VERIFY --> | Event names, user, platform | Silent | Owner. **Script source is not in any repo** (`TAX_Lens_Log.gs`) |
+| **ElevenLabs** (`api.elevenlabs.io/v1/`) | Write | Generate story narration (model `eleven_v3`) and the personal welcome | API key in bundle (`el`) | Narration text (aggregate figures) | Admin sees error; old audio stays | Owner |
+| **cdnjs / jsDelivr** | Read | On-demand libraries: SheetJS 0.18.5, pdf.js 3.11.174, PDFObject 2.1.1, qrcodejs 1.0.0, tesseract.js | None | — | Feature unavailable offline | — (RISK-07) |
+| **Google Maps** | Read | Map links and embeds for offices | API key in bundle (plaintext, RISK-04) | — | Link-only fallback <!-- VERIFY --> | Owner |
+| **WhatsApp via Kapso** | Write | *Planned:* WhatsApp copy of update notifications using an approved template from the Apps Script | Kapso API key (keep in Apps Script properties, never in the bundle) | Notification text, recipient phone | — | Not implemented |
+
+## Contract notes
+
+- **Publishing order (rule):** publish sidecar files first, then `vault.json`, then `version.json`. This way a client never sees a vault that points to missing files. <!-- VERIFY that the update centre follows this order -->
+- **Freshness:** sidecar files are fetched with a 5-minute cache-buster (`t=floor(now/300000)`). After publishing, users may see old shards for up to 5 minutes.
+- **Notices:** type `data` is created automatically on publish (unless `__noNotice`). Type `msg` is created by admins. Notices older than 30 days are pruned on publish.
+- **E-mail format:** RTL HTML, sender name "TAX Lens", subject `TAX Lens · تحديث جديد على <platform>` or `رسالة من الإدارة`.

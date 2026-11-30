@@ -1,0 +1,140 @@
+# Functional Requirements
+
+> Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
+
+Priority: all listed requirements are **implemented** in build `202611300210`.
+
+
+## Portal
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-PORT-01** | The portal shall load the latest app version, re-downloading the app only when version.json changes, and fall back to the cached copy when offline. | Open twice; the second open makes no app download |
+| **FR-PORT-02** | The portal shall load app.html or app-v2.html according to the user's interface version (tl_ui). | Switch UI in admin; reload |
+| **FR-PORT-03** | The system shall be installable as a PWA (RTL, standalone) and keep the start page available offline. | Install on Android/desktop; airplane mode |
+
+## Access
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-AUTH-01** | Users shall sign in with username and password; the password shall decrypt the user's bundle locally and no credential is sent to any server. | Wrong password shows error; network tab shows no credential |
+| **FR-AUTH-02** | After sign-in a user shall see only the platforms whose keys are in their bundle; with one platform they go straight to it. | Sign in as single-platform user |
+| **FR-AUTH-03** | While signed in, access shall be re-checked every 2 minutes and on tab focus; if the user's access changed the session ends. | Disable a signed-in user; they are signed out within 2 min |
+| **FR-AUTH-04** | The session shall end after 30 idle minutes and sign-out shall ask for confirmation. | Leave idle 30 min |
+| **FR-AUTH-05** | Remember-me shall keep the password encrypted with a non-extractable browser key and clear it on sign-out, wrong/changed password or admin change. | Inspect IndexedDB; change password |
+| **FR-AUTH-06** | A user shall be able to request a password change; the request is encrypted with the admin public key and applied when an admin opens user management. | Request change; admin opens users; new password works |
+
+## Admin
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-ADM-01** | Admins shall create, edit, disable and remove users and set group, platforms, screens and features per user. | Create user; sign in as them |
+| **FR-ADM-02** | Publishing shall fetch the latest published vault first, merge only the admin's changes, publish to GitHub and verify by re-reading. | Two admins edit different users; both changes kept |
+| **FR-ADM-03** | Admins with grant_force shall force every client onto the latest app version. | Set force; clients reload |
+| **FR-ADM-04** | Admins shall choose the interface version (v1, v2, clean) per user or for everyone. | Set uiAll=v2 |
+| **FR-ADM-05** | A leadership summary shall be e-mailed once a week, on the first opening by the manager's account after the scheduled time. | Open as manager after schedule |
+
+## Notifications
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-NOT-01** | Admins shall publish notices (data update / message) per platform or to all; users see them in a bell; dismissals persist across sessions. | Publish notice; dismiss; sign in again |
+
+## Data update
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-DATA-01** | The data update centre shall read source files from a local folder on the admin device, aggregate them in the browser, encrypt and publish; source files never leave the device. | Run update; inspect network: only encrypted payloads |
+| **FR-DATA-02** | Disposals (tsrf) shall be updated from the Daily Data sheet of tasrofat.xlsx. | Upload sheet; weekly totals match source |
+| **FR-DATA-03** | Disposals appointment bookings shall be processed in the browser into aggregated counts only, without booking or transaction numbers. | Process file; output has counts only |
+| **FR-DATA-04** | Simplified-regime (simp) data shall be computed with the same logic as simp_prep.py and simp_xl.py; registration numbers are used only to de-duplicate and are not written to outputs. | Compare totals with Python output |
+| **FR-DATA-05** | RETA data shall be read from RETA performance reports (pptx) with the same logic as reta_update.js. | Load report; figures match slides |
+| **FR-DATA-06** | Payroll data shall be read from the weekly 'system operation statistics' PDF with the same logic as run2.py/build.py. | Load PDF; figures match |
+| **FR-DATA-07** | New data published while a user has TAX Lens open shall be decrypted and redrawn in place. | Publish while signed in |
+
+## Disposals
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-TSRF-01** | The disposals platform shall provide: leadership view, executive summary, weekly and monthly analysis, registration channels, map & offices, foreigners, interactive maps, period comparison, audit-referral reasons, new jobs (appointments), offices map, weekly story, what-if simulation, analytical reading, debt & instalments, detailed table. | Each tab renders with data |
+| **FR-TSRF-02** | Weekly totals shall sum daily figures per week starting Sunday. | Sum check against daily.csv |
+
+## RETA
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-RETA-01** | The RETA platform shall show accounts, declarations, units and collection by governorate, saved reports and action plan, user journey and weekly story. | Open RETA; all sections render |
+| **FR-RETA-02** | The 'new version' view shall compare each day after launch only with the same weekday in previous weeks, using actual figures only. | Compare one day manually |
+
+## Simplified regime
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-SIMP-01** | The simp platform shall show registration forms by status (approved, auto-approved, submitted, rejected), speed of processing, activities and offices, as aggregated counts only. | Totals equal simpr/index.json st counts |
+| **FR-SIMP-02** | Authorised users shall look up one registration number through the encrypted blind index and view its story. | Look up a known number |
+| **FR-SIMP-03** | Weekly reports (last 12, plus > EGP 20 M subset) shall be downloadable as encrypted-at-rest Excel files. | Download a week; opens in Excel |
+
+## Payroll
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-PAY-01** | The payroll platform shall show obligation, registration, submission, regions, offices and forms, and stays hidden to all but the super-admin until released. | Non-super user cannot see card |
+
+## Monitoring
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-MON-01** | Users granted grant_mon_<platform> shall see media and social monitoring for that platform (read only) from Supabase. | Grant monitoring; tab appears |
+| **FR-MON-02** | Monitoring analysis shall provide early warning, sentiment and intent, narratives, rumours, sources, event impact and geography. | Open analysis tab |
+| **FR-MON-03** | Monitoring tools shall include reply follow-up, suggested reply, saved views, daily summary, weekly report and topic comparison, plus a video room. | Use each tool |
+| **FR-MON-04** | Authorised users shall trigger a monitoring run and receive comments through the ingest function. | Trigger run; counter progresses |
+
+## Collaboration
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-CHAT-01** | Signed-in users shall use channels, direct messages, announcements, requests and tasks, share a figure or chart from the current page and get a weekly summary. | Send message between two users |
+
+## Reporting
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-REP-01** | Users with report permission shall generate the RETA performance report (19 slides) and the disposals weekly operating report (11 slides) from live data, preview them, and download as PowerPoint or PDF. | Generate; compare with original deck layout |
+| **FR-REP-02** | Every table on the platforms shall be exportable to Excel. | Export a table |
+
+## Analytics
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-AN-01** | Users shall ask questions about their platform's data in text or voice; answers are computed locally per platform. | Ask a supported question |
+| **FR-AN-02** | Ten analysis models shall be computed locally per platform and enabled from the admin screen. | Enable a model; output shown |
+| **FR-AN-03** | The home screen shall show data freshness, a leadership summary and alerts. | Stale data produces an alert |
+
+## Experience
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-UX-01** | The system shall offer a daily morning brief, a personal board of pinned questions, deep links (#p=<platform>), an onboarding tour and adjustable font size. | Use each |
+| **FR-UX-02** | Every page shall have an Arabic/English switch. | Switch to English |
+| **FR-UX-03** | The v2 interface shall provide a unified top bar, side navigation and a Ctrl+K command bar. | Press Ctrl+K |
+| **FR-UX-04** | Every metric shall have contextual help (ⓘ). | Hover ⓘ |
+| **FR-UX-05** | No chart shall render empty on any platform. | Load platform with missing series |
+
+## Story
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-STORY-01** | Each platform shall have a narrated weekly story computed from the latest data, ending with the 'Egypt lights up' map scene, with an optional personal spoken welcome. | Play story |
+| **FR-STORY-02** | Admins shall generate story narration with ElevenLabs and publish it encrypted with the platform key. | Generate voice; play as user |
+
+## Geography
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-GEO-01** | The system shall provide a directory of Egyptian Tax Authority and RETA offices by governorate with search and map links, and full-screen platform maps. | Search an office |
+
+## Events
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-LAUNCH-01** | A launch-ceremony mode shall present the Ministry of Finance branding with 3-D scene and music that work offline. | Start ceremony mode offline |

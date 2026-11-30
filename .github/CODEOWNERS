@@ -1,0 +1,6 @@
+# Owner review required for code, data schema and docs
+/app.html        @fouadelwakil-debug
+/app-v2.html     @fouadelwakil-debug
+/version.json    @fouadelwakil-debug
+/docs/           @fouadelwakil-debug
+/tools/          @fouadelwakil-debug

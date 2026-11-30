@@ -1,0 +1,287 @@
+# TAX Lens: Architecture Document
+
+Structure follows arc42. Diagrams follow the C4 model, written in Mermaid so they are versioned with the text.
+
+---
+
+## 1. Introduction and Goals
+
+**Purpose.** TAX Lens is a single analytics portal that tracks the operation of Egyptian tax systems for leadership and operating teams. It combines what used to be separate dashboards. Each user signs in once and sees only the platforms they are authorised for.
+
+**Platforms (modules)**
+
+| ID | Name (AR) | Name (EN) | Status |
+|---|---|---|---|
+| `tsrf` | التصرفات العقارية | Real-Estate Disposals | Live |
+| `reta` | الضرائب العقارية | Real-Estate Tax Authority (e-declaration) | Live |
+| `simp` | التسهيلات الضريبية | Simplified Tax Regime registrations | Live |
+| `pay` | منظومة المرتبات | Payroll System | Built, hidden for everyone except super-admin |
+| `mon` | الرصد الإعلامي | Media & social monitoring | Live, granted per platform |
+| `soon` | منصة جديدة | Placeholder for future platforms | Placeholder |
+
+**Top quality goals** (detail in [NFR](../requirements/non-functional.md))
+
+1. **Confidentiality:** each platform's data is readable only by its authorised users. Raw records never leave the admin's device.
+2. **Zero infrastructure:** no server to run, patch or pay for.
+3. **Always available, even offline:** last data stays usable without a connection.
+4. **Extensibility:** a new platform is added as a module without touching others.
+
+**Stakeholders**
+
+| Role | Concern |
+|---|---|
+| Leadership (ministry / authority) | Weekly figures, alerts, presentable reports |
+| Platform teams | Detailed analysis of their own platform only |
+| Admin / super-admin | Users, permissions, data publishing, releases |
+| Developer (currently AI-assisted, one owner) | Clear structure, safe change |
+
+---
+
+## 2. Constraints
+
+| Constraint | Consequence |
+|---|---|
+| No dedicated server or budget for hosting | Static hosting (GitHub Pages + public repo) |
+| Data repository is **public** | All data must be encrypted client-side before publishing ([ADR-0002](../adr/0002-client-side-envelope-encryption.md)) |
+| Source data comes as Excel / PowerPoint / PDF exports from operating systems | In-browser ETL ([ADR-0005](../adr/0005-in-browser-etl.md)) |
+| Users are Arabic-first, on desktop and mobile | RTL UI, Arabic numerals/dates, PWA install, English as a secondary language |
+| Single maintainer | Low operational overhead, everything publishable from the admin screen |
+
+---
+
+## 3. Context and Scope (C4 Level 1)
+
+```mermaid
+flowchart LR
+  U[Platform user<br/>leadership / team]:::p
+  A[Admin / super-admin]:::p
+  TL((TAX Lens)):::s
+  GH[(GitHub<br/>Pages + repo + API)]:::e
+  SB[(Supabase<br/>chat + monitoring)]:::e
+  GAS[(Google Apps Script<br/>log + e-mail)]:::e
+  EL[(ElevenLabs<br/>TTS)]:::e
+  CDN[(cdnjs / jsDelivr)]:::e
+  GM[(Google Maps)]:::e
+  SRC[/Source exports on admin PC<br/>xlsx · pptx · pdf/]:::e
+  U --> TL
+  A --> TL
+  TL -- loads app + encrypted data --> GH
+  TL -- admin publishes --> GH
+  TL --> SB
+  TL --> GAS
+  TL -- admin generates voice --> EL
+  TL -- on-demand libraries --> CDN
+  TL --> GM
+  SRC -- read locally by admin browser --> TL
+  classDef p fill:#14306A,color:#fff;classDef s fill:#D6202E,color:#fff;classDef e fill:#eef1f6,color:#14306A
+```
+
+---
+
+## 4. Solution Strategy
+
+| Goal | Strategy | Decision |
+|---|---|---|
+| No server | Static portal + single-file app + data as files in Git | [ADR-0001](../adr/0001-static-hosting-on-github.md), [ADR-0003](../adr/0003-single-file-app-bundle.md) |
+| Confidentiality on public storage | Envelope encryption: per-platform AES keys, wrapped per user with a password-derived key | [ADR-0002](../adr/0002-client-side-envelope-encryption.md) |
+| Fast load despite 5 MB app | Portal is cache-first and re-downloads only when `version.json` changes | [ADR-0004](../adr/0004-portal-loader-and-versioning.md) |
+| Raw data never published | ETL runs in the admin's browser and only publishes aggregates | [ADR-0005](../adr/0005-in-browser-etl.md) |
+| Extensible platforms | Platform registry + one `<section id="plat-…">` per module + one key per platform | [ADR-0006](../adr/0006-platform-registry-and-isolation.md) |
+| Look-up of a single record without exposing all | HMAC blind index + 64 encrypted shards | [ADR-0007](../adr/0007-blind-index-sharded-lookup.md) |
+| Real-time collaboration | Supabase for chat & monitoring only, no tax data | [ADR-0008](../adr/0008-supabase-for-realtime-features.md) |
+
+---
+
+## 5. Building Block View
+
+### 5.1 Containers (C4 Level 2)
+
+```mermaid
+flowchart TB
+  subgraph Pages["etax-taxlens.github.io (GitHub Pages)"]
+    P[Portal loader<br/>index.html]
+    SW[Service worker sw.js<br/>shell cache tl-shell-v3]
+    M[manifest.webmanifest<br/>PWA]
+  end
+  subgraph Repo["fouadelwakil-debug/taxlens-data (public repo)"]
+    V[version.json]
+    APP[app.html / app-v2.html<br/>single-file app]
+    VA[vault.json<br/>access + platform blobs]
+    SC[Sidecar encrypted data<br/>simpr/ simpr20/ simpx/ story/]
+    GEO[geo/ geo2/<br/>public map geometry]
+    BK[backup/]
+  end
+  Browser[[User browser<br/>Cache Storage · localStorage · IndexedDB]]
+  P -->|1. version check| V
+  P -->|2. fetch if new| APP
+  APP -->|3. fetch| VA
+  APP -->|on demand| SC
+  APP -->|on demand| GEO
+  P <--> Browser
+  APP <--> Browser
+```
+
+### 5.2 Components inside the app bundle (C4 Level 3)
+
+The bundle has **95 inline scripts** and 21 style blocks. Grouped by responsibility:
+
+| Layer | Component | Code anchor (header comment or global) |
+|---|---|---|
+| **Runtime** | `dash` API: data registry, events, redraw on show | `TAX Lens web runtime` |
+| **Security** | Unlock, vault fetch, key unwrapping, session, remember-me, password change | `Single-file mode: unlock data` · `TL_UNLOCK` |
+| **Shell** | Sign-in screen, platform registry, cards, switching | `TAX Lens shell: sign-in, platform registry` |
+| **Shell v2** | Unified top bar + side navigation, "clean" theme, Ctrl+K | `TAX Lens v2 shell` · `TL_CMDK` |
+| **Admin** | User management, publishing, story settings, scheduled report | `user management inside the shared file` |
+| **Data update centre** | Reads admin's local source folder, aggregates, encrypts, publishes | `مركز تحديث البيانات` |
+| **ETL adapters** | `tsrf` daily sheet, appointments, `simp` (port of `simp_prep.py`/`simp_xl.py`), `reta` (port of `reta_update.js`), `pay` (port of `run2.py`/`build.py`) | see [traceability](../governance/traceability.md) |
+| **Platform modules** | `tsrf` tabs, `reta` app (`RETA_START`), `simp`, `pay`, `mon` | `<section id="plat-*">` |
+| **Analytics** | Ask-your-data (local engine), 10 analysis models, what-if simulation | `Phase 7` · `Phase 8` |
+| **Reporting** | Deck engine → PPTX (PptxGenJS) / PDF (jsPDF); RETA 19-slide and disposals 11-slide reports | `deck engine` |
+| **Story** | Narrated weekly story with encrypted audio, "Egypt lights up" finale, personal welcome | `TL_STORY_*` |
+| **Collaboration** | Chat, DMs, announcements, tasks, weekly summary (Supabase) | `المحادثات (Supabase)` |
+| **Monitoring** | Media monitoring tabs, analysis, video room, report, run trigger | `تبويب «رصد»` |
+| **Geo** | Egypt geometry, offices directory, interactive maps, full-screen maps | `TL_EG_PATHS` · `TL_OFFICES` |
+| **Cross-cutting** | Version check & force update, chart guard, i18n AR/EN, motion, responsive net, a11y | `App version check` · `TL_CHARTGUARD` · `TL_EN` |
+
+**Third-party libraries** bundled: d3 7.9.0, Chart.js 4.4.1, JSZip 3.10.1, jsPDF 2.5.1, PptxGenJS 3.12.0.
+**Loaded on demand from CDN:** SheetJS xlsx 0.18.5, pdf.js 3.11.174, PDFObject 2.1.1, qrcodejs 1.0.0, tesseract.js.
+
+---
+
+## 6. Runtime View
+
+### 6.1 Start-up and sign-in
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant B as Browser
+  participant P as Portal (Pages)
+  participant R as taxlens-data repo
+  B->>P: open etax-taxlens.github.io
+  P->>R: GET version.json
+  alt cached app matches version
+    P->>B: load app from Cache Storage (app-v1/app-v2)
+  else new version / force
+    P->>R: GET app.html (contents API, raw fallback, 45 s timeout)
+    P->>B: store in cache, document.write(app)
+  end
+  B->>R: GET vault.json (contents API → raw → offline cache)
+  Note over B: user enters username + password
+  B->>B: id = SHA-256("tl:"+username) → access.users[id]
+  B->>B: KEK = PBKDF2-SHA256(password, salt, 200 000) → AES-GCM-256
+  B->>B: bundle = AES-GCM-decrypt(KEK, ct) → {k:{platform:key}, a?, t?, s, x, ...}
+  loop each platform in bundle.k
+    B->>B: decrypt vault[platform] → TL_DATA
+  end
+  B->>B: events tl-data, tl-unlocked → modules render
+```
+
+### 6.2 Publishing new data (admin)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant A as Admin browser
+  participant FS as Local "Data Source" folder
+  participant R as GitHub API
+  A->>FS: read xlsx / pptx / pdf (File System Access, permission kept in IndexedDB)
+  A->>A: parse + aggregate (port of Python scripts), drop identifiers
+  A->>A: encrypt with platform key (AES-GCM, fresh IV)
+  A->>R: GET latest vault.json (avoid stale base)
+  A->>A: merge only changed parts
+  A->>R: PUT vault.json / sidecar files (token from admin bundle)
+  A->>R: GET again and compare (verify)
+  A->>R: PUT version.json (optional force)
+  Note over A,R: open sessions poll; new data is decrypted and redrawn in place
+```
+
+### 6.3 Session lifecycle
+
+- Access re-check every **2 minutes** and on tab focus. If the user's `rev` changed (edited, kicked, disabled), the session signs out.
+- Auto sign-out after **30 idle minutes**.
+- *Remember me:* the password is stored encrypted under a **non-extractable** key in IndexedDB. It is cleared on sign-out, on a wrong or changed password, and on admin changes.
+- *Change my password:* the request is encrypted with the admin RSA-OAEP-256 public key (`pwPub`). It is applied the next time an admin opens user management.
+
+---
+
+## 7. Deployment View
+
+| Node | Content | Notes |
+|---|---|---|
+| GitHub Pages `etax-taxlens.github.io` | Portal, service worker, manifest, icons, org logos | Changes rarely. Tells you which app file to load (v1/v2 via `localStorage.tl_ui`) |
+| GitHub repo `fouadelwakil-debug/taxlens-data` (public, `main`) | App bundle, encrypted data, geometry, audio, backups | Every publish is a commit, so Git history = audit trail of data releases |
+| Supabase project | Chat tables, `monitor_items`, edge functions `provision`, `monitor_ingest` | Separate trust zone, see [integrations](../integrations/integrations.md) |
+| Google Apps Script web app | Activity log endpoint (`logUrl`) and e-mail notifications | `logUrl` is empty in the current vault, so logging is effectively **off** <!-- VERIFY --> |
+| Client device | Cache Storage `tl-v1` (app, vault), `tl-shell-v3` (shell), localStorage, IndexedDB | Offline operation |
+
+**Build.** `build_single.js` concatenates the web sources (`web/`, `web2/`), `access.json`, `credentials.csv`, `keys.json` into one HTML file and an encrypted vault. **These sources are not in any repository.** See [RISK-01](../security/threat-model.md).
+
+---
+
+## 8. Cross-cutting Concepts
+
+| Concept | Implementation |
+|---|---|
+| **Encryption** | WebCrypto only. AES-256-GCM with random 96-bit IVs. PBKDF2-SHA256 200k for password keys. RSA-OAEP-256 for password-change requests. HMAC-SHA256 for blind indexes |
+| **Authorisation** | Groups (`admin`, `ret_team`, `reta_team`) + per-user platform list + per-user screens (`s`) and disabled features (`x`) + grants (`grant_force`, `grant_announce`, `grant_mon_<platform>`) |
+| **Data minimisation** | Only aggregates are published. Registration numbers are used only to de-duplicate and are never written to output (`simp`) |
+| **Data-driven UI** | `dash.data(id)` registry + `dash.onData`. Modules draw when their data is present |
+| **Chart guard** | Prevents any empty chart rendering on any platform |
+| **i18n** | Arabic primary, RTL. English via a phrase dictionary with number and month templates (`TL_EN`) |
+| **UI versions** | v1 (classic), v2 (new shell), `clean` theme. The admin chooses per user or for everyone (`uiAll`) |
+| **Offline** | Last vault + app kept in Cache Storage. Offline banner shown |
+| **Accessibility** | `prefers-reduced-motion` respected, adjustable font size, focus styles |
+| **Notifications** | `notices` in vault (data / message types, 30-day window), bell, dismissals kept in localStorage + IndexedDB |
+
+---
+
+## 9. Architecture Decisions
+
+See [`/adr`](../adr/). Index:
+
+| ADR | Title | Status |
+|---|---|---|
+| 0001 | Static hosting on GitHub (Pages + public repo) | Accepted |
+| 0002 | Client-side envelope encryption | Accepted |
+| 0003 | Single-file application bundle | Accepted |
+| 0004 | Portal loader with version-based caching | Accepted |
+| 0005 | In-browser ETL on the admin device | Accepted |
+| 0006 | Platform registry and per-platform key isolation | Accepted |
+| 0007 | Blind-index sharded record lookup | Accepted |
+| 0008 | Supabase for real-time features only | Accepted |
+
+---
+
+## 10. Quality Scenarios
+
+| ID | Scenario | Expected response |
+|---|---|---|
+| QS-1 | A user of `tsrf` downloads `vault.json` and tries to read `reta` | Impossible, no `reta` key in their bundle |
+| QS-2 | Admin publishes new data while 20 users are signed in | All see new data within one polling cycle, without signing in again |
+| QS-3 | User opens TAX Lens on a plane | App and last data load from cache, offline banner shown |
+| QS-4 | Admin disables a user | User is signed out within 2 minutes |
+| QS-5 | A new platform is needed | Added in ≤ 1 day following [add-platform](../guides/add-platform.md), with no change to other modules |
+
+---
+
+## 11. Risks and Technical Debt
+
+Summary only. Full list with owners in the [threat model](../security/threat-model.md).
+
+| ID | Item | Severity |
+|---|---|---|
+| RISK-01 | Source code and build script are not version-controlled | High |
+| RISK-02 | Publishing token lives inside admin bundles | High |
+| RISK-03 | Super-admin by hard-coded username, `pay` hidden in UI only | Medium |
+| RISK-04 | Google Maps API key in plain text in public file | Medium |
+| RISK-05 | No integrity signature on `app.html` (supply chain) | High |
+| RISK-06 | 5.2 MB monolith with 95 scripts: hard to test and change safely | Medium |
+| RISK-07 | Third-party CDN scripts loaded without Subresource Integrity | Medium |
+| RISK-08 | Logging endpoint empty, so there is no audit of sign-ins | Medium |
+
+---
+
+## 12. Glossary
+
+See [glossary](../glossary.md).

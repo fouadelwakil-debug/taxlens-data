@@ -1,0 +1,59 @@
+# Security and Threat Model
+
+Method: STRIDE over the trust boundaries in the [architecture](../architecture/architecture.md). Each risk has an ID, a severity, an owner decision and a recommended control.
+
+## 1. Assets
+
+| Asset | Sensitivity |
+|---|---|
+| Platform data (aggregated tax figures) | Confidential (government operating data) |
+| Single-record lookup (`simpx`) | Confidential (taxpayer-level) |
+| User passwords and bundles | Secret |
+| GitHub publishing token | **Critical**: lets the holder change the app for every user |
+| ElevenLabs, Supabase and Google Maps keys | Secret / restricted |
+| App code integrity | **Critical** |
+
+## 2. Trust boundaries
+
+1. **Public internet ↔ repo:** anyone can read every file.
+2. **Browser ↔ GitHub API:** admin writes with a token.
+3. **Browser ↔ Supabase:** separate auth.
+4. **Admin device ↔ source files:** raw data.
+5. **Browser ↔ CDNs:** third-party code executed in the app origin.
+
+## 3. Controls in place
+
+- Envelope encryption: AES-256-GCM, one key per platform, PBKDF2 200k ([ADR-0002](../adr/0002-client-side-envelope-encryption.md)).
+- Usernames are hashed in the public access list.
+- Session re-check every 2 min, idle logout after 30 min, remember-me under a non-extractable key.
+- Password changes travel encrypted (RSA-OAEP-256) to the admin.
+- Aggregation-only publishing; source files stay on the device.
+- Blind index for record lookup.
+- Merge and verify on publish; Git history as publish audit.
+
+## 4. STRIDE analysis and risk register
+
+| ID | STRIDE | Threat | Current state | Severity | Recommended control |
+|---|---|---|---|---|---|
+| RISK-01 | Tampering / Repudiation | Source and `build_single.js` are outside Git. Loss of the machine means the system cannot be rebuilt, and no review of changes is possible | Only the built bundle is versioned | **High** | Put `web/`, `web2/`, build scripts and Python ETL in a **private** repo. Keep `credentials.csv` and `keys.json` out of Git, in a password manager |
+| RISK-02 | Elevation of privilege | GitHub token sits inside admin/uploader bundles. One weak admin password lets an attacker who runs offline guessing push a malicious `app.html` to everyone | Token in field `t` | **High** | Fine-grained token limited to this repo with *contents* scope only, short expiry, and branch protection. Better: publish data through a small GitHub Action or edge function that accepts only `vault.json` and data paths and never `app.html` |
+| RISK-03 | Elevation of privilege | Super-admin decided by `username === 'fouad'`; `pay` hidden only by deleting its key in the browser | Client-side checks | Medium | Data protection is fine: users without the key cannot decrypt. But "hidden" is not "unauthorised": remove `pay` keys from non-super bundles instead of hiding them. Make super-admin a group flag, not a name |
+| RISK-04 | Information disclosure | Google Maps API key in plain text in the public bundle | Present | Medium | Restrict the key in Google Cloud by HTTP referrer (`etax-taxlens.github.io`) and to the Maps APIs used. Set a quota |
+| RISK-05 | Tampering | No integrity check on `app.html`: anyone with repo write access controls every client | No signature | **High** | Branch protection + required review on `app.html`; record a SHA-256 in `version.json` (field `sha` exists) and have the portal verify it before `document.write` |
+| RISK-06 | — (maintainability) | Monolith of 95 scripts sharing globals; regressions are likely | — | Medium | Smoke tests (Playwright) per platform before every release; move toward modules |
+| RISK-07 | Tampering | CDN libraries (xlsx, pdf.js, tesseract, …) load without Subresource Integrity | Pinned versions, no SRI | Medium | Add `integrity` + `crossorigin`, or bundle them |
+| RISK-08 | Repudiation | Activity logging is off (`logUrl` empty), so there is no record of who signed in or exported | Off | Medium | Re-enable the Apps Script log with the log key, or log to Supabase. Keep 12 months |
+| RISK-09 | Information disclosure | Offline password guessing against `vault.json` users | PBKDF2 200k | Medium | Raise to ≥ 600k (or Argon2id via WASM), enforce ≥ 12-char passwords, rotate weak ones |
+| RISK-10 | Information disclosure | Revoked user who kept an old copy of keys can still decrypt future data under the same platform key | No rotation procedure | Medium | Rotate the platform key when removing anyone ([runbook §5](../operations/runbook.md)) |
+| RISK-11 | Information disclosure | Plaintext aggregate counts in `simpr/index.json`, `simpr20/index.json`, `simpx/meta.json` | Public | Low–Medium <!-- VERIFY --> | Encrypt indexes or confirm they are public figures |
+| RISK-12 | Information disclosure | Supabase row-level security not reviewed; chat may hold shared figures | Unknown | Medium <!-- VERIFY --> | Review RLS on every table; limit `provision` to valid TAX Lens users; define retention |
+| RISK-13 | Denial of service | GitHub anonymous API limit (60 req/h per IP) in offices behind one NAT | Falls back to raw host (5-min cache) | Low | Acceptable; document that data may be up to 5 min old for large offices |
+| RISK-14 | Spoofing | Blind index lets any `simp` key-holder test whether a registration number exists | By design | Low | Accept; restrict `simp` lookup screen to named users |
+
+## 5. Security checklist for every change
+
+- [ ] No secret added to any file in the public repos.
+- [ ] New data published only as ciphertext, and only aggregates (unless ADR approved).
+- [ ] New platform has its **own key** (ADR-0006).
+- [ ] New external call listed in [integrations](../integrations/integrations.md), with SRI if it is a script.
+- [ ] Permissions checked by key possession, not by hiding UI.
