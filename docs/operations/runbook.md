@@ -12,6 +12,7 @@
 
 ## 2. Releasing a new app version
 
+0. Work only in the recovered source tree (`TAX_Lens_source_2026-11-30.zip` → `src/`). Before any edit, run `tools/verify_build.sh <published app.html>` and confirm it prints `IDENTICAL`, so you know you start from what users run.
 1. Build: `node build_single.js <web dir> access.json credentials.csv <out.html> <vault-out.json> <remote vault url> keys.json`. The build sources live outside Git (RISK-01).
 2. Smoke test locally (Playwright or manually): sign in as one user per group; open every platform; generate one report; switch the language.
 3. Run `python3 tools/check_docs.py`. Fix any drift (update docs or anchors).

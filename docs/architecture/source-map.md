@@ -2,6 +2,8 @@
 
 > Generated 2026-11-30 by comparing each inline script of the live `app.html` (build `202611300210`) with the newest source snapshot on the owner's PC, `TAX_Lens_source_2026-11-16.zip` (folder `Desktop\TAX_Lens\local\tools`).
 > **34 of 95 scripts have no source** in that snapshot. They exist only inside the built `app.html`. This includes the current security core (unlock, admin) and the full monitoring, chat and data-update-centre features. See RISK-01.
+>
+> **Resolved 2026-11-30:** all 95 scripts and 13 style sheets were recovered into `TAX_Lens_source_2026-11-30.zip`, which rebuilds the live app byte-for-byte. The names used there are listed in that tree's `web/index.html`.
 
 | # | Size | Starts with | Source in 16-Nov snapshot |
 |---|---|---|---|
