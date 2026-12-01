@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612011940`.
+Priority: all listed requirements are **implemented** in build `202612012310`.
 
 
 ## Portal
@@ -150,6 +150,7 @@ Priority: all listed requirements are **implemented** in build `202612011940`.
 | ID | Requirement | Acceptance check |
 |---|---|---|
 | **FR-UX-10** | The interactive map shall warn when its data is older than the platform data (date of each and the gap in days), and every headline metric in every platform and in the unified header shall carry an (i) definition. | Open a platform map with stale map data; hover the (i) on a KPI |
+| **FR-UX-11** | Every platform shall show the same sections (overview, map, analysis, forecast and what-if, reports and data), each listing only its own original tabs; a data-status page shall list each source, its last date, age and status; answers in Ask that name a governorate shall offer to open it on the Egypt tax map. | Open any platform; Home → 📋 حالة البيانات; Ask about a governorate |
 
 ## Geography
 

@@ -65,6 +65,7 @@
 | FR-GEO-10 | Geography | `غرفة العمليات الموحّدة` | Home → 🖥 غرفة العمليات; first sign-in of the day |  |
 | FR-GEO-11 | Geography | `من غير إحداثيات منشورة` | Egypt tax map: 📍 المأموريات |  |
 | FR-UX-10 | UX | `الخريطة لحد` | Open a platform map with stale map data; hover the (i) on a KPI |  |
+| FR-UX-11 | UX | `التقارير والبيانات` | Open any platform; Home → 📋 حالة البيانات; Ask about a governorate |  |
 | FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |
 | FR-LAUNCH-01 | Events | `وضع حفل الإطلاق` | Start ceremony mode offline |  |
 | FR-UX-06 | Experience | `رأس وشريط موحد لكل منصة` | Open each platform with ui=lux; same header and order; every button opens the original feature |  |
