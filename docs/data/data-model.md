@@ -43,6 +43,7 @@ vault.json
 ├── story        story settings (voices, enabled platforms)
 ├── upd          update metadata
 ├── layout       (optional) layout settings
+│   (each vault.<plat> box may carry z:1 = JSON gzipped before AES-GCM; readers accept both, CR-2026-035)
 ├── goals        (optional) national goal per system, each {iv, ct} encrypted with that platform's key (ADR-0010)
 └── logUrl       Apps Script endpoint for the activity log ('' = off)
 ```
