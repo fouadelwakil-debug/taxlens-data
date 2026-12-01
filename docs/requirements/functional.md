@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612011830`.
+Priority: all listed requirements are **implemented** in build `202612011905`.
 
 
 ## Portal
@@ -143,6 +143,7 @@ Priority: all listed requirements are **implemented** in build `202612011830`.
 | **FR-GEO-08** | Admins shall set a national goal per system; each governorate is shown as % of its population-share goal. Goals are stored in vault.goals, encrypted with each platform key. | Admin: 🎯 الأهداف on the Egypt tax map; switch to الهدف |
 | **FR-GEO-09** | The Egypt tax map shall offer a narrated minister tour across all systems the user can see (approved voice when recorded with the leadership story) and a timelapse film from the first saved report. | Egypt tax map: 🎙 جولة الوزير / ▶ فيلم الانتشار |
 | **FR-GEO-10** | A unified operations room shall show the Egypt tax map full screen, cycling through the systems every 12 seconds with a clock and a ticker of headline figures; the morning brief shall add the top and bottom governorates from the map with a button that opens it. | Home → 🖥 غرفة العمليات; first sign-in of the day |
+| **FR-GEO-11** | The Egypt tax map shall show tax offices at their published coordinates, sized by disposals handled, matched by name within the same governorate only, and state how many offices lack published coordinates. | Egypt tax map: 📍 المأموريات |
 | **FR-GEO-01** | The system shall provide a directory of Egyptian Tax Authority and RETA offices by governorate with search and map links, and full-screen platform maps. | Search an office |
 
 ## Events

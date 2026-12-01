@@ -63,6 +63,7 @@
 | FR-GEO-08 | Geography | `🎯 أهداف المنظومات` | Admin: 🎯 الأهداف on the Egypt tax map; switch to الهدف |  |
 | FR-GEO-09 | Geography | `gm_intro` | Egypt tax map: 🎙 جولة الوزير / ▶ فيلم الانتشار |  |
 | FR-GEO-10 | Geography | `غرفة العمليات الموحّدة` | Home → 🖥 غرفة العمليات; first sign-in of the day |  |
+| FR-GEO-11 | Geography | `من غير إحداثيات منشورة` | Egypt tax map: 📍 المأموريات |  |
 | FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |
 | FR-LAUNCH-01 | Events | `وضع حفل الإطلاق` | Start ceremony mode offline |  |
 | FR-UX-06 | Experience | `رأس وشريط موحد لكل منصة` | Open each platform with ui=lux; same header and order; every button opens the original feature |  |
