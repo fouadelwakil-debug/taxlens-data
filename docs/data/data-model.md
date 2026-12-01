@@ -43,6 +43,7 @@ vault.json
 ├── story        story settings (voices, enabled platforms)
 ├── upd          update metadata
 ├── layout       (optional) layout settings
+├── goals        (optional) national goal per system, each {iv, ct} encrypted with that platform's key (ADR-0010)
 └── logUrl       Apps Script endpoint for the activity log ('' = off)
 ```
 

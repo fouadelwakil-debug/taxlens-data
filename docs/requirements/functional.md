@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612010215`.
+Priority: all listed requirements are **implemented** in build `202612011530`.
 
 
 ## Portal
@@ -140,6 +140,7 @@ Priority: all listed requirements are **implemented** in build `202612010215`.
 | **FR-GEO-05** | The goal mode shall colour governorates green/amber/red by expected goal attainment and show each governorate's expected date to reach its goal. | Open goal mode; hover a governorate |
 | **FR-GEO-06** | Playing the timeline shall show short captions at milestones: round totals crossed, a new leading governorate, and a record period. | Press play on the timeline |
 | **FR-GEO-07** | The Egypt tax map shall colour governorates by any system the user can see, by count, per 1,000 residents (CAPMAS population) or an engagement index (100 = national average), with top and bottom rankings. | Home → 🗺 خريطة مصر الضريبية; click a system card; switch the measure |
+| **FR-GEO-08** | Admins shall set a national goal per system; each governorate is shown as % of its population-share goal. Goals are stored in vault.goals, encrypted with each platform key. | Admin: 🎯 الأهداف on the Egypt tax map; switch to الهدف |
 | **FR-GEO-01** | The system shall provide a directory of Egyptian Tax Authority and RETA offices by governorate with search and map links, and full-screen platform maps. | Search an office |
 
 ## Events
