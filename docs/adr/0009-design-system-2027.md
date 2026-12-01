@@ -22,3 +22,7 @@ Ship the design as `web/tl_lux.js`, a presentation layer over the v2 shell, acti
 
 ## Alternatives considered
 Rewriting each platform's header (rejected: high regression risk across 62 tabs). Replacing v2 for everyone (rejected: owner wants per-user choice).
+
+
+## Update 2026-12-01 (CR-2026-044)
+The owner approved one design for everyone. `lux` is now the default for every user; `clean` and `pro` are no longer applied. The old look stays as a fallback (`ui=legacy`, `?legacy`, or `localStorage.tl_legacy=1`) for two weeks, then `tl_clean.js`, `tl_clean2.js` and `tl_pro.js` are removed if no issues are reported.

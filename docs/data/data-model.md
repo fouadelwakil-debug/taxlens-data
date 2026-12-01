@@ -61,7 +61,7 @@ vault.json
 | `s` | Allowed screens per platform `{tsrf:[tabIds], …}`; `null` = all | Per user |
 | `x` | Disabled features / grants (`grant_force`, `grant_announce`, `grant_mon_<plat>`) | Per user |
 | `r` | Can generate reports | Per user |
-| `ui` | Design for this user: `''` (current), `clean`, `pro`, `lux` (2027 design, ADR-0009) | Per user |
+| `ui` | Design for this user. Since CR-2026-044 everyone gets `lux` (2027 design, ADR-0009); `legacy` keeps the old look as a fallback (also `?legacy` in the URL or `localStorage.tl_legacy=1`). Older values `clean`/`pro` now map to `lux` | Per user |
 
 ### 2.2 PlatformData (decrypted)
 
