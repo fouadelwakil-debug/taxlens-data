@@ -20,3 +20,14 @@
 - **Freshness:** sidecar files are fetched with a 5-minute cache-buster (`t=floor(now/300000)`). After publishing, users may see old shards for up to 5 minutes.
 - **Notices:** type `data` is created automatically on publish (unless `__noNotice`). Type `msg` is created by admins. Notices older than 30 days are pruned on publish.
 - **E-mail format:** RTL HTML, sender name "TAX Lens", subject `TAX Lens · تحديث جديد على <platform>` or `رسالة من الإدارة`.
+
+
+## On-demand libraries (ADR-0011, CR-2026-034)
+
+| Library | File | Loaded from | Integrity |
+|---|---|---|---|
+| three.js r128 | `lib/three-<hash>.js` | raw.githubusercontent.com (fallback cdn.jsdelivr.net), same repo | SRI sha384 in `TL_LIBS` |
+| pptxgenjs | `lib/pptx-<hash>.js` | same | SRI sha384 |
+| jsPDF | `lib/jspdf-<hash>.js` | same | SRI sha384 |
+
+File names carry the first 12 hex of the content SHA-256, so a published file never changes.
