@@ -74,7 +74,10 @@
   document.addEventListener('DOMContentLoaded',function(){var r=document.getElementById('dash-root')||document.body;
     try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].attributeName==='hidden'&&!ms[i].target.hidden){later();return}}}).observe(r,{subtree:true,attributes:true,attributeFilter:['hidden']})}catch(e){}});
 })();
-</script><script>/* Single-file mode: unlock data with the signed-in user's password. */
+</script><script>/* CR-2026-035: صناديق المنصات ممكن تبقى مضغوطة gzip قبل التشفير (z:1). القراية بتدعم الشكلين */
+window.TL_UNZ=function(buf,box){if(!box||!box.z)return Promise.resolve(buf);return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
+window.TL_GZ=function(bytes){if(!window.CompressionStream)return Promise.resolve(null);return new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer().catch(function(){return null})};
+/* Single-file mode: unlock data with the signed-in user's password. */
 (function(){
   var ub=function(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a};
   window.TL_DATA={};
@@ -112,7 +115,7 @@
      .catch(function(){return null});
     function FIN(body){try{window.__TL_LASTBODY=JSON.parse(JSON.stringify(body))}catch(e){}return Promise.resolve(body).then(function(body){/* سوبر أدمن: fouad بيشوف كل حاجة ومعاه كل الصلاحيات */var SUPER=String(u).toLowerCase()==='fouad'&&!!body.a;window.TL_SUPER=SUPER;if(SUPER){body.s=null;body.r=true;body.x=(Array.isArray(body.x)?body.x:[]).filter(function(g){return /^grant_/.test(g)}).concat(['grant_force','grant_announce','grant_mon_reta','grant_mon_tsrf','grant_mon_simp']).filter(function(g,i,a){return a.indexOf(g)===i})}/* منصات مخفية للكل لحد إشعار تاني (ما عدا السوبر أدمن) */if(!SUPER)['pay'].forEach(function(h){if(body.k)delete body.k[h]});var MPL=['reta','tsrf','simp'],xs=Array.isArray(body.x)?body.x:[],mp=body.a?MPL.slice():MPL.filter(function(q){return (body.k&&body.k[q])||xs.indexOf('grant_mon_'+q)>=0});window.TL_MONPLATS=mp;window.TL_ACCESS.users[u]={name:body.name,group:body.group,platforms:Object.keys(body.k).concat(mp.length?['mon']:[])};window.TL_KEYS=body.k;window.TL_ADMINKEY=body.a||null;window.TL_UPLOAD=!!body.t;window.TL_UIPREF=body.ui||'';window.TL_SCREENS=body.s||null;window.TL_NOFEAT=body.x||[];window.TL_REPORTS=!!body.r;window.TL_GH_TOKEN=body.t||'';window.TL_LOGKEY=body.lk||'';window.TL_EL_KEY=body.el||'';window.TL_USER=u;
         return Promise.all(Object.keys(body.k).map(function(pl){var v=window.TL_VAULT[pl];
-          return S.importKey('raw',ub(body.k[pl]),'AES-GCM',false,['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(v.iv)},k,ub(v.ct))})
+          return S.importKey('raw',ub(body.k[pl]),'AES-GCM',false,['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(v.iv)},k,ub(v.ct))}).then(function(b){return TL_UNZ(b,v)})
            .then(function(b){var d=JSON.parse(new TextDecoder().decode(b));(window.TL_PLATKEYS=window.TL_PLATKEYS||{})[pl]=Object.keys(d);Object.keys(d).forEach(function(id){window.TL_DATA[id]=d[id]})})}))
         .then(function(){window.dispatchEvent(new Event('tl-data'));setTimeout(function(){window.dispatchEvent(new Event('tl-unlocked'))},0);return body.k})})}
   };
@@ -126,7 +129,7 @@
   function liveApply(v){var S=crypto.subtle,old=window.TL_VAULT||{},ch=Object.keys(window.TL_KEYS||{}).filter(function(p){return v.vault&&v.vault[p]&&(!old[p]||old[p].ct!==v.vault[p].ct)});
     window.TL_NOTICES=v.notices||window.TL_NOTICES;window.TL_PWPUB=v.pwPub||window.TL_PWPUB;window.TL_PWPRIV_BOX=v.pwPriv||window.TL_PWPRIV_BOX;window.TL_BELL&&window.TL_BELL();
     if(!ch.length)return;
-    Promise.all(ch.map(function(pl){return S.importKey('raw',ub(window.TL_KEYS[pl]),'AES-GCM',false,['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(v.vault[pl].iv)},k,ub(v.vault[pl].ct))})
+    Promise.all(ch.map(function(pl){return S.importKey('raw',ub(window.TL_KEYS[pl]),'AES-GCM',false,['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(v.vault[pl].iv)},k,ub(v.vault[pl].ct))}).then(function(b){return TL_UNZ(b,v.vault[pl])})
       .then(function(b){var d=JSON.parse(new TextDecoder().decode(b));Object.keys(d).forEach(function(id){window.TL_DATA[id]=d[id];if(!window.dash||!dash.__setData)return;var rows;
           if(JS[id]){try{rows=JSON.parse(d[id])}catch(e){rows=[]}}else{rows=window.d3?d3.csvParse(String(d[id]).replace(/^﻿/,''),function(r){Object.keys(r).forEach(function(c){if(r[c]==='')r[c]=null});return r}):[]}
           dash.__setData(id,rows)});return pl})}))
@@ -5251,7 +5254,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       return Promise.all([window.TL_STORY_FETCHPACK(p),crypto.subtle.importKey('raw',ub64(kb),'AES-GCM',false,['encrypt'])]).then(function(x){var old=(x[0]&&x[0].scenes)||{},key=x[1],out={},ch=0;
         return sc.reduce(function(q,it){return q.then(function(){return window.TL_STORY_HASH(it.text).then(function(h){if(old[it.id]&&old[it.id].h===h){out[it.id]=old[it.id];return}onMsg&&onMsg('بيسجّل صوت '+((window.TL_STORY_DEF||{}).names||{})[p]+' · '+it.id+'…');ch++;chars+=it.text.length;
           return elTTS(it.text,e).then(function(buf){var iv=crypto.getRandomValues(new Uint8Array(12));return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,buf).then(function(ct){out[it.id]={h:h,iv:b64buf(iv),ct:b64buf(ct)};made++})})})})},Promise.resolve())
-        .then(function(){Object.keys(old).forEach(function(k){if(/(^|_)(hello|tour)_/.test(k)&&!out[k])out[k]=old[k]});if(!ch)return;onMsg&&onMsg('بيرفع صوت '+((window.TL_STORY_DEF||{}).names||{})[p]+'…');return putFile('story/'+p+'.json',{v:1,made:new Date().toISOString(),voice:e.voiceName||e.voice,scenes:out},'Story voice: '+p)})})})},Promise.resolve())
+        .then(function(){Object.keys(old).forEach(function(k){if(/(^|_)(hello|tour|gm)_/.test(k)&&!out[k])out[k]=old[k]});if(!ch)return;onMsg&&onMsg('بيرفع صوت '+((window.TL_STORY_DEF||{}).names||{})[p]+'…');return putFile('story/'+p+'.json',{v:1,made:new Date().toISOString(),voice:e.voiceName||e.voice,scenes:out},'Story voice: '+p)})})})},Promise.resolve())
      .then(function(){var r={made:made,chars:chars,at:new Date().toISOString()};lsSet('tl_story_last',JSON.stringify(r));window.TL_LOG&&made&&window.TL_LOG('story_voice',made+' مشهد · '+chars+' حرف');return r})}
   function storyCard(){var lc=R('logcard');if(!lc||document.getElementById('tla-story'))return;var c=el('div','card');c.id='tla-story';lc.parentNode.insertBefore(c,lc);
     c.appendChild(el('h3',null,'ضبط الحكاية'));if(!window.TL_STORY_DEF){c.appendChild(el('div','sub','الحكاية شغالة في الواجهة الجديدة. افتح الواجهة الجديدة عشان تضبطها.'));return}
@@ -5474,7 +5477,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
   // shared publish helpers (used by the RETA update tab)
   window.TL_PUBLISH_READY=function(){return !!(lsGet('tl_gh_token')||window.TL_GH_TOKEN)};
   window.TL_ENCRYPT_PLATFORM=function(p,text){var iv=crypto.getRandomValues(new Uint8Array(12));
-    return S.importKey('raw',ub(window.TL_KEYS[p]),'AES-GCM',false,['encrypt']).then(function(k){return S.encrypt({name:'AES-GCM',iv:iv},k,enc(text))}).then(function(ct){return{iv:b64(iv),ct:b64(ct)}})};
+    var raw=enc(text);return Promise.all([S.importKey('raw',ub(window.TL_KEYS[p]),'AES-GCM',false,['encrypt']),window.TL_GZ?TL_GZ(raw):null]).then(function(x){var z=x[1];return S.encrypt({name:'AES-GCM',iv:iv},x[0],z||raw).then(function(ct){var o={iv:b64(iv),ct:b64(ct)};if(z)o.z=1;return o})})};
   window.TL_PUBLISH_VAULT=function(mutate){var tok=lsGet('tl_gh_token')||window.TL_GH_TOKEN;if(!tok)return Promise.reject(new Error('أضف مفتاح GitHub من شاشة إدارة المستخدمين الأول'));var sha;
     return gh('GET',null,tok).then(function(j){sha=j.sha;return ghRaw(tok,j.sha)})
      .then(function(V){return mutate(V)}).then(function(V){V.built=new Date().toISOString();return gh('PUT',{message:'Update data from TAX Lens ('+window.TL_USER+')',content:b64(enc(JSON.stringify(V))),sha:sha},tok)})
@@ -8626,8 +8629,8 @@ function askNums(d,tot){return new Promise(function(ok){var b=M&&M.querySelector
 function getVault(){var t=tok();var H={'Accept':'application/vnd.github.raw+json'};if(t)H.Authorization='Bearer '+t;
  return fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+VF+'?t='+Date.now(),{headers:H,cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('مقدرتش أقرا البيانات الحالية من GitHub ('+r.status+')');return r.json()})}
 function dec(V,pl){var kb=(window.TL_KEYS||{})[pl];if(!kb)throw new Error('مفيش صلاحية على منصة '+(PN[pl]||pl));var S=crypto.subtle;
- return S.importKey('raw',ub(kb),'AES-GCM',false,['decrypt','encrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(V.vault[pl].iv)},k,ub(V.vault[pl].ct)).then(function(b){return{k:k,d:JSON.parse(new TextDecoder().decode(b))}})})}
-function enc(k,obj){var iv=crypto.getRandomValues(new Uint8Array(12));return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(JSON.stringify(obj))).then(function(ct){return{iv:b64(iv),ct:b64(ct)}})}
+ return S.importKey('raw',ub(kb),'AES-GCM',false,['decrypt','encrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(V.vault[pl].iv)},k,ub(V.vault[pl].ct)).then(function(b){return window.TL_UNZ?TL_UNZ(b,V.vault[pl]):b}).then(function(b){return{k:k,d:JSON.parse(new TextDecoder().decode(b))}})})}
+function enc(k,obj){var iv=crypto.getRandomValues(new Uint8Array(12)),raw=new TextEncoder().encode(JSON.stringify(obj));return(window.TL_GZ?TL_GZ(raw):Promise.resolve(null)).then(function(z){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,z||raw).then(function(ct){var o={iv:b64(iv),ct:b64(ct)};if(z)o.z=1;return o})})}
 function xlsxLib(){return window.XLSX?Promise.resolve():new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=function(){no(new Error('مكتبة قراءة الإكسل مش قادرة تتحمّل'))};document.head.appendChild(s)})}
 /* المعالجات */
 function readWB(file,opts){return file.arrayBuffer().then(function(buf){return XLSX.read(buf,Object.assign({type:'array'},opts||{}))})}
@@ -8785,7 +8788,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612011700',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612011800',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
