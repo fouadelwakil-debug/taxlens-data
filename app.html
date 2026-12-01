@@ -8803,7 +8803,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612020000',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612020015',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -12396,7 +12396,7 @@ function draw(){var home=document.getElementById('tl-home');if(!home||home.hidde
     var g2=el('button',null,'دخول ←');g2.type='button';var gm=function(e){if(e)e.stopPropagation();(MC.querySelector('.tl-go')||MC).click()};g2.onclick=gm;mt.querySelector('.btns').appendChild(g2);mt.onclick=gm;T.appendChild(mt);monStats(mt)}
   var R=el('div','row');box.appendChild(R);
   var N=el('div','pan news');var nh=el('h4',null,'أخبار الأسبوع');nh.onclick=function(){N.classList.toggle('open')};N.appendChild(nh);P.forEach(function(p){var q=el('p',null,news(p,I[p]));q.style.setProperty('--c',CL[p]);N.appendChild(q)});R.appendChild(N);
-  var al=[];P.forEach(function(p){I[p].alerts.forEach(function(a){if(!/^⏱/.test(a))al.push({p:p,t:a,s:sev(a)})})});al.sort(function(a,b){return a.s-b.s});
+  var al=[];P.forEach(function(p){I[p].alerts.forEach(function(a){if(!/^⏱/.test(a))al.push({p:p,t:a,s:sev(a)})})});try{(window.TL_LEADMAP&&TL_LEADMAP.drops?TL_LEADMAP.drops():[]).forEach(function(d){if(P.indexOf(d.p)>=0)al.push({p:d.p,t:'▼ '+d.g+': الإقرارات في آخر أسبوع حوالي '+Math.round(d.a).toLocaleString('en-US')+'، أقل '+Math.round(-d.r*100)+'% من الأسبوع اللي قبله (حوالي '+Math.round(d.b).toLocaleString('en-US')+')',s:0,g:d.g})})}catch(e){}al.sort(function(a,b){return a.s-b.s});
   var A=el('div','pan al open');var h=el('h4',null,'محتاج انتباهك'+(al.length?' ('+al.length+')':''));h.onclick=function(){A.classList.toggle('open')};A.appendChild(h);
   if(!al.length)A.appendChild(el('p','s1','مفيش تنبيهات دلوقتي.'));
   (showAll?al:al.slice(0,innerWidth<=600?2:3)).forEach(function(a){A.appendChild(el('p',a.s?'s1':'','<em>'+NM[a.p]+'</em>'+esc(String(a.t).replace(/^[⚠⏱]\s*/,''))))});
@@ -13142,6 +13142,12 @@ var css=el('style');css.textContent=[
 '@media (max-width:900px){.tlq-main{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;grid-template-areas:"map map" "reta tsrf" "simp pay";overflow:auto}.tlq-svg{max-height:52vh}.tlq-top{display:none}}'
 ].join('\n');document.head.appendChild(css);
 function brief(){var MM=model(),out=[],M0=M,i0=idx;M=MM;idx=MM.dates.length-1;try{['tsrf','reta','simp'].forEach(function(p){if(!MM[p]||!allowed(p))return;var T=topIx(p);if(!T||T.k.length<5)return;var a=T.k[0],z=T.k[T.k.length-1];out.push({p:p,t:NAME[p]+': أعلى تفاعل في '+a+' (مؤشر '+Math.round(T.X[a])+')، وأقل تفاعل في '+z+' (مؤشر '+Math.round(T.X[z])+').'})})}catch(e){}finally{M=M0;idx=i0}return out}
+/* CR-2026-057: تنبيهات استثناء: محافظة نشاطها في آخر 7 أيام نزل 40% أو أكتر عن الـ 7 اللي قبلها (الضرائب العقارية، بيانات يومية بالمحافظة) */
+function drops(){var MM=model(),out=[];if(!MM.reta||!allowed('reta'))return out;var S=MM.reta.S,n=S.length,ex=[];for(var i=0;i<n;i++){var G=MM.reta.govAt(i);if(G&&G.exact)ex.push({i:i,d:G.date,g:G.g})}
+  if(ex.length<8)return out;var T=function(d){return new Date(String(d).slice(0,10)+'T00:00:00').getTime()},L=ex[ex.length-1],near=function(t){var b=null;ex.forEach(function(x){if(T(x.d)<=t&&(!b||T(x.d)>T(b.d)))b=x});return b},A=near(T(L.d)-7*864e5),B=A&&near(T(A.d)-7*864e5);if(!A||!B||A===L||B===A)return out;
+  var da=(T(L.d)-T(A.d))/864e5,db=(T(A.d)-T(B.d))/864e5;if(da<5||db<5)return out;
+  Object.keys(L.g).forEach(function(k){var a=((L.g[k]||0)-(A.g[k]||0))/da*7,b=((A.g[k]||0)-(B.g[k]||0))/db*7;if(b>=200&&a>=0){var r=a/b-1;if(r<=-.4)out.push({p:'reta',g:k,r:r,a:a,b:b})}});
+  out.sort(function(x,y){return x.r-y.r});return out.slice(0,5)}
 function openAt(p,g){open();if(g)sel=g;if(p&&M[p]){foc=p;hov=p;[].forEach.call(root.querySelectorAll('.tlq-p'),function(x){x.classList.toggle('pin',x.dataset.p===p)});paint()}}
 /* غرفة العمليات الموحّدة (CR-2026-038): الخريطة على الشاشة كلها، بتلف على المنظومات لوحدها، ساعة وشريط أرقام. Esc يقفل */
 var OPS=null;function ops(){openAt();var my=++runId;root.classList.add('ops');try{root.requestFullscreen&&root.requestFullscreen()}catch(e){}
@@ -13151,7 +13157,7 @@ var OPS=null;function ops(){openAt();var my=++runId;root.classList.add('ops');tr
   var ps=['reta','tsrf','simp','pay'].filter(function(p){return M[p]&&allowed(p)&&layerVals(p)}),i=0,B=brief();meas='ix';syncMs();
   var step=function(){if(my!==runId||!root)return;tick();var p=ps[i%ps.length];i++;foc=p;hov=p;[].forEach.call(root.querySelectorAll('.tlq-p'),function(x){x.classList.toggle('pin',x.dataset.p===p)});var T=topIx(p);sel=T&&T.k[0]||null;paint();var b=B.filter(function(x){return x.p===p})[0];cap('<b style="color:'+COL[p]+'">'+NAME[p]+'</b>',b?b.t.replace(NAME[p]+': ',''):'');OPS=setTimeout(step,12000)};
   if(ps.length)step()}
-window.TL_LEADMAP={ops:ops,openAt:openAt,open:openAt,close:close,auto:auto,model:model,brief:brief,tour:function(){openAt();tour()}};
+window.TL_LEADMAP={drops:drops,ops:ops,openAt:openAt,open:openAt,close:close,auto:auto,model:model,brief:brief,tour:function(){openAt();tour()}};
 })();
 </script>
 <script>/* TAX Lens · «مصر بتنوّر — ليلة الأرقام»
