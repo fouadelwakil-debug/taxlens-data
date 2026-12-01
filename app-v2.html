@@ -9192,7 +9192,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612010215',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612011500',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -12777,6 +12777,7 @@ function draw(){var home=document.getElementById('tl-home');if(!home||home.hidde
   var X=el('div','acts'),pb=null,lb=leadBtn();
   if(pb){var b1=el('button',null,innerWidth<=600?'📄 تقرير القيادة':'📄 تقرير القيادة الأسبوعي (PDF)');b1.type='button';b1.onclick=function(){var o=b1.textContent;b1.textContent='بنجهّز التقرير…';pb.click();setTimeout(function(){b1.textContent=o},4000)};X.appendChild(b1)}
   if(lb){var b2=el('button','st','▶ حكاية القيادة');b2.type='button';b2.onclick=function(){lb.click()};X.appendChild(b2)}
+  if(window.TL_LEADMAP){var b3=el('button','st tlh-gmap','🗺 خريطة مصر الضريبية');b3.type='button';b3.title='كل المنظومات على خريطة واحدة: مين متفاعل أكتر في كل محافظة';b3.onclick=function(){TL_LEADMAP.open()};X.appendChild(b3)}
   if(window.TL_ADMINKEY&&window.TL_UPDATE){var b3=el('button',null,'🔄 تحديث البيانات');b3.type='button';b3.onclick=function(){window.TL_UPDATE.open()};X.appendChild(b3)}
   if(window.TL_FORCE_UPDATE&&window.TL_PUTFILE&&(window.TL_NOFEAT||[]).indexOf('grant_force')>=0){var b4=el('button','st','📢 تحديث المنظومة عند الكل');b4.type='button';b4.title='كل اللي فاتحين المنظومة هيتحدّثوا لآخر إصدار خلال دقايق من غير ما يخرجوا';b4.onclick=function(){if(!confirm('كل اللي فاتحين المنظومة هيتحدّثوا لآخر إصدار تلقائيًا خلال دقايق. نكمّل؟'))return;var o=b4.textContent;b4.disabled=true;b4.textContent='بيبعت…';window.TL_FORCE_UPDATE().then(function(){b4.textContent='✓ اتبعت للكل'}).catch(function(e){alert('مقدرتش أبعت: '+(e.message||e));b4.textContent=o;b4.disabled=false})};X.appendChild(b4)}
   var old=document.getElementById('tlh2-acts');if(old)old.remove();X.id='tlh2-acts';var ad=document.getElementById('tl-adm'),hero=ad&&ad.parentNode;if(X.children.length){if(hero&&innerWidth>600)hero.appendChild(X);else box.appendChild(X)}}
@@ -13276,6 +13277,13 @@ function big(n){var a=Math.abs(n);return a>=1e9?(n/1e9).toFixed(2)+' مليار'
 function pf(x){return (x>=0?'+':'')+(x*100).toFixed(1)+'%'}
 function dAr(s){var d=new Date(String(s).slice(0,10)+'T00:00:00');return d.getDate()+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][d.getMonth()]+' '+d.getFullYear()}
 var GOVS=null;
+/* السكان بالمحافظة: الجهاز المركزي للتعبئة العامة والإحصاء (أكتوبر 2025)، أرقام منشورة. بتتستخدم لمؤشر «لكل 1,000 ساكن» و«مؤشر التفاعل» */
+var POP={'القاهرة':10.5e6,'الجيزة':9.8e6,'الشرقية':8.1e6,'الدقهلية':7.2e6,'البحيرة':7.1e6,'المنيا':6.6e6,'القليوبية':6.3e6,'سوهاج':6.0e6,'الإسكندرية':5.6e6,'الغربية':5.6e6,'أسيوط':5.3e6,'المنوفية':4.9e6,'الفيوم':4.2e6,'كفر الشيخ':3.8e6,'قنا':3.8e6,'بني سويف':3.7e6,'أسوان':1.7e6,'دمياط':1.7e6,'الإسماعيلية':1.5e6,'الأقصر':1.5e6,'السويس':810800,'بورسعيد':802500,'مطروح':589900,'شمال سيناء':473400,'البحر الأحمر':416600,'الوادي الجديد':274900,'جنوب سيناء':119100};
+var MEAS=[['n','العدد'],['pc','لكل 1,000 ساكن'],['ix','مؤشر التفاعل']],meas='ix',foc=null;
+function measured(V){if(!V||meas==='n')return V;var o={},sv0=0,sp=0;Object.keys(V).forEach(function(k){if(POP[k]){sv0+=V[k];sp+=POP[k]}});var nat=sp?sv0/sp:0;
+  Object.keys(V).forEach(function(k){if(!POP[k])return;var pc=V[k]/POP[k];o[k]=meas==='pc'?pc*1000:(nat?pc/nat*100:0)});return o}
+function fmtM(v){return meas==='n'?big(v):meas==='pc'?(v>=10?Math.round(v):v.toFixed(1))+'':Math.round(v)+''}
+function unitM(){return meas==='n'?'':meas==='pc'?' لكل 1,000 ساكن':' (100 = متوسط مصر)'}
 
 /* ---------- البيانات ---------- */
 function model(){
@@ -13288,7 +13296,8 @@ function model(){
     M.dates=S.map(function(s){return String(s.date).slice(0,10)})}
   var W=rows('weekly');
   if(W&&allowed('tsrf')){W=W.slice().sort(function(a,b){return a.last_date<b.last_date?-1:1});
-    M.tsrf={W:W,upTo:function(d){var c={disp:0,reg:0,paid:0,last:null};W.forEach(function(w){if(String(w.last_date).slice(0,10)<=d){c.disp+=+w.disposals||0;c.reg+=+w.registered||0;c.paid+=(+w.tax_paid||0)+(+w.penalty_paid||0);c.last=w}});return c}}}
+    var TG=null;try{var g0=window.TSRF_GEO_DATA&&TSRF_GEO_DATA(),pw=g0&&g0.imap&&g0.imap.pw;if(pw){TG={};Object.keys(pw).forEach(function(n){var gv=govOf(n)||n,t=0;Object.keys(pw[n]).forEach(function(w){t+=+pw[n][w]||0});if(t)TG[gv]=(TG[gv]||0)+t});if(!Object.keys(TG).length)TG=null}}catch(e){}
+    M.tsrf={W:W,g:TG,upTo:function(d){var c={disp:0,reg:0,paid:0,last:null};W.forEach(function(w){if(String(w.last_date).slice(0,10)<=d){c.disp+=+w.disposals||0;c.reg+=+w.registered||0;c.paid+=(+w.tax_paid||0)+(+w.penalty_paid||0);c.last=w}});return c}}}
   if(window.SIMP_MODEL&&allowed('simp')){try{var R=SIMP_MODEL().R;var g={},un=0;((R.xl&&R.xl.dist)||[]).forEach(function(o){var gv=govOf(o.name);if(gv)g[gv]=(g[gv]||0)+o.n;else un+=o.n});
     M.simp={R:R,g:g,unk:un+(+(R.xl&&R.xl.distUnk)||0)+(+(R.xl&&R.xl.distNA)||0),xlN:+(R.xl&&R.xl.n)||0,upTo:function(d){var n=0,a=0;(R.daily||[]).forEach(function(x){if(x.d<=d){n+=x.n||0;a+=(x.app||0)+(x.auto||0)}});return{n:n,a:a}}}}catch(e){}}
   if(window.PAY_MODEL&&allowed('pay')){try{var Y=PAY_MODEL().R,Q=Y.series.slice().sort(function(a,b){return a.d<b.d?-1:1});var last=Q[Q.length-1],rg={};
@@ -13304,10 +13313,10 @@ function govOf(n){n=String(n||'');for(var i=0;i<GN.length;i++)if(n.indexOf(GN[i]
 var root=null,M=null,idx=0,sel=null,hov=null,playT=null,cent={};
 function open(){if(root)close();M=model();if(!M.dates.length){var t=new Date().toISOString().slice(0,10);M.dates=[t]}idx=M.dates.length-1;sel=null;hov=null;
   root=el('section','tlq');root.setAttribute('dir','rtl');document.body.appendChild(root);document.documentElement.classList.add('tlq-on');
-  var head=el('div','tlq-head');head.appendChild(el('h1',null,'مصر بتنوّر'));var tg=el('div','tlq-top');head.appendChild(tg);var x=el('button','tlq-x','✕');x.onclick=close;head.appendChild(x);root.appendChild(head);
+  var head=el('div','tlq-head');head.appendChild(el('h1',null,'خريطة مصر الضريبية'));var ms=el('div','tlq-ms');MEAS.forEach(function(m){var b=el('button',m[0]===meas?'on':'',m[1]);b.onclick=function(){meas=m[0];[].forEach.call(ms.children,function(x){x.classList.toggle('on',x===b)});paint()};ms.appendChild(b)});head.appendChild(ms);var tg=el('div','tlq-top');head.appendChild(tg);var x=el('button','tlq-x','✕');x.onclick=close;head.appendChild(x);root.appendChild(head);
   var main=el('div','tlq-main');root.appendChild(main);
   ['reta','tsrf','simp','pay'].forEach(function(p){var c=el('div','tlq-p tlq-'+p);c.style.setProperty('--c',COL[p]);c.dataset.p=p;if(!M[p])c.classList.add('na');
-    c.onmouseenter=function(){hov=p;paint()};c.onmouseleave=function(){hov=null;paint()};main.appendChild(c)});
+    c.onmouseenter=function(){hov=p;paint()};c.onmouseleave=function(){hov=foc;paint()};c.onclick=function(){if(!M[p])return;foc=foc===p?null:p;hov=foc;[].forEach.call(main.children,function(x){x.classList&&x.classList.toggle('pin',x.dataset&&x.dataset.p===foc)});paint()};c.title='دوس عشان تلوّن الخريطة بالمنظومة دي';main.appendChild(c)});
   var mw=el('div','tlq-map');main.appendChild(mw);
   var svg=sv('svg',{viewBox:'0 -10 662 610',class:'tlq-svg'});mw.appendChild(svg);
   var defs=sv('defs',{});defs.innerHTML='<filter id="tlqg" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter><radialGradient id="tlqsea" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#10275A"/><stop offset="1" stop-color="#050C22"/></radialGradient>';svg.appendChild(defs);
@@ -13353,9 +13362,9 @@ function close(){runId++;stop();if(root)root.remove();root=null;document.documen
 function play(){var r=root._r;if(idx>=M.dates.length-1)idx=0;r.pb.textContent='⏸';sel=null;playT=setInterval(function(){idx++;if(idx>=M.dates.length-1){idx=M.dates.length-1;stop()}r.rg.value=idx;paint()},Math.max(60,9000/M.dates.length))}
 function stop(){if(playT)clearInterval(playT);playT=null;if(root)root._r.pb.textContent='▶'}
 function intro(){var gs=root._r.gL;gs.classList.add('intro');setTimeout(function(){gs&&gs.classList.remove('intro')},1600)}
-function tip(n,e){var t=root._r.tp;if(!n){t.style.display='none';return}var G=M.reta&&M.reta.govAt(idx);t.innerHTML='<b>'+n+'</b>'+(G?'<span>'+nf(G.g[n]||0)+' إقرار</span>':'');t.style.display='block';t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY+14)+'px'}
+function tip(n,e){var t=root._r.tp;if(!n){t.style.display='none';return}var h='<b>'+n+'</b>';['reta','tsrf','simp','pay'].forEach(function(p){var V=layerVals(p);if(!V||V[n]==null)return;var X=measured(V),x=X&&X[n];h+='<span style="color:'+COL[p]+'">'+NAME[p]+': '+big(V[n])+(meas==='n'||x==null?'':' · '+fmtM(x)+(meas==='ix'?' مؤشر':' لكل 1,000'))+'</span>'});if(POP[n])h+='<small>السكان حوالي '+big(POP[n])+'</small>';t.innerHTML=h;t.style.display='block';t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY+14)+'px'}
 
-function layerVals(p){if(p==='reta'&&M.reta){var G=M.reta.govAt(idx);return G?G.g:null}if(p==='simp'&&M.simp)return M.simp.g;if(p==='pay'&&M.pay){var o={};Object.keys(M.pay.rg).forEach(function(k){o[k]=M.pay.rg[k].sub});return o}return null}
+function layerVals(p){if(p==='tsrf'&&M.tsrf&&M.tsrf.g)return M.tsrf.g;if(p==='reta'&&M.reta){var G=M.reta.govAt(idx);return G?G.g:null}if(p==='simp'&&M.simp)return M.simp.g;if(p==='pay'&&M.pay){var o={};Object.keys(M.pay.rg).forEach(function(k){o[k]=M.pay.rg[k].sub});return o}return null}
 function paint(){if(!root)return;var r=root._r,d=M.dates[idx];r.dl.textContent=dAr(d);
   // بطاقات
   ['reta','tsrf','simp','pay'].forEach(function(p){var c=root.querySelector('.tlq-'+p);c.classList.toggle('dim',!!hov&&hov!==p);c.classList.toggle('on',hov===p);card(c,p,d)});
@@ -13363,15 +13372,28 @@ function paint(){if(!root)return;var r=root._r,d=M.dates[idx];r.dl.textContent=d
   [].forEach.call(r.gG.children,function(pa){var n=pa.dataset.g;pa.classList.toggle('sel',sel===n);pa.classList.toggle('mute',!!sel&&sel!==n)});
   r.gL.replaceChildren();r.gT.replaceChildren();r.lines.replaceChildren();
   var show=hov?[hov]:['reta','pay','simp'];var off={reta:[0,0],pay:[9,6],simp:[-9,6]};
-  r.svg.classList.toggle('nation',hov==='tsrf');
+  r.svg.classList.toggle('nation',hov==='tsrf'&&!(M.tsrf&&M.tsrf.g));
   show.forEach(function(p){var V=layerVals(p);if(!V)return;var mx=0;var VF=p==='reta'&&M.reta?(M.reta.govAt(M.dates.length-1)||{}).g||V:V;Object.keys(VF).forEach(function(k){mx=Math.max(mx,VF[k])});if(!mx)return;
     Object.keys(V).forEach(function(k){var c=cent[k];if(!c||!V[k])return;var f=Math.sqrt(V[k]/mx),R=(hov?34:p==='reta'?28:16)*f+3,o=hov?[0,0]:off[p];
       var gl=sv('circle',{cx:c[0]+o[0],cy:c[1]+o[1],r:R*1.6,fill:COL[p],opacity:hov?.55:.38,filter:'url(#tlqg)'}),dot=sv('circle',{cx:c[0]+o[0],cy:c[1]+o[1],r:Math.max(2,R*.32),fill:'#fff',opacity:.9});
       if(sel&&sel!==k){gl.setAttribute('opacity',.12);dot.setAttribute('opacity',.3)}r.gL.append(gl,dot)})});
   if(hov&&hov!=='tsrf'){var V=layerVals(hov);if(V){var top=Object.keys(V).sort(function(a,b){return V[b]-V[a]}).slice(0,3);var used=[];top.forEach(function(k,i){var c=cent[k];if(!c)return;var y=c[1]-16;used.forEach(function(u){if(Math.abs(u[0]-c[0])<120&&Math.abs(u[1]-y)<18)y=u[1]-20});used.push([c[0],y]);var t=sv('text',{x:c[0]+(c[0]<330?-60:60),y:y,class:'tlq-lab'});t.textContent=k+' · '+big(V[k]);r.gT.appendChild(t)});
       links(hov,top)}}
+  choro();
   if(sel&&cent[sel]){var c=cent[sel],t=sv('text',{x:c[0],y:c[1]+4,class:'tlq-lab sel'});t.textContent=sel;r.gT.appendChild(t)}
   r.tg.replaceChildren();top3().forEach(function(s){var i=el('div','tlq-t');i.style.setProperty('--c',COL[s.p]);i.innerHTML='<i></i>'+s.t;r.tg.appendChild(i)})}
+function choro(){var r=root._r,F=foc&&measured(layerVals(foc));root.classList.toggle('foc',!!F);
+  [].forEach.call(r.gG.children,function(pa){pa.style.fill='';pa.removeAttribute('data-v')});
+  var lg=root.querySelector('.tlq-lg');if(!F){if(lg)lg.remove();return}
+  var ks=Object.keys(F).filter(function(k){return isFinite(F[k])}),vs=ks.map(function(k){return F[k]}).sort(function(a,b){return a-b}),q=function(f){return vs[Math.min(vs.length-1,Math.floor(f*vs.length))]||0},br=[q(.2),q(.4),q(.6),q(.8)];
+  var shade=function(v){var b=0;br.forEach(function(x){if(v>=x)b++});return b};var C=COL[foc];
+  [].forEach.call(r.gG.children,function(pa){var n=pa.dataset.g,v=F[n];if(v==null)return;var b=shade(v);pa.style.fill='color-mix(in srgb,'+C+' '+(14+b*19)+'%,#0B1A3D)';pa.dataset.v=b});
+  if(!lg){lg=el('div','tlq-lg');root.querySelector('.tlq-map').appendChild(lg)}
+  var ord=ks.slice().sort(function(a,b){return F[b]-F[a]}),row=function(k,i){return'<li><span>'+(i+1)+'</span><b>'+k+'</b><em>'+fmtM(F[k])+'</em></li>'};
+  lg.innerHTML='<h4 style="--c:'+C+'">'+NAME[foc]+'<small>'+MEAS.filter(function(m){return m[0]===meas})[0][1]+unitM()+'</small></h4>'+
+   '<div class="tlq-sc">'+[0,1,2,3,4].map(function(b){return'<i style="background:color-mix(in srgb,'+C+' '+(14+b*19)+'%,#0B1A3D)"></i>'}).join('')+'</div><div class="tlq-scl"><span>أقل</span><span>أعلى</span></div>'+
+   '<h5>الأعلى</h5><ol>'+ord.slice(0,5).map(row).join('')+'</ol>'+(ord.length>8?'<h5>الأقل</h5><ol>'+ord.slice(-3).reverse().map(function(k){return row(k,ord.indexOf(k))}).join('')+'</ol>':'')+
+   (foc==='pay'?'<p class="tlq-nt">المرتبات متقسّمة على 3 محافظات بس.</p>':'')+(meas!=='n'?'<p class="tlq-nt">السكان: الجهاز المركزي للتعبئة العامة والإحصاء، أكتوبر 2025.</p>':'')}
 function links(p,top){var r=root._r,c=root.querySelector('.tlq-'+p).getBoundingClientRect(),sm=r.svg.getScreenCTM();if(!sm)return;
   var sx=c.left>innerWidth/2?c.left:c.right,sy=c.top+c.height/2;
   top.forEach(function(k){var q=cent[k];if(!q)return;var pt=r.svg.createSVGPoint();pt.x=q[0];pt.y=q[1];var s=pt.matrixTransform(sm);
@@ -13424,6 +13446,9 @@ var css=el('style');css.textContent=[
 '.tlq-k.up strong{color:#5BE39A}.tlq-k.dn strong{color:#FF7D86}',
 '.tlq-note{margin-top:8px;font-size:11.5px;line-height:1.6;color:#C9D4EE;background:rgba(255,255,255,.06);border-radius:8px;padding:5px 9px}.tlq-na{color:#9FB0D6;margin-top:10px}',
 '.tlq-svg{width:100%;height:100%;max-height:calc(100vh - 270px);overflow:visible}',
+'.tlq-ms{display:flex;gap:4px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px;margin-inline:auto}.tlq-ms button{border:0;background:none;color:#C9D6F2;font:600 12.5px inherit;font-family:inherit;padding:6px 12px;border-radius:999px;cursor:pointer}.tlq-ms button.on{background:#fff;color:#0B1A3D}',
+'.tlq-p{cursor:pointer}.tlq-p.pin{outline:2px solid var(--c);outline-offset:2px}.tlq-gov[data-v]{transition:fill .5s}',
+'.tlq-lg{position:absolute;top:12px;left:12px;width:230px;background:rgba(6,14,36,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;color:#E6ECF8;font-size:12.5px;z-index:3}.tlq-lg h4{margin:0 0 8px;font-size:14px;color:var(--c)}.tlq-lg h4 small{display:block;color:#9FB0D0;font-weight:500;font-size:11.5px;margin-top:2px}.tlq-sc{display:flex;gap:2px}.tlq-sc i{flex:1;height:8px;border-radius:2px}.tlq-scl{display:flex;justify-content:space-between;color:#9FB0D0;font-size:11px;margin:2px 0 8px}.tlq-lg h5{margin:8px 0 4px;font-size:11.5px;color:#9FB0D0}.tlq-lg ol{list-style:none;margin:0;padding:0}.tlq-lg li{display:flex;gap:6px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.06)}.tlq-lg li span{width:16px;color:#7F92B8}.tlq-lg li b{flex:1;font-weight:600}.tlq-lg li em{font-style:normal;font-variant-numeric:tabular-nums}.tlq-nt{margin:8px 0 0;color:#7F92B8;font-size:11px}.tlq-tip small{display:block;color:#9FB0D0;margin-top:3px}.tlq-tip span{display:block}',
 '.tlq-gov{fill:#0F2452;stroke:#3B5C9E;stroke-width:.8;cursor:pointer;transition:fill .25s,opacity .25s}.tlq-gov:hover{fill:#1A3775}.tlq-gov.sel{fill:#24478F;stroke:#fff;stroke-width:1.6}.tlq-gov.mute{opacity:.55}',
 '.tlq-svg.nation .tlq-gov{fill:#2A1C55;stroke:#B58CFF;animation:tlqn 1.6s ease-in-out infinite alternate}@keyframes tlqn{to{fill:#3B2775}}',
 '.tlq-lights circle{transition:opacity .3s;pointer-events:none}.tlq-lights.intro circle{animation:tlqpop 1.4s both}@keyframes tlqpop{from{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2)}}',
