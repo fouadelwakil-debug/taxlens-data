@@ -59,6 +59,7 @@
 | FR-GEO-04 | Geography | `im-gc-of` | Click a governorate; click an office |  |
 | FR-GEO-05 | Geography | `إشارة المرور للهدف` | Open goal mode; hover a governorate |  |
 | FR-GEO-06 | Geography | `بقت الأولى بدل` | Press play on the timeline |  |
+| FR-GEO-07 | Geography | `خريطة مصر الضريبية` | Home → 🗺 خريطة مصر الضريبية; click a system card; switch the measure |  |
 | FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |
 | FR-LAUNCH-01 | Events | `وضع حفل الإطلاق` | Start ceremony mode offline |  |
 | FR-UX-06 | Experience | `رأس وشريط موحد لكل منصة` | Open each platform with ui=lux; same header and order; every button opens the original feature |  |
