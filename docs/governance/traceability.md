@@ -64,6 +64,7 @@
 | FR-GEO-09 | Geography | `gm_intro` | Egypt tax map: 🎙 جولة الوزير / ▶ فيلم الانتشار |  |
 | FR-GEO-10 | Geography | `غرفة العمليات الموحّدة` | Home → 🖥 غرفة العمليات; first sign-in of the day |  |
 | FR-GEO-11 | Geography | `من غير إحداثيات منشورة` | Egypt tax map: 📍 المأموريات |  |
+| FR-GEO-12 | Geography | `الفرصة الضايعة` | Egypt tax map: click a system, a governorate; 🗺 الأقاليم, ⚖ مقارنة, ⬇ صورة |  |
 | FR-UX-10 | UX | `الخريطة لحد` | Open a platform map with stale map data; hover the (i) on a KPI |  |
 | FR-UX-11 | UX | `التقارير والبيانات` | Open any platform; Home → 📋 حالة البيانات; Ask about a governorate |  |
 | FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |

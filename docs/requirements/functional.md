@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612012310`.
+Priority: all listed requirements are **implemented** in build `202612021800`.
 
 
 ## Portal
@@ -144,6 +144,7 @@ Priority: all listed requirements are **implemented** in build `202612012310`.
 | **FR-GEO-09** | The Egypt tax map shall offer a narrated minister tour across all systems the user can see (approved voice when recorded with the leadership story) and a timelapse film from the first saved report. | Egypt tax map: 🎙 جولة الوزير / ▶ فيلم الانتشار |
 | **FR-GEO-10** | A unified operations room shall show the Egypt tax map full screen, cycling through the systems every 12 seconds with a clock and a ticker of headline figures; the morning brief shall add the top and bottom governorates from the map with a button that opens it. | Home → 🖥 غرفة العمليات; first sign-in of the day |
 | **FR-GEO-11** | The Egypt tax map shall show tax offices at their published coordinates, sized by disposals handled, matched by name within the same governorate only, and state how many offices lack published coordinates. | Egypt tax map: 📍 المأموريات |
+| **FR-GEO-12** | The Egypt tax map shall be light by default (dark optional; dark in the operations room), hide systems the user has no key for, and offer: the missed opportunity if every governorate reached the national per-capita average, a full governorate card across systems, weekly risers and fallers with arrows, a 6-region grouping, a side-by-side comparison of two systems, and a PNG export. | Egypt tax map: click a system, a governorate; 🗺 الأقاليم, ⚖ مقارنة, ⬇ صورة |
 
 ## UX
 
