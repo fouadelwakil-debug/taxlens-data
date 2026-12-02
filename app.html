@@ -8803,7 +8803,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612022200',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612031330',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -8908,6 +8908,69 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
    if(rm)PS.forEach(function(e){e.classList.add('on')});else pshow(0,220);
    out.querySelector('.sx-pr').onclick=function(){window.print()};var shb=out.querySelector('.sx-share');if(shb)shb.onclick=function(){if(window.TL_CHAT_SHARE)TL_CHAT_SHARE({kind:'rid',plat:'simp',pane:'s15',rid:rid,ttl:'رقم التسجيل '+rid+' · '+(o.n||''),val:'',tab:'بيانات رقم تسجيل',date:''})}}
  };
+})();
+</script>
+<script>/* «الأنشطة»: اختيار نشاط أو أكتر + تصدير الشركات (FR-SIMP-04) */
+/* CR-2026-069: التسهيلات › الأنشطة: اختيار نشاط أو أكتر (بالكود أو الاسم) + عدد الممولين ساب/اكسيل + تصدير Excel بتفاصيل الشركات.
+   المصدر: شرايح simpx المتشفّرة بمفتاح التسهيلات (ADR-0007). كل الحساب على الجهاز، ومفيش حاجة بتتنشر. */
+(function(){
+var BASE='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/simpx/',N=64,ALL=null,CAT=null;
+function ub(b){var s=atob(b),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function fN(n){return Number(n||0).toLocaleString('en-US')}
+function key(){var k=(window.TL_KEYS||{}).simp;if(!k)throw new Error('مفيش صلاحية على التسهيلات');return ub(k)}
+function shard(i,k){var nm=(i<10?'0':'')+i;return fetch(BASE+nm+'.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('مقدرتش أجيب البيانات ('+r.status+')');return r.json()}).then(function(j){
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:ub(j.iv)},k,ub(j.ct)).then(function(buf){if(!j.z)return new TextDecoder().decode(buf);return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}).then(JSON.parse)})}
+function xd(v){if(v==null||v==='')return '';if(typeof v==='number'){var d=new Date(Math.round((v-25569)*864e5));return d.toISOString().slice(0,10)}return String(v).slice(0,10)}
+function splitAct(v){v=v==null?'':String(v).trim();var m=/^(\d{3,})\s*[-–:·]?\s*(.*)$/.exec(v);return m?{c:m[1],n:m[2]}:{c:'',n:v}}
+/* تحميل كل الممولين مرة واحدة */
+function loadAll(){if(ALL)return ALL;ALL=crypto.subtle.importKey('raw',key(),'AES-GCM',false,['decrypt']).then(function(k){var a=[];for(var i=0;i<N;i++)a.push(shard(i,k));return Promise.all(a)}).then(function(S){
+  var R=[],names={};S.forEach(function(sh){Object.keys(sh||{}).forEach(function(id){var o=sh[id];if(o&&o.r)R.push(o);(o.f||[]).forEach(function(f){if(f.a!=null&&f.ad)names[String(f.a).trim()]=String(f.ad).trim()})})});
+  var C={};function add(c,n,src,rid){var k=c||('#'+n);if(!k||k==='#')return;var e=C[k]||(C[k]={k:k,c:c,n:n||names[c]||'',sap:{},xl:{}});if(!e.n&&n)e.n=n;e[src][rid]=1}
+  R.forEach(function(o){(o.f||[]).forEach(function(f){add(f.a==null?'':String(f.a).trim(),f.ad?String(f.ad).trim():'','sap',o.r)});
+    (o.x||[]).forEach(function(x){var s=splitAct(x.a);if(!s.c){for(var c in names)if(names[c]===s.n){s.c=c;break}}add(s.c,s.n,'xl',o.r)})});
+  CAT=Object.keys(C).map(function(k){var e=C[k];e.ns=Object.keys(e.sap).length;e.nx=Object.keys(e.xl).length;return e}).sort(function(a,b){return(b.ns+b.nx)-(a.ns+a.nx)});
+  window.TL_LOG&&TL_LOG('simp_actx_load');return{R:R,C:CAT}}).catch(function(e){ALL=null;throw e});return ALL}
+function xlsxLib(){return window.XLSX?Promise.resolve():new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=function(){no(new Error('مكتبة الإكسل مش قادرة تتحمّل'))};document.head.appendChild(s)})}
+function css(){if(document.getElementById('sax-css'))return;var s=el('style');s.id='sax-css';s.textContent=
+ '.sax{background:#fff;border:1px solid #E3E8F2;border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 2px 10px rgba(20,48,106,.06)}.sax h3{margin:0 0 4px;font-size:17px;color:#14306A}.sax p.sb{margin:0 0 12px;color:#5B6B86;font-size:13px}'+
+ '.sax-in{position:relative}.sax-in input{width:100%;box-sizing:border-box;border:1px solid #C9D3E6;border-radius:10px;padding:10px 12px;font:inherit;font-size:14px}'+
+ '.sax-dd{position:absolute;inset-inline:0;top:100%;margin-top:4px;background:#fff;border:1px solid #C9D3E6;border-radius:10px;max-height:300px;overflow:auto;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.12)}'+
+ '.sax-dd label{display:flex;gap:8px;align-items:center;padding:7px 12px;cursor:pointer;font-size:13.5px;border-bottom:1px solid #F0F3F9}.sax-dd label:hover{background:#F3F6FC}.sax-dd .cd{color:#7A3E9D;font-weight:700;min-width:64px;direction:ltr;text-align:start}.sax-dd .ct{margin-inline-start:auto;color:#5B6B86;font-size:12px;white-space:nowrap}'+
+ '.sax-ch{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.sax-ch span{background:#F1E8F7;color:#5A2A78;border-radius:999px;padding:4px 10px;font-size:12.5px;display:inline-flex;gap:6px;align-items:center}.sax-ch button{border:0;background:none;cursor:pointer;color:#5A2A78;font-size:14px;padding:0}'+
+ '.sax-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 12px}.sax-k div{background:#F6F8FC;border-radius:12px;padding:10px 12px}.sax-k b{display:block;font-size:22px;color:#14306A}.sax-k small{color:#5B6B86;font-size:12px}'+
+ '.sax-a{display:flex;gap:8px;flex-wrap:wrap}.sax-a button{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}.sax-x{background:#1a7f4b;color:#fff}.sax-x:disabled{opacity:.5;cursor:default}.sax-c{background:#EEF1F7;color:#14306A}.sax-msg{color:#5B6B86;font-size:13px;margin-top:6px}';
+ document.head.appendChild(s)}
+function card(){css();var c=el('div','sax');c.innerHTML='<h3>🔎 اختار نشاط أو أكتر</h3><p class="sb">اكتب كود النشاط أو اسمه واختار من القايمة. هتشوف عدد الممولين في ساب واكسيل، وتقدر تصدّر تفاصيل الشركات في شيت Excel.</p>';
+ var box=el('div','sax-in'),inp=el('input');inp.type='search';inp.placeholder='كود النشاط أو اسمه…';box.appendChild(inp);var dd=el('div','sax-dd');dd.hidden=true;box.appendChild(dd);c.appendChild(box);
+ var ch=el('div','sax-ch'),kp=el('div','sax-k'),ac=el('div','sax-a'),msg=el('div','sax-msg');c.appendChild(ch);c.appendChild(kp);c.appendChild(ac);c.appendChild(msg);
+ var xb=el('button','sax-x','⬇ صدّر الشركات (Excel)');xb.type='button';xb.disabled=true;var cb=el('button','sax-c','مسح الاختيار');cb.type='button';ac.appendChild(xb);ac.appendChild(cb);
+ if((window.TL_NOFEAT||[]).indexOf('simp_actx')>=0)xb.style.display='none';
+ var SEL={},D=null;msg.textContent='بيحمّل بيانات الممولين…';
+ loadAll().then(function(d){D=d;msg.textContent=fN(d.R.length)+' ممول · '+fN(d.C.length)+' نشاط';}).catch(function(e){msg.textContent='مقدرتش أحمّل البيانات: '+(e.message||e)});
+ function label(e){return(e.c?e.c+' · ':'')+(e.n||'غير محدد')}
+ function list(){if(!D){dd.hidden=true;return}var q=inp.value.trim().toLowerCase(),L=D.C.filter(function(e){return!q||e.c.indexOf(q)===0||(e.n||'').toLowerCase().indexOf(q)>=0}).slice(0,80);dd.innerHTML='';
+  if(!L.length){dd.appendChild(el('label','','مفيش نشاط بالاسم أو الكود ده'))}
+  L.forEach(function(e){var l=el('label'),cx=el('input');cx.type='checkbox';cx.checked=!!SEL[e.k];cx.onchange=function(){if(cx.checked)SEL[e.k]=e;else delete SEL[e.k];paint()};l.appendChild(cx);l.appendChild(el('span','cd',e.c||'—'));l.appendChild(el('span','',e.n||'غير محدد'));l.appendChild(el('span','ct','ساب '+fN(e.ns)+' · اكسيل '+fN(e.nx)));dd.appendChild(l)});dd.hidden=false}
+ inp.addEventListener('input',list);inp.addEventListener('focus',list);document.addEventListener('click',function(e){if(!box.contains(e.target))dd.hidden=true});
+ function pick(){var s={},x={};Object.keys(SEL).forEach(function(k){Object.assign(s,SEL[k].sap);Object.assign(x,SEL[k].xl)});var all={};Object.keys(s).concat(Object.keys(x)).forEach(function(r){all[r]=1});return{s:s,x:x,all:Object.keys(all)}}
+ function paint(){ch.innerHTML='';Object.keys(SEL).forEach(function(k){var e=SEL[k],sp=el('span','',label(e)),b=el('button','','×');b.type='button';b.setAttribute('aria-label','شيل');b.onclick=function(){delete SEL[k];paint();if(!dd.hidden)list()};sp.appendChild(b);ch.appendChild(sp)});
+  var P=pick(),both=P.all.filter(function(r){return P.s[r]&&P.x[r]}).length,R={};if(D)D.R.forEach(function(o){R[o.r]=o});var corp=P.all.filter(function(r){return/اعتبار/.test((R[r]||{}).t||'')||((R[r]||{}).x||[]).some(function(x){return/اعتبار/.test(x.t||'')})}).length;
+  kp.innerHTML='';if(!Object.keys(SEL).length){xb.disabled=true;return}
+  [[P.all.length,'إجمالي الممولين'],[corp,'منهم شركات (اعتباري)'],[Object.keys(P.s).length,'في ساب'],[Object.keys(P.x).length,'في اكسيل'],[both,'في الاتنين']].forEach(function(z){var d=el('div');d.appendChild(el('b','',fN(z[0])));d.appendChild(el('small','',z[1]));kp.appendChild(d)});xb.disabled=!P.all.length}
+ cb.onclick=function(){SEL={};paint();inp.value=''};
+ xb.onclick=function(){var P=pick(),R={};D.R.forEach(function(o){R[o.r]=o});var o0=xb.textContent;xb.disabled=true;xb.textContent='بيجهّز الشيت…';
+  xlsxLib().then(function(){var codes={};Object.keys(SEL).forEach(function(k){codes[k]=1});var rows=[];
+   P.all.forEach(function(rid){var o=R[rid];if(!o)return;var src=P.s[rid]&&P.x[rid]?'ساب واكسيل':P.s[rid]?'ساب':'اكسيل';
+    var fs=(o.f||[]).filter(function(f){var c=f.a==null?'':String(f.a).trim();return codes[c]||codes['#'+(f.ad||'')]});var xs=(o.x||[]).filter(function(x){var s=splitAct(x.a);return codes[s.c]||codes['#'+s.n]||Object.keys(SEL).some(function(k){return SEL[k].n&&SEL[k].n===s.n})});
+    var f=fs.sort(function(a,b){return(b.s||0)-(a.s||0)})[0]||{},x=xs[0]||{},xa=splitAct(x.a);
+    rows.push({'رقم التسجيل الضريبي':o.r,'اسم الممول':o.n||'','نوع الممول':o.t||x.t||'','المصدر':src,'كود النشاط':f.a!=null?String(f.a):xa.c,'وصف النشاط':f.ad||xa.n||'','القطاع':f.sd||'','رقم النموذج (ساب)':f.no||'','حالة النموذج (ساب)':f.st||'','تاريخ التقديم (ساب)':xd(f.s),'حجم الأعمال 2025':f.to==null?'':f.to,'أساس تحديد الإيراد':f.b||'','عدد نماذج ساب':(o.f||[]).length,'تاريخ الإرسال (اكسيل)':xd(x.d),'كود المأمورية (اكسيل)':x.di==null?'':x.di,'النشاط في اكسيل':x.a||''})});
+   var wb=XLSX.utils.book_new(),ws=XLSX.utils.json_to_sheet(rows);ws['!cols']=Object.keys(rows[0]||{}).map(function(k){return{wch:Math.max(12,k.length+2)}});ws['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,ws,'الشركات');
+   var sm=Object.keys(SEL).map(function(k){var e=SEL[k];return{'كود النشاط':e.c,'وصف النشاط':e.n,'ممولين ساب':e.ns,'ممولين اكسيل':e.nx}});var w2=XLSX.utils.json_to_sheet(sm);w2['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,w2,'الأنشطة المختارة');
+   wb.Workbook={Views:[{RTL:true}]};XLSX.writeFile(wb,'التسهيلات_الأنشطة_'+new Date().toISOString().slice(0,10)+'.xlsx');window.TL_LOG&&TL_LOG('simp_actx_export',Object.keys(SEL).length+' نشاط · '+rows.length+' ممول');xb.textContent='✓ نزل ('+fN(rows.length)+')'})
+  .catch(function(e){alert('مقدرتش أصدّر: '+(e.message||e));xb.textContent=o0}).then(function(){setTimeout(function(){xb.disabled=false;xb.textContent=o0},2500)})};
+ return c}
+setInterval(function(){var P=document.getElementById('plat-simp');if(!P||P.hidden||!(window.TL_KEYS||{}).simp)return;var t=P.querySelector('#simp-tabs button[data-p="s5"]');if(!t||!t.classList.contains('on'))return;var b=P.querySelector('.sp-body');if(!b||b.querySelector('.sax'))return;b.insertBefore(card(),b.firstChild)},600);
 })();
 </script>
 <script>/* التسهيلات: صفحة التقارير الأسبوعية (ملفات Excel متشفّرة) */
