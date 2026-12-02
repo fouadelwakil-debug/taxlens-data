@@ -8803,7 +8803,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612031330',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612031345',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -8922,13 +8922,14 @@ function key(){var k=(window.TL_KEYS||{}).simp;if(!k)throw new Error('مفيش �
 function shard(i,k){var nm=(i<10?'0':'')+i;return fetch(BASE+nm+'.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('مقدرتش أجيب البيانات ('+r.status+')');return r.json()}).then(function(j){
   return crypto.subtle.decrypt({name:'AES-GCM',iv:ub(j.iv)},k,ub(j.ct)).then(function(buf){if(!j.z)return new TextDecoder().decode(buf);return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}).then(JSON.parse)})}
 function xd(v){if(v==null||v==='')return '';if(typeof v==='number'){var d=new Date(Math.round((v-25569)*864e5));return d.toISOString().slice(0,10)}return String(v).slice(0,10)}
-function splitAct(v){v=v==null?'':String(v).trim();var m=/^(\d{3,})\s*[-–:·]?\s*(.*)$/.exec(v);return m?{c:m[1],n:m[2]}:{c:'',n:v}}
+function nz(t){return String(t||'').replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\u0600-\u06FF0-9a-z]+/gi,' ').trim()}
+function splitAct(v){v=v==null||String(v).trim().toLowerCase()==='null'?'':String(v).trim();var m=/^(\d{3,})\s*[-–:·]?\s*(.*)$/.exec(v);return m?{c:m[1],n:m[2]}:{c:'',n:v}}
 /* تحميل كل الممولين مرة واحدة */
 function loadAll(){if(ALL)return ALL;ALL=crypto.subtle.importKey('raw',key(),'AES-GCM',false,['decrypt']).then(function(k){var a=[];for(var i=0;i<N;i++)a.push(shard(i,k));return Promise.all(a)}).then(function(S){
   var R=[],names={};S.forEach(function(sh){Object.keys(sh||{}).forEach(function(id){var o=sh[id];if(o&&o.r)R.push(o);(o.f||[]).forEach(function(f){if(f.a!=null&&f.ad)names[String(f.a).trim()]=String(f.ad).trim()})})});
-  var C={};function add(c,n,src,rid){var k=c||('#'+n);if(!k||k==='#')return;var e=C[k]||(C[k]={k:k,c:c,n:n||names[c]||'',sap:{},xl:{}});if(!e.n&&n)e.n=n;e[src][rid]=1}
+  var NM={};Object.keys(names).forEach(function(c){NM[nz(names[c])]=c});window.__saxNM=NM;var C={};function add(c,n,src,rid){var k=c||('#'+n);if(!k||k==='#')return;var e=C[k]||(C[k]={k:k,c:c,n:n||names[c]||'',sap:{},xl:{}});if(!e.n&&n)e.n=n;e[src][rid]=1}
   R.forEach(function(o){(o.f||[]).forEach(function(f){add(f.a==null?'':String(f.a).trim(),f.ad?String(f.ad).trim():'','sap',o.r)});
-    (o.x||[]).forEach(function(x){var s=splitAct(x.a);if(!s.c){for(var c in names)if(names[c]===s.n){s.c=c;break}}add(s.c,s.n,'xl',o.r)})});
+    (o.x||[]).forEach(function(x){var s=splitAct(x.a);if(!s.c&&s.n)s.c=NM[nz(s.n)]||'';if(!s.n&&!s.c)s.n='غير محدد';add(s.c,s.n,'xl',o.r)})});
   CAT=Object.keys(C).map(function(k){var e=C[k];e.ns=Object.keys(e.sap).length;e.nx=Object.keys(e.xl).length;return e}).sort(function(a,b){return(b.ns+b.nx)-(a.ns+a.nx)});
   window.TL_LOG&&TL_LOG('simp_actx_load');return{R:R,C:CAT}}).catch(function(e){ALL=null;throw e});return ALL}
 function xlsxLib(){return window.XLSX?Promise.resolve():new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=function(){no(new Error('مكتبة الإكسل مش قادرة تتحمّل'))};document.head.appendChild(s)})}
@@ -8962,7 +8963,7 @@ function card(){css();var c=el('div','sax');c.innerHTML='<h3>🔎 اختار ن�
  xb.onclick=function(){var P=pick(),R={};D.R.forEach(function(o){R[o.r]=o});var o0=xb.textContent;xb.disabled=true;xb.textContent='بيجهّز الشيت…';
   xlsxLib().then(function(){var codes={};Object.keys(SEL).forEach(function(k){codes[k]=1});var rows=[];
    P.all.forEach(function(rid){var o=R[rid];if(!o)return;var src=P.s[rid]&&P.x[rid]?'ساب واكسيل':P.s[rid]?'ساب':'اكسيل';
-    var fs=(o.f||[]).filter(function(f){var c=f.a==null?'':String(f.a).trim();return codes[c]||codes['#'+(f.ad||'')]});var xs=(o.x||[]).filter(function(x){var s=splitAct(x.a);return codes[s.c]||codes['#'+s.n]||Object.keys(SEL).some(function(k){return SEL[k].n&&SEL[k].n===s.n})});
+    var fs=(o.f||[]).filter(function(f){var c=f.a==null?'':String(f.a).trim();return codes[c]||codes['#'+(f.ad||'')]});var xs=(o.x||[]).filter(function(x){var s=splitAct(x.a);if(!s.c&&s.n)s.c=(window.__saxNM||{})[nz(s.n)]||'';if(!s.n&&!s.c)s.n='غير محدد';return codes[s.c]||codes['#'+s.n]||Object.keys(SEL).some(function(k){return SEL[k].n&&SEL[k].n===s.n})});
     var f=fs.sort(function(a,b){return(b.s||0)-(a.s||0)})[0]||{},x=xs[0]||{},xa=splitAct(x.a);
     rows.push({'رقم التسجيل الضريبي':o.r,'اسم الممول':o.n||'','نوع الممول':o.t||x.t||'','المصدر':src,'كود النشاط':f.a!=null?String(f.a):xa.c,'وصف النشاط':f.ad||xa.n||'','القطاع':f.sd||'','رقم النموذج (ساب)':f.no||'','حالة النموذج (ساب)':f.st||'','تاريخ التقديم (ساب)':xd(f.s),'حجم الأعمال 2025':f.to==null?'':f.to,'أساس تحديد الإيراد':f.b||'','عدد نماذج ساب':(o.f||[]).length,'تاريخ الإرسال (اكسيل)':xd(x.d),'كود المأمورية (اكسيل)':x.di==null?'':x.di,'النشاط في اكسيل':x.a||''})});
    var wb=XLSX.utils.book_new(),ws=XLSX.utils.json_to_sheet(rows);ws['!cols']=Object.keys(rows[0]||{}).map(function(k){return{wch:Math.max(12,k.length+2)}});ws['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,ws,'الشركات');
