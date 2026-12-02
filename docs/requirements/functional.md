@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612021800`.
+Priority: all listed requirements are **implemented** in build `202612022200`.
 
 
 ## Portal
@@ -73,6 +73,7 @@ Priority: all listed requirements are **implemented** in build `202612021800`.
 | **FR-SIMP-01** | The simp platform shall show registration forms by status (approved, auto-approved, submitted, rejected), speed of processing, activities and offices, as aggregated counts only. | Totals equal simpr/index.json st counts |
 | **FR-SIMP-02** | Authorised users shall look up one registration number through the encrypted blind index and view its story. | Look up a known number |
 | **FR-SIMP-03** | Weekly reports (last 12, plus > EGP 20 M subset) shall be downloadable as encrypted-at-rest Excel files. | Download a week; opens in Excel |
+| **FR-SIMP-04** | On the Activities tab, users with the simp key shall pick one or more activities by code or name and see taxpayers in SAP, Excel and both; they may export the matching taxpayers to Excel. Data comes from the encrypted simpx shards and is computed on the device; nothing new is published. Admin can hide the export with feature simp_actx. | Pick 2 activities; counts match; export opens in Excel |
 
 ## Payroll
 
