@@ -34,6 +34,7 @@
 | FR-SIMP-02 | Simplified regime | `بحث مشفّر + حكاية الرقم` | Look up a known number | NFR-PRIV-01, ADR-0007 |
 | FR-SIMP-03 | Simplified regime | `صفحة التقارير الأسبوعية` | Download a week; opens in Excel | NFR-PRIV-01, ADR-0007 |
 | FR-SIMP-04 | Simplified regime | `«الأنشطة»: اختيار نشاط أو أكتر + تصدير الشركات` | Pick 2 activities; counts match; export opens in Excel | NFR-PRIV-01, ADR-0007 |
+| FR-SIMP-05 | Simplified regime | `«المسجلين في الفاتورة»: موقف ممولين التسهيلات من البوابة` | Upload sheet; lookup shows status; tab totals add up | NFR-PRIV-01, ADR-0007 |
 | FR-PAY-01 | Payroll | `«منظومة المرتبات»` | Non-super user cannot see card | RISK-03 |
 | FR-MON-01 | Monitoring | `تبويب «رصد»` | Grant monitoring; tab appears | ADR-0008 |
 | FR-MON-02 | Monitoring | `إنذار مبكر` | Open analysis tab | ADR-0008 |

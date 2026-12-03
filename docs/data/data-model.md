@@ -14,6 +14,8 @@ All tax data is published as **encrypted JSON files** in `fouadelwakil-debug/tax
 | `simpr20/index.json`, `simpr20/<date>_{all,ok,wait}.json` | Index no, files yes | Data update centre | `simp` | Subset of registrations above EGP 20 million |
 | `simpx/meta.json` | No | Data update centre | `simp` lookup | `{v, n:64, weeks[], asof, records}` |
 | `simpx/00..63.json` | Yes, gzip then AES-GCM (`z:1`) | Data update centre | `simp` lookup | Blind-index shards (ADR-0007) |
+| `simpp/00..63.json` | Yes, gzip then AES-GCM (`z:1`), `simp` key | Admin, «المسجلين في الفاتورة» tab | `simp` lookup + tab export | Same blind ids as simpx; only simp taxpayers found on the e-invoice/e-receipt portal: `{id:[creationDay, delegates 1/0, office]}` (ADR-0012) |
+| `simpp/stats.json` | Yes, gzip then AES-GCM (`z:1`), `simp` key | Admin | «المسجلين في الفاتورة» tab | Aggregates only: totals, by status, source, type, turnover band, office, activity, timing |
 | `story/<plat>.json` (`lead`, `tsrf`, `reta`, `simp`, `pay`) | Scene audio yes | Admin story tools | Story player | `{v, made, voice, scenes:{id:{h, iv, ct}}}`; `h` = text hash, which shows when narration is stale |
 | `story/audio/*.mp3` | No | Asset | Story player | Music and sound effects |
 | `geo/`, `geo2/` | No | Asset | Maps | Public geometry (HDX COD-AB Egypt 2017) + office jurisdictions |
