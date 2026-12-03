@@ -3468,6 +3468,52 @@ window.TL_MOTION.home=home;window.TL_MOTION.play=function(k){var c=P[k];c&&play(
   if (window.EX_RENDER) window.EX_RENDER();
 })();
 </script>
+<script>/* «التوسّع لمحافظات جديدة»: محاكي تشغيل التصرفات في محافظات تانية */
+/* «التوسّع لمحافظات جديدة»: محاكي تشغيل التصرفات في محافظات تانية (FR-TSRF-SIM-02, CR-2026-075)
+   المعدل من محافظات التشغيل (حسب محافظة مأمورية البائع) لكل 1,000 ساكن، ومنحنى النمو من أول الإطلاق، والسكان من الجهاز المركزي (أكتوبر 2025).
+   كل الحساب على الجهاز من البيانات المجمّعة الموجودة. */
+(function(){
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function nf(n){return Math.round(n||0).toLocaleString('en-US')}
+function big(n){n=+n||0;var a=Math.abs(n);return a>=1e9?(n/1e9).toFixed(2)+' مليار':a>=1e6?(n/1e6).toFixed(1)+' مليون':a>=1e4?(n/1e3).toFixed(1)+' ألف':nf(n)}
+function base(){var D=window.TSRF_GEO_DATA&&TSRF_GEO_DATA(),I=D&&D.imap,POP=window.TL_POP,G=window.TL_GOVOF;if(!I||!I.ow||!POP||!G)return null;
+ var g=function(n){return G(n)||n},wk={},pil={},T=0,TX=0,PU=0;
+ Object.keys(I.ow).forEach(function(n){var k=g(n);pil[k]=1;Object.keys(I.ow[n]).forEach(function(w){wk[w]=(wk[w]||0)+(+I.ow[n][w]||0)})});
+ Object.keys(I.pw||{}).forEach(function(n){Object.keys(I.pw[n]).forEach(function(w){PU+=+I.pw[n][w]||0})});Object.keys(I.pt||{}).forEach(function(n){Object.keys(I.pt[n]).forEach(function(w){TX+=+I.pt[n][w]||0})});
+ var W=Object.keys(wk).sort();if(W.length>1)W.pop();/* آخر أسبوع ممكن يكون ناقص */
+ var L=W.slice(-4),rate4=L.reduce(function(a,w){return a+wk[w]},0)/Math.max(1,L.length);
+ var pp=0;Object.keys(pil).forEach(function(k){pp+=POP[k]||0});if(!pp||!rate4)return null;
+ var ramp=W.map(function(w){return Math.min(1,wk[w]/rate4)});/* منحنى الإطلاق: نسبة كل أسبوع من المعدل الحالي */
+ var OUT={};Object.keys(I.pw||{}).forEach(function(n){var k=g(n);if(pil[k])return;var t=0;Object.keys(I.pw[n]).forEach(function(w){t+=+I.pw[n][w]||0});OUT[k]=(OUT[k]||0)+t});
+ return{POP:POP,pil:Object.keys(pil),pp:pp,rate:rate4,per1k:rate4/pp*1000,ramp:ramp,weeks:W.length,avgTax:PU?TX/PU:0,OUT:OUT}}
+var ST={sel:{},mode:'pct',pct:60,r1k:null,h:26};
+function css(){if(document.getElementById('tx-css'))return;var s=el('style');s.id='tx-css';s.textContent=
+ '.txp{margin-top:18px}.txp h3{margin:0 0 4px}.txp .sb{color:var(--ex-mut,#5B6B86);font-size:13px;margin:0 0 12px}.txp-g{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.txp-g label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--ex-line,#DDE3EE);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}.txp-g label.on{background:#F1E8F7;border-color:#B58CFF}.txp-g small{color:#7A869C}'+
+ '.txp-c{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}.txp-c select,.txp-c input{font:inherit;padding:7px 10px;border:1px solid var(--ex-line,#DDE3EE);border-radius:10px}.txp-c input[type=number]{width:110px}'+
+ '.txp-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}.txp-k div{background:var(--ex-soft,#F6F8FC);border-radius:12px;padding:12px}.txp-k b{display:block;font-size:22px;color:#14306A}.txp-k small{color:#5B6B86}'+
+ '.txp table{width:100%;border-collapse:collapse;font-size:13.5px}.txp th,.txp td{padding:7px 8px;border-bottom:1px solid #EEF1F7;text-align:start}.txp td.n{text-align:end;direction:ltr}.txp .nt{color:#5B6B86;font-size:12.5px;margin-top:8px;line-height:1.7}';document.head.appendChild(s)}
+function card(){var B=base();css();var c=el('div','ex-card txp');c.id='tsrf-expand';
+ if(!B){c.appendChild(el('h3','','🧭 التوسّع لمحافظات جديدة'));c.appendChild(el('p','sb','محتاج بيانات خرايط التصرفات (شيتي «عمليات التصرف» و«المسجلين») عشان المحاكي يشتغل.'));return c}
+ c.innerHTML='<h3>🧭 ماذا لو شغلنا المنظومة في محافظات تانية؟</h3><p class="sb">المنظومة شغالة دلوقتي في '+B.pil.join(' و')+'. المعدل الحالي حوالي <b>'+B.per1k.toFixed(2)+'</b> عملية تصرف لكل 1,000 ساكن في الأسبوع (متوسط آخر 4 أسابيع كاملة، حسب محافظة مأمورية البائع).</p>';
+ var gs=el('div','txp-g');Object.keys(B.POP).filter(function(k){return B.pil.indexOf(k)<0}).sort(function(a,b){return B.POP[b]-B.POP[a]}).forEach(function(k){var l=el('label'),x=el('input');x.type='checkbox';x.checked=!!ST.sel[k];x.onchange=function(){if(x.checked)ST.sel[k]=1;else delete ST.sel[k];l.classList.toggle('on',x.checked);out()};l.classList.toggle('on',x.checked);l.appendChild(x);l.appendChild(document.createTextNode(k+' '));l.appendChild(el('small','',big(B.POP[k])));gs.appendChild(l)});
+ c.appendChild(el('div','','اختار المحافظات:'));c.appendChild(gs);
+ var ct=el('div','txp-c');ct.innerHTML='<label>الافتراض <select data-k="mode"><option value="pct">نسبة من معدل محافظات التشغيل</option><option value="r1k">عمليات لكل 1,000 ساكن في الأسبوع</option></select></label><label data-w="pct"><input type="number" data-k="pct" min="1" max="300" step="5"> %</label><label data-w="r1k"><input type="number" data-k="r1k" min="0" step="0.01"> لكل 1,000</label><label>المدة <select data-k="h"><option value="13">3 شهور</option><option value="26">6 شهور</option><option value="52">سنة</option></select></label>';c.appendChild(ct);
+ var q=function(k){return ct.querySelector('[data-k="'+k+'"]')};if(ST.r1k==null)ST.r1k=+B.per1k.toFixed(2);q('mode').value=ST.mode;q('pct').value=ST.pct;q('r1k').value=ST.r1k;q('h').value=ST.h;
+ ['mode','pct','r1k','h'].forEach(function(k){q(k).addEventListener('input',function(){ST[k]=k==='mode'?q(k).value:+q(k).value;out()})});
+ var res=el('div');c.appendChild(res);
+ function out(){ct.querySelector('[data-w="pct"]').style.display=ST.mode==='pct'?'':'none';ct.querySelector('[data-w="r1k"]').style.display=ST.mode==='r1k'?'':'none';
+  var K=Object.keys(ST.sel);if(!K.length){res.innerHTML='<p class="nt">اختار محافظة أو أكتر عشان تشوف المتوقع.</p>';return}
+  var r1k=ST.mode==='pct'?B.per1k*ST.pct/100:ST.r1k,H=ST.h,rp=B.ramp,f=function(i){return i<rp.length?rp[i]:1},cum=0;for(var i=0;i<H;i++)cum+=f(i);
+  var rows=K.map(function(k){var wkly=B.POP[k]/1000*r1k;return{k:k,p:B.POP[k],w:wkly,t:wkly*cum,tax:wkly*cum*B.avgTax,now:B.OUT[k]||0}}).sort(function(a,b){return b.w-a.w});
+  var S=rows.reduce(function(a,r){a.p+=r.p;a.w+=r.w;a.t+=r.t;a.tax+=r.tax;a.now+=r.now;return a},{p:0,w:0,t:0,tax:0,now:0});
+  var h='<div class="txp-k"><div><b>'+nf(S.w)+'</b><small>عملية في الأسبوع لما توصل لمعدلها (زيادة '+(100*S.w/B.rate).toFixed(0)+'% عن دلوقتي)</small></div><div><b>'+nf(S.t)+'</b><small>عملية متوقعة خلال '+(H===13?'3 شهور':H===26?'6 شهور':'سنة')+' مع منحنى إطلاق زي محافظات التشغيل</small></div><div><b>'+big(S.tax)+'</b><small>جنيه ضريبة مستحقة متوقعة في نفس المدة (متوسط '+big(B.avgTax)+' للعملية)</small></div><div><b>'+big(S.p)+'</b><small>ساكن هيدخلوا النطاق</small></div></div>';
+  h+='<table><thead><tr><th>المحافظة</th><th>السكان</th><th>عمليات/أسبوع</th><th>خلال المدة</th><th>الضريبة المتوقعة</th><th>اتباع فيها لحد دلوقتي*</th></tr></thead><tbody>'+rows.map(function(r){return'<tr><td>'+r.k+'</td><td class="n">'+big(r.p)+'</td><td class="n">'+nf(r.w)+'</td><td class="n">'+nf(r.t)+'</td><td class="n">'+big(r.tax)+'</td><td class="n">'+nf(r.now)+'</td></tr>'}).join('')+'</tbody></table>';
+  h+='<p class="nt">* وحدات في المحافظة دي اتباعت على المنظومة من بائعين في محافظات التشغيل. لما المحافظة تدخل، جزء منها ممكن يتنقل لمأمورياتها بدل ما يبقى زيادة جديدة.<br>الافتراض: المعدل لكل 1,000 ساكن = '+r1k.toFixed(2)+' في الأسبوع'+(ST.mode==='pct'?' ('+ST.pct+'% من '+B.per1k.toFixed(2)+')':'')+'. المنحنى مأخوذ من أول '+B.weeks+' أسبوع في محافظات التشغيل. ده تقدير تقريبي، مش توقع مضمون.</p>';
+  res.innerHTML=h}
+ out();return c}
+setInterval(function(){var s=document.getElementById('sim');if(!s||s.hidden||document.getElementById('tsrf-expand'))return;var w=s.querySelector('.ex-wrap')||s;w.appendChild(card())},800);
+})();
+</script>
 <script>// eTax disposals dashboard — Arabic / English switch, "Ask the data", card comments, print.
 // English is produced by translating the page's own text nodes (the dashboard is written in Arabic),
 // so every number keeps coming from the same calculations in both languages.
@@ -8805,7 +8851,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612041630',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612041930',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -13123,8 +13169,11 @@ function model(){
     M.dates=S.map(function(s){return String(s.date).slice(0,10)})}
   var W=rows('weekly');
   if(W&&allowed('tsrf')){W=W.slice().sort(function(a,b){return a.last_date<b.last_date?-1:1});
-    var TG=null;try{var g0=window.TSRF_GEO_DATA&&TSRF_GEO_DATA(),pw=g0&&g0.imap&&g0.imap.pw;if(pw){TG={};Object.keys(pw).forEach(function(n){var gv=govOf(n)||n,t=0;Object.keys(pw[n]).forEach(function(w){t+=+pw[n][w]||0});if(t)TG[gv]=(TG[gv]||0)+t});if(!Object.keys(TG).length)TG=null}}catch(e){}
-    M.tsrf={W:W,g:TG,upTo:function(d){var c={disp:0,reg:0,paid:0,last:null};W.forEach(function(w){if(String(w.last_date).slice(0,10)<=d){c.disp+=+w.disposals||0;c.reg+=+w.registered||0;c.paid+=(+w.tax_paid||0)+(+w.penalty_paid||0);c.last=w}});return c}}}
+    /* CR-2026-075: التصرفات شغالة في محافظات مأمورية البائع (القاهرة والجيزة والقليوبية والإسكندرية). التلوين والمؤشر بمحافظة مأمورية البائع (imap.ow)، ومكان الوحدة برة النطاق بيظهر رمادي مع خطوط (imap.fl). */
+    var TG=null,TOUT=null,TFL=null;try{var g0=window.TSRF_GEO_DATA&&TSRF_GEO_DATA(),im=g0&&g0.imap,sum=function(o){var R={};Object.keys(o||{}).forEach(function(n){var gv=govOf(n)||n,t=0;Object.keys(o[n]).forEach(function(w){t+=+o[n][w]||0});if(t)R[gv]=(R[gv]||0)+t});return R};
+     if(im&&im.ow){TG=sum(im.ow);if(!Object.keys(TG).length)TG=null}
+     if(TG&&im.pw){var PU=sum(im.pw);TOUT={};Object.keys(PU).forEach(function(k){if(TG[k]==null)TOUT[k]=PU[k]});TFL={};Object.keys(im.fl||{}).forEach(function(a){var ga=govOf(a)||a;Object.keys(im.fl[a]).forEach(function(b){var gb=govOf(b)||b;if(TG[gb]!=null)return;var q=TFL[ga]||(TFL[ga]={});q[gb]=(q[gb]||0)+(+im.fl[a][b]||0)})})}}catch(e){}
+    M.tsrf={W:W,g:TG,out:TOUT,fl:TFL,upTo:function(d){var c={disp:0,reg:0,paid:0,last:null};W.forEach(function(w){if(String(w.last_date).slice(0,10)<=d){c.disp+=+w.disposals||0;c.reg+=+w.registered||0;c.paid+=(+w.tax_paid||0)+(+w.penalty_paid||0);c.last=w}});return c}}}
   if(window.SIMP_MODEL&&allowed('simp')){try{var R=SIMP_MODEL().R;var g={},un=0;((R.xl&&R.xl.dist)||[]).forEach(function(o){var gv=govOf(o.name);if(gv)g[gv]=(g[gv]||0)+o.n;else un+=o.n});
     M.simp={R:R,g:g,unk:un+(+(R.xl&&R.xl.distUnk)||0)+(+(R.xl&&R.xl.distNA)||0),xlN:+(R.xl&&R.xl.n)||0,upTo:function(d){var n=0,a=0;(R.daily||[]).forEach(function(x){if(x.d<=d){n+=x.n||0;a+=(x.app||0)+(x.auto||0)}});return{n:n,a:a}}}}catch(e){}}
   if(window.PAY_MODEL&&allowed('pay')){try{var Y=PAY_MODEL().R,Q=Y.series.slice().sort(function(a,b){return a.d<b.d?-1:1});var last=Q[Q.length-1],rg={};
@@ -13133,6 +13182,7 @@ function model(){
   return M}
 var GN=['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح','شمال سيناء','جنوب سيناء'];
 var ALIAS={'القاهره':'القاهرة','الجيزه':'الجيزة','اسكندرية':'الإسكندرية','الاسكندرية':'الإسكندرية','اسكندريه':'الإسكندرية','القليوبيه':'القليوبية','الشرقيه':'الشرقية','الدقهليه':'الدقهلية','الغربيه':'الغربية','المنوفيه':'المنوفية','البحيره':'البحيرة','الفيوم':'الفيوم','المنيا':'المنيا','اسيوط':'أسيوط','سوهاج':'سوهاج','الاقصر':'الأقصر','اسوان':'أسوان','الاسماعيلية':'الإسماعيلية','الاسماعيليه':'الإسماعيلية','بور سعيد':'بورسعيد','بورسعيد':'بورسعيد','السويس':'السويس','دمياط':'دمياط','كفر الشيخ':'كفر الشيخ','بني سويف':'بني سويف','قنا':'قنا','مطروح':'مطروح','الغردقة':'البحر الأحمر','طنطا':'الغربية','المنصورة':'الدقهلية','الزقازيق':'الشرقية','دمنهور':'البحيرة','بنها':'القليوبية'};
+window.TL_POP=POP;window.TL_GOVOF=function(n){return govOf(n)};
 function govOf(n){n=String(n||'');for(var i=0;i<GN.length;i++)if(n.indexOf(GN[i])>=0)return GN[i];for(var k in ALIAS)if(n.indexOf(k)>=0)return ALIAS[k];
   var f=window.TL_GOV_OF;return f?f(n):null}
 
@@ -13206,7 +13256,7 @@ function close(){runId++;stop();clearTimeout(OPS);try{if(document.fullscreenElem
 function play(){var r=root._r;if(idx>=M.dates.length-1)idx=0;r.pb.textContent='⏸';sel=null;playT=setInterval(function(){idx++;if(idx>=M.dates.length-1){idx=M.dates.length-1;stop()}r.rg.value=idx;paint()},Math.max(60,9000/M.dates.length))}
 function stop(){if(playT)clearInterval(playT);playT=null;if(root)root._r.pb.textContent='▶'}
 function intro(){var gs=root._r.gL;gs.classList.add('intro');setTimeout(function(){gs&&gs.classList.remove('intro')},1600)}
-function tip(n,e){var t=root._r.tp;if(!n){t.style.display='none';return}var h='<b>'+n+'</b>';['reta','tsrf','simp','pay'].forEach(function(p){var V=layerVals(p);if(!V||V[n]==null)return;var X=measured(V,p),x=X&&X[n];h+='<span style="color:'+COL[p]+'">'+NAME[p]+': '+big(V[n])+(meas==='n'||x==null?'':' · '+fmtM(x)+(meas==='ix'?' مؤشر':meas==='gl'?' من الهدف':' لكل 1,000'))+'</span>'});if(POP[n])h+='<small>السكان حوالي '+big(POP[n])+'</small>';t.innerHTML=h;t.style.display='block';t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY+14)+'px'}
+function tip(n,e){var t=root._r.tp;if(!n){t.style.display='none';return}var h='<b>'+n+'</b>';['reta','tsrf','simp','pay'].forEach(function(p){var V=layerVals(p);if(p==='tsrf'&&V&&V[n]==null&&M.tsrf.out&&allowed('tsrf')){h+='<span style="color:'+COL.tsrf+'">'+NAME.tsrf+': لسه مش مطبّقة'+(M.tsrf.out[n]?' · '+nf(M.tsrf.out[n])+' وحدة اتباعت فيها من بائعين في محافظات التشغيل':'')+'</span>';return}if(!V||V[n]==null)return;var X=measured(V,p),x=X&&X[n];h+='<span style="color:'+COL[p]+'">'+NAME[p]+': '+big(V[n])+(meas==='n'||x==null?'':' · '+fmtM(x)+(meas==='ix'?' مؤشر':meas==='gl'?' من الهدف':' لكل 1,000'))+'</span>'});if(POP[n])h+='<small>السكان حوالي '+big(POP[n])+'</small>';t.innerHTML=h;t.style.display='block';t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY+14)+'px'}
 
 function layerVals(p){if(p==='tsrf'&&M.tsrf&&M.tsrf.g)return M.tsrf.g;if(p==='reta'&&M.reta){var G=M.reta.govAt(idx);return G?G.g:null}if(p==='simp'&&M.simp)return M.simp.g;if(p==='pay'&&M.pay){var o={};Object.keys(M.pay.rg).forEach(function(k){o[k]=M.pay.rg[k].sub});return o}return null}
 function paint(){if(!root)return;var r=root._r,d=M.dates[idx];r.dl.textContent=dAr(d);
@@ -13290,13 +13340,17 @@ function choro(){var r=root._r,F=foc&&measured(layerVals(foc),foc);if(foc&&meas=
   if(REGON){var RV=regVals(layerVals(foc)),RX={},sv1=0,sp1=0;Object.keys(RV).forEach(function(k){sv1+=RV[k].v;sp1+=RV[k].p});Object.keys(RV).forEach(function(k){var pc=RV[k].v/RV[k].p;RX[k]=meas==='n'?RV[k].v:meas==='pc'?pc*1000:pc/(sv1/sp1)*100});var F2={};Object.keys(F).forEach(function(g){var rg=regOf(g);if(rg)F2[g]=RX[rg]});F=F2}
   var ks=Object.keys(F).filter(function(k){return isFinite(F[k])}),vs=ks.map(function(k){return F[k]}).sort(function(a,b){return a-b}),q=function(f){return vs[Math.min(vs.length-1,Math.floor(f*vs.length))]||0},br=[q(.2),q(.4),q(.6),q(.8)];
   var shade=function(v){var b=0;br.forEach(function(x){if(v>=x)b++});return b};var C=COL[foc];
-  [].forEach.call(r.gG.children,function(pa){var n=pa.dataset.g,v=F[n];if(v==null)return;var b=shade(v);pa.style.fill=mix(C,14+b*19,BASE());pa.dataset.v=b});
+  [].forEach.call(r.gG.children,function(pa){var n=pa.dataset.g,v=F[n];if(v==null)return;var b=shade(v);pa.style.fill=mix(C,14+b*19,BASE());pa.dataset.v=b});var OUT=foc==='tsrf'&&M.tsrf&&M.tsrf.out,ofl=r.svg.querySelector('.tlq-ofl');if(ofl)ofl.remove();
+  if(OUT){[].forEach.call(r.gG.children,function(pa){var n=pa.dataset.g;if(F[n]==null){pa.style.fill=root.classList.contains('tlq-lt')?'#DDE2EA':'#2A3550';pa.dataset.v='x'}});
+   var FL=M.tsrf.fl||{},mxf=0;Object.keys(FL).forEach(function(a){Object.keys(FL[a]).forEach(function(b){mxf=Math.max(mxf,FL[a][b])})});var gF=sv('g',{class:'tlq-ofl'});
+   Object.keys(FL).forEach(function(a){Object.keys(FL[a]).forEach(function(b){var A=cent[a],B=cent[b],v=FL[a][b];if(!A||!B||!v)return;var mx2=(A[0]+B[0])/2,my=(A[1]+B[1])/2-Math.abs(A[0]-B[0])*.18-12;gF.appendChild(sv('path',{d:'M'+A[0]+','+A[1]+' Q'+mx2+','+my+' '+B[0]+','+B[1],fill:'none',stroke:C,'stroke-width':(0.8+3.2*Math.sqrt(v/mxf)).toFixed(2),opacity:.55,class:'tlq-link','stroke-linecap':'round'}))})});
+   Object.keys(OUT).forEach(function(k){var c=cent[k];if(!c||!OUT[k])return;var t=sv('text',{x:c[0],y:c[1]+4,'text-anchor':'middle',class:'tlq-ofn'});t.textContent=nf(OUT[k]);gF.appendChild(t)});r.svg.appendChild(gF)}
   if(!lg){lg=el('div','tlq-lg');root.querySelector('.tlq-map').appendChild(lg)}
   var ord=ks.slice().sort(function(a,b){return F[b]-F[a]}),row=function(k,i){return'<li><span>'+(i+1)+'</span><b>'+k+'</b><em>'+fmtM(F[k])+'</em></li>'};
   lg.innerHTML='<h4 style="--c:'+C+'">'+NAME[foc]+'<small>'+MEAS.filter(function(m){return m[0]===meas})[0][1]+unitM()+'</small></h4>'+
    '<div class="tlq-sc">'+[0,1,2,3,4].map(function(b){return'<i style="background:'+mix(C,14+b*19,BASE())+'"></i>'}).join('')+'</div><div class="tlq-scl"><span>أقل</span><span>أعلى</span></div>'+
    '<h5>الأعلى</h5><ol>'+ord.slice(0,5).map(row).join('')+'</ol>'+(ord.length>8?'<h5>الأقل</h5><ol>'+ord.slice(-3).reverse().map(function(k){return row(k,ord.indexOf(k))}).join('')+'</ol>':'')+
-   (foc==='pay'?'<p class="tlq-nt">المرتبات متقسّمة على 3 محافظات بس.</p>':'')+(meas!=='n'?'<p class="tlq-nt">السكان: الجهاز المركزي للتعبئة العامة والإحصاء، أكتوبر 2025.</p>':'')}
+   (foc==='pay'?'<p class="tlq-nt">المرتبات متقسّمة على 3 محافظات بس.</p>':'')+(OUT?'<p class="tlq-nt"><b>المنظومة شغالة في القاهرة والجيزة والقليوبية والإسكندرية.</b> الألوان حسب محافظة مأمورية البائع. الرمادي = لسه مش مطبّقة، والرقم عليها = وحدات اتباعت فيها من بائعين في محافظات التشغيل ('+nf(Object.keys(OUT).reduce(function(a,k){return a+OUT[k]},0))+' وحدة). الخطوط من محافظة البائع لمكان الوحدة.</p>':'')+(meas!=='n'?'<p class="tlq-nt">السكان: الجهاز المركزي للتعبئة العامة والإحصاء، أكتوبر 2025.</p>':'')}
 function links(p,top){var r=root._r,c=root.querySelector('.tlq-'+p).getBoundingClientRect(),sm=r.svg.getScreenCTM();if(!sm)return;
   var sx=c.left>innerWidth/2?c.left:c.right,sy=c.top+c.height/2;
   top.forEach(function(k){var q=cent[k];if(!q)return;var pt=r.svg.createSVGPoint();pt.x=q[0];pt.y=q[1];var s=pt.matrixTransform(sm);
