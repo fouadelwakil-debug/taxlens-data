@@ -3476,16 +3476,16 @@ window.TL_MOTION.home=home;window.TL_MOTION.play=function(k){var c=P[k];c&&play(
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function nf(n){return Math.round(n||0).toLocaleString('en-US')}
 function big(n){n=+n||0;var a=Math.abs(n);return a>=1e9?(n/1e9).toFixed(2)+' مليار':a>=1e6?(n/1e6).toFixed(1)+' مليون':a>=1e4?(n/1e3).toFixed(1)+' ألف':nf(n)}
-function base(){var D=window.TSRF_GEO_DATA&&TSRF_GEO_DATA(),I=D&&D.imap,POP=window.TL_POP,G=window.TL_GOVOF;if(!I||!I.ow||!POP||!G)return null;
- var g=function(n){return G(n)||n},wk={},pil={},T=0,TX=0,PU=0;
- Object.keys(I.ow).forEach(function(n){var k=g(n);pil[k]=1;Object.keys(I.ow[n]).forEach(function(w){wk[w]=(wk[w]||0)+(+I.ow[n][w]||0)})});
- Object.keys(I.pw||{}).forEach(function(n){Object.keys(I.pw[n]).forEach(function(w){PU+=+I.pw[n][w]||0})});Object.keys(I.pt||{}).forEach(function(n){Object.keys(I.pt[n]).forEach(function(w){TX+=+I.pt[n][w]||0})});
- var W=Object.keys(wk).sort();if(W.length>1)W.pop();/* آخر أسبوع ممكن يكون ناقص */
- var L=W.slice(-4),rate4=L.reduce(function(a,w){return a+wk[w]},0)/Math.max(1,L.length);
+function base(){var D=window.TSRF_GEO_DATA&&TSRF_GEO_DATA(),I=D&&D.imap,POP=window.TL_POP,G=window.TL_GOVOF,wr=window.dash&&dash.data&&dash.data('weekly');if(!I||!I.ow||!POP||!G||!wr||wr.status!=='ok')return null;
+ /* المعدل ومنحنى الإطلاق من أسابيع المنظومة (حسب أسبوع التقديم)، مش من تاريخ العقد اللي في شيت الخرايط */
+ var R=(wr.data||[]).filter(function(r){return +r.disposals>0}).sort(function(a,b){return a.last_date<b.last_date?-1:1});if(R.length<2)return null;
+ var g=function(n){return G(n)||n},pil={};Object.keys(I.ow).forEach(function(n){pil[g(n)]=1});
+ var L=R.slice(-4),rate4=L.reduce(function(a,r){return a+(+r.disposals||0)},0)/L.length,reg4=L.reduce(function(a,r){return a+(+r.registered||0)},0)/L.length;
+ var sd=0,st=0;R.forEach(function(r){sd+=+r.disposals||0;st+=+r.tax_claims||0});
  var pp=0;Object.keys(pil).forEach(function(k){pp+=POP[k]||0});if(!pp||!rate4)return null;
- var ramp=W.map(function(w){return Math.min(1,wk[w]/rate4)});/* منحنى الإطلاق: نسبة كل أسبوع من المعدل الحالي */
+ var ramp=R.map(function(r){return Math.min(1,(+r.disposals||0)/rate4)});
  var OUT={};Object.keys(I.pw||{}).forEach(function(n){var k=g(n);if(pil[k])return;var t=0;Object.keys(I.pw[n]).forEach(function(w){t+=+I.pw[n][w]||0});OUT[k]=(OUT[k]||0)+t});
- return{POP:POP,pil:Object.keys(pil),pp:pp,rate:rate4,per1k:rate4/pp*1000,ramp:ramp,weeks:W.length,avgTax:PU?TX/PU:0,OUT:OUT}}
+ return{POP:POP,pil:Object.keys(pil),pp:pp,rate:rate4,per1k:rate4/pp*1e5,reg:reg4/pp*1e5,ramp:ramp,weeks:R.length,avgTax:sd?st/sd:0,OUT:OUT}}
 var ST={sel:{},mode:'pct',pct:60,r1k:null,h:26};
 function css(){if(document.getElementById('tx-css'))return;var s=el('style');s.id='tx-css';s.textContent=
  '.txp{margin-top:18px}.txp h3{margin:0 0 4px}.txp .sb{color:var(--ex-mut,#5B6B86);font-size:13px;margin:0 0 12px}.txp-g{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.txp-g label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--ex-line,#DDE3EE);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}.txp-g label.on{background:#F1E8F7;border-color:#B58CFF}.txp-g small{color:#7A869C}'+
@@ -3494,21 +3494,21 @@ function css(){if(document.getElementById('tx-css'))return;var s=el('style');s.i
  '.txp table{width:100%;border-collapse:collapse;font-size:13.5px}.txp th,.txp td{padding:7px 8px;border-bottom:1px solid #EEF1F7;text-align:start}.txp td.n{text-align:end;direction:ltr}.txp .nt{color:#5B6B86;font-size:12.5px;margin-top:8px;line-height:1.7}';document.head.appendChild(s)}
 function card(){var B=base();css();var c=el('div','ex-card txp');c.id='tsrf-expand';
  if(!B){c.appendChild(el('h3','','🧭 التوسّع لمحافظات جديدة'));c.appendChild(el('p','sb','محتاج بيانات خرايط التصرفات (شيتي «عمليات التصرف» و«المسجلين») عشان المحاكي يشتغل.'));return c}
- c.innerHTML='<h3>🧭 ماذا لو شغلنا المنظومة في محافظات تانية؟</h3><p class="sb">المنظومة شغالة دلوقتي في '+B.pil.join(' و')+'. المعدل الحالي حوالي <b>'+B.per1k.toFixed(2)+'</b> عملية تصرف لكل 1,000 ساكن في الأسبوع (متوسط آخر 4 أسابيع كاملة، حسب محافظة مأمورية البائع).</p>';
+ c.innerHTML='<h3>🧭 ماذا لو شغلنا المنظومة في محافظات تانية؟</h3><p class="sb">المنظومة شغالة دلوقتي في '+B.pil.join(' و')+'. المعدل الحالي حوالي <b>'+B.per1k.toFixed(2)+'</b> عملية تصرف لكل 100 ألف ساكن في الأسبوع (متوسط آخر 4 أسابيع على المنظومة، وسكان محافظات التشغيل).</p>';
  var gs=el('div','txp-g');Object.keys(B.POP).filter(function(k){return B.pil.indexOf(k)<0}).sort(function(a,b){return B.POP[b]-B.POP[a]}).forEach(function(k){var l=el('label'),x=el('input');x.type='checkbox';x.checked=!!ST.sel[k];x.onchange=function(){if(x.checked)ST.sel[k]=1;else delete ST.sel[k];l.classList.toggle('on',x.checked);out()};l.classList.toggle('on',x.checked);l.appendChild(x);l.appendChild(document.createTextNode(k+' '));l.appendChild(el('small','',big(B.POP[k])));gs.appendChild(l)});
  c.appendChild(el('div','','اختار المحافظات:'));c.appendChild(gs);
- var ct=el('div','txp-c');ct.innerHTML='<label>الافتراض <select data-k="mode"><option value="pct">نسبة من معدل محافظات التشغيل</option><option value="r1k">عمليات لكل 1,000 ساكن في الأسبوع</option></select></label><label data-w="pct"><input type="number" data-k="pct" min="1" max="300" step="5"> %</label><label data-w="r1k"><input type="number" data-k="r1k" min="0" step="0.01"> لكل 1,000</label><label>المدة <select data-k="h"><option value="13">3 شهور</option><option value="26">6 شهور</option><option value="52">سنة</option></select></label>';c.appendChild(ct);
+ var ct=el('div','txp-c');ct.innerHTML='<label>الافتراض <select data-k="mode"><option value="pct">نسبة من معدل محافظات التشغيل</option><option value="r1k">عمليات لكل 100 ألف ساكن في الأسبوع</option></select></label><label data-w="pct"><input type="number" data-k="pct" min="1" max="300" step="5"> %</label><label data-w="r1k"><input type="number" data-k="r1k" min="0" step="0.1"> لكل 100 ألف</label><label>المدة <select data-k="h"><option value="13">3 شهور</option><option value="26">6 شهور</option><option value="52">سنة</option></select></label>';c.appendChild(ct);
  var q=function(k){return ct.querySelector('[data-k="'+k+'"]')};if(ST.r1k==null)ST.r1k=+B.per1k.toFixed(2);q('mode').value=ST.mode;q('pct').value=ST.pct;q('r1k').value=ST.r1k;q('h').value=ST.h;
  ['mode','pct','r1k','h'].forEach(function(k){q(k).addEventListener('input',function(){ST[k]=k==='mode'?q(k).value:+q(k).value;out()})});
  var res=el('div');c.appendChild(res);
  function out(){ct.querySelector('[data-w="pct"]').style.display=ST.mode==='pct'?'':'none';ct.querySelector('[data-w="r1k"]').style.display=ST.mode==='r1k'?'':'none';
   var K=Object.keys(ST.sel);if(!K.length){res.innerHTML='<p class="nt">اختار محافظة أو أكتر عشان تشوف المتوقع.</p>';return}
   var r1k=ST.mode==='pct'?B.per1k*ST.pct/100:ST.r1k,H=ST.h,rp=B.ramp,f=function(i){return i<rp.length?rp[i]:1},cum=0;for(var i=0;i<H;i++)cum+=f(i);
-  var rows=K.map(function(k){var wkly=B.POP[k]/1000*r1k;return{k:k,p:B.POP[k],w:wkly,t:wkly*cum,tax:wkly*cum*B.avgTax,now:B.OUT[k]||0}}).sort(function(a,b){return b.w-a.w});
+  var rows=K.map(function(k){var wkly=B.POP[k]/1e5*r1k;return{k:k,p:B.POP[k],w:wkly,t:wkly*cum,tax:wkly*cum*B.avgTax,now:B.OUT[k]||0}}).sort(function(a,b){return b.w-a.w});
   var S=rows.reduce(function(a,r){a.p+=r.p;a.w+=r.w;a.t+=r.t;a.tax+=r.tax;a.now+=r.now;return a},{p:0,w:0,t:0,tax:0,now:0});
-  var h='<div class="txp-k"><div><b>'+nf(S.w)+'</b><small>عملية في الأسبوع لما توصل لمعدلها (زيادة '+(100*S.w/B.rate).toFixed(0)+'% عن دلوقتي)</small></div><div><b>'+nf(S.t)+'</b><small>عملية متوقعة خلال '+(H===13?'3 شهور':H===26?'6 شهور':'سنة')+' مع منحنى إطلاق زي محافظات التشغيل</small></div><div><b>'+big(S.tax)+'</b><small>جنيه ضريبة مستحقة متوقعة في نفس المدة (متوسط '+big(B.avgTax)+' للعملية)</small></div><div><b>'+big(S.p)+'</b><small>ساكن هيدخلوا النطاق</small></div></div>';
+  var h='<div class="txp-k"><div><b>'+nf(S.w)+'</b><small>عملية في الأسبوع لما توصل لمعدلها (زيادة '+(100*S.w/B.rate).toFixed(0)+'% عن دلوقتي)</small></div><div><b>'+nf(S.t)+'</b><small>عملية متوقعة خلال '+(H===13?'3 شهور':H===26?'6 شهور':'سنة')+' مع منحنى إطلاق زي محافظات التشغيل</small></div><div><b>'+big(S.tax)+'</b><small>جنيه ضريبة مستحقة متوقعة في نفس المدة (متوسط '+big(B.avgTax)+' للعملية)</small></div><div><b>'+nf(S.p/1e5*B.reg*(ST.mode==='pct'?ST.pct/100:r1k/B.per1k))+'</b><small>تسجيل جديد في الأسبوع متوقع (بنفس نسبة التسجيل للعمليات)</small></div><div><b>'+big(S.p)+'</b><small>ساكن هيدخلوا النطاق</small></div></div>';
   h+='<table><thead><tr><th>المحافظة</th><th>السكان</th><th>عمليات/أسبوع</th><th>خلال المدة</th><th>الضريبة المتوقعة</th><th>اتباع فيها لحد دلوقتي*</th></tr></thead><tbody>'+rows.map(function(r){return'<tr><td>'+r.k+'</td><td class="n">'+big(r.p)+'</td><td class="n">'+nf(r.w)+'</td><td class="n">'+nf(r.t)+'</td><td class="n">'+big(r.tax)+'</td><td class="n">'+nf(r.now)+'</td></tr>'}).join('')+'</tbody></table>';
-  h+='<p class="nt">* وحدات في المحافظة دي اتباعت على المنظومة من بائعين في محافظات التشغيل. لما المحافظة تدخل، جزء منها ممكن يتنقل لمأمورياتها بدل ما يبقى زيادة جديدة.<br>الافتراض: المعدل لكل 1,000 ساكن = '+r1k.toFixed(2)+' في الأسبوع'+(ST.mode==='pct'?' ('+ST.pct+'% من '+B.per1k.toFixed(2)+')':'')+'. المنحنى مأخوذ من أول '+B.weeks+' أسبوع في محافظات التشغيل. ده تقدير تقريبي، مش توقع مضمون.</p>';
+  h+='<p class="nt">* وحدات في المحافظة دي اتباعت على المنظومة من بائعين في محافظات التشغيل. لما المحافظة تدخل، جزء منها ممكن يتنقل لمأمورياتها بدل ما يبقى زيادة جديدة.<br>الافتراض: المعدل لكل 1,000 ساكن = '+r1k.toFixed(2)+' في الأسبوع'+(ST.mode==='pct'?' ('+ST.pct+'% من '+B.per1k.toFixed(2)+')':'')+'. المنحنى مأخوذ من أول '+B.weeks+' أسبوع للمنظومة في محافظات التشغيل، والضريبة بمتوسط المطالبة للعملية من أول الإطلاق. ده تقدير تقريبي، مش توقع مضمون.</p>';
   res.innerHTML=h}
  out();return c}
 setInterval(function(){var s=document.getElementById('sim');if(!s||s.hidden||document.getElementById('tsrf-expand'))return;var w=s.querySelector('.ex-wrap')||s;w.appendChild(card())},800);
@@ -8851,7 +8851,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612041930',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612041950',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
