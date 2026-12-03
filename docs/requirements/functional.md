@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612031650`.
+Priority: all listed requirements are **implemented** in build `202612041630`.
 
 
 ## Portal
@@ -75,6 +75,12 @@ Priority: all listed requirements are **implemented** in build `202612031650`.
 | **FR-SIMP-03** | Weekly reports (last 12, plus > EGP 20 M subset) shall be downloadable as encrypted-at-rest Excel files. | Download a week; opens in Excel |
 | **FR-SIMP-04** | On the Activities tab, users with the simp key shall pick one or more activities by code or name and see taxpayers in SAP, Excel and both; they may export the matching taxpayers to Excel. Data comes from the encrypted simpx shards and is computed on the device; nothing new is published. Admin can hide the export with feature simp_actx. | Pick 2 activities; counts match; export opens in Excel |
 | **FR-SIMP-05** | The lookup shall show whether the taxpayer is registered on the e-invoice/e-receipt portal, and a tab shall analyse simp taxpayers by portal registration and export the ones to follow up. The portal sheet is read on the admin device; only simp taxpayers are published, encrypted with the simp key (ADR-0012). | Upload sheet; lookup shows status; tab totals add up |
+
+## Real estate disposals
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-TSRF-SIM-02** | The what-if page shall simulate running the disposals system in more governorates: the user picks governorates and either a % of the pilot per-capita rate or a rate per 1,000 residents, and sees expected weekly and cumulative disposals and tax using the pilot launch curve and CAPMAS population. The Egypt tax map shall colour disposals by the seller office governorate (pilot governorates only) and show units sold elsewhere as out-of-scope grey with flow lines. | Pick 2 governorates at 60%; totals match per-governorate rows |
 
 ## Payroll
 
