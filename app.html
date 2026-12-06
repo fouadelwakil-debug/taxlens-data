@@ -8642,7 +8642,7 @@ var SRC=[
  {id:'appts',plat:'tsrf',name:'حجز المواعيد في وحدات التصرفات',path:['RTA','Appointments'],dir:1,pat:/appointment.*\.(csv|xlsx)$/i,ready:1},
  {id:'tsrf',plat:'tsrf',name:'التصرفات العقارية (الأرقام اليومية)',path:['RTA','tasrofat.xlsx'],ready:1},
  {id:'insp',plat:'tsrf',name:'أسباب التحويل للفحص (PDF أسبوعي)',path:['RTA','الفحص'],dir:1,pat:/التحويل.*\.pdf$/i,ready:1},
- {id:'reg',plat:'tsrf',name:'تحليل بيانات المسجلين (Excel أسبوعي)',path:['RTA','تحليل بيانات التسجيل'],dir:1,pat:/\.xlsx$/i,ready:1},
+ {id:'reg',plat:'tsrf',name:'تحليل بيانات المسجلين وعمليات التصرف (Excel أسبوعي)',path:['RTA','تحليل بيانات التسجيل'],dir:1,pat:/\.xlsx$/i,ready:1},
  {id:'simp',plat:'simp',name:'التسهيلات الضريبية (ساب + اكسيل)',path:['Simplified regestration'],simp:1,ready:1},
  {id:'reta',plat:'reta',name:'الضرائب العقارية (تقارير RETA)',path:['RETA'],dir:1,pat:/till.*report\.pptx$/i,ready:1},
  {id:'pay',plat:'pay',name:'منظومة المرتبات (التقرير الأسبوعي PDF)',path:['payroll'],sub:1,ready:1},
@@ -8755,9 +8755,15 @@ var PROC={tsrf:function(file,pay,files,P){return readWB(file,{sheets:['Daily Dat
     var m=RP.merge(S,parsed),bad=m.res.filter(function(r){return!r.ok});if(bad.length)P('⚠ '+bad.length+' تقرير ما اتقراش: '+bad.map(function(r){return r.file}).join('، '),'bad');
     var fm={};files.forEach(function(f){fm[f.name]=f.lastModified});pay.reta_snapshots=JSON.stringify(m.out);var L=m.out[m.out.length-1];
     return{keys:todo.length?['reta_snapshots']:[],files:fm,note:todo.length?'تحديث جديد: بيانات الضرائب العقارية بقت لحد '+L.date+' ('+(m.res.length-bad.length)+' تقرير اتقرا).':'',check:function(p2){return JSON.parse(p2.reta_snapshots).length===m.out.length}}})})},
- reg:function(file,pay,files,P){file=newest(files||[file]);P('بيقرا ملف المسجلين: '+file.name);return file.arrayBuffer().then(function(buf){return window.TSRF_GEO_PARSE(buf)}).then(function(G){
-  var old=null;try{old=typeof pay.geo==='string'?JSON.parse(pay.geo):pay.geo}catch(e){}var g=window.TSRF_GEO_REGMERGE(old,G);try{g.regD=new Date(file.lastModified||Date.now()).toISOString().slice(0,10)}catch(e){}pay.geo=JSON.stringify(g);
-  return{keys:['geo'],note:'اتحدّثت بيانات المسجلين ('+file.name.replace(/\.xlsx$/i,'')+'): '+G.tot.toLocaleString('ar-EG')+' مسجل. اتحدّثت معاها المحافظات والمأموريات والأجانب وقنوات التسجيل.',check:function(p2){return JSON.parse(p2.geo).regTot===G.tot}}})},
+ reg:function(file,pay,files,P){/* CR-2026-095: نفس المجلد فيه شيت المسجلين وشيت عمليات التصرف؛ بناخد أحدث واحد من كل نوع */
+  var AM={'يناير':1,'فبراير':2,'مارس':3,'ابريل':4,'أبريل':4,'مايو':5,'يونيو':6,'يوليو':7,'اغسطس':8,'أغسطس':8,'سبتمبر':9,'اكتوبر':10,'أكتوبر':10,'نوفمبر':11,'ديسمبر':12};
+  var dk=function(f){var m=/(\d{1,2})\s*([\u0621-\u064A]+)\s*(\d{4})/.exec(f.name);if(m&&AM[m[2]])return(+m[3])*1e4+AM[m[2]]*100+(+m[1]);return 0};
+  var pick=function(re){var c=(files||[file]).filter(function(f){return re.test(f.name)});c.sort(function(x,y){return(dk(y)-dk(x))||((y.lastModified||0)-(x.lastModified||0))});return c[0]||null};
+  var fr=pick(/المسجلين/),ft=pick(/بالتصرفات|عمليات_?التصرف/);if(!fr)throw new Error('مفيش شيت المسجلين في المجلد');file=fr;
+  P('بيقرا ملف المسجلين: '+fr.name+(ft?' + ملف العمليات: '+ft.name:''));
+  return Promise.all([fr.arrayBuffer().then(window.TSRF_GEO_PARSE),ft?ft.arrayBuffer().then(window.TSRF_GEO_PARSE):null]).then(function(R){var G=R[0],T=R[1];if(!G||G.kind!=='reg')throw new Error('الملف '+fr.name+' مش شيت المسجلين');
+  var old=null;try{old=typeof pay.geo==='string'?JSON.parse(pay.geo):pay.geo}catch(e){}var g=(T&&T.kind==='tx')?window.TSRF_GEO_HIST(window.TSRF_GEO_MERGE([T,G]),old):window.TSRF_GEO_REGMERGE(old,G);if(T&&T.kind==='tx')file=dk(ft)>dk(fr)?ft:fr;try{g.regD=new Date(file.lastModified||Date.now()).toISOString().slice(0,10)}catch(e){}pay.geo=JSON.stringify(g);
+  return{keys:['geo'],note:'اتحدّثت بيانات المسجلين'+(T&&T.kind==='tx'?' وعمليات التصرف':'')+' ('+file.name.replace(/\.xlsx$/i,'')+'): '+G.tot.toLocaleString('ar-EG')+' مسجل. اتحدّثت معاها المحافظات والمأموريات والأجانب وقنوات التسجيل.',check:function(p2){return JSON.parse(p2.geo).regTot===G.tot}}})},
  appts:function(file,pay,files,P){file=newest(files||[file]);return file.arrayBuffer().then(function(buf){var wb=/\.csv$/i.test(file.name)?XLSX.read(new TextDecoder('utf-8').decode(buf).replace(/^\uFEFF/,''),{type:'string',raw:true}):XLSX.read(buf,{type:'array'}),sn=wb.SheetNames.filter(function(s){return/^sqllab_reta_trx/i.test(s)})[0]||wb.SheetNames[0];
   var rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{defval:null,raw:true});var geo={};try{geo=typeof pay.geo==='string'?JSON.parse(pay.geo):(pay.geo||{})}catch(e){}
   var prev=null;try{prev=pay.tsrf_appts?JSON.parse(pay.tsrf_appts):null}catch(e){}
@@ -8857,7 +8863,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612071000',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612071100',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
