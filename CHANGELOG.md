@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-086 · جولة الخريطة وغرفة العمليات: الأعلى بس من غير أقل تفاعل (202612070830)
+- Minor · FR-GEO.
+
 ## CR-2026-085 · صوت جولة الخريطة وحكاية القيادة بمفتاح التصرفات (العقارية مقفولة) (202612070815)
 - Architectural (key choice for story pack) · owner-requested · ADR-0009 note.
 
