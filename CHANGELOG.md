@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-085 · صوت جولة الخريطة وحكاية القيادة بمفتاح التصرفات (العقارية مقفولة) (202612070815)
+- Architectural (key choice for story pack) · owner-requested · ADR-0009 note.
+
 ## CR-2026-084 · ماذا لو: اللوح تحت عشان الدلتا تبان + غرفة العمليات: التسهيلات وتنبيهات المنظومات (202612070800)
 - Minor · FR-GEO.
 
