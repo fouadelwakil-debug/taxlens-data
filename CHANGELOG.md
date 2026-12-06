@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-083 · غرفة العمليات: لوحة حالة المنظومات + تنبيهات حية + شريط رسمي + شاشة ثابتة (202612062130)
+- Major · FR-GEO · session idle exempt in ops fullscreen.
+
 ## CR-2026-082 · خريطة مصر الضريبية: عرض الوزير بالصوت + ماذا لو وسّعنا التصرفات على الخريطة (202612062100)
 - Major · FR-TSRF-SIM-02 · FR-GEO.
 
