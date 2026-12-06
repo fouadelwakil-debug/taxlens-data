@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-084 · ماذا لو: اللوح تحت عشان الدلتا تبان + غرفة العمليات: التسهيلات وتنبيهات المنظومات (202612070800)
+- Minor · FR-GEO.
+
 ## CR-2026-083 · غرفة العمليات: لوحة حالة المنظومات + تنبيهات حية + شريط رسمي + شاشة ثابتة (202612062130)
 - Major · FR-GEO · session idle exempt in ops fullscreen.
 
