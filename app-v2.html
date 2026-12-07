@@ -8893,7 +8893,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612080420',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612080430',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -12943,6 +12943,8 @@ var CSS='.tls2{position:fixed;top:var(--v2-top,64px);right:0;left:0;bottom:0;z-i
 '.tls2 .act .wa{background:#25D366;color:#fff}.tls2 .act button:disabled{opacity:.5;cursor:not-allowed}.tls2 .prg{margin-top:12px}.tls2 .prg .bar{height:10px;border-radius:10px;background:#E8EEF8;overflow:hidden}.tls2 .prg .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D6202E,#F6C453);transition:width .5s}.tls2 .prg .pt{margin-top:6px;font-weight:800;color:#14306A;font-size:14px;min-height:20px}.tls2 .msg{margin-top:8px;color:#5B6B86;font-size:13px;min-height:18px}'+
 '.tls2 button.lnk{background:none!important;border:0!important;box-shadow:none!important;color:#5B6B86;text-decoration:underline;font:600 12.5px Cairo,Tahoma,sans-serif;cursor:pointer;margin-top:6px;padding:0}'+
 /* وضع التسجيل: المعاينة بملء الشاشة بمقاسها الحقيقي والعداد تحتها برّه منطقة التصوير */
+/* CR-2026-165: وقت التنزيل كل حاجة في الصفحة بتستخبى (شريط المنصة والأزرار العايمة وشريط التمرير) وما يفضلش غير المعاينة والعداد */
+'html.tls2-rec,html.tls2-rec body{overflow:hidden!important}html.tls2-rec body>*:not(.tls2){visibility:hidden!important}html.tls2-rec .tls2{z-index:2147483000!important;overflow:hidden!important}html.tls2-rec .tls2 *{visibility:hidden}html.tls2-rec .tls2 .pf.rec,html.tls2-rec .tls2 .pf.rec *,html.tls2-rec #tls2-rec,html.tls2-rec #tls2-rec *{visibility:visible}'+
 '#tls2-rec{position:fixed;inset:0;z-index:2147483100;background:#02060F}'+
 '#tls2-rec .rb{width:min(720px,92vw);height:62px;display:flex;flex-direction:column;gap:6px;direction:rtl;font:800 15px Cairo,Tahoma,sans-serif;color:#DCE6F7}#tls2-rec .rb .bar{height:10px;border-radius:10px;background:#1B2A48;overflow:hidden}#tls2-rec .rb .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D6202E,#F6C453);transition:width .5s}#tls2-rec .rb .row{display:flex;justify-content:space-between;align-items:center}#tls2-rec .rb button{background:#2A3A5C;color:#fff;border:0;border-radius:10px;padding:6px 14px;font:700 13px Cairo,Tahoma,sans-serif;cursor:pointer}';
 function css(){if(document.getElementById('tls2-css'))return;var s=el('style');s.id='tls2-css';s.textContent=CSS;document.head.appendChild(s)}
@@ -12974,10 +12976,10 @@ window.addEventListener('resize',function(){if(open)sizeFrame()});
 /* وضع التسجيل: بننقل الـ iframe لطبقة بملء الشاشة بمقاس حقيقي (من غير تصغير) علشان الفيديو يطلع واضح */
 var REC=null;
 function recOn(stopFn){var d=DW(),vh=innerHeight-96,vw=innerWidth-24,k=Math.min(vw/d[0],vh/d[1]),w=Math.floor(d[0]*k),h=Math.floor(d[1]*k);
-  REC=el('div');REC.id='tls2-rec';var rb=el('div','rb'),bar=el('div','bar'),bi=el('i'),row=el('div','row'),tx=el('span',null,'بيبدأ…'),cx=el('button',null,'إلغاء');cx.type='button';cx.onclick=function(){stopFn(1)};bar.appendChild(bi);row.append(tx,cx);rb.append(bar,row);
+  document.documentElement.classList.add('tls2-rec');REC=el('div');REC.id='tls2-rec';var rb=el('div','rb'),bar=el('div','bar'),bi=el('i'),row=el('div','row'),tx=el('span',null,'بيبدأ…'),cx=el('button',null,'إلغاء');cx.type='button';cx.onclick=function(){stopFn(1)};bar.appendChild(bi);row.append(tx,cx);rb.append(bar,row);
   rb.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:'+(12+h+14)+'px';REC.appendChild(rb);root.appendChild(REC);REC._bi=bi;REC._tx=tx;
   FR.className='pf rec';FR.style.cssText='position:fixed;z-index:2147483101;left:'+Math.round((innerWidth-w)/2)+'px;top:12px;width:'+w+'px;height:'+h+'px;border-radius:0;aspect-ratio:auto';pv.style.width=w+'px';pv.style.height=h+'px';pv.style.transform='none';return w}
-function recOff(){if(!REC)return;var x=REC;REC=null;x.remove();FR.style.cssText='';sizeFrame()}
+function recOff(){if(!REC)return;var x=REC;REC=null;x.remove();document.documentElement.classList.remove('tls2-rec');FR.style.cssText='';sizeFrame()}
 function renderOpts(){OPT.innerHTML='';var c1=OPT;
   c1.appendChild(el('h3',null,'الحكاية'));var SP=stories();if(SP.indexOf(sel.p)<0&&SP.length)sel.p=SP[0];var SUB={tsrf:'تشغيل تجريبي',simp:'تشغيل فعلي',lead:'كل المنظومات مع بعض'},DN=(window.TL_STORY_DEF||{}).names||{};chips(c1,'p',SP.map(function(p){return[p,DN[p]||NP[p]||p,SUB[p]||'']}),1,function(){renderOpts()});
   c1.appendChild(el('h3',null,'اللغة'));var ML=MULTI[sel.p];if(!ML)sel.lang='ar';chips(c1,'lang',ML?[['ar','عربي'],['en','إنجليزي'],['fr','فرنساوي']]:[['ar','عربي','الحكاية دي بالعربي بس لحد دلوقتي']]);
@@ -13005,7 +13007,7 @@ function download(){if(busy||!pvReady)return;var mime=stMime();if(!mime||!naviga
       cancel=stop;r.onstop=fin;tr.addEventListener('ended',function(){stop(1)});window.addEventListener('message',off);prog(0,1,'بيبدأ…');post({cmd:'play',job:j})})}).catch(function(e){recOff();lock(false);prog(0,0,'');MSG.textContent='التنزيل اتلغى'+(e&&e.name==='NotAllowedError'?' (ما اتسمحش بالتسجيل).':'.')})}
 window.addEventListener('message',function(e){if(!pv||e.source!==pv.contentWindow||!e.data||e.data.tl!=='studio')return;if(e.data.ev==='ready'){pvReady=true;if(!busy)lock(false);MSG.textContent=''}if(e.data.ev==='end'&&!busy)prog(1,1,'')});
 function show(){open=true;document.documentElement.classList.add('tls2-on');render();var b=document.getElementById('tls2-btn');if(b)b.classList.add('on');window.TL_LOG&&TL_LOG('studio','open')}
-function hide(){if(busy&&!confirm('التنزيل لسه شغال؛ تقفل الاستديو وتلغيه؟'))return;open=false;busy=false;pvReady=false;document.documentElement.classList.remove('tls2-on');if(root){root.remove();root=null;pv=null}var b=document.getElementById('tls2-btn');if(b)b.classList.remove('on')}
+function hide(){if(busy&&!confirm('التنزيل لسه شغال؛ تقفل الاستديو وتلغيه؟'))return;open=false;busy=false;pvReady=false;document.documentElement.classList.remove('tls2-on','tls2-rec');REC=null;if(root){root.remove();root=null;pv=null}var b=document.getElementById('tls2-btn');if(b)b.classList.remove('on')}
 window.TL_STUDIO={open:show,close:hide,refresh:function(){if(open)render()}};
 window.addEventListener('focus',function(){if(open&&!busy&&LIB)renderLib()});
 window.addEventListener('storage',function(e){if(e.key==='tl_studio_last'&&open&&LIB)renderLib()});
