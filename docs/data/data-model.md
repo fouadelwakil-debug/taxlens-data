@@ -42,7 +42,7 @@ vault.json
 ├── pwPriv       { iv, ct }   private key wrapped with adminKey
 ├── notices      [ { id, plat: <id>|'all', type: 'data'|'msg', at, text } ]   kept 30 days
 ├── uiAll        'v1'|'v2'    default UI for everyone
-├── story        story settings (voices, enabled platforms)
+├── story        story settings (voices, enabled platforms, scenes on/off, scene order per story: order.<plat>=[scene ids])
 ├── upd          update metadata
 ├── layout       (optional) layout settings
 │   (each vault.<plat> box may carry z:1 = JSON gzipped before AES-GCM; readers accept both, CR-2026-035)
