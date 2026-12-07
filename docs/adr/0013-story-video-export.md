@@ -10,7 +10,7 @@ The minister asked for the Transactions, Facilitation and leadership stories to 
 
 ## Decision
 - Videos are made **only on the admin device**, in a studio window opened from «إدارة المنصة» ← الحكاية. The window is sized to the video (16:9 at 1280×720 or 9:16 at 540×960), and the browser records that tab with `getDisplayMedia` + `MediaRecorder` (MP4/H.264 where the browser supports it, otherwise WebM). Nothing is uploaded; the file is saved to the admin's downloads.
-- **Sending is manual.** No mail, chat or cloud service receives the video from TAX Lens.
+- **Sending is manual.** No mail, chat or cloud service receives the video from TAX Lens. The «استديو الحكايات» tab (admin only) lists the videos kept on this device (IndexedDB `tl_studio`, last 12) with **Download** and **Share**; Share hands the file to the device's own share sheet (Web Share API, e.g. WhatsApp), and where the browser cannot share files it downloads the file and opens WhatsApp Web for the admin to attach it by hand.
 - Two editions: **internal** (all figures) and **external**, which removes every money figure (collections, tax, penalties, collection rate, money milestones, the money layer of «مصر بتنوّر», and money rows in the leadership summary). Scenes whose narration changes in the external edition have their own recorded voice (`<id>_x`).
 - Each export is logged on the admin device (`localStorage.tl_studio_log`) and through `TL_LOG('story_export', …)`. An admin-only reminder appears when no video was made in the last 7 days.
 - Only aggregated figures that the story already shows are in the video; no raw records are ever rendered.
@@ -18,7 +18,7 @@ The minister asked for the Transactions, Facilitation and leadership stories to 
 ## Consequences
 **Positive.** A weekly product without new servers, keys or external services; the trust boundary moves only by an explicit, logged admin action.
 
-**Negative / risks.** A video, once sent, cannot be revoked and carries the figures outside the encryption (RISK-15). The external edition depends on the money filter staying complete when new scenes are added. Recording depends on the browser (Chrome/Edge) and the admin keeping the studio window visible.
+**Negative / risks.** Videos stay on the admin device until deleted or pushed out of the last 12. A video, once sent, cannot be revoked and carries the figures outside the encryption (RISK-15). The external edition depends on the money filter staying complete when new scenes are added. Recording depends on the browser (Chrome/Edge) and the admin keeping the studio window visible.
 
 ## Alternatives considered
 - Server-side rendering (headless browser in CI): rejected; it would need the platform keys outside the admin device.
