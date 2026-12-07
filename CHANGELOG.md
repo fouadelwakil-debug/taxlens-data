@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-121 · الحكاية: ملفات الصوت بتتحمّل من raw الأول للمستخدمين (أسرع) (202612071955)
+- Minor · FR-STORY-02.
+
 ## CR-2026-120 · الحكاية: مهلة لتحميل ملفات الصوت علشان ما تعلقش لو api.github.com بطيء (202612071945)
 - Minor · FR-STORY-02.
 
