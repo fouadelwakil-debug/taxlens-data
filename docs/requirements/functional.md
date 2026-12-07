@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612080240`.
+Priority: all listed requirements are **implemented** in build `202612080500`.
 
 
 ## Portal
@@ -140,7 +140,7 @@ Priority: all listed requirements are **implemented** in build `202612080240`.
 | **FR-STORY-04** | The Facilitation and Disposals stories (and the leadership story built from them) shall open with the reporting period from launch to the video date, show the Egyptian Tax Authority and eTax logos on every scene, state the operating mode (Disposals pilot for Cairo, Giza, Qalyubia and Alexandria sellers; Facilitation nationwide), focus Facilitation on activities, and exclude system names (SAP/Excel) and negative figures (rejections, declines, the 20M limit). | Play story as rasha; check TL_STORY_TEXTS |
 | **FR-STORY-05** | The Disposals, Facilitation and leadership stories shall be available in Arabic, English and French, chosen on the story start screen; governorate names and ISIC Rev.4 activity titles (UN, English/French) are translated, and narration is recorded per language in separate encrypted packs (story/<platform>-<lang>.json). | Play story in EN/FR as rasha; check audio packs |
 | **FR-STORY-06** | The Transactions and Facilitation stories shall open with a weekly 'new this week' scene, show registration channels (mobile/web share and weekly stacked trend) and animated races (governorates by transactions, activities by applications), all drawn on-device from published aggregates. | Play tsrf and simp stories in AR/EN; check news, chn, race scenes |
-| **FR-STORY-07** | From a top-bar «استديو الحكايات» tab, the admin shall choose story, language, edition and size, preview, and export the Transactions, Facilitation and leadership stories as weekly videos from a studio window on the admin device; videos are kept on that device and can be downloaded or shared through the device share sheet (e.g. WhatsApp), in Arabic, English or French, 16:9 or 9:16, as an internal edition or an external edition without money figures; files are saved locally, sending is manual, each export is logged, and the admin is reminded when no video was made for 7 days (ADR-0013, RISK-15). | Open the tab, record tsrf ext 9:16; download and share; check log entry and absence of money figures |
+| **FR-STORY-07** | From a top-bar «استديو الحكايات» tab, the admin shall choose story, language, edition and size, preview, and export the Transactions, Facilitation and leadership stories as MP4 videos rendered in the background on the admin device (no screen-capture prompt, no extra windows, several videos queued, each with a progress bar, file named platform - language - date); videos are kept on that device and can be downloaded or shared through the device share sheet (e.g. WhatsApp), in Arabic, English or French, 16:9 or 9:16, as an internal edition or an external edition without money figures; files are saved locally, sending is manual, each export is logged, and the admin is reminded when no video was made for 7 days (ADR-0013, RISK-15). | Open the tab, queue tsrf ar and simp ar; both render in the background with progress and download as «platform - language - date».mp4 with sound; share a «للواتساب» file; check log entry and absence of money figures in ext |
 
 ## Geography
 
