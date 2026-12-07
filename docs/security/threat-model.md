@@ -49,6 +49,7 @@ Method: STRIDE over the trust boundaries in the [architecture](../architecture/a
 | RISK-12 | Information disclosure | Supabase row-level security not reviewed; chat may hold shared figures | Unknown | Medium <!-- VERIFY --> | Review RLS on every table; limit `provision` to valid TAX Lens users; define retention |
 | RISK-13 | Denial of service | GitHub anonymous API limit (60 req/h per IP) in offices behind one NAT | Falls back to raw host (5-min cache) | Low | Acceptable; document that data may be up to 5 min old for large offices |
 | RISK-14 | Spoofing | Blind index lets any `simp` key-holder test whether a registration number exists | By design | Low | Accept; restrict `simp` lookup screen to named users |
+| RISK-15 | Information disclosure | Weekly story videos leave the encrypted portal as files sent manually to internal and external parties (ADR-0013) | Made on the admin device only; external edition removes all money figures; every export logged | Medium | Review the external edition before sending; keep the money filter in step with new scenes; send only to approved recipients |
 
 ## 5. Security checklist for every change
 

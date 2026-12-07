@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612072350`.
+Priority: all listed requirements are **implemented** in build `202612080200`.
 
 
 ## Portal
@@ -140,6 +140,7 @@ Priority: all listed requirements are **implemented** in build `202612072350`.
 | **FR-STORY-04** | The Facilitation and Disposals stories (and the leadership story built from them) shall open with the reporting period from launch to the video date, show the Egyptian Tax Authority and eTax logos on every scene, state the operating mode (Disposals pilot for Cairo, Giza, Qalyubia and Alexandria sellers; Facilitation nationwide), focus Facilitation on activities, and exclude system names (SAP/Excel) and negative figures (rejections, declines, the 20M limit). | Play story as rasha; check TL_STORY_TEXTS |
 | **FR-STORY-05** | The Disposals, Facilitation and leadership stories shall be available in Arabic, English and French, chosen on the story start screen; governorate names and ISIC Rev.4 activity titles (UN, English/French) are translated, and narration is recorded per language in separate encrypted packs (story/<platform>-<lang>.json). | Play story in EN/FR as rasha; check audio packs |
 | **FR-STORY-06** | The Transactions and Facilitation stories shall open with a weekly 'new this week' scene, show registration channels (mobile/web share and weekly stacked trend) and animated races (governorates by transactions, activities by applications), all drawn on-device from published aggregates. | Play tsrf and simp stories in AR/EN; check news, chn, race scenes |
+| **FR-STORY-07** | The admin shall export the Transactions, Facilitation and leadership stories as weekly videos from a studio window on the admin device, in Arabic, English or French, 16:9 or 9:16, as an internal edition or an external edition without money figures; files are saved locally, sending is manual, each export is logged, and the admin is reminded when no video was made for 7 days (ADR-0013, RISK-15). | Open studio, record tsrf ext 9:16; check file, log entry and absence of money figures |
 
 ## Geography
 

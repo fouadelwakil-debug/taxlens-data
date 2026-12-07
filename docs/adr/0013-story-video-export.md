@@ -1,0 +1,26 @@
+# ADR-0013: Weekly story video export from the admin device
+
+- **Status:** Accepted
+- **Date:** 2026-12-07
+- **Deciders:** Platform owner
+- **Related:** FR-STORY-04, FR-STORY-05, FR-STORY-06, FR-STORY-07, RISK-15, CR-2026-150
+
+## Context
+The minister asked for the Transactions, Facilitation and leadership stories to be sent every week as videos to internal and external parties, in Arabic, English and French. Until now the stories only played inside the portal, where every figure is protected by the platform keys. A video file leaves that protection once it is created.
+
+## Decision
+- Videos are made **only on the admin device**, in a studio window opened from «إدارة المنصة» ← الحكاية. The window is sized to the video (16:9 at 1280×720 or 9:16 at 540×960), and the browser records that tab with `getDisplayMedia` + `MediaRecorder` (MP4/H.264 where the browser supports it, otherwise WebM). Nothing is uploaded; the file is saved to the admin's downloads.
+- **Sending is manual.** No mail, chat or cloud service receives the video from TAX Lens.
+- Two editions: **internal** (all figures) and **external**, which removes every money figure (collections, tax, penalties, collection rate, money milestones, the money layer of «مصر بتنوّر», and money rows in the leadership summary). Scenes whose narration changes in the external edition have their own recorded voice (`<id>_x`).
+- Each export is logged on the admin device (`localStorage.tl_studio_log`) and through `TL_LOG('story_export', …)`. An admin-only reminder appears when no video was made in the last 7 days.
+- Only aggregated figures that the story already shows are in the video; no raw records are ever rendered.
+
+## Consequences
+**Positive.** A weekly product without new servers, keys or external services; the trust boundary moves only by an explicit, logged admin action.
+
+**Negative / risks.** A video, once sent, cannot be revoked and carries the figures outside the encryption (RISK-15). The external edition depends on the money filter staying complete when new scenes are added. Recording depends on the browser (Chrome/Edge) and the admin keeping the studio window visible.
+
+## Alternatives considered
+- Server-side rendering (headless browser in CI): rejected; it would need the platform keys outside the admin device.
+- Sharing a link to the portal instead of a file: rejected; recipients outside the organisation have no account.
+- Screen-recording tools outside TAX Lens: rejected; no edition control and no log.

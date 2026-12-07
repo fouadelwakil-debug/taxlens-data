@@ -60,6 +60,7 @@
 | FR-STORY-04 | Story | `تشغيل فعلي على مستوى الجمهورية` | Play story as rasha; check TL_STORY_TEXTS | RISK-02 |
 | FR-STORY-05 | Story | `Plateforme de suivi des systèmes fiscaux` | Play story in EN/FR as rasha; check audio packs | RISK-02 |
 | FR-STORY-06 | Story | `سباق المحافظات` | Play tsrf and simp stories in AR/EN; check news, chn, race scenes | RISK-02 |
+| FR-STORY-07 | Story | `استوديو الفيديو الأسبوعي` | Open studio, record tsrf ext 9:16; check file, log entry and absence of money figures | RISK-02 |
 | FR-GEO-02 | Geography | `3D حقيقي` | Toggle 3D; change metric and mode; select a governorate; dots mode falls back to 2D |  |
 | FR-GEO-03 | Geography | `🎙 جولة الوزير` | Press the tour button on any map |  |
 | FR-GEO-04 | Geography | `im-gc-of` | Click a governorate; click an office |  |
