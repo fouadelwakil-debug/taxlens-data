@@ -7521,10 +7521,10 @@ window.TL_RMAP_SCENES=function(){var D=window.TL_RETA_IMAPDATA&&TL_RETA_IMAPDATA
  return out};
 
 /* ---------- الرسم ---------- */
-var CSS='#tls .smap{position:relative;width:min(92vw,150vh);height:min(57vh,52vw);margin:1.5vh auto 0}#tls .smap canvas{width:100%;height:100%;display:block}#tls .smap .cap{position:absolute;bottom:1vh;left:0;right:0;text-align:center;font-size:clamp(14px,calc(1.5*var(--u)),26px);font-weight:700;color:#fff;text-shadow:0 0 18px rgba(80,140,255,.6);opacity:0;transition:opacity .6s}#tls .smap .cap.on{opacity:1}@media(max-width:700px){#tls .smap{height:52vh;width:94vw}}';
+var CSS='#tls .hl.mt{font-size:clamp(24px,calc(3.4*var(--u)),60px);max-width:54vw;margin:0 auto}#tls .smap{position:relative;width:min(92vw,150vh);height:min(57vh,52vw);margin:1.5vh auto 0}#tls .smap canvas{width:100%;height:100%;display:block}#tls .smap .cap{position:absolute;bottom:1vh;left:0;right:0;text-align:center;font-size:clamp(14px,calc(1.5*var(--u)),26px);font-weight:700;color:#fff;text-shadow:0 0 18px rgba(80,140,255,.6);opacity:0;transition:opacity .6s}#tls .smap .cap.on{opacity:1}@media(max-width:700px){#tls .smap{height:52vh;width:94vw}}';
 function css(){if(document.getElementById('smap-css'))return;var s=document.createElement('style');s.id='smap-css';s.textContent=CSS;document.head.appendChild(s)}
 window.TL_STORY_R2=window.TL_STORY_R2||{};
-TL_STORY_R2.mapfx=function(sc,d,HH){css();var g=sc.src==='reta'?{props:sc.vals||{},imap:{}}:data(),G=geo();if(sc.head)d.appendChild(HH.el('div','kick',sc.head));if(sc.title)d.appendChild(HH.words(sc.title,.15));
+TL_STORY_R2.mapfx=function(sc,d,HH){css();var g=sc.src==='reta'?{props:sc.vals||{},imap:{}}:data(),G=geo();if(sc.head)d.appendChild(HH.el('div','kick',sc.head));if(sc.title){var hw=HH.words(sc.title,.15);hw.classList.add('mt');d.appendChild(hw)}
  var box=HH.el('div','smap'),cv=document.createElement('canvas'),cap=HH.el('div','cap');box.append(cv,cap);d.appendChild(box);if(!g||!G)return;
  if(sc.src==='reta')g={props:sc.vals||{},imap:{}};var ctx=cv.getContext('2d'),W=0,H=0,DPR=Math.min(innerWidth<700?1.5:2,devicePixelRatio||1),t0=0,raf=0,cam={yaw:0,tilt:0,z:1,px:0,py:0};
  function size(){var r=box.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR}
@@ -8881,7 +8881,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612072330',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612072340',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -12128,7 +12128,7 @@ window.TL_SL={lang:lg,L3:L3,gov:gov,cty:cty,act:act,date:date,mon:mon,num:num,ab
 (function(){var SL=window.TL_SL,L3=SL.L3,G=SL.gov,A=SL.act,N=SL.num,AB=SL.about,LI=SL.list;
 function pct(v){return Math.round(v)+'%'}
 var WK=function(t){return String(t).replace(/(?:الأسبوع|WW)\s*(\d+)/g,L3('','Week $1','Semaine $1'))};
-var LBL={'المتحصلات':['Collections','Recettes'],'المسجلون':['Registered','Inscrits'],'المتصرفون':['Sellers','Cédants'],'عمليات التصرف':['Transactions','Transactions'],'العمليات':['Transactions','Transactions'],'المطالبات المدفوعة':['Paid claims','Créances payées'],'المدفوعة':['Paid','Payées'],
+var LBL={'المتحصلات':['Collections','Recettes'],'إجمالي المتحصلات':['Total collections','Recettes totales'],'المسجلون':['Registered','Inscrits'],'المتصرفون':['Sellers','Cédants'],'عمليات التصرف':['Transactions','Transactions'],'العمليات':['Transactions','Transactions'],'المطالبات المدفوعة':['Paid claims','Créances payées'],'المدفوعة':['Paid','Payées'],
  'ميعادهم جه':['Due','Échus'],'جه':['Due','Échus'],'متلغاش':['Not cancelled','Maintenus'],'قائم':['Kept','Maintenus'],'حضروا':['Attended','Présents'],'حضر':['Attended','Présents'],
  'إجمالي المسجلين':['Total registered','Total inscrits'],'إجمالي عمليات التصرف':['Total transactions','Total transactions'],'مدفوعات الضريبة':['Tax paid','Impôt payé'],'مدفوعات الغرامات':['Penalties paid','Pénalités payées'],
  'التجارة':['Trade','Commerce'],'المقاولات والبناء':['Construction','Construction'],'الخدمات الطبية':['Medical services','Services médicaux'],'العقارات':['Real estate','Immobilier'],'الصناعة':['Manufacturing','Industrie'],'النقل والتخزين':['Transport & storage','Transport et entreposage'],'الخدمات المهنية':['Professional services','Services professionnels'],
