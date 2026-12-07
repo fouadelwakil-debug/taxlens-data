@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-113 · الحكاية: لوجو eTax أصغر (202612071805)
+- Minor · FR-STORY-04.
+
 ## CR-2026-112 · الحكاية: لوجو المصلحة على أقصى الشمال وأكبر شوية من eTax (202612071800)
 - Minor · FR-STORY-04.
 
