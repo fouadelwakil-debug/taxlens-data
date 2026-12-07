@@ -20,6 +20,8 @@ The minister asked for the Transactions, Facilitation and leadership stories to 
 
 **Negative / risks.** Videos stay on the admin device until deleted or pushed out of the last 12. A video, once sent, cannot be revoked and carries the figures outside the encryption (RISK-15). The external edition depends on the money filter staying complete when new scenes are added. Recording depends on the browser (Chrome/Edge) and the admin keeping the studio window visible.
 
+**Amendment (CR-2026-159..163): in-page preview and download.** The studio page shows the story in a same-origin preview frame (`window.name='tlpreview'`) and records that frame with Region Capture. The frame does not ask for a password: it takes the signed-in admin's unlocked bundle from the opening page through `window.parent` (same origin, memory only, never written to storage), using the existing resume-after-update path. The frame refuses the hand-off if the parent is not the same origin. The frame writes no activity-log entries and shows no update bar. Audio is no longer taken from the tab: the story mixes its voice, effects and music into its own Web Audio track (`TL_STORY_TAP`) that is added to the recording, so the video has sound whatever the admin ticks in the browser's share dialog. Music and effects are fetched with CORS (`crossOrigin='anonymous'`) so the mix is not silenced. No new trust boundary or external service.
+
 ## Alternatives considered
 - Server-side rendering (headless browser in CI): rejected; it would need the platform keys outside the admin device.
 - Sharing a link to the portal instead of a file: rejected; recipients outside the organisation have no account.
