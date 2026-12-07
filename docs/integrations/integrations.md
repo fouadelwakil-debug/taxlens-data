@@ -26,7 +26,7 @@
 
 | Library | File | Loaded from | Integrity |
 |---|---|---|---|
-| three.js r128 | `lib/three-<hash>.js` | raw.githubusercontent.com (fallback cdn.jsdelivr.net), same repo | SRI sha384 in `TL_LIBS` |
+| three.js r128 | `lib/three-<hash>.js` | cdn.jsdelivr.net/gh (fallback raw.githubusercontent.com), same repo (CR-2026-170: raw serves text/plain, which browsers refuse to run as a script) | SRI sha384 in `TL_LIBS` |
 | pptxgenjs | `lib/pptx-<hash>.js` | same | SRI sha384 |
 | jsPDF | `lib/jspdf-<hash>.js` | same | SRI sha384 |
 | mp4-muxer 5.2.2 (MIT, `web/mp4-muxer.js`, npm `mp4-muxer@5.2.2`, package sha512 verified against the npm registry; no network or dynamic code) | `lib/mp4mux-<hash>.js` | same | SRI sha384 `wr0AQH9RBAKio/g7bHM5245MBCU5B/b0Y9u42cTxRYQQJXKEijZvWEJKL9JG26hs` · packs the story video made in the background by «استديو الحكايات» (CR-2026-168) |
