@@ -8871,7 +8871,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612071930',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612071945',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -12255,8 +12255,9 @@ window.TL_STORY_HASH=function(text){var e=S().el;return crypto.subtle.digest('SH
 function ub(b){var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
 function keyFor(p){var k=window.TL_KEYS||{};return k[p==='lead'?'tsrf':p]||k.tsrf||k.reta}
 function repo(){var m=/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\//.exec(window.TL_REMOTE||'');return m?{o:m[1],r:m[2],b:m[3]}:{o:'fouadelwakil-debug',r:'taxlens-data',b:'main'}}
-function fetchPack(p,name){var R=repo(),f='story/'+(name||p)+'.json';return fetch('https://api.github.com/repos/'+R.o+'/'+R.r+'/contents/'+f+'?ref='+R.b+'&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()})
-  .catch(function(){return fetch('https://raw.githubusercontent.com/'+R.o+'/'+R.r+'/'+R.b+'/'+f+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}).catch(function(){return null})}
+/* CR-2026-120: مهلة 8 ثواني لكل مصدر علشان الصوت ما يعلقش لو الشبكة بطيئة */function tfetch(u,o){var c=window.AbortController?new AbortController():null,t=c?setTimeout(function(){c.abort()},8000):0;o=o||{};if(c)o.signal=c.signal;return fetch(u,o).finally(function(){clearTimeout(t)})}
+function fetchPack(p,name){var R=repo(),f='story/'+(name||p)+'.json';return tfetch('https://api.github.com/repos/'+R.o+'/'+R.r+'/contents/'+f+'?ref='+R.b+'&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}}).then(function(r){if(!r.ok)throw 0;return r.json()})
+  .catch(function(){return tfetch('https://raw.githubusercontent.com/'+R.o+'/'+R.r+'/'+R.b+'/'+f+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}).catch(function(){return null})}
 window.TL_STORY_FETCHPACK=fetchPack;
 window.TL_STORY_AUDIO=function(p,lines){return audioFor(p,lines)};
 function audioFor(p,scenes){var s=S();if(s.voice!=='el')return Promise.resolve({});var k=keyFor(p),nm=p;
