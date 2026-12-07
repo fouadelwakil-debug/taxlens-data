@@ -8893,7 +8893,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612080600',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612080610',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -13106,8 +13106,10 @@ function run(job,opt){var V=job.ratio==='9x16'?[900,1600]:[1600,900],O=job.ratio
     var MUX=await (window.TL_LIB?TL_LIB('mp4mux'):Promise.reject(new Error('mp4mux')));MUX=window.Mp4Muxer||MUX;if(!MUX||!MUX.Muxer)throw new Error('مكتبة تجميع الفيديو ما اتحمّلتش');
     R=installClock(w);var S=makeSnap(w,R);await S.fonts();chk();
     try{if(w.TL_STORY_PREP)await w.TL_STORY_PREP(job.p)}catch(e){}
-    await w.TL_STORY_PLAYAUTO(job.p);var P=null;for(i=0;i<200;i++){await wait(100);P=w.TL_STORY_DBG.p();if(P&&P.scenes&&P.root)break}
-    if(!P)throw new Error('الحكاية دي مش متاحة دلوقتي');
+    await w.TL_STORY_PLAYAUTO(job.p);var P=null;
+    /* نستنى الحكاية تبدأ فعلاً (شاشة البداية تختفي والصوت يتجهّز) قبل ما نمسك الوقت؛ غير كده شاشة «شغّل الحكاية» بتفضل فوق الفيديو */
+    for(i=0;i<600;i++){await wait(100);chk();P=w.TL_STORY_DBG.p();if(P&&P.scenes&&P.root&&!P.root.querySelector('.go')&&P.clock0!=null)break}
+    if(!P||P.root.querySelector('.go'))throw new Error('الحكاية دي مش متاحة دلوقتي');
     P.root.classList.add('studio');P.loop=false;P.onEnd=null;R.stopPump();R.reset();R.LOG.length=0;w.TL_STORY_DBG.go(0);var T0=R.vt(),total=P.total,N=Math.ceil((total+2.5)*FPS);
     /* 2) الصورة */
     var vb=opt.vb?opt.vb(total):2e6,vcfg=await pickVideo(O[0],O[1],vb,FPS),acfg=await pickAudio();
