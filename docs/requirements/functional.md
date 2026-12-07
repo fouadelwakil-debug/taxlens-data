@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612071630`.
+Priority: all listed requirements are **implemented** in build `202612072230`.
 
 
 ## Portal
@@ -138,6 +138,7 @@ Priority: all listed requirements are **implemented** in build `202612071630`.
 | **FR-STORY-02** | Admins shall generate story narration with ElevenLabs and publish it encrypted with the platform key. | Generate voice; play as user |
 | **FR-STORY-03** | Spoken story numbers shall be rounded to the largest whole unit, prefixed with «حوالي» and written in Egyptian colloquial words; the media-monitoring story shall have recorded narration. | Play story; check TL_STORY_TEXTS |
 | **FR-STORY-04** | The Facilitation and Disposals stories (and the leadership story built from them) shall open with the reporting period from launch to the video date, show the Egyptian Tax Authority and eTax logos on every scene, state the operating mode (Disposals pilot for Cairo, Giza, Qalyubia and Alexandria sellers; Facilitation nationwide), focus Facilitation on activities, and exclude system names (SAP/Excel) and negative figures (rejections, declines, the 20M limit). | Play story as rasha; check TL_STORY_TEXTS |
+| **FR-STORY-05** | The Disposals, Facilitation and leadership stories shall be available in Arabic, English and French, chosen on the story start screen; governorate names and ISIC Rev.4 activity titles (UN, English/French) are translated, and narration is recorded per language in separate encrypted packs (story/<platform>-<lang>.json). | Play story in EN/FR as rasha; check audio packs |
 
 ## Geography
 
