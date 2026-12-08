@@ -79,6 +79,7 @@
 | FR-UX-11 | UX | `التقارير والبيانات` | Open any platform; Home → 📋 حالة البيانات; Ask about a governorate |  |
 | FR-UX-12 | UX | `TAX Lens · Lens (CR-2026-196` | Open the app with ?lens; change the period; click a KPI; pick a week and a governorate; sort, export, press Esc |  |
 | FR-UX-13 | UX | `قالب المنصات الموحّد (CR-2026-197` | Open the app with ?lens; enter each platform; open every section and view chip; switch trend granularity and metric; export CSV |  |
+| FR-AN-20 | Analytics | `CR-2026-198: آخر يوم في التسهيلات` | Open Lens: simp trend shows the partial last day note; tsrf monthly shows the partial month comparison; pay trend shows break notes; tsrf risk shows المستحقات |  |
 | FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |
 | FR-LAUNCH-01 | Events | `وضع حفل الإطلاق` | Start ceremony mode offline |  |
 | FR-UX-06 | Experience | `رأس وشريط موحد لكل منصة` | Open each platform with ui=lux; same header and order; every button opens the original feature |  |

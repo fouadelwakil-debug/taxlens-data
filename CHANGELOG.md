@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-198 · Lens data corrections and missing analytics (preview branch, not released)
+- Major · FR-AN-20 (new), FR-UX-12, FR-UX-13, FR-UX-10, ADR-0009. Incomplete periods, moving collection rate, payroll breaks, outstanding claims, anomaly flags, goals, per-capita/per-office comparison; tsrf governorate drop alert gated on coverage (tl_imap.js); activity score hidden in Lens; `TL_POP` exposed from tl_leadmap.js. Simp acceptance rate left as is (owner decision).
+
 ## CR-2026-197 · Lens platform shell: one 6-section navigation for tsrf, simp and pay + unified views (preview branch, not released)
 - Major · FR-UX-13 (new), FR-UX-11, FR-UX-06, NFR-ACC-01, ADR-0009, RISK-06. New file `web/tl_lens_plat.js`; original tabs untouched and reachable; no calculation, data, permission or vault change. Payroll regions map groups existing region figures by governorate.
 
