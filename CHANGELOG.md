@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-197 · Lens platform shell: one 6-section navigation for tsrf, simp and pay + unified views (preview branch, not released)
+- Major · FR-UX-13 (new), FR-UX-11, FR-UX-06, NFR-ACC-01, ADR-0009, RISK-06. New file `web/tl_lens_plat.js`; original tabs untouched and reachable; no calculation, data, permission or vault change. Payroll regions map groups existing region figures by governorate.
+
 ## CR-2026-196 · Lens redesign preview: executive view on home + disposals explore path, opt-in with ?lens (202612082030, preview branch, not released)
 - Major · FR-UX-12 (new), FR-UX-04/05/06/07, NFR-ACC-01, NFR-PERF-05, ADR-0009, RISK-06. New file `web/tl_lens.js`; no calculation, data, permission or vault change. Governorate figures by contract date are flagged as partial when they cover <70% of the system figure for the same weeks.
 

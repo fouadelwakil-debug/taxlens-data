@@ -30,3 +30,6 @@ The owner approved one design for everyone. `lux` is now the default for every u
 
 ## Update 2026-12-08 (CR-2026-196, preview)
 A second layer, `web/tl_lens.js` ("Lens"), follows the same rule: presentation only, opt-in (`?lens`, `localStorage.tl_lens=1`; `?nolens` or the in-page "الشكل الحالي" button returns to the current look without reloading). It adds an executive view on home and an explore view for disposals. Colour rule tightened: brand red `#D6202E` marks the brand only (logo, the 4 px rule beside the page title) and is never used for data or actions; decreases use `#B54708` with ▼, increases `#067647` with ▲. Platform-header KPIs for tsrf open the explore view on their metric. Charts are plain SVG; no new library.
+
+## Update 2026-12-08 (CR-2026-197, preview)
+`web/tl_lens_plat.js` extends the Lens layer into Real-Estate Disposals, Tax Facilitation and Payroll: one sticky navigation of six sections with view chips replaces the side list, the group bar and the duplicate page headings. Original tabs are views that the layer clicks, so every feature keeps working; new unified views (trend, alerts, tsrf funnel and forecast, payroll regions map) render in a separate host and hide the original page area while active. Media monitoring and Real-Estate Tax are out of scope for now.
