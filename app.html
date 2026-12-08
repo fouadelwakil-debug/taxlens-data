@@ -15805,7 +15805,7 @@ var LS=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localSt
 var SS=function(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}};
 if(/[?&]nolens\b/.test(location.search))LS('tl_lens','0');
 if(/[?&]lens\b/.test(location.search))LS('tl_lens','1');
-function enabled(){var v=LS('tl_lens');return v==='1'||(v==null&&!!window.TL_LENS_DEFAULT)}
+function enabled(){var v=LS('tl_lens');if(document.documentElement.lang==='en')return false;/* العرض الجديد عربي بس دلوقتي: في الإنجليزي بيرجع الشكل الحالي */return v==='1'||(v==null&&!!window.TL_LENS_DEFAULT)}
 var RM=function(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches};
 
 /* ───── الرموز (tokens) ───── */
