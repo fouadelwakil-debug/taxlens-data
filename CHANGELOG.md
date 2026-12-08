@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-193 · Studio loads full Facilitation data before listing scenes and checking narration; smaller preview on wide screens; voice upload retries transient GitHub errors (202612081900)
+- Minor · FR-STORY-10, FR-STORY-02.
+
 ## CR-2026-192 · Studio polish: friendly scene names, Latin digits in the data date, download button away from the chat bubble, closer size estimate; no repeated key in a scene's key spec (202612081830)
 - Minor · FR-STORY-10.
 
