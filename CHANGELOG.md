@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-187 · Cinematic leadership story, phase 4: governorate and activity races, registration channels and the daily pulse drawn in gold on the backdrop (202612081315)
+- Major · FR-STORY-09.
+
 ## CR-2026-186 · Vertical milestones timeline ends above the controls and lower third (202612081245)
 - Minor · FR-STORY-09.
 
