@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-190 · Cinematic leadership story, phase 5: map scenes take the gold palette (choropleth, 3D columns, dots, office network, world map); meaning colours unchanged (202612081415)
+- Minor · FR-STORY-09.
+
 ## CR-2026-189 · Registration channels rows spaced evenly in portrait (202612081345)
 - Minor · FR-STORY-09.
 
