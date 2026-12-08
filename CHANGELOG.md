@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-192 · Studio polish: friendly scene names, Latin digits in the data date, download button away from the chat bubble, closer size estimate; no repeated key in a scene's key spec (202612081830)
+- Minor · FR-STORY-10.
+
 ## CR-2026-191 · Story studio for selected groups: menu layout, scene selection before download, purpose choice; narration encrypted per scene with each platform's key (202612081800)
 - Architectural · ADR-0014 · FR-STORY-02, FR-STORY-10.
 
