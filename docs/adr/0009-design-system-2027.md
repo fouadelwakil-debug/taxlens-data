@@ -36,3 +36,6 @@ A second layer, `web/tl_lens.js` ("Lens"), follows the same rule: presentation o
 
 ## Update 2026-12-08 (CR-2026-199, preview)
 The presentation layer gains a UX and motion module (`web/tl_lens_ux.js`, FR-UX-14) loaded after `tl_lens_plat.js`. Like the rest of Lens it only restyles and regroups what already exists: secondary buttons and floating tools are proxied (the originals keep working), notifications are queued rather than removed, and presentation mode navigates the same home and platform pages. It is off in English, off with `?nolens`, and all motion stops under reduced motion.
+
+## Update 2026-12-08 (CR-2026-200, preview)
+Lens is assigned per user through the existing `ui` field of the user bundle (`ui='lens'`) instead of a URL flag, so administrators decide who sees it; no new vault key and no change to encryption. Users who have it can return to the current design for the session; others do not see the switch.
