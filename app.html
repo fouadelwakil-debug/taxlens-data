@@ -15797,7 +15797,7 @@ var mo,tmr=0;function watch(){if(mo)return;mo=new MutationObserver(function(){if
   ['tl-data','tl-unlocked','hashchange'].forEach(function(e){window.addEventListener(e,function(){setTimeout(pass,200)})});pass()}
 })();
 </script><script>;(function(){/* TAX Lens · Lens (CR-2026-196, معاينة): طبقة عرض فوق الرئيسية.
- النظرة التنفيذية (الموقف الآن، اللي اتغيّر، ابدأ منين) + مساحة استكشاف للتصرفات العقارية.
+ النظرة التنفيذية (الموقف الحالي، اللي اتغيّر، ابدأ منين) + مساحة استكشاف للتصرفات العقارية.
  مش بتغيّر أي حساب أو بيانات أو صلاحيات: بتقرا dash.data وTLX_INFO وTSRF_GEO_DATA بس، وأي منصة مالهاش كارت عند المستخدم مش بتظهر.
  بتشتغل بـ ?lens (أو localStorage.tl_lens=1)، و?nolens بيرجّع الشكل الحالي. */
 if(window.TL_UI_VERSION!=='v2')return;
@@ -15941,7 +15941,7 @@ var css=document.createElement('style');css.id='tlens-css';css.textContent=[
 '.lz-hk{display:grid;grid-template-columns:1fr 1fr;gap:12px}',
 '.lz-hkc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:16px 16px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);position:relative;transition:background var(--fast),transform var(--fast)}',
 '.lz-hkc:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}.lz-hkc:before{content:"";position:absolute;top:16px;inset-inline-end:16px;width:8px;height:8px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 4px color-mix(in srgb,var(--pc) 25%,transparent)}',
-'.lz-hkc .l{font:700 13.5px Cairo,Tahoma,sans-serif;color:#DCE6F7}.lz-hkc .v{direction:ltr;text-align:right}.lz-hkc .v b{font:800 30px/1.15 Cairo,Tahoma,sans-serif;color:#fff;unicode-bidi:plaintext}.lz-hkc .v em{font-style:normal;font-size:12.5px;color:#AFC1E6}',
+'.lz-hkc .tg,.lz-hct .tg{display:inline-flex;align-items:center;gap:6px;font:700 11.5px Cairo,Tahoma,sans-serif;color:#C9D6EE;background:rgba(255,255,255,.08);border-radius:999px;padding:2px 9px 2px 10px;align-self:flex-start;margin-bottom:2px}.lz-hkc .tg:before,.lz-hct .tg:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pc)}.lz-hkc:before{display:none}.lz-hkc .l{font:700 13.5px Cairo,Tahoma,sans-serif;color:#DCE6F7}.lz-hkc .v{direction:ltr;text-align:right}.lz-hkc .v b{font:800 30px/1.15 Cairo,Tahoma,sans-serif;color:#fff;unicode-bidi:plaintext}.lz-hkc .v em{font-style:normal;font-size:12.5px;color:#AFC1E6}',
 '.lz-hkc .d{font-size:12px;color:#AFC1E6;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.lz-hkc .s{font-size:11.5px;color:#8FA3CC;margin-top:auto}',
 '#tlens .lz-pill{width:auto}#tlens .lz-big .lz-pill,#tlens .lz-mi .lz-pill{display:inline-flex;margin-top:4px}.lz-pill{display:inline-flex;align-items:center;gap:3px;font:800 12px Cairo,Tahoma,sans-serif;padding:2px 8px;border-radius:999px;white-space:nowrap}.lz-pill.up{background:#ECFDF3;color:var(--up)}.lz-pill.dn{background:#FFF4E5;color:var(--down)}.lz-pill.eq{background:#F2F4F7;color:var(--mute);font-weight:700}',
 '.lz-hero .lz-pill.up{background:rgba(108,233,166,.14);color:#6CE9A6}.lz-hero .lz-pill.dn{background:rgba(253,176,34,.14);color:#FDB022}.lz-hero .lz-pill.eq{background:rgba(255,255,255,.1);color:#C9D6EE}',
@@ -15950,7 +15950,7 @@ var css=document.createElement('style');css.id='tlens-css';css.textContent=[
 '.lz-chr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}',
 '.lz-ch{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;position:relative;overflow:hidden;transition:border-color var(--fast),transform var(--fast)}',
 '.lz-ch:before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--pc)}.lz-ch:hover{border-color:#B8C4DA;transform:translateY(-1px)}',
-'.lz-ch .t{font:800 14px Cairo,Tahoma,sans-serif;color:var(--ink)}.lz-ch small{grid-column:1/-1;font-size:12px;color:var(--mute);direction:rtl}',
+'.lz-ch .pt{grid-column:1/-1;font:700 11.5px Cairo,Tahoma,sans-serif;color:var(--pc)}.lz-ch .t{font:800 14px Cairo,Tahoma,sans-serif;color:var(--ink)}.lz-ch small{grid-column:1/-1;font-size:12px;color:var(--mute);direction:rtl}',
 /* منصاتك */
 '.lz-sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}.lz-sh span{font-size:13px;color:var(--mute)}',
 '.lz-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.lz-grid>.lz-pc{grid-column:span var(--sp,2)}',
@@ -16003,7 +16003,7 @@ function dget(k){try{var d=window.dash&&dash.data(k);return d||null}catch(e){ret
 
 /* ───── البيانات: التصرفات ───── */
 var M={
- col:{n:'المتحصلات',sub:'ضريبة + غرامات',u:'ج.م',money:1,f:function(r){return(+r.tax_paid||0)+(+r.penalty_paid||0)}},
+ col:{n:'المتحصلات',full:'متحصلات التصرفات العقارية',sub:'ضريبة + غرامات',u:'ج.م',money:1,f:function(r){return(+r.tax_paid||0)+(+r.penalty_paid||0)}},
  disp:{n:'عمليات التصرف',u:'عملية',f:function(r){return +r.disposals||0},gov:'pw',govN:'حسب مكان الوحدة وتاريخ العقد'},
  reg:{n:'المسجلين',vb:['زادوا','قلّوا'],u:'مسجّل',f:function(r){return +r.registered||0},gov:'rw',govN:'حسب المحافظة'},
  due:{n:'الضريبة المستحقة',u:'ج.م',money:1,f:function(r){return +r.tax_claims||0}},
@@ -16072,10 +16072,10 @@ function barChart(box,opt){var w=Math.max(280,box.clientWidth||600),h=opt.h||220
 function nice(x){if(!(x>0))return 1;var p=Math.pow(10,Math.floor(Math.log10(x))),f=x/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
 function axFmt(m){return function(v){return M[m].rate?Math.round(v*100)+'%':M[m].money?(v>=1e9?(v/1e9).toFixed(1)+'B':v>=1e6?Math.round(v/1e6)+'M':nf(v)):(v>=1e3?(v/1e3).toFixed(v%1e3?1:0)+'K':nf(v))}}
 
-/* ───── الرئيسية: الموقف الآن (هيرو) + اللي اتغيّر + ملخص كل منصة متاحة ومدخلها ───── */
+/* ───── الرئيسية: الموقف الحالي (هيرو) + اللي اتغيّر + ملخص كل منصة متاحة ومدخلها ───── */
 var root=null,sig='',lastWidth=0,counted=false;
 function mount(){var home=document.getElementById('tl-home'),main=home&&home.querySelector('.tl-main');if(!main)return null;
- if(!root||!root.isConnected){root=document.createElement('section');root.id='tlens';root.setAttribute('aria-label','الموقف الآن');main.insertBefore(root,main.firstChild)}return root}
+ if(!root||!root.isConnected){root=document.createElement('section');root.id='tlens';root.setAttribute('aria-label','الموقف الحالي');main.insertBefore(root,main.firstChild)}return root}
 function simpDaily(){var d=dget('simp'),D=d&&d.status==='ok'&&d.data;if(!D)return null;var m={};(D.daily||[]).concat((D.xl&&D.xl.daily)||[]).forEach(function(x){if(x&&x.d)m[x.d]=(m[x.d]||0)+(+x.n||0)});return{m:m,asof:D.asof}}
 function simpWeeks(n){var s=simpDaily();if(!s)return null;var last=D0(s.asof||Object.keys(s.m).sort().pop()),o=[];for(var i=n-1;i>=0;i--){var e=new Date(last.getTime()-i*7*864e5),b=new Date(e.getTime()-6*864e5),t=0;Object.keys(s.m).forEach(function(d){var x=D0(d);if(x>=b&&x<=e)t+=s.m[d]});o.push({a:iso(b),b:iso(e),v:t})}return o}
 function simpPer(k){var sd=simpDaily();if(!sd)return null;if(k>=1e9){var t=0;Object.keys(sd.m).forEach(function(d){t+=sd.m[d]});return{c:t,p:null,asof:sd.asof}}var last=D0(sd.asof),c=0,p=0;Object.keys(sd.m).forEach(function(d){var a=Math.round((last-D0(d))/864e5);if(a>=0&&a<k*7)c+=sd.m[d];else if(a>=k*7&&a<k*14)p+=sd.m[d]});return{c:c,p:p,asof:sd.asof}}
@@ -16131,19 +16131,19 @@ function buildHome(){var I=info(),st=tsrfState(),rows=st==='ok'?W():[],w=rows.le
  if(has('pay')&&I.pay&&I.pay.k[2])HS.push({p:'pay',l:'المقدّمين في المرتبات',s:'لحد '+dAr(I.pay.last),v:I.pay.k[2][1],u:'ممول',note:I.pay.k[2][3],go:'p:pay'});
  if(has('reta')&&I.reta&&I.reta.k[0])HS.push({p:'reta',l:cleanLab(I.reta.k[0][0]),s:PN.reta,v:I.reta.k[0][1],note:I.reta.k[0][3],go:'p:reta'});
  HS=HS.slice(0,4);
- var chart=st==='ok'?'<div class="lz-hc"><div class="lz-hct"><b>المتحصلات الأسبوعية</b><span>التصرفات العقارية · ضريبة + غرامات · اضغط على أي أسبوع لتفاصيله</span></div><div class="lzc" id="lz-main"></div><div class="lz-hcf">آخر تحديث: <b>'+dAr(rows[rows.length-1].last_date,1)+'</b> · '+esc(rows[rows.length-1].week)+'</div></div>':
+ var chart=st==='ok'?'<div class="lz-hc"><div class="lz-hct"><span class="tg" style="--pc:'+PC.tsrf+'">التصرفات العقارية</span><b>متحصلات التصرفات العقارية أسبوعيًا</b><span>ضريبة + غرامات · ج.م · اضغط على أي أسبوع لتفاصيله</span></div><div class="lzc" id="lz-main"></div><div class="lz-hcf">آخر تحديث: <b>'+dAr(rows[rows.length-1].last_date,1)+'</b> · '+esc(rows[rows.length-1].week)+'</div></div>':
   st==='err'?'<div class="lz-hc"><div class="lx-state err">تعذّر تحميل بيانات التصرفات العقارية دلوقتي، فأرقامها مش معروضة. باقي المنصات شغالة عادي. <button type="button" data-act="retry">إعادة المحاولة</button></div></div>':
   (has('simp')&&simpWeeks(12))?'<div class="lz-hc"><div class="lz-hct"><b>طلبات التسهيلات أسبوعيًا</b><span>اكسيل + ساب · آخر 12 أسبوع</span></div><div class="lzc" id="lz-main"></div></div>':'';
- var hero='<div class="lz-hero"><div class="lz-ht"><div><p class="lz-hi">'+(nm?(hr<12?'صباح الخير يا ':'مساء الخير يا ')+esc(nm):'أهلاً بيك')+'</p><h1>الموقف الآن</h1><p class="lz-hs">'+(lastAll?'أحدث بيانات: <b>'+dAr(lastAll,1)+'</b>':plats.length?'البيانات بتتحمّل…':'')+(w&&w.cur.length?' · الفترة: <b>'+rng(w.cur[0].week_start,w.cur[w.cur.length-1].last_date)+'</b>'+(P.prev?' مقارنة بـ'+esc(P.prev):''):'')+'</p></div>'+
+ var hero='<div class="lz-hero"><div class="lz-ht"><div><p class="lz-hi">'+(nm?(hr<12?'صباح الخير يا ':'مساء الخير يا ')+esc(nm):'أهلاً بيك')+'</p><h1>الموقف الحالي</h1><p class="lz-hs">'+(lastAll?'أحدث بيانات: <b>'+dAr(lastAll,1)+'</b>':plats.length?'البيانات بتتحمّل…':'')+(w&&w.cur.length?' · الفترة: <b>'+rng(w.cur[0].week_start,w.cur[w.cur.length-1].last_date)+'</b>'+(P.prev?' مقارنة بـ'+esc(P.prev):''):'')+'</p></div>'+
   '<div class="lz-tools">'+seg+'<button type="button" class="lz-gh" data-act="tools" aria-haspopup="true">أدوات</button><button type="button" class="lz-gh" data-act="classic" title="يرجّعك للشكل الحالي من غير ما تخرج">الشكل الحالي</button></div></div>'+
-  '<div class="lz-hb'+(chart?'':' nochart')+'">'+chart+'<div class="lz-hk">'+HS.map(function(x){return'<button type="button" class="lz-hkc" style="--pc:'+PC[x.p]+'" data-go="'+x.go+'"><span class="l">'+esc(x.l)+'</span><span class="v"><b data-cu>'+esc(x.v)+'</b>'+(x.u?' <em>'+esc(x.u)+'</em>':'')+'</span><span class="d">'+(x.c?pill(x.c,1)+' <small>'+(x.p==='simp'?'عن الفترة اللي قبلها':esc(P.prev||''))+'</small>':'<small>'+esc(x.note||x.s)+'</small>')+'</span><span class="s">'+esc(x.s)+'</span></button>'}).join('')+'</div></div></div>';
+  '<div class="lz-hb'+(chart?'':' nochart')+'">'+chart+'<div class="lz-hk">'+HS.map(function(x){return'<button type="button" class="lz-hkc" style="--pc:'+PC[x.p]+'" data-go="'+x.go+'"><span class="tg">'+PN[x.p]+'</span><span class="l">'+esc(x.l)+'</span><span class="v"><b data-cu>'+esc(x.v)+'</b>'+(x.u?' <em>'+esc(x.u)+'</em>':'')+'</span><span class="d">'+(x.c?pill(x.c,1)+' <small>'+(x.p==='simp'?'عن الفترة اللي قبلها':esc(P.prev||''))+'</small>':'<small>'+esc(x.note||x.s)+'</small>')+'</span></button>'}).join('')+'</div></div></div>';
  /* اللي اتغيّر: شريط بطاقات صغيرة */
  var CH=[];if(st==='ok'){var pk=S.p==='all'?'4':S.p;if(!win(pk,rows).prev)pk=win('4',rows).prev?'4':'1';var cw=win(pk,rows),pl=PER[pk];
   ['col','disp','reg','rate'].forEach(function(m){var a=agg(m,cw.cur),b=cw.prev?agg(m,cw.prev):null,c=chg(m,a,b);if(!c)return;var v=c.pt!=null?c.pt/10:c.pc;CH.push({s:Math.abs(v),c:c,p:'tsrf',t:M[m].n,sub:fmtM(m,b)+' ← '+fmtM(m,a)+' · '+pl.n,go:'x:'+m})})}
  /* حركة المحافظات مش بتتعرض: بيانات المحافظات بتتسجل بتاريخ العقد والأسابيع الأخيرة ناقصة (govCov) */
  if(has('simp')){var s2=simpWeeks(2);if(s2&&s2[0].v)CH.push({s:Math.abs((s2[1].v-s2[0].v)/s2[0].v)*.8,c:{pc:(s2[1].v-s2[0].v)/s2[0].v},p:'simp',t:'طلبات التسهيلات',sub:nf(s2[0].v)+' ← '+nf(s2[1].v)+' · آخر 7 أيام',go:'p:simp'})}
  CH.sort(function(a,b){return b.s-a.s});
- var chs=CH.length?'<section class="lz-chs" aria-labelledby="lz-cht"><h2 id="lz-cht">اللي اتغيّر</h2><div class="lz-chr">'+CH.slice(0,5).map(function(c){return'<button type="button" class="lz-ch" style="--pc:'+PC[c.p]+'" data-go="'+c.go+'"><span class="t">'+esc(c.t)+'</span>'+pill(c.c)+'<small>'+esc(c.sub)+'</small></button>'}).join('')+'</div></section>':'';
+ var chs=CH.length?'<section class="lz-chs" aria-labelledby="lz-cht"><h2 id="lz-cht">اللي اتغيّر</h2><div class="lz-chr">'+CH.slice(0,5).map(function(c){return'<button type="button" class="lz-ch" style="--pc:'+PC[c.p]+'" data-go="'+c.go+'"><span class="pt">'+PN[c.p]+'</span><span class="t">'+esc(c.t)+'</span>'+pill(c.c)+'<small>'+esc(c.sub)+'</small></button>'}).join('')+'</div></section>':'';
  var anyCard=['tsrf','simp','reta','pay','mon'].some(has);
  var grid=all.length?'<section aria-labelledby="lz-plt"><div class="lz-sh"><h2 id="lz-plt">منصاتك</h2><span>'+all.length+' منصة متاحة لحسابك · ادخل أي منصة من الكارت بتاعها</span></div><div class="lz-grid n'+all.length+'">'+spans(all).map(function(x){return platCard(x[0],I,st,rows,w,P,x[1])}).join('')+'</div></section>':
   '<div class="lz-card"><div class="lx-state">'+(anyCard?'بيانات المنصات بتتحمّل…':'حسابك لسه مالوش صلاحية على أي منصة بيانات. لو محتاج صلاحية، كلّم مدير المنصة من «المحادثات».')+'</div></div>';
@@ -16196,14 +16196,14 @@ window.addEventListener('popstate',function(){if(X&&!X.hidden){pushed=false;clos
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&X&&!X.hidden&&!document.getElementById('lz-menu')){e.preventDefault();closeX()}});
 function rowsFor(){var rows=W(),w=win(S.p,rows);return{rows:rows,w:w}}
 function renderX(){if(!X||X.hidden)return;var st=tsrfState(),m=S.m,D=M[m];
- if(st!=='ok'){X.innerHTML='<div class="lx"><div class="lx-nav"><div><div class="lx-bc"><button type="button" data-x="back">الموقف الآن</button> › <b>التصرفات العقارية</b></div><h1 tabindex="-1">استكشاف التصرفات العقارية</h1></div><button type="button" class="lz-ghost" data-x="back">← رجوع للموقف</button></div><div class="lx-state '+(st==='err'?'err':'')+'">'+(st==='err'?'تعذّر تحميل البيانات الأسبوعية للتصرفات العقارية. <button type="button" data-x="retry">إعادة المحاولة</button>':'البيانات الأسبوعية بتتحمّل…')+'</div></div>';return}
+ if(st!=='ok'){X.innerHTML='<div class="lx"><div class="lx-nav"><div><div class="lx-bc"><button type="button" data-x="back">الموقف الحالي</button> › <b>التصرفات العقارية</b></div><h1 tabindex="-1">استكشاف التصرفات العقارية</h1></div><button type="button" class="lz-ghost" data-x="back">← رجوع للموقف</button></div><div class="lx-state '+(st==='err'?'err':'')+'">'+(st==='err'?'تعذّر تحميل البيانات الأسبوعية للتصرفات العقارية. <button type="button" data-x="retry">إعادة المحاولة</button>':'البيانات الأسبوعية بتتحمّل…')+'</div></div>';return}
  var R=rowsFor(),rows=R.rows,w=R.w,P=PER[S.p];var gOK=!!(S.g&&D.gov),gOff=!!(S.g&&!D.gov);
  if(S.w&&!rows.some(function(r){return r.week===S.w}))S.w=null;
  var wi=S.w?rows.map(function(r){return r.week}).indexOf(S.w):-1;
  var vals=gOK?govSeries(m,S.g,rows):rows.map(function(r){return D.f(r)}),cov=D.gov?govCov(m,rows):rows.map(function(){return null});
  var curRows=w.cur,cur=gOK?sumIdx(vals,w.from,rows.length):agg(m,curRows),prv=w.prev?(gOK?sumIdx(vals,w.from-w.prev.length,w.from):agg(m,w.prev)):null;
- var title=D.n+(gOK?' · '+S.g:'');
- var h='<div class="lx"><div class="lx-nav"><div><div class="lx-bc"><button type="button" data-x="back">'+(ORIG==='plat'?'التصرفات العقارية':'الموقف الآن')+'</button> › '+(ORIG==='plat'?'استكشاف':'التصرفات العقارية')+' › <b>'+esc(title)+'</b></div><h1 tabindex="-1">'+esc(title)+'</h1></div>'+
+ var title=(D.full||D.n)+(gOK?' · '+S.g:'');
+ var h='<div class="lx"><div class="lx-nav"><div><div class="lx-bc"><button type="button" data-x="back">'+(ORIG==='plat'?'التصرفات العقارية':'الموقف الحالي')+'</button> › '+(ORIG==='plat'?'استكشاف':'التصرفات العقارية')+' › <b>'+esc(title)+'</b></div><h1 tabindex="-1">'+esc(title)+'</h1></div>'+
   '<div class="lz-tools"><button type="button" class="lz-ghost" data-x="reset">إعادة الضبط</button><button type="button" class="lz-ghost" data-x="orig">افتح «التحليل الأسبوعي» الأصلي</button><button type="button" class="lz-ghost" data-x="back" aria-keyshortcuts="Escape">← رجوع</button></div></div>';
  h+='<div class="lx-f"><span class="lbl" id="lx-ml">المؤشر</span><div class="lx-chips" role="group" aria-labelledby="lx-ml">'+MORD.map(function(k){return'<button type="button" class="lx-chip" data-m="'+k+'" aria-pressed="'+(m===k)+'">'+M[k].n+'</button>'}).join('')+'</div>'+
   '<span class="lbl" id="lx-pl">الفترة</span><div class="lz-seg" role="group" aria-labelledby="lx-pl">'+PORD.map(function(k){return'<button type="button" data-per="'+k+'" aria-pressed="'+(S.p===k)+'">'+PER[k].n+'</button>'}).join('')+'</div>'+
