@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-195 · Studio narration check waits on the data load itself (202612081930)
+- Minor · FR-STORY-10.
+
 ## CR-2026-194 · Studio narration check waits for the full Facilitation data (202612081915)
 - Minor · FR-STORY-10.
 
