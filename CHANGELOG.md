@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-182 · Cinematic leadership story, phase 2: number scenes (big, percentage, counter, KPI cards, citizen journey, two spheres, speed clock) drawn cinematically (202612081130)
+- Major · FR-STORY-09.
+
 ## CR-2026-181 · Cinematic leadership story, phase 1: one continuous cinematic backdrop (map camera per chapter, light sweeps, gold dust, closing pulse) (202612081045)
 - Major · FR-STORY-09.
 
