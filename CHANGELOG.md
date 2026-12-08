@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-186 · Vertical milestones timeline ends above the controls and lower third (202612081245)
+- Minor · FR-STORY-09.
+
 ## CR-2026-185 · Cinematic leadership story, phase 3: charts (weekly columns, ranking, flow, weekly news, milestones, text and forecast) drawn cinematically (202612081230)
 - Major · FR-STORY-09.
 
