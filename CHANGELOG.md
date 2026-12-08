@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-194 · Studio narration check waits for the full Facilitation data (202612081915)
+- Minor · FR-STORY-10.
+
 ## CR-2026-193 · Studio loads full Facilitation data before listing scenes and checking narration; smaller preview on wide screens; voice upload retries transient GitHub errors (202612081900)
 - Minor · FR-STORY-10, FR-STORY-02.
 
