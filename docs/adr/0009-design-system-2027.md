@@ -33,3 +33,6 @@ A second layer, `web/tl_lens.js` ("Lens"), follows the same rule: presentation o
 
 ## Update 2026-12-08 (CR-2026-197, preview)
 `web/tl_lens_plat.js` extends the Lens layer into Real-Estate Disposals, Tax Facilitation and Payroll: one sticky navigation of six sections with view chips replaces the side list, the group bar and the duplicate page headings. Original tabs are views that the layer clicks, so every feature keeps working; new unified views (trend, alerts, tsrf funnel and forecast, payroll regions map) render in a separate host and hide the original page area while active. Media monitoring and Real-Estate Tax are out of scope for now.
+
+## Update 2026-12-08 (CR-2026-199, preview)
+The presentation layer gains a UX and motion module (`web/tl_lens_ux.js`, FR-UX-14) loaded after `tl_lens_plat.js`. Like the rest of Lens it only restyles and regroups what already exists: secondary buttons and floating tools are proxied (the originals keep working), notifications are queued rather than removed, and presentation mode navigates the same home and platform pages. It is off in English, off with `?nolens`, and all motion stops under reduced motion.

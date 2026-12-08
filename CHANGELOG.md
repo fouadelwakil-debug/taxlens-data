@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-199 · Lens UX and motion across the system (preview branch, not released)
+- Major · FR-UX-14 (new), FR-UX-12, FR-UX-13, NFR-ACC-01, ADR-0009. New file `web/tl_lens_ux.js`: one-at-a-time notifications, «المزيد» menu and «وضع العرض» presentation mode, single floating button, line icons, Chart.js theme, chart/table switch, unified tables and cards, loading skeleton, first-visit guide, navy login, sliding section indicator, staggered menus, directional transitions. `tl_lens.js` keeps focus when the explore view redraws and catches aborted view transitions. Voice, terms and motion guide in `docs/guides/lens-voice-and-motion.md`. Report palette already matches (no change). No calculation, data, permission or vault change.
+
 ## CR-2026-198 · Lens data corrections and missing analytics (preview branch, not released)
 - Major · FR-AN-20 (new), FR-UX-12, FR-UX-13, FR-UX-10, ADR-0009. Incomplete periods, moving collection rate, payroll breaks, outstanding claims, anomaly flags, goals, per-capita/per-office comparison; tsrf governorate drop alert gated on coverage (tl_imap.js); activity score hidden in Lens; `TL_POP` exposed from tl_leadmap.js. Simp acceptance rate left as is (owner decision).
 
