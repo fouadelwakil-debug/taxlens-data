@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-181 · Cinematic leadership story, phase 1: one continuous cinematic backdrop (map camera per chapter, light sweeps, gold dust, closing pulse) (202612081045)
+- Major · FR-STORY-09.
+
 ## CR-2026-180 · Presentation film: full 82s cut (Pulse, Human, Finale acts; Nilometer light rays, gold dust and push-in) (202612081010)
 - Minor · FR-STORY-08.
 
