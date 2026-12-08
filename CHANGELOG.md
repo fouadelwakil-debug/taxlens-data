@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-185 · Cinematic leadership story, phase 3: charts (weekly columns, ranking, flow, weekly news, milestones, text and forecast) drawn cinematically (202612081230)
+- Major · FR-STORY-09.
+
 ## CR-2026-184 · Calmer leadership-story backdrop: static camera, no flowing Nile particles, map and Nile nearly hidden behind number scenes (202612081200)
 - Minor · FR-STORY-09.
 
