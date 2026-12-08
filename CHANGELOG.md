@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-180 · Presentation film: full 82s cut (Pulse, Human, Finale acts; Nilometer light rays, gold dust and push-in) (202612081010)
+- Minor · FR-STORY-08.
+
 ## CR-2026-179 · تجهيز الفيديو في الخلفية: الموسيقى بترجع تعلى بعد ما الراوي يخلص زي العرض الحي (حدث نهاية الصوت بيتطلّع في الوقت الافتراضي) (202612080820)
 - Minor · FR-STORY-07.
 
