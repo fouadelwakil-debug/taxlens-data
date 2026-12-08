@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-184 · Calmer leadership-story backdrop: static camera, no flowing Nile particles, map and Nile nearly hidden behind number scenes (202612081200)
+- Minor · FR-STORY-09.
+
 ## CR-2026-183 · Cinematic number scenes fit portrait and narrow screens (scale to the smaller side, wrapped labels, 2x2 KPI grid) (202612081145)
 - Minor · FR-STORY-09.
 
