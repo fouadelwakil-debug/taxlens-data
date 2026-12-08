@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-196 · Lens redesign preview: executive view on home + disposals explore path, opt-in with ?lens (202612082030, preview branch, not released)
+- Major · FR-UX-12 (new), FR-UX-04/05/06/07, NFR-ACC-01, NFR-PERF-05, ADR-0009, RISK-06. New file `web/tl_lens.js`; no calculation, data, permission or vault change. Governorate figures by contract date are flagged as partial when they cover <70% of the system figure for the same weeks.
+
 ## CR-2026-195 · Studio narration check waits on the data load itself (202612081930)
 - Minor · FR-STORY-10.
 

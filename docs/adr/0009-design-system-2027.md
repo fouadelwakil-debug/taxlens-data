@@ -26,3 +26,7 @@ Rewriting each platform's header (rejected: high regression risk across 62 tabs)
 
 ## Update 2026-12-01 (CR-2026-044)
 The owner approved one design for everyone. `lux` is now the default for every user; `clean` and `pro` are no longer applied. The old look stays as a fallback (`ui=legacy`, `?legacy`, or `localStorage.tl_legacy=1`) for two weeks, then `tl_clean.js`, `tl_clean2.js` and `tl_pro.js` are removed if no issues are reported.
+
+
+## Update 2026-12-08 (CR-2026-196, preview)
+A second layer, `web/tl_lens.js` ("Lens"), follows the same rule: presentation only, opt-in (`?lens`, `localStorage.tl_lens=1`; `?nolens` or the in-page "الشكل الحالي" button returns to the current look without reloading). It adds an executive view on home and an explore view for disposals. Colour rule tightened: brand red `#D6202E` marks the brand only (logo, the 4 px rule beside the page title) and is never used for data or actions; decreases use `#B54708` with ▼, increases `#067647` with ▲. Platform-header KPIs for tsrf open the explore view on their metric. Charts are plain SVG; no new library.
