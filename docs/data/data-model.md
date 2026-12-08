@@ -16,7 +16,7 @@ All tax data is published as **encrypted JSON files** in `fouadelwakil-debug/tax
 | `simpx/00..63.json` | Yes, gzip then AES-GCM (`z:1`) | Data update centre | `simp` lookup | Blind-index shards (ADR-0007) |
 | `simpp/00..63.json` | Yes, gzip then AES-GCM (`z:1`), `simp` key | Admin, «المسجلين في الفاتورة» tab | `simp` lookup + tab export | Same blind ids as simpx; only simp taxpayers found on the e-invoice/e-receipt portal: `{id:[creationDay, delegates 1/0, office]}` (ADR-0012) |
 | `simpp/stats.json` | Yes, gzip then AES-GCM (`z:1`), `simp` key | Admin | «المسجلين في الفاتورة» tab | Aggregates only: totals, by status, source, type, turnover band, office, activity, timing |
-| `story/<plat>.json` (`lead`, `tsrf`, `reta`, `simp`, `pay`) | Scene audio yes | Admin story tools | Story player | `{v, made, voice, scenes:{id:{h, iv, ct}}}`; `h` = text hash, which shows when narration is stale |
+| `story/<plat>[-<lang>].json` (`lead`, `tsrf`, `reta`, `simp`, `pay`, `film`) | Scene audio yes | Admin story tools | Story player, studio | `{v, made, voice, lang, k, scenes:{id:{h, k, iv, ct}}}`; `h` = text hash, which shows when narration is stale; `k` (per scene, v2) = key spec of the platform whose figures the scene speaks, `tsrf+simp` for both (layers in order, `iv` = `iv1.iv2`); pack `k` is the default (ADR-0014) |
 | `story/audio/*.mp3` | No | Asset | Story player | Music and sound effects |
 | IndexedDB `tl_studio` (admin device only, never published) | No (local browser storage) | Story studio recorder | «استديو الحكايات» tab | `{id, at, p, lang, ed, ratio, dur, size, name, blob}`; last 12 videos; download or share by hand (ADR-0013) |
 | `geo/`, `geo2/` | No | Asset | Maps | Public geometry (HDX COD-AB Egypt 2017) + office jurisdictions |

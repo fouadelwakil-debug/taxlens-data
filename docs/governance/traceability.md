@@ -63,6 +63,7 @@
 | FR-STORY-07 | Story | `استديو الحكايات` | Open the tab, queue tsrf ar and simp ar; both render in the background with progress and download as «platform - language - date».mp4 with sound; share a «للواتساب» file; check log entry and absence of money figures in ext | RISK-02 |
 | FR-STORY-08 | Story | `فيلم العروض` | Open «استديو الحكايات», choose «فيلم العروض» in English; preview runs as one continuous take; download renders an MP4 with the figures and narration | RISK-02 |
 | FR-STORY-09 | Story | `canvas.cnb` | Play the leadership story; the backdrop moves continuously and changes angle at each chapter | RISK-02 |
+| FR-STORY-10 | Story | `نسخة مختصرة (دقيقتين)` | As a user in an enabled group: open the studio, untick scenes, download; only the external edition is offered without internal permission | RISK-02 |
 | FR-GEO-02 | Geography | `3D حقيقي` | Toggle 3D; change metric and mode; select a governorate; dots mode falls back to 2D |  |
 | FR-GEO-03 | Geography | `🎙 جولة الوزير` | Press the tour button on any map |  |
 | FR-GEO-04 | Geography | `im-gc-of` | Click a governorate; click an office |  |
