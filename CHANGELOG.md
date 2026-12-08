@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-189 · Registration channels rows spaced evenly in portrait (202612081345)
+- Minor · FR-STORY-09.
+
 ## CR-2026-188 · Race names column sized to the longest name (no gap between names and bars) (202612081330)
 - Minor · FR-STORY-09.
 
