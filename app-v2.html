@@ -8893,7 +8893,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612080800',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612080810',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -13011,11 +13011,13 @@ var CSS='#tls .sc.film{position:absolute;inset:0;padding:0;margin:0;animation:no
   '#tls.filmmode .hd,#tls.filmmode .lt,#tls.filmmode .glow,#tls.filmmode .vig,#tls.filmmode canvas.bg,#tls.filmmode .sb{display:none!important}#tls.filmmode .stg{z-index:2}';
 var st=document.createElement('style');st.textContent=CSS;(document.head||document.documentElement).appendChild(st);
 var F=null;
+window.TL_FILM={draw:draw,base:base};
 window.TL_STORY_R2.film=function(sc,d,HH){d.className='sc film';var P=window.TL_STORY_DBG&&TL_STORY_DBG.p(),root=HH.stage.closest('#tls');if(!root)return;root.classList.add('filmmode');
   if(!F||F.P!==P||!F.cv.isConnected){var cv=document.createElement('canvas');cv.className='flm';root.insertBefore(cv,root.firstChild);F={P:P,cv:cv,d:sc.d,t0:performance.now(),seg:sc.seg,ta0:performance.now()};
     var fit=function(){var r=root.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.max(2,Math.round(r.width*dpr));cv.height=Math.max(2,Math.round(r.height*dpr))};fit();F.fit=fit;
-    var me=F;(function loop(){if(F!==me||!me.cv.isConnected)return;var n=performance.now(),tl=(n-me.t0)/1000,tf=me.seg[0]+Math.min(tl,me.seg[1]-me.seg[0]);draw(me.cv,tf,(n-me.ta0)/1000,me.d);requestAnimationFrame(loop)})()}
-  else{F.seg=sc.seg;F.t0=performance.now();F.d=sc.d}};
+  }else{F.seg=sc.seg;F.t0=performance.now();F.d=sc.d}
+  /* الحلقة بتبدأ من جديد مع كل مشهد (لو حد مسح المؤقتات، زي التجهيز في الخلفية، ما تقفش) */
+  var me=F,tok=me.tok=(me.tok||0)+1;(function loop(){if(F!==me||me.tok!==tok||!me.cv.isConnected)return;var n=performance.now(),tl=(n-me.t0)/1000,tf=me.seg[0]+Math.min(tl,me.seg[1]-me.seg[0]);draw(me.cv,tf,(n-me.ta0)/1000,me.d);requestAnimationFrame(loop)})()};
 })();
 </script>
 <script>/* CR-2026-154 · استديو الحكايات (ADR-0013)
