@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-191 · Story studio for selected groups: menu layout, scene selection before download, purpose choice; narration encrypted per scene with each platform's key (202612081800)
+- Architectural · ADR-0014 · FR-STORY-02, FR-STORY-10.
+
 ## CR-2026-190 · Cinematic leadership story, phase 5: map scenes take the gold palette (choropleth, 3D columns, dots, office network, world map); meaning colours unchanged (202612081415)
 - Minor · FR-STORY-09.
 
