@@ -2,7 +2,7 @@
 
 The persistent record asked for by the directive (section 36). Update it after each phase; a new session resumes from here.
 
-Last update: 2026-12-09 · live app version 202612091700 (CR-2026-223).
+Last update: 2026-12-09 · live app version 202612091720 (CR-2026-224).
 
 ## 1. Where the work stands
 
@@ -54,8 +54,8 @@ Unchanged from `guides/intelligence-in-motion.md`: CSS tokens, Web Animations AP
 |---|---|---|
 | Sign-in | no | — |
 | Home | yes, CR-2026-223 (FR-UX-29): figure on a rule, weekly line, numbered index; desktop, phone and English checked locally with stand-in tiles | pending |
-| Transactions (15 tabs) | no | — |
-| Facilitation (20 tabs) | no | — |
+| Transactions (15 tabs) | partly, CR-2026-224: ruled sections instead of cards; tables magnify the picked row; the collected-total counter is still the previous block | pending |
+| Facilitation (20 tabs) | partly, CR-2026-224 (FR-UX-30): ruled sections on every tab; weekly trend has the figure in focus, brackets and scale; tables magnify the picked row | pending |
 | Media Monitoring | no | — |
 | Interactive 3D map | no (kept as is) | — |
 | Admin | no | cannot be screenshotted (password field) |
