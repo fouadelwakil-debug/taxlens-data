@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-212 · Intelligence in Motion: single title on Media Monitoring, tile logo in the heading row on phones (202612091430)
+- Minor · FR-UX-24, FR-UX-21, ADR-0009. CSS only in web/tl_im_shell.css; found on the live platform with real data; opt-in only.
+
 ## CR-2026-211 · Intelligence in Motion: Facilitation and Media Monitoring content surfaces (202612091415)
 - Minor · FR-UX-24 (new), FR-UX-20, ADR-0009. CSS only in web/tl_im_shell.css, surface properties only; opt-in only.
 
