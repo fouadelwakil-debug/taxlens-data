@@ -2,7 +2,7 @@
 
 The persistent record asked for by the directive (section 36). Update it after each phase; a new session resumes from here.
 
-Last update: 2026-12-09 · live app version 202612092130 (CR-2026-237).
+Last update: 2026-12-09 · live app version 202612092150 (CR-2026-238).
 
 ## 1. Where the work stands
 
@@ -28,7 +28,7 @@ Three directions were built and compared on the same three screens (executive ov
 | Strongest | static quality, typography, authority, clarity, accessibility, cheapest to run | originality and the link to the name; interaction | first impression |
 | Weakest | least motion by itself | overview drifts toward soft glass cards; dimmed rows cost contrast; widening a bar can be read as a larger value | dark only; dense analysis is harder to read; stacked colours go muddy |
 
-Owner decision 2026-12-09: the home page follows **B (optical)**, not A; A read as empty and pale on the real home. CR-2026-232: analysis screens moved to the same optical language (soft field, sections as sheets) so the home and the platforms read as one design. The same change restores the home actions on wide screens: since CR-2026-223 the new home hid the header line that carries them (leadership story, tax map, data status, operations room) for users whose header holds the admin button; they now sit beside the weekly news. CR-2026-233 (FR-UX-33): the Transactions collected total became the figure in focus on the field, and Media Monitoring moved to the same language (title on the field, sections as sheets). CR-2026-234 (FR-UX-34): on phones the floating buttons stand in one column and leave with the bottom bar while scrolling down (web/tl_im_fabs.js). Known outside the design: for users without it, the chats button still sits over the ask button on phones.
+Owner decision 2026-12-09: the home page follows **B (optical)**, not A; A read as empty and pale on the real home. CR-2026-232: analysis screens moved to the same optical language (soft field, sections as sheets) so the home and the platforms read as one design. The same change restores the home actions on wide screens: since CR-2026-223 the new home hid the header line that carries them (leadership story, tax map, data status, operations room) for users whose header holds the admin button; they now sit beside the weekly news. CR-2026-233 (FR-UX-33): the Transactions collected total became the figure in focus on the field, and Media Monitoring moved to the same language (title on the field, sections as sheets). CR-2026-234 (FR-UX-34): on phones the floating buttons stand in one column and leave with the bottom bar while scrolling down (web/tl_im_fabs.js). For users without the design the same overlap was fixed in CR-2026-238 (FR-UX-36), column only, no hiding.
 
 Initial selection by the reviewer: **A as the foundation, with B's optical behaviours as the interaction layer, and C reserved for two moments** (application launch and sign-in, and the story/presentation stage).
 
@@ -88,3 +88,21 @@ Measured on the built app with stand-in tiles (local, Chromium):
 Live scan with real data (admin, 1440x900, CR-2026-236 build): home 20 pairs, Media Monitoring header 9 pairs, all pass; Facilitation 23 pairs and Transactions 27 pairs, with three findings fixed in CR-2026-237: the current-page name in the breadcrumb (3.09), its separator (4.34) and the thousands separators of the collected total (2.61 against the 3 needed for large text).
 
 Not measured: a real screen reader, a physical phone, load time on the live host.
+
+## Scorecard, end of 2026-12-09
+
+Status of each screen in the opt-in design, and how far it has been checked. "Live" means on the published platform with real data, signed in as the admin; "local" means the built app with stand-in data.
+
+| Screen | Language | Desktop | Phone width | English | Not checked |
+|---|---|---|---|---|---|
+| Home | Optical (owner's choice), one screen | live | live | live (earlier build), local | physical phone, non-admin user live |
+| Transactions | Optical: field, sheets, collected total in focus | live | live (collected total) | live | other tabs on phone |
+| Facilitation | Optical: field, sheets, weekly lead | live | local | earlier build | weekly lead on phone live |
+| Media Monitoring | Optical: title on the field, sheets | live | live (header) | live | inner tabs beyond the first |
+| Sign-in | Navy stage with the red line (launch language), marks by the owner's rule | local | local | not checked | live after CR-2026-231 |
+| Admin | Previous look | not checked | not checked | not checked | screenshots of this screen are masked for the reviewer |
+| reta, Payments | Untouched by decision / no access | not checked | not checked | not checked | all |
+
+Open decisions that belong to the owner: trying the design as a normal user; generalising the unified menu beyond the design; whether IBM Plex Sans is embedded for numerals (Cairo is used today).
+
+Honest limits: the charts inside the platforms keep their previous styling; the phone bottom bar on the home lists Transactions tabs (existing behaviour, not changed); no screen reader or physical device was used.

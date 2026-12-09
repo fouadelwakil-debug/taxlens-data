@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612092130`.
+Priority: all listed requirements are **implemented** in build `202612092150`.
 
 
 ## Portal
@@ -193,6 +193,7 @@ Priority: all listed requirements are **implemented** in build `202612092130`.
 | **FR-UX-33** | For users assigned the Intelligence in Motion design, the collected total on the Transactions overview shall stand as the figure in focus on the field (focus brackets, no navy block) with the same rolling digits and the same sentences under it, the Transactions content shall sit on the same soft field as the home, and Media Monitoring shall use the same optical language: title on the field, topic tabs, and content sections as sheets. No value or control is added or removed. | On the live platform with the design on: the collected total shows the same value as before inside brackets with no sideways scroll on desktop and phone; the Media Monitoring title, source chips, topic tabs, story button and pin button are all readable on the light field and work as before. |
 | **FR-UX-34** | For users assigned the Intelligence in Motion design, on phones the floating buttons (ask your data, voice, chats, tools) shall stand in one column above the bottom bar without overlapping each other, leave the screen while the reader scrolls down, and return on scrolling up. On the home page the sheets keep their content clear of that column, and the Media Monitoring topic tabs stay on one line and scroll sideways. The buttons and their actions are unchanged; wider screens and users without the design are not affected. | On a phone-width window with the design on: no two floating buttons overlap; after scrolling down they are hidden and content is uncovered; scrolling up shows them again; on desktop and for a user without the design positions are as before. |
 | **FR-UX-35** | In the Intelligence in Motion design, text on the home, Transactions, Facilitation and Media Monitoring screens shall meet WCAG AA contrast on the field and on sheets; the home sheets shall be named groups whose own buttons are the keyboard path, with no control nested inside another; and on phones the sheet buttons shall be at least 44 pixels high. | Measured on the built app: every text and background pair on the home passes AA; focusing a sheet button with the keyboard brings that platform into focus and Enter opens it; on a 390 pixel window the sheet buttons measure 44 pixels or more in height. |
+| **FR-UX-36** | On phones, for every user, the chats button shall not sit over the ask or voice buttons: when the chats button floats, the floating buttons stand in one column above the bottom bar. Users without the Intelligence in Motion design keep the buttons always visible; nothing else in their layout changes. | On a phone-width window signed in as a user without the design, with the chats button floating: no two floating buttons overlap and they stay visible while scrolling; on desktop positions are as before. |
 
 ## Analytics
 
