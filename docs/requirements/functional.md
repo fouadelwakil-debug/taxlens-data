@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612100045`.
+Priority: all listed requirements are **implemented** in build `202612100100`.
 
 
 ## Portal
@@ -203,6 +203,7 @@ Priority: all listed requirements are **implemented** in build `202612100045`.
 | ID | Requirement | Acceptance check |
 |---|---|---|
 | **FR-AN-20** | Lens views shall not compare incomplete periods as if complete (a partial last day or month is marked and compared only with the same days or weeks of the previous period), shall show the tsrf collection rate as a 4-week moving ratio of tax paid to tax due, shall not compute payroll changes across a recorded data break and shall express them per week, shall show outstanding tax and the inspection backlog, flag the latest week when it is two or more standard deviations from the previous eight normal weeks, show goal progress when a goal exists, compare governorates by count, per 100k residents or per tax office, and shall not raise governorate drop alerts when governorate data covers under 70% of the system figure for the same weeks. | Open Lens: simp trend shows the partial last day note; tsrf monthly shows the partial month comparison; pay trend shows break notes; tsrf risk shows المستحقات |
+| **FR-AN-21** | The Transactions analytical reading screen shall carry an indicator dictionary: for every indicator its Arabic and English name, definition, calculation, source, limits, and the calculation field it comes from, written from the calculation as implemented. The dictionary is text only and changes no figure; every calculation field it names must exist in the calculations' output. | Node check: every calc.field named in the dictionary exists in the output of tsrf_calcs.js; card renders 15 entries in Arabic and English, opens by keyboard, no overflow on a phone |
 
 ## Geography
 

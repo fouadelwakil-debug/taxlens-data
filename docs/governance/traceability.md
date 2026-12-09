@@ -108,6 +108,7 @@
 | FR-UX-36 | UX | `CR-2026-238: without the design the chats button` | On a phone-width window signed in as a user without the design, with the chats button floating: no two floating buttons overlap and they stay visible while scrolling; on desktop positions are as before. |  |
 | FR-UX-37 | UX | `CR-2026-239. The platform redraws its side menu` | Recorded frame by frame on the built app while opening three sections: no frame without the six sections; the marker passes through intermediate positions; the focused section keeps the focus after activation; a user without the design is unaffected. |  |
 | FR-AN-20 | Analytics | `CR-2026-198: آخر يوم في التسهيلات` | Open Lens: simp trend shows the partial last day note; tsrf monthly shows the partial month comparison; pay trend shows break notes; tsrf risk shows المستحقات |  |
+| FR-AN-21 | Analytics | `CR-2026-247: KPI dictionary` | Node check: every calc.field named in the dictionary exists in the output of tsrf_calcs.js; card renders 15 entries in Arabic and English, opens by keyboard, no overflow on a phone |  |
 | FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |
 | FR-LAUNCH-01 | Events | `وضع حفل الإطلاق` | Start ceremony mode offline |  |
 | FR-UX-06 | Experience | `رأس وشريط موحد لكل منصة` | Open each platform with ui=lux; same header and order; every button opens the original feature |  |
