@@ -11,6 +11,10 @@
 | **ElevenLabs** (`api.elevenlabs.io/v1/`) | Write | Generate story narration (model `eleven_v3`) and the personal welcome | API key in bundle (`el`) | Narration text (aggregate figures) | Admin sees error; old audio stays | Owner |
 | **cdnjs / jsDelivr** | Read | On-demand libraries: SheetJS 0.18.5, pdf.js 3.11.174, PDFObject 2.1.1, qrcodejs 1.0.0, tesseract.js | None | — | Feature unavailable offline | — (RISK-07) |
 | **three.js r128** (bundled, `web/three_r128.min.js`, MIT) | None (inlined in app) | 3D view of «الخرائط التفاعلية» (WebGL) | None | — | No WebGL: the 3D toggle is hidden and the map stays 2D. Pinned copy from npm `three@0.128.0`, sha384 `CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu` | — |
+| **MapLibre GL JS 5.24.1** (BSD-3-Clause, `web/maplibre-gl.js`, npm `maplibre-gl@5.24.1`) | None (on-demand library from the platform's own repository, ADR-0016) | The one map engine: governorate map of Transactions (CR-2026-264), other maps to follow | None | — | Library or WebGL not available: the previous map of that screen stays. No tile, glyph, sprite or geocoding service is configured | — |
+| **Leaflet 1.9.4, leaflet.markercluster 1.5.3 (cdnjs), GoogleMutant 0.14.1 (unpkg)** | Read | Street-level jurisdiction map «خريطة المأموريات» (`tsrf_ofcmap.js`) | None | — | Map does not open offline. Loaded at runtime without SRI (RISK-07) until the screen moves to the one engine (ADR-0016) | — |
+| **OpenStreetMap tiles, Esri World Imagery and reference tiles** | Read | Base layers of the jurisdiction map | None | Tile coordinates of the area viewed | Base layer blank | — |
+| **Photon geocoder** (`photon.komoot.io`) | Read | Address search on the jurisdiction map when Google Places is not configured | None | The typed address text | Search falls back to local place names | — |
 | **Google Maps** | Read | Map links and embeds for offices | API key in bundle (plaintext, RISK-04) | — | Link-only fallback <!-- VERIFY --> | Owner |
 | **WhatsApp via Kapso** | Write | *Planned:* WhatsApp copy of update notifications using an approved template from the Apps Script | Kapso API key (keep in Apps Script properties, never in the bundle) | Notification text, recipient phone | — | Not implemented |
 
@@ -28,6 +32,7 @@
 |---|---|---|---|
 | three.js r128 | `lib/three-<hash>.js` | cdn.jsdelivr.net/gh (fallback raw.githubusercontent.com), same repo (CR-2026-170: raw serves text/plain, which browsers refuse to run as a script) | SRI sha384 in `TL_LIBS` |
 | pptxgenjs | `lib/pptx-<hash>.js` | same | SRI sha384 |
+| MapLibre GL JS 5.24.1 (ADR-0016, CR-2026-264) | `lib/maplibre-<hash>.js` | same | SRI `sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL` |
 | jsPDF | `lib/jspdf-<hash>.js` | same | SRI sha384 |
 | mp4-muxer 5.2.2 (MIT, `web/mp4-muxer.js`, npm `mp4-muxer@5.2.2`, package sha512 verified against the npm registry; no network or dynamic code) | `lib/mp4mux-<hash>.js` | same | SRI sha384 `wr0AQH9RBAKio/g7bHM5245MBCU5B/b0Y9u42cTxRYQQJXKEijZvWEJKL9JG26hs` · packs the story video made in the background by «استديو الحكايات» (CR-2026-168) |
 

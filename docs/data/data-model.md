@@ -71,6 +71,8 @@ vault.json
 
 Every platform blob decrypts to `{ <dataId>: dataset }`. Each dataset is registered in `window.TL_DATA` and read by modules through `dash.data(id)`. Known data ids: `daily` (tsrf daily sheet), `tsrf_appts`, `reta_snapshots`, `reta_actions`, `geo`. <!-- VERIFY: complete list per platform by decrypting a sample in the admin console with `TL_PLATKEYS` -->
 
+**Map geometry (ADR-0016, CR-2026-264).** `geo/` holds the administrative boundaries (HDX COD-AB Egypt, dataset `cod-ab-egy`, sourced from CAPMAS and published by OCHA; levels 0 to 3, `EG…` codes). Levels 0 and 1 are embedded in the app as `TL_EG_GEO` (`web/tl_eg_geo.js`, coordinates rounded to 4 decimals, the Luxor feature matched to the platform's governorate name) and are the only geometry for national and governorate maps. `geo2/` holds tax-jurisdiction coverage shapes (`T…` codes) for the jurisdiction lookup; they are not administrative boundaries and are not used for choropleths. <!-- VERIFY: record the licence text shown on the HDX dataset page -->
+
 **Value bands in `geo` (CR-2026-263).** The disposals sheet carries `trans_value` in piasters. The aggregate's value bands (`frn.tx.*.bins`, `imap.vb`) are counted on pounds from CR-2026-263 on, and such an aggregate carries `vu: 1`. An aggregate without `vu` was banded on piasters, so the screens name its bands by what they hold in pounds (under 50 thousand / 50 to 200 thousand / over 200 thousand, and the six map bands likewise). The summed amounts (`val`, `tax`) are stored as read from the sheet and are not rescaled.
 
 ## 3. Client-side storage

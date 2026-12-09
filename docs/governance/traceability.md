@@ -95,6 +95,7 @@
 | FR-GEO-10 | Geography | `غرفة العمليات الموحّدة` | Home → 🖥 غرفة العمليات; first sign-in of the day |  |
 | FR-GEO-11 | Geography | `من غير إحداثيات منشورة` | Egypt tax map: 📍 المأموريات |  |
 | FR-GEO-12 | Geography | `الفرصة الضايعة` | Egypt tax map: click a system, a governorate; 🗺 الأقاليم, ⚖ مقارنة, ⬇ صورة |  |
+| FR-GEO-13 | Geography | `CR-2026-264 (ADR-0016): Egypt in Focus, the one map engine` | Local test with a synthetic aggregate: the engine mounts and hides the SVG map; hover shows the governorate and value; a click selects it, updates the card and zooms; switching the measure updates the legend; the column view sets the pitch; with the library blocked the SVG map stays visible; Arabic and English, desktop and phone, no page errors (the platform's dark theme is switched off, so the engine's dark palette is not exercised) |  |
 | FR-UX-10 | UX | `الخريطة لحد` | Open a platform map with stale map data; hover the (i) on a KPI |  |
 | FR-UX-11 | UX | `التقارير والبيانات` | Open any platform; Home → 📋 حالة البيانات; Ask about a governorate |  |
 | FR-UX-12 | UX | `TAX Lens · Lens (CR-2026-196` | Open the app with ?lens; change the period; click a KPI; pick a week and a governorate; sort, export, press Esc |  |

@@ -41,7 +41,7 @@ The platform's own `window.TL_MOTION` (`web/tl_motion.js`) is separate and uncha
 | Transactions, Facilitation, Media Monitoring content surfaces | done |
 | English | reads left to right with the design on (FR-UX-26) |
 | Menus, tips, reminder, page arrival | done (FR-UX-27) |
-| Interactive maps (full-screen 3D stage) | left as is: already a dark, self-contained stage |
+| Interactive maps (full-screen 3D stage) | left as is until moved to the one map engine (ADR-0016); the governorate map of Transactions moved first (CR-2026-264) |
 | Admin pages | not restyled; not reviewed by screenshot (the page holds a password field) |
 | Payments and Real Estate Tax (reta) platforms | not reviewed: no access from the test account; reta is not to be reopened |
 
@@ -79,7 +79,8 @@ The same menu is not yet applied to users on the other designs, nor to the reta 
 | D3, Chart.js 4.4.1, Three.js r128 | kept | existing, pinned |
 | GSAP | approved by the owner, not added | native motion covers every screen so far; add it pinned and embedded, and list it in `integrations/integrations.md`, with the first screen that needs it |
 | React, Next, R3F, Motion | rejected | break the single-file offline bundle (ADR-0003) |
-| MapLibre, Deck.gl | rejected | external tiles (trust boundary) |
+| MapLibre GL JS | adopted without tiles (ADR-0016, CR-2026-264) | one map engine, blank style, own geometry, no external service |
+| Deck.gl | rejected | size; arcs and columns are covered by the engine |
 | ECharts, TanStack | deferred | size (about 1 MB) against 134 existing charts |
 
 ## Verification

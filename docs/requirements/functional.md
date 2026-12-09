@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612100500`.
+Priority: all listed requirements are **implemented** in build `202612100515`.
 
 
 ## Portal
@@ -185,6 +185,7 @@ Priority: all listed requirements are **implemented** in build `202612100500`.
 | **FR-GEO-10** | A unified operations room shall show the Egypt tax map full screen, cycling through the systems every 12 seconds with a clock and a ticker of headline figures; the morning brief shall add the top and bottom governorates from the map with a button that opens it. | Home → 🖥 غرفة العمليات; first sign-in of the day |
 | **FR-GEO-11** | The Egypt tax map shall show tax offices at their published coordinates, sized by disposals handled, matched by name within the same governorate only, and state how many offices lack published coordinates. | Egypt tax map: 📍 المأموريات |
 | **FR-GEO-12** | The Egypt tax map shall be light by default (dark optional; dark in the operations room), hide systems the user has no key for, and offer: the missed opportunity if every governorate reached the national per-capita average, a full governorate card across systems, weekly risers and fallers with arrows, a 6-region grouping, a side-by-side comparison of two systems, and a PNG export. | Egypt tax map: click a system, a governorate; 🗺 الأقاليم, ⚖ مقارنة, ⬇ صورة |
+| **FR-GEO-13** | The governorate map of Transactions shall be drawn by the one map engine (ADR-0016) from the embedded administrative boundaries, with no external map service: the four existing measures in five equal-count classes with a legend in the measure's unit and a separate swatch for governorates outside the rollout; Arabic labels; hover values; selection that updates the governorate card and moves the camera to the governorate; an exact flat view by default and a column view whose height is the value on a linear scale; reduced motion honoured. If the library or WebGL is not available the previous SVG map stays. | Local test with a synthetic aggregate: the engine mounts and hides the SVG map; hover shows the governorate and value; a click selects it, updates the card and zooms; switching the measure updates the legend; the column view sets the pitch; with the library blocked the SVG map stays visible; Arabic and English, desktop and phone, no page errors (the platform's dark theme is switched off, so the engine's dark palette is not exercised) |
 
 ## UX
 
