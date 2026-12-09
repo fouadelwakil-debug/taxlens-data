@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-259 · Phase II P-19 (part 2): Facilitation second-axis series moved to their own panel; Transactions legends name the lower panel (202612100400)
+- Minor · FR-SIMP-12, FR-TSRF-09.
+
 ## CR-2026-258 · Phase II P-19 (part 1): rate drawn in its own panel under the bars instead of a second axis; governorate ring replaced by sorted bars (Transactions) (202612100345)
 - Minor · FR-TSRF-09.
 
