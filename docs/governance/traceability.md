@@ -36,6 +36,7 @@
 | FR-TSRF-07 | Disposals | `CR-2026-254 (P-18): period comparison as slope tiles` | Local test: ten tiles for weeks and months, none when both periods are the same, the provisional flag shown for an unfinished month and hidden for a finished week; Arabic and English, desktop and phone |  |
 | FR-TSRF-08 | Disposals | `CR-2026-256 (Phase II, P-07): leadership brief for Transactions` | Local test: seven lines with figures equal to the source calculations; Arabic and English, desktop and phone |  |
 | FR-TSRF-09 | Transactions | `CR-2026-258 (P-19): a rate no longer shares` | Local test: each bars-and-rate chart renders two canvases whose plot areas have the same left and right edges and each has one value axis; the governorate chart is a horizontal bar chart with seven labelled rows; desktop and phone, no page errors |  |
+| FR-TSRF-10 | Transactions | `CR-2026-260 (Phase II, P-05): registration cohorts by channel` | Local test with synthetic channel figures: 16 weekly rows plus the total; totals and the newest row equal an independent sum of the injected figures; cells under 5 registrants are hidden; no horizontal overflow on phone; Arabic and English, no page errors |  |
 | FR-RETA-01 | RETA | `RETA runtime adapter` | Open RETA; all sections render |  |
 | FR-RETA-02 | RETA | `النسخة الجديدة` | Compare one day manually |  |
 | FR-SIMP-01 | Simplified regime | `«التسهيلات الضريبية»: نماذج التسجيل` | Totals equal simpr/index.json st counts | NFR-PRIV-01, ADR-0007 |
