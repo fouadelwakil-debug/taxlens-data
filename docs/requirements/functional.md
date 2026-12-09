@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612091320`.
+Priority: all listed requirements are **implemented** in build `202612091330`.
 
 
 ## Portal
@@ -177,6 +177,7 @@ Priority: all listed requirements are **implemented** in build `202612091320`.
 | **FR-UX-18** | For users assigned the Intelligence in Motion design the signed-in shell shall follow it: a flat deep-navy top bar, a home stage with the platform name and the red signal line, and the platforms listed as a numbered index separated by rules instead of boxed cards, with a one-time staggered entrance per session; every card keeps its target, story button and keyboard focus; the layout shall not scroll sideways on phone, laptop or large screens; unassigned users see the home unchanged. | Sign in as an assigned user on a phone, a laptop and a large screen: the home shows the stage and the numbered index and a platform opens from it; sign in as an unassigned user: the home is unchanged |
 | **FR-UX-19** | For users assigned the Intelligence in Motion design every platform page shall use its shell: a flat page header with the platform name and the red signal line, the section tabs as underlined text with a red indicator on the active one, actions as text buttons with the story button kept as the primary, and a quiet side navigation whose active item is marked by the red line; all tabs, actions and keyboard focus keep working, the page shall not scroll sideways on a phone, and unassigned users see no change. | Sign in as an assigned user and open each platform: header, tabs and side navigation follow the design and every tab opens; repeat on a phone; sign in as an unassigned user: pages are unchanged |
 | **FR-UX-20** | For users assigned the Intelligence in Motion design the content surfaces of the leadership view shall follow it without moving or resizing anything: cards separated by hairlines instead of shadows, the totals counter on flat navy with the red line on top, and the narrative summary marked by the red line; figures, labels and layout are unchanged and unassigned users see no change. | Open عرض القيادة as an assigned user: cards have no shadow, the counter is flat navy and every figure shows in full; as an unassigned user the view is unchanged |
+| **FR-UX-21** | For users assigned the Intelligence in Motion design the home with data shall present the platform tiles as a numbered index with their figures (rules instead of boxed cards, sparklines in the brand red) and shall draw the red line on the home stage from the real 12-week series the platform already shows in the first tile, with the same points and its title as a caption; nothing is computed or invented for it, and when that series is not available the plain line stays; figures, targets and buttons are unchanged and unassigned users see no change. | Sign in as an assigned user with data: the stage line follows the first tile's 12-week series and carries its title; tiles show every figure in full; as an unassigned user the home is unchanged |
 
 ## Analytics
 

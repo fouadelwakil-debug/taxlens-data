@@ -87,6 +87,7 @@
 | FR-UX-18 | UX | `signed-in shell: top bar, home stage, platform index (CR-2026-204)` | Sign in as an assigned user on a phone, a laptop and a large screen: the home shows the stage and the numbered index and a platform opens from it; sign in as an unassigned user: the home is unchanged |  |
 | FR-UX-19 | UX | `platform pages: flat header with the signal line, underline tabs, quiet side navigation (CR-2026-206)` | Sign in as an assigned user and open each platform: header, tabs and side navigation follow the design and every tab opens; repeat on a phone; sign in as an unassigned user: pages are unchanged |  |
 | FR-UX-20 | UX | `content surfaces: hairlines instead of shadows, flat navy counter, narrative marked by the red line (CR-2026-207)` | Open عرض القيادة as an assigned user: cards have no shadow, the counter is flat navy and every figure shows in full; as an unassigned user the view is unchanged |  |
+| FR-UX-21 | UX | `Home trend (CR-2026-208)` | Sign in as an assigned user with data: the stage line follows the first tile's 12-week series and carries its title; tiles show every figure in full; as an unassigned user the home is unchanged |  |
 | FR-AN-20 | Analytics | `CR-2026-198: آخر يوم في التسهيلات` | Open Lens: simp trend shows the partial last day note; tsrf monthly shows the partial month comparison; pay trend shows break notes; tsrf risk shows المستحقات |  |
 | FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |
 | FR-LAUNCH-01 | Events | `وضع حفل الإطلاق` | Start ceremony mode offline |  |
