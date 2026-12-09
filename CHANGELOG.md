@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-246 · Phase II P-02: Transactions alerts raised by either test (outside the indicator's usual range, or beyond the fixed 15% / 5 points), with the usual range stated in the alert (202612100045)
+- Minor · FR-TSRF-04.
+
 ## CR-2026-245 · Phase II P-02: Transactions alerts by each indicator's own usual range (median +/- 2 robust SD of the last 12 weeks) instead of a fixed 15% for all; fixed rule kept for short or flat history (202612100030)
 - Minor · FR-TSRF-04, FR-SIMP-06 (wording).
 
