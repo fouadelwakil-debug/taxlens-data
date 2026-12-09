@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-207 · Intelligence in Motion: content surfaces of the leadership view (hairlines, flat counter, narrative line) (202612091320)
+- Minor · FR-UX-20 (new), FR-UX-19, ADR-0009. CSS only in web/tl_im_shell.css, surface properties only (no size or position change), scoped to the opt-in design.
+
 ## CR-2026-206 · Intelligence in Motion: platform page shell (header with signal line, underline tabs, side navigation) (202612090310)
 - Major · FR-UX-19 (new), FR-UX-17, FR-UX-18, NFR-ACC-01, ADR-0009. CSS only in web/tl_im_shell.css, every rule scoped to the opt-in design; no markup, calculation, data, permission or vault change.
 
