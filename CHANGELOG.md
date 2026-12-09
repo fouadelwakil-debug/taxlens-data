@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-223 · Intelligence in Motion: home in the selected architectural language (figure on a rule with its weekly line, numbered platform index) (202612091700)
+- Major · FR-UX-29 (new), FR-UX-18, FR-UX-21, ADR-0009. New web/tl_im_home.js, web/index.html (script tag), web/tl_im_shell.css. Presentation only: every value and button is read from the existing home tiles; no calculation, data, key or permission change; falls back to the previous home when tiles are absent; opt-in only (unassigned user checked locally).
+
 ## CR-2026-222 · Facilitation analytical reading: English for the alert period line, alert sentence order that reads well in both languages (202612091640)
 - Minor · FR-SIMP-06. web/simp_app.js (order of two spans), web/tl_en.js (one template). Found on the live platform in English.
 
