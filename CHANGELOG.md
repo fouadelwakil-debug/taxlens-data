@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-215 · Intelligence in Motion: English reads left to right (page frame mirrored, right-pinned text mirrored); admin label no longer says sign-in only; flat counter without glow overflow (202612091510)
+- Major · FR-UX-26 (new), FR-UX-17, NFR-ACC-01, ADR-0009. web/tl_im_shell.css, web/tl_im_motion.js, build/remote_admin.js (label text only). No data, key or permission change; opt-in only; Arabic and other designs unchanged (checked locally with an unassigned user).
+
 ## CR-2026-214 · Intelligence in Motion: phone layout for platform pages (one page margin, figures never cut, top bar fits), flat stage on Facilitation and Media Monitoring (202612091455)
 - Minor · FR-UX-25 (new), FR-UX-19, FR-UX-24, NFR-ACC-01, ADR-0009. CSS only in web/tl_im_shell.css; found on the live platform at phone width with real data; opt-in only.
 
