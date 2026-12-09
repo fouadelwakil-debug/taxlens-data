@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-232 · Intelligence in Motion: home actions restored on wide screens (hidden since CR-2026-223) and placed beside the weekly news; analysis screens in the same optical language as the home; phone actions wrap (202612091950)
+- Major · FR-UX-30 (rewritten), FR-UX-31. web/tl_im_shell.css. Presentation only; restores existing actions; no value, data, key or permission change; opt-in only.
+
 ## CR-2026-231 · Organisation marks: ministry and authority first and larger, eTax after them and smaller, on the sign-in band, the home footer and the side-menu block (all users) (202612091930)
 - Minor · FR-UX-32 (new), FR-UX-31. web/tl_orglogos.js, web/tl_im_shell.css. Presentation only: order and size of the marks; the sign-in form and its logic are untouched.
 
