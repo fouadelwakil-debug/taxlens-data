@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-224 · Intelligence in Motion: selected language on analysis screens (ruled sections, Facilitation weekly figure in focus with brackets and measuring scale, magnified table row); one numeral form on the home stage (202612091720)
+- Major · FR-UX-30 (new), FR-UX-20, FR-UX-24, FR-UX-29, ADR-0009. New web/tl_im_focus.js, web/index.html (script tag), web/tl_im_shell.css, web/tl_im_home.js (digits shown in one form, values unchanged). Presentation only: figures read from the screen's own table and SIMP_MODEL; no calculation, data, key or permission change; opt-in only (unassigned user checked locally).
+
 ## CR-2026-223 · Intelligence in Motion: home in the selected architectural language (figure on a rule with its weekly line, numbered platform index) (202612091700)
 - Major · FR-UX-29 (new), FR-UX-18, FR-UX-21, ADR-0009. New web/tl_im_home.js, web/index.html (script tag), web/tl_im_shell.css. Presentation only: every value and button is read from the existing home tiles; no calculation, data, key or permission change; falls back to the previous home when tiles are absent; opt-in only (unassigned user checked locally).
 
