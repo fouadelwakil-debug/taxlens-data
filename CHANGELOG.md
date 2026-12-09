@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-249 · Phase II P-03: forecast range and accuracy in Facilitation (the month-end forecast replayed on earlier months at the same days left; range, median error, bias, fan drawing, forecast-vs-actual table) (202612100130)
+- Minor · FR-SIMP-07, FR-AN-21.
+
 ## CR-2026-248 · Phase II wave 1 for Facilitation: alerts by the two-test rule (usual range or 15%) and the indicator dictionary in the analytical reading; opened dictionary entries survive the pane redraw (202612100115)
 - Minor · FR-SIMP-06, FR-AN-21.
 
