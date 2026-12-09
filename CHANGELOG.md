@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-210 · Intelligence in Motion: analysis tabs (flat filter bar, table header rule and tabular figures) (202612091400)
+- Minor · FR-UX-23 (new), FR-UX-20, ADR-0009. CSS only in web/tl_im_shell.css; opt-in only.
+
 ## CR-2026-209 · Intelligence in Motion: header figures as a ruled row, chart tooltip and legend polish (202612091345)
 - Minor · FR-UX-22 (new), FR-UX-19, FR-UX-21, ADR-0009. web/tl_im_shell.css and web/tl_im_motion.js; chart defaults only, no series, scale or value change; opt-in only.
 
