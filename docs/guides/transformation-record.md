@@ -2,7 +2,7 @@
 
 The persistent record asked for by the directive (section 36). Update it after each phase; a new session resumes from here.
 
-Last update: 2026-12-09 · live app version 202612092310 (CR-2026-242).
+Last update: 2026-12-09 · live app version 202612092330 (CR-2026-243).
 
 ## 1. Where the work stands
 
@@ -128,3 +128,5 @@ Completed after the connection returned (live, admin, 1440x900):
 - Executive summary header: seen live in the new language.
 - Facilitation: all twenty tabs opened and scanned, no dark block and no text below AA.
 - Media Monitoring, five inner tabs: white labels on the negative red measured 3.9 (negative flag, report button); the negative colour is the darker red in CR-2026-242. The video room keeps its dark stage (its own theme). Left for a decision on the scales themselves, as with Appointments: the sentiment heat cells in Analysis (white on green, orange and red, 2.3 to 3.8). Not changed: source avatars use each source's own colour (one green measures 3.4), and some grey meta text in Facebook engagement measures 2.6 on white; both come from the platform's base styles.
+
+CR-2026-242 seen live: the negative flag in Media Monitoring measures 5.68. Heat scales (CR-2026-243), applied inside the design after the owner said to continue: a white veil over each cell's own colour and dark figures. Previewed on the live platform with real data before release: 131 Appointments cells, lowest contrast 7.83; 15 Monitoring heat labels, lowest 8.21 (before: 2.3 to 4.2).
