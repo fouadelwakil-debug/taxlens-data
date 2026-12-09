@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-243 · Intelligence in Motion: heat cells with dark figures on a lighter tint (Appointments, Media Monitoring analysis) so every figure meets AA (202612092330)
+- Minor · FR-UX-35. web/tl_im_shell.css. Colour only: same values, same hue and order; opt-in only.
+
 ## CR-2026-242 · Intelligence in Motion: Media Monitoring negative colour darkened for AA contrast on the negative flag and report button; sweep results for Facilitation and Media Monitoring recorded (202612092310)
 - Minor · FR-UX-35. web/tl_im_shell.css. Colour only; opt-in only.
 
