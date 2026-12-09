@@ -85,6 +85,7 @@
 | FR-UX-15 | UX | `CR-2026-200: 'lens' = تصميم Lens` | Assign Lens to one user and to a group from الإدارة → المجموعات; sign in as an assigned and an unassigned user; use «الشكل الحالي» and «جرّب التصميم الجديد» |  |
 | FR-UX-17 | UX | `Per-user assignment (CR-2026-203)` | Assign «Intelligence in Motion» to one user from الإدارة; sign in as that user and reopen the portal: the new sign-in screen shows; sign in as an unassigned user: the current design returns |  |
 | FR-UX-18 | UX | `signed-in shell: top bar, home stage, platform index (CR-2026-204)` | Sign in as an assigned user on a phone, a laptop and a large screen: the home shows the stage and the numbered index and a platform opens from it; sign in as an unassigned user: the home is unchanged |  |
+| FR-UX-19 | UX | `platform pages: flat header with the signal line, underline tabs, quiet side navigation (CR-2026-206)` | Sign in as an assigned user and open each platform: header, tabs and side navigation follow the design and every tab opens; repeat on a phone; sign in as an unassigned user: pages are unchanged |  |
 | FR-AN-20 | Analytics | `CR-2026-198: آخر يوم في التسهيلات` | Open Lens: simp trend shows the partial last day note; tsrf monthly shows the partial month comparison; pay trend shows break notes; tsrf risk shows المستحقات |  |
 | FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |
 | FR-LAUNCH-01 | Events | `وضع حفل الإطلاق` | Start ceremony mode offline |  |
