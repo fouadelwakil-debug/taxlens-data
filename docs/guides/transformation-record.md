@@ -2,7 +2,7 @@
 
 The persistent record asked for by the directive (section 36). Update it after each phase; a new session resumes from here.
 
-Last update: 2026-12-09 · live app version 202612091730 (CR-2026-225).
+Last update: 2026-12-09 · live app version 202612091750 (CR-2026-226).
 
 ## 1. Where the work stands
 
@@ -28,7 +28,9 @@ Three directions were built and compared on the same three screens (executive ov
 | Strongest | static quality, typography, authority, clarity, accessibility, cheapest to run | originality and the link to the name; interaction | first impression |
 | Weakest | least motion by itself | overview drifts toward soft glass cards; dimmed rows cost contrast; widening a bar can be read as a larger value | dark only; dense analysis is harder to read; stacked colours go muddy |
 
-Selected: **A as the foundation, with B's optical behaviours as the interaction layer, and C reserved for two moments** (application launch and sign-in, and the story/presentation stage).
+Owner decision 2026-12-09: the home page follows **B (optical)**, not A; A read as empty and pale on the real home. Analysis screens keep A's ruled sections until the owner reviews them.
+
+Initial selection by the reviewer: **A as the foundation, with B's optical behaviours as the interaction layer, and C reserved for two moments** (application launch and sign-in, and the story/presentation stage).
 
 Five signatures of the unified language:
 
@@ -53,7 +55,7 @@ Unchanged from `guides/intelligence-in-motion.md`: CSS tokens, Web Animations AP
 | Screen | Selected direction applied | Verified live |
 |---|---|---|
 | Sign-in | no | — |
-| Home | yes, CR-2026-223 (FR-UX-29): figure on a rule, weekly line, numbered index; desktop, phone and English checked locally with stand-in tiles | pending |
+| Home | yes, CR-2026-226 (FR-UX-29): optical composition (figure in focus with brackets and measuring scale, platforms as sheets). The architectural version of CR-2026-223 was rejected by the owner as empty and pale | pending |
 | Transactions (15 tabs) | partly, CR-2026-224: ruled sections instead of cards; tables magnify the picked row; the collected-total counter is still the previous block | pending |
 | Facilitation (20 tabs) | partly, CR-2026-224 (FR-UX-30): ruled sections on every tab; weekly trend has the figure in focus, brackets and scale; tables magnify the picked row | pending |
 | Media Monitoring | no | — |
