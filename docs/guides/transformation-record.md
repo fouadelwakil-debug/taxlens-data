@@ -1,0 +1,74 @@
+# Transformation record: TAX Lens — Intelligence in Motion (Ultimate Master Prompt)
+
+The persistent record asked for by the directive (section 36). Update it after each phase; a new session resumes from here.
+
+Last update: 2026-12-09 · live app version 202612091640 (CR-2026-222) · no app change in the exploration phase.
+
+## 1. Where the work stands
+
+| Phase | State |
+|---|---|
+| 1 Discovery and baseline | done earlier: audit (109 JS, 13 CSS, 134 Chart.js charts, 625 colours, 1,058 `!important`), screen inventory, checkpoints `pre-im-checkpoint` and `pre-ultimate-checkpoint` (local tags in both repos) |
+| 2 Creative exploration | done: three directions x three screens as working prototypes (`taxlens-src/design/exploration/`), rendered at 1440x900 with motion off |
+| 3 Art direction and technology strategy | direction selected (section 3); typography and technology decisions below |
+| 4 Design and experience architecture | not started for the selected direction; the opt-in layer from CR-2026-203 to 222 is the base |
+| 5 to 10 | not started |
+
+## 2. Honest assessment of what exists in the app
+
+The opt-in design shipped so far (`html[data-im="1"]`) is a flat skin over the previous screen compositions. Measured against this directive it does not pass the static screen test: screens are still card grids with a new surface. What stays as foundation: per-user assignment, tokens, the six-section menu (FR-UX-28), English left-to-right (FR-UX-26), phone layout (FR-UX-25), the Facilitation analytical reading (FR-SIMP-06).
+
+## 3. Creative direction
+
+Three directions were built and compared on the same three screens (executive overview, weekly trend analysis, tax offices table):
+
+| | A Architectural | B Optical | C Cinematic |
+|---|---|---|---|
+| Idea | paper, ink, one red; rules and a strict grid; monumental numerals; no cards | one thing in focus, the rest recedes; focus brackets, measuring scale, magnified week and row | dark full-bleed stage, data as landscape, figures as titles, readings as a lower third |
+| Strongest | static quality, typography, authority, clarity, accessibility, cheapest to run | originality and the link to the name; interaction | first impression |
+| Weakest | least motion by itself | overview drifts toward soft glass cards; dimmed rows cost contrast; widening a bar can be read as a larger value | dark only; dense analysis is harder to read; stacked colours go muddy |
+
+Selected: **A as the foundation, with B's optical behaviours as the interaction layer, and C reserved for two moments** (application launch and sign-in, and the story/presentation stage).
+
+Five signatures of the unified language:
+
+1. The monumental figure standing on a rule, with a frieze of the real weekly bars under it.
+2. The red line as the focal axis: it marks the item or level in focus and nothing else is red.
+3. Focus brackets that travel to whatever is in focus (week, row, figure).
+4. The measuring scale under a key figure: where the current value sits between the lowest and highest of the period.
+5. Numbered sections and readings (01, 02, 03) instead of cards.
+
+Rules carried from the review: magnify by height and type size, never by bar width; items out of focus keep at least AA contrast; no drawn lens (rejected by the owner earlier); Arabic is composed first, English mirrors it.
+
+## 4. Typography
+
+Cairo (existing, approved) for all Arabic and interface text, weights 600 to 800, with 200 to 300 never used for body text. IBM Plex Sans 300/500 for large and tabular numerals is a candidate from directions B and C; adopting it in the app means one more embedded font (SIL OFL, about 70 KB for three weights) and an entry in `integrations/integrations.md`. Decision pending the first screens.
+
+## 5. Technology decisions
+
+Unchanged from `guides/intelligence-in-motion.md`: CSS tokens, Web Animations API, CSS animations, View Transition API (used in the prototypes for shared-element navigation), D3 and Chart.js kept, Three.js r128 kept for the existing 3D map only. GSAP approved by the owner and still not needed. React, MapLibre, Deck.gl rejected (single-file offline bundle, external tiles). ECharts and TanStack deferred (size).
+
+## 6. Screen inventory and state
+
+| Screen | Selected direction applied | Verified live |
+|---|---|---|
+| Sign-in | no | — |
+| Home | no | — |
+| Transactions (15 tabs) | no | — |
+| Facilitation (20 tabs) | no | — |
+| Media Monitoring | no | — |
+| Interactive 3D map | no (kept as is) | — |
+| Admin | no | cannot be screenshotted (password field) |
+| reta, Payments | no | no access from the test account |
+
+## 7. Next steps
+
+1. Owner looks at the three directions and confirms or changes the selection.
+2. Build the selected language on three real screens inside the opt-in design: home, Facilitation trend, tax offices table, with real data.
+3. Static screen test and jury review on those three, then roll out screen by screen and fill section 6.
+
+## 8. Known limits
+
+- The prototypes use representative figures, not platform data.
+- Prototype review so far is desktop 1440x900; phone and English compositions of the new language are not designed yet.
+- No performance or accessibility measurement has been run on the new language.

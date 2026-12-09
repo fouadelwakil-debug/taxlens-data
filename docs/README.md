@@ -42,6 +42,7 @@ TAX Lens بوابة تحليلات واحدة لمتابعة تشغيل المن
 | 13 | [Roadmap & Open Questions](roadmap.md) | Planned work, items needing owner confirmation | — |
 | 14 | [Source Map](architecture/source-map.md) | Each live script → its source file, or *missing* | — |
 | 15 | [Intelligence in Motion design](guides/intelligence-in-motion.md) | The opt-in third design: how users get it, files, coverage, technology decisions, what was verified | — |
+| 16 | [Transformation record](guides/transformation-record.md) | Where the Intelligence in Motion transformation stands: direction chosen, screens done and remaining, next steps | — |
 
 ## How these docs are tied to the code
 
