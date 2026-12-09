@@ -8986,7 +8986,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612092150',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612092210',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -17462,6 +17462,32 @@ html[data-im="1"] body #plat-mon header.mp-mast .mp-tp button:not(#_){flex:none!
 }
 /* CR-2026-236: small red labels and the breadcrumb separator keep AA contrast on the field */
 html[data-im="1"] body nav.tlp-crumb i:not(#_),html[data-im="1"] body nav.tlp-crumb span:not(#_){color:#4D5B72!important}
+/* CR-2026-239: menu motion. One marker slides to the section in use, the switches in the page have a sliding thumb, sections arrive in order on entering a platform, the opened screen rises into place */
+html[data-im="1"] body nav.v2-side.im-nav-side>.tlp-ind,html[data-im="1"] body nav.v2-side.im-nav-side>.tlm-ind{display:none!important}
+html[data-im="1"] body nav.v2-side>.im-ind{position:absolute;top:0;left:10px;right:10px;border-radius:12px;background:#EEF3F9;box-shadow:inset 0 0 0 1px #E1E8F1;pointer-events:none;z-index:0}
+html[data-im="1"] body nav.v2-side>.im-ind::before{content:"";position:absolute;top:9px;bottom:9px;inset-inline-start:0;width:3px;border-radius:3px;background:#D6202E}
+html[data-im="1"] body nav.v2-side>.im-ind[hidden]{display:none}
+html[data-im="1"] body nav.v2-side .nv.im-sec:not(#_){position:relative;z-index:1;background:none!important;transition:color var(--im-d-control) var(--im-e-std),transform var(--im-d-micro) var(--im-e-std)}
+html[data-im="1"] body nav.v2-side .nv.im-sec.on:not(#_)::before{display:none!important}
+html[data-im="1"] body nav.v2-side .nv.im-sec:not(.on):not(#_):hover{background:none!important;color:#0B1E46!important}
+html[data-im="1"] body nav.v2-side .nv.im-sec svg{transition:transform var(--im-d-control) var(--im-e-out)}
+html[data-im="1"] body nav.v2-side .nv.im-sec:hover svg{transform:scale(1.12)}
+html[data-im="1"] body nav.v2-side .nv.im-sec.on svg{color:#D6202E}
+html[data-im="1"] body nav.v2-side .nv.im-sec:active{transform:scale(.98)}
+html[data-im="1"] body nav.v2-side .nv.im-sec.im-in{animation:im-rise var(--im-d-component) var(--im-e-out) backwards}
+html[data-im="1"] body .im-nav-s,html[data-im="1"] body .im-nav-e,html[data-im="1"] body .im-nav-v{position:relative}
+html[data-im="1"] body .im-nav .im-th{position:absolute;top:0;left:0;pointer-events:none;z-index:0;border-radius:999px;background:var(--im-navy-800)}
+html[data-im="1"] body .im-nav .im-th[hidden]{display:none}
+html[data-im="1"] body .im-nav-v .im-th{border-radius:7px;background:var(--im-navy-900)}
+html[data-im="1"] body .im-nav-s .im-th{border-radius:0;background:var(--im-red-600)}
+html[data-im="1"] body .im-nav button{position:relative;z-index:1}
+html[data-im="1"] body .im-nav-e.im-thd button.on{background:none;border-color:transparent}
+html[data-im="1"] body .im-nav-v.im-thd button.on{background:none}
+html[data-im="1"] body .im-nav-s.im-thd button.on{box-shadow:none}
+html[data-im="1"] body .im-nav button:active{transform:scale(.97)}
+@keyframes im-pane{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html[data-im="1"] body #plat-simp .spane.on,html[data-im="1"] body #plat-tsrf .ex-page:not([hidden]){animation:im-pane var(--im-d-component) var(--im-e-out) backwards}
+@media (prefers-reduced-motion:reduce){html[data-im="1"] body nav.v2-side .nv.im-sec.im-in,html[data-im="1"] body #plat-simp .spane.on,html[data-im="1"] body #plat-tsrf .ex-page:not([hidden]){animation:none}html[data-im="1"] body nav.v2-side .nv.im-sec:hover svg,html[data-im="1"] body nav.v2-side .nv.im-sec:active,html[data-im="1"] body .im-nav button:active{transform:none}}
 </style><script>/* TAX Lens · Intelligence in Motion · Cinematic Motion Orchestrator (CR-2026-203).
    The single owner of script-driven motion (Web Animations API + View Transition API). CSS owns hover/focus through the --im-d-* tokens.
    Honours prefers-reduced-motion: nothing moves, content is simply there. */
@@ -17573,7 +17599,25 @@ var MAP={
   an:[{ids:['s1']},{ids:['s4']},{ids:['s5','s9','s18'],name:['الأنشطة','Activities'],ar:['ملخص','بالعمق','بحث بالنشاط'],en:['Summary','In depth','Search by activity']},{ids:['s6']},{ids:['s7']},{ids:['s8']},{ids:['s12']},{ids:['s17']}],
   fc:[{ids:['s10','s13']}],
   rp:[{ids:['s15']}]}};
-var LAST={},sig='',H=document.documentElement;
+var LAST={},sig='',H=document.documentElement,IND={},TH={},lastP=null,RM=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false},EASE='cubic-bezier(.22,.8,.24,1)';
+/* CR-2026-239. The platform redraws its side menu from scratch whenever the open tab changes; the six sections used to come back only on the
+   next timer turn, so the menu went blank for a moment after every click. The menu is now watched: the sections are put back in the same
+   turn, before the screen is painted. A single marker slides to the section in use, and the switches in the page have a sliding thumb. */
+function watch(side){if(side.__imw)return;side.__imw=1;try{new MutationObserver(function(){if(on()&&plat()&&!side.querySelector('.im-sec')){sig='';tick()}}).observe(side,{childList:true})}catch(e){}}
+/* the section buttons and the marker are kept as the same elements across the platform's redraws, so a slide in progress, the hover state and the keyboard focus carry on */
+var SB={},FOC=null;
+function sideNodes(p,M){var key=p+'|'+H.lang+'|'+M.secs.map(function(S){return S.s[0]}).join(','),o=SB[key];if(o)return o;
+ o={ind:el('i','im-ind'),btns:M.secs.map(function(S,i){var nm=S.s[en()?2:1],b=el('button','nv im-sec',ico(S.s[3])+'<span class="lb">'+esc(nm)+'</span>');b.type='button';b.title=nm;b.onclick=function(){goSec(p,model(p),i)};return b})};
+ o.ind.setAttribute('aria-hidden','true');SB={};SB[key]=o;FOC=null;return o}
+document.addEventListener('focusin',function(e){var b=e.target&&e.target.closest&&e.target.closest('.im-sec'),k=Object.keys(SB)[0];FOC=b&&k?SB[k].btns.indexOf(b):null;if(FOC<0)FOC=null},true);
+document.addEventListener('pointerdown',function(e){if(!(e.target&&e.target.closest&&e.target.closest('.im-sec')))FOC=null},true);
+function glide(e,from,to,ms){if(RM.matches||!e.animate||!from)return;try{e.animate([from,to],{duration:ms||320,easing:EASE})}catch(x){}}
+/* the thumb sits under the switch in use; it starts from where the previous one stood */
+function thumb(row,key,kind){if(!row)return;var a=row.querySelector('button.on'),th=row.querySelector(':scope>.im-th');if(!th){th=el('i','im-th');th.setAttribute('aria-hidden','true');row.insertBefore(th,row.firstChild)}
+ if(!a||!a.offsetWidth){row.classList.remove('im-thd');th.hidden=true;return}
+ var x=a.offsetLeft,y=a.offsetTop,w=a.offsetWidth,h=a.offsetHeight;if(kind==='s'){y=y+h-2;h=2}
+ var to={transform:'translate('+x+'px,'+y+'px)',width:w+'px'},pv=TH[key];th.hidden=false;th.style.height=h+'px';th.style.width=to.width;th.style.transform=to.transform;row.classList.add('im-thd');
+ if(pv&&(pv.transform!==to.transform||pv.width!==to.width))glide(th,pv,to,300);TH[key]=to}
 function on(){return H.getAttribute('data-im')==='1'}
 function en(){return H.lang==='en'}
 function plat(){for(var k in MAP){var s=document.getElementById('plat-'+k);if(s&&!s.hidden&&s.offsetParent!==null)return k}return null}
@@ -17590,14 +17634,14 @@ function entName(M,ent){return ent.e.name?ent.e.name[en()?1:0]:txt(M,ent.ids[0])
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ico(d){return'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'}
-function clear(){sig='';[].forEach.call(document.querySelectorAll('.im-nav,.im-sec'),function(e){e.remove()});[].forEach.call(document.querySelectorAll('.im-nav-on'),function(e){e.classList.remove('im-nav-on')});var sd=document.querySelector('nav.v2-side');if(sd){sd.classList.remove('im-nav-side');[].forEach.call(sd.querySelectorAll(':scope>button.nv'),function(b){b.hidden=false})}}
-function go(p,M,id){var t=M.by[id];if(!t||!t.vis)return;var f=find(M,id);if(f){LAST[p+'|'+M.secs[f.si].s[0]]=id;LAST[p+'|'+M.secs[f.si].s[0]+'|'+f.ei]=id}t.b.click();setTimeout(function(){sig='';tick()},70)}
+function clear(){sig='';[].forEach.call(document.querySelectorAll('.im-nav,.im-sec,.im-ind'),function(e){e.remove()});[].forEach.call(document.querySelectorAll('.im-nav-on'),function(e){e.classList.remove('im-nav-on')});var sd=document.querySelector('nav.v2-side');if(sd){sd.classList.remove('im-nav-side');[].forEach.call(sd.querySelectorAll(':scope>button.nv'),function(b){b.hidden=false})}}
+function go(p,M,id){var t=M.by[id];if(!t||!t.vis)return;var f=find(M,id);if(f){LAST[p+'|'+M.secs[f.si].s[0]]=id;LAST[p+'|'+M.secs[f.si].s[0]+'|'+f.ei]=id}t.b.click();sig='';tick();setTimeout(function(){sig='';tick()},70)}
 function pick(M,ids,want){return want&&ids.indexOf(want)>=0?want:ids[0]}
 function goSec(p,M,si){var S=M.secs[si],all=[];S.ents.forEach(function(x){all=all.concat(x.ids)});go(p,M,pick(M,all,LAST[p+'|'+S.s[0]]))}
 function goEnt(p,M,si,ei){var S=M.secs[si];go(p,M,pick(M,S.ents[ei].ids,LAST[p+'|'+S.s[0]+'|'+ei]))}
 function tick(){try{
  if(!on()){if(sig||document.querySelector('.im-nav,.im-sec'))clear();return}
- var p=plat();if(!p){if(sig)clear();return}
+ var p=plat();if(!p){lastP=null;if(sig)clear();return}
  var sec=document.getElementById('plat-'+p),hero=sec.querySelector('.tlx-hero');if(!hero)return;
  var M=model(p);if(!M.secs.length)return;var act=M.act||M.secs[0].ents[0].ids[0],f=find(M,act)||{si:0,ei:0};
  LAST[p+'|'+M.secs[f.si].s[0]]=act;LAST[p+'|'+M.secs[f.si].s[0]+'|'+f.ei]=act;
@@ -17608,8 +17652,19 @@ function tick(){try{
  var bar=sec.querySelector(':scope>.im-nav'),need=s2!==sig||!bar||(side&&!side.querySelector('.im-sec'));
  if(!need)return;sig=s2;
  /* side menu: the six sections */
- if(side){side.classList.add('im-nav-side');[].forEach.call(side.querySelectorAll('.im-sec'),function(e){e.remove()});var col=side.querySelector(':scope>.nv.col');
-  M.secs.forEach(function(S,i){var nm=S.s[en()?2:1],b=el('button','nv im-sec'+(i===f.si?' on':''),ico(S.s[3])+'<span class="lb">'+esc(nm)+'</span>');b.type='button';b.title=nm;if(i===f.si)b.setAttribute('aria-current','page');b.onclick=function(){goSec(p,model(p),i)};side.insertBefore(b,col||null)});[].forEach.call(side.querySelectorAll(':scope>button.nv:not(.col):not(.im-sec)'),function(b){b.hidden=true})}
+ if(side){watch(side);side.classList.add('im-nav-side');var N=sideNodes(p,M),col=side.querySelector(':scope>.nv.col'),fresh=lastP!==p;lastP=p;
+  [].forEach.call(side.querySelectorAll('.im-sec,.im-ind'),function(e){if(e!==N.ind&&N.btns.indexOf(e)<0)e.remove()});
+  if(N.ind.parentNode!==side)side.insertBefore(N.ind,side.firstChild);
+  var placed=N.btns.every(function(b){return b.parentNode===side});
+  N.btns.forEach(function(b,i){var a=i===f.si;b.classList.toggle('on',a);if(a)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+   if(!placed)side.insertBefore(b,col||null);
+   if(fresh){b.classList.remove('im-in');b.style.animationDelay=(i*45)+'ms';void b.offsetWidth;b.classList.add('im-in')}});
+  [].forEach.call(side.querySelectorAll(':scope>button.nv:not(.col):not(.im-sec)'),function(b){b.hidden=true});
+  /* a redraw by the platform takes the focused section out of the page; it is given the focus back */
+  if(!placed&&FOC!=null&&N.btns[FOC]&&(document.activeElement===document.body||!document.activeElement))try{N.btns[FOC].focus({preventScroll:true})}catch(x){}
+  var ab=N.btns[f.si],ind=N.ind;if(ab&&ab.offsetHeight){var to={transform:'translateY('+ab.offsetTop+'px)'},k='side|'+p,pv=IND[k];ind.hidden=false;ind.style.height=ab.offsetHeight+'px';
+   if(!fresh&&pv&&pv.transform!==to.transform){var cur=null;try{cur=getComputedStyle(ind).transform;ind.getAnimations&&ind.getAnimations().forEach(function(a){a.cancel()})}catch(x){}ind.style.transform=to.transform;glide(ind,{transform:cur&&cur!=='none'?cur:pv.transform},to,340)}else ind.style.transform=to.transform;
+   IND[k]=to}else ind.hidden=true}
  /* each button sits in its own wrapper: the current design treats three sibling buttons as the platform's tab bar and would hide them */
  /* in the page: sections (when the side menu is not on screen), the section's analyses, and the switch between cuts of one analysis */
  if(!bar){bar=el('div','im-nav');bar.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;var P=plat();if(!P)return;var m=model(P),a=m.act,ff=(a&&find(m,a))||{si:0,ei:0};
@@ -17621,8 +17676,9 @@ function tick(){try{
  if(bar.__h!==h){bar.innerHTML=h;bar.__h=h}bar.hidden=!h;
  var gw=sec.querySelector(':scope>.tlx-gw'),anchor=gw||hero;if(bar.previousElementSibling!==anchor)anchor.parentNode.insertBefore(bar,anchor.nextSibling);
  sec.classList.add('im-nav-on');
+ thumb(bar.querySelector('.im-nav-s'),p+'|s','s');thumb(bar.querySelector('.im-nav-e'),p+'|e|'+f.si);thumb(bar.querySelector('.im-nav-v'),p+'|v|'+f.si+'|'+f.ei);
  }catch(e){}}
-setInterval(tick,400);window.addEventListener('tl-im',function(){sig='';setTimeout(tick,60)});
+setInterval(tick,400);window.addEventListener('tl-im',function(){sig='';setTimeout(tick,60)});window.addEventListener('resize',function(){sig='';setTimeout(tick,120)});
 window.TL_IM_NAV={map:MAP,sections:SEC,redraw:function(){sig='';tick()}};
 })();
 </script><script>/* TAX Lens · Intelligence in Motion · home in the selected language (CR-2026-223, optical composition since CR-2026-226).

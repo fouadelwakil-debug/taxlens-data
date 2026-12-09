@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-239 · Intelligence in Motion menu: no more blanking after opening a section (sections restored in the same turn as the platform's redraw); sliding marker, sliding thumbs, ordered arrival, screen rise; focus kept (202612092210)
+- Minor · FR-UX-37 (new), FR-UX-28. web/tl_im_nav.js, web/tl_im_shell.css. Presentation and behaviour of the menu only; same sections and targets; no data, key or permission change; opt-in only.
+
 ## CR-2026-238 · Phones, all users: the chats button no longer sits over the ask and voice buttons; floating buttons stand in one column when the chats button floats (202612092150)
 - Minor · FR-UX-36 (new), FR-UX-34. web/tl_im_fabs.js. Position only; same buttons and actions; no data, key or permission change.
 
