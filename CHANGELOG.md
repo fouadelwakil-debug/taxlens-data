@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-222 · Facilitation analytical reading: English for the alert period line, alert sentence order that reads well in both languages (202612091640)
+- Minor · FR-SIMP-06. web/simp_app.js (order of two spans), web/tl_en.js (one template). Found on the live platform in English.
+
 ## CR-2026-221 · Intelligence in Motion: on phones the bottom bar carries the six sections (it listed the old items), and the sections row in the page is not repeated (202612091630)
 - Minor · FR-UX-28, FR-UX-25. web/tl_im_nav.js. Found on the live platform at phone width; opt-in only (unassigned user checked locally: previous bar).
 
