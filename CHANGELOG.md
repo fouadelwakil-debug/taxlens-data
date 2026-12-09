@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-235 · Intelligence in Motion on phones: home sheets clear of the floating buttons, Media Monitoring topic tabs on one scrolling line; English wording of the weekly pace sentence (202612092050)
+- Minor · FR-UX-34. web/tl_im_shell.css, web/tl_en.js. Presentation and one English phrase; no value, data, key or permission change.
+
 ## CR-2026-234 · Intelligence in Motion: phone floating buttons in one column, hidden while scrolling down (202612092030)
 - Minor · FR-UX-34 (new). web/tl_im_fabs.js (new), web/tl_im_shell.css, web/index.html. Presentation only: same buttons and actions; no data, key or permission change; opt-in only.
 
