@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612091455`.
+Priority: all listed requirements are **implemented** in build `202612091510`.
 
 
 ## Portal
@@ -182,6 +182,7 @@ Priority: all listed requirements are **implemented** in build `202612091455`.
 | **FR-UX-23** | For users assigned the Intelligence in Motion design the analysis tabs shall follow it: the period filter bar is flat with a rule under it, and tables use an ink rule under the header, tabular figures and a soft row highlight on hover; font sizes, column widths and values are unchanged and unassigned users see no change. | Open التحليل الأسبوعي and a tab with a table as an assigned user: the filter bar is flat and tables follow the design with every value in full; as an unassigned user they are unchanged |
 | **FR-UX-24** | For users assigned the Intelligence in Motion design the Facilitation and Media Monitoring platforms shall use the same content surfaces as the Transactions platform: the Media Monitoring page shows one title only (its own stage, flat navy with the red line), cards with hairlines instead of shadows, flat figure tiles that keep their meaning-colour edge, the summary marked by the red line and tables with the ink header rule; sizes, positions, colours of meaning and values are unchanged and unassigned users see no change. | Open التسهيلات and الرصد as an assigned user: cards have no shadow and every figure shows in full; as an unassigned user both are unchanged |
 | **FR-UX-25** | For users assigned the Intelligence in Motion design, on phones every platform page shall keep one 16px page margin for the breadcrumb, header, figures row, tabs and content; figure labels and notes shall wrap instead of being cut; and the top bar shall fit all its buttons without cutting the brand mark. | At 390px wide on the live platform with real data: no text touches the screen edge, no figure note ends with an ellipsis, no horizontal scroll, and all top-bar buttons are visible. |
+| **FR-UX-26** | For users assigned the Intelligence in Motion design, English shall read left to right: every element takes the left-to-right direction, the side menu sits on the left, floating buttons and the assistant panel on the right, and text the platform pins to the right is left-aligned; Arabic stays right to left and users on the other designs are not affected. | On the live platform in English with the design on: sentences end with their full stop on the right, the side menu is on the left, labels and menu items are left-aligned and no page scrolls sideways; switching back to Arabic restores the right-to-left layout; a user without the design sees no change in either language. |
 
 ## Analytics
 
