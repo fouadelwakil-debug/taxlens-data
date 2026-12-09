@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612090310`.
+Priority: all listed requirements are **implemented** in build `202612091320`.
 
 
 ## Portal
@@ -176,6 +176,7 @@ Priority: all listed requirements are **implemented** in build `202612090310`.
 | **FR-UX-17** | The Intelligence in Motion design shall be an opt-in design assigned per user by an administrator (user bundle field ui='motion'), in the user form or for all members of a group; unassigned users keep the current design unchanged; the device remembers the last signed-in user's assignment for the sign-in screen; ?motion previews it for administrators only and ?nomotion turns it off for the page. Its identity is large type and one red signal line, drawn in CSS only (no lens artwork, no WebGL): on the sign-in screen the line runs from the platform name to the sign-in panel; it honours reduced motion and works in Arabic (RTL) and English (LTR), with fields and sign-in logic unchanged. | Assign «Intelligence in Motion» to one user from الإدارة; sign in as that user and reopen the portal: the new sign-in screen shows; sign in as an unassigned user: the current design returns |
 | **FR-UX-18** | For users assigned the Intelligence in Motion design the signed-in shell shall follow it: a flat deep-navy top bar, a home stage with the platform name and the red signal line, and the platforms listed as a numbered index separated by rules instead of boxed cards, with a one-time staggered entrance per session; every card keeps its target, story button and keyboard focus; the layout shall not scroll sideways on phone, laptop or large screens; unassigned users see the home unchanged. | Sign in as an assigned user on a phone, a laptop and a large screen: the home shows the stage and the numbered index and a platform opens from it; sign in as an unassigned user: the home is unchanged |
 | **FR-UX-19** | For users assigned the Intelligence in Motion design every platform page shall use its shell: a flat page header with the platform name and the red signal line, the section tabs as underlined text with a red indicator on the active one, actions as text buttons with the story button kept as the primary, and a quiet side navigation whose active item is marked by the red line; all tabs, actions and keyboard focus keep working, the page shall not scroll sideways on a phone, and unassigned users see no change. | Sign in as an assigned user and open each platform: header, tabs and side navigation follow the design and every tab opens; repeat on a phone; sign in as an unassigned user: pages are unchanged |
+| **FR-UX-20** | For users assigned the Intelligence in Motion design the content surfaces of the leadership view shall follow it without moving or resizing anything: cards separated by hairlines instead of shadows, the totals counter on flat navy with the red line on top, and the narrative summary marked by the red line; figures, labels and layout are unchanged and unassigned users see no change. | Open عرض القيادة as an assigned user: cards have no shadow, the counter is flat navy and every figure shows in full; as an unassigned user the view is unchanged |
 
 ## Analytics
 
