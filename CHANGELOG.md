@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-213 · Intelligence in Motion: home tiles keep the full width on phones (202612091440)
+- Minor · FR-UX-21, NFR-ACC-01. CSS only in web/tl_im_shell.css; found on the live platform at phone width with real data; opt-in only.
+
 ## CR-2026-212 · Intelligence in Motion: single title on Media Monitoring, tile logo in the heading row on phones (202612091430)
 - Minor · FR-UX-24, FR-UX-21, ADR-0009. CSS only in web/tl_im_shell.css; found on the live platform with real data; opt-in only.
 
