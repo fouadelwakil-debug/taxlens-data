@@ -2,7 +2,7 @@
 
 The persistent record asked for by the directive (section 36). Update it after each phase; a new session resumes from here.
 
-Last update: 2026-12-09 · live app version 202612092230 (CR-2026-240).
+Last update: 2026-12-09 · live app version 202612092250 (CR-2026-241).
 
 ## 1. Where the work stands
 
@@ -112,3 +112,15 @@ Honest limits: the charts inside the platforms keep their previous styling; the 
 The owner reported the menu "lighting up and going off" while in use. Recorded on the live platform: after every section click the side menu had no sections for about 250 to 300 ms. Cause: the platform rebuilds its side menu from scratch when the open tab changes, and the six sections were put back only on the next 400 ms timer turn. Fix: the side menu is observed and the sections are restored in the same turn, before paint; the section buttons and the marker are kept as the same elements across redraws. Motion added at the owner's request: sliding marker, sliding thumbs on the in-page switches, ordered arrival of sections, rise of the opened screen (FR-UX-37). Local recording after the fix: 0 blank frames in about 560 frames across three clicks.
 
 Live recording after CR-2026-239 (admin, 1440x900, six section clicks, 835 frames): no frame without the six sections; the marker passed through 74 positions. The live check also showed the focus returning to the wrong section when the page itself did not have the window focus; CR-2026-240 records the activated section at the click as well.
+
+## Sweep of every Transactions tab, live (CR-2026-241)
+
+All fifteen Transactions tabs were opened on the live platform (admin, 1440x900) and scanned for leftover dark blocks and for text below AA contrast.
+
+- Executive summary: its header was still a navy block. Restyled in CR-2026-241 (text on the field, red start line). Checked locally with the live markup; not yet seen live.
+- What-if: the percentages measured 4.5 against 4.5 needed; darkened.
+- Interactive map: the dark stage is the map's own night theme and is left as it is.
+- Appointments: the heat cells put white figures on mid blues (2.5 to 4.2). This comes from the platform's own heat scale, exists without the design too, and is not changed here; it needs a decision on the scale itself.
+- The remaining tabs had no finding.
+
+The same sweep of the Facilitation tabs was started and not completed: the connection to the owner's computer dropped.
