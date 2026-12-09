@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-257 · Phase II P-07: leadership brief on the Facilitation leadership view (seven rule-written lines from the platform's own figures) (202612100330)
+- Minor · FR-SIMP-11.
+
 ## CR-2026-256 · Phase II P-07: leadership brief on the Transactions leadership view (seven rule-written lines from the platform's own calculations) (202612100315)
 - Minor · FR-TSRF-08.
 
