@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-240 · Intelligence in Motion menu: keyboard focus returns to the section that was activated even when focus events were not delivered (202612092230)
+- Minor · FR-UX-37. web/tl_im_nav.js. Focus handling only; opt-in only.
+
 ## CR-2026-239 · Intelligence in Motion menu: no more blanking after opening a section (sections restored in the same turn as the platform's redraw); sliding marker, sliding thumbs, ordered arrival, screen rise; focus kept (202612092210)
 - Minor · FR-UX-37 (new), FR-UX-28. web/tl_im_nav.js, web/tl_im_shell.css. Presentation and behaviour of the menu only; same sections and targets; no data, key or permission change; opt-in only.
 
