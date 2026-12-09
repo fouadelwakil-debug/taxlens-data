@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612100545`.
+Priority: all listed requirements are **implemented** in build `202612100600`.
 
 
 ## Portal
@@ -187,6 +187,7 @@ Priority: all listed requirements are **implemented** in build `202612100545`.
 | **FR-GEO-11** | The Egypt tax map shall show tax offices at their published coordinates, sized by disposals handled, matched by name within the same governorate only, and state how many offices lack published coordinates. | Egypt tax map: 📍 المأموريات |
 | **FR-GEO-12** | The Egypt tax map shall be light by default (dark optional; dark in the operations room), hide systems the user has no key for, and offer: the missed opportunity if every governorate reached the national per-capita average, a full governorate card across systems, weekly risers and fallers with arrows, a 6-region grouping, a side-by-side comparison of two systems, and a PNG export. | Egypt tax map: click a system, a governorate; 🗺 الأقاليم, ⚖ مقارنة, ⬇ صورة |
 | **FR-GEO-13** | The governorate map of Transactions shall be drawn by the one map engine (ADR-0016) from the embedded administrative boundaries, with no external map service: the four existing measures in five equal-count classes with a legend in the measure's unit and a separate swatch for governorates outside the rollout; Arabic labels; hover values; selection that updates the governorate card and moves the camera to the governorate; an exact flat view by default and a column view whose height is the value on a linear scale; reduced motion honoured. If the library or WebGL is not available the previous SVG map stays. | Local test with a synthetic aggregate: the engine mounts and hides the SVG map; hover shows the governorate and value; a click selects it, updates the card and zooms; switching the measure updates the legend; the column view sets the pitch; with the library blocked the SVG map stays visible; Arabic and English, desktop and phone, no page errors (the platform's dark theme is switched off, so the engine's dark palette is not exercised) |
+| **FR-GEO-14** | On the Egypt tax map and the operations room, the governorate shapes shall be drawn by the one map engine (ADR-0016) from the embedded administrative boundaries as a still, see-through base under the existing overlay: the fill, outline, selection and dimming of every mode are mirrored from the screen's own styling, hover and click act on the engine's shapes and call the screen's existing handlers, and the lights, tags, lines and office points are placed through the engine's projection. If the library or WebGL is not available the previous shapes stay visible. The PNG export still draws the previous shapes. | Local test: the base layer mounts over the same box as the overlay and the previous shapes are hidden; hovering a governorate shows the screen's tooltip and a click selects it and a second click clears it; closing removes the engine and reopening mounts it again; with the library blocked the previous shapes stay visible; no page errors. The phone layout of this screen is unchanged and still cramped |
 
 ## UX
 
