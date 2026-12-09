@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-254 · Phase II P-18: period comparison as slope tiles above the table, and a flag when the later period is not complete (Transactions) (202612100245)
+- Minor · FR-TSRF-07.
+
 ## CR-2026-253 · Phase II P-11: e-invoice adoption funnel and widest gaps on the portal-registration screen (Facilitation) (202612100230)
 - Minor · FR-SIMP-09, FR-AN-21.
 
