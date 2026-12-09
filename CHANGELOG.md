@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-238 · Phones, all users: the chats button no longer sits over the ask and voice buttons; floating buttons stand in one column when the chats button floats (202612092150)
+- Minor · FR-UX-36 (new), FR-UX-34. web/tl_im_fabs.js. Position only; same buttons and actions; no data, key or permission change.
+
 ## CR-2026-237 · Intelligence in Motion: AA contrast for the breadcrumb current page and separator and for the collected total's thousands separators, found by the live scan (202612092130)
 - Minor · FR-UX-35. web/tl_im_shell.css. Colour only; opt-in only.
 

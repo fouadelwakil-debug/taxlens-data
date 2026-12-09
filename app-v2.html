@@ -8986,7 +8986,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612092130',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612092150',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -17716,17 +17716,23 @@ document.addEventListener('click',function(e){if(!on())return;var r=e.target.clo
 </script><script>/* TAX Lens · Intelligence in Motion · floating buttons on phones (CR-2026-234).
    On phones the ask, voice, chat and tools buttons sat on top of each other and over the content. Here they stand in one column
    above the bottom bar, in a fixed order, and leave the screen together with the bottom bar while the reader scrolls down;
-   scrolling up brings them back. Nothing is removed: the same buttons, the same actions. Wider screens are untouched. */
+   scrolling up brings them back. Nothing is removed: the same buttons, the same actions. Wider screens are untouched.
+   CR-2026-238: without the design the chats button sat over the ask button on phones; the same column (without the hiding) now applies there too. */
 (function(){'use strict';
 var H=document.documentElement,IDS=[['#tla-fab','a'],['#tlm-fab','m'],['#tlc-btn.fab','c'],['#tlx2-tools','t']],lastY=0,act=false;
-function on(){return H.getAttribute('data-im')==='1'&&innerWidth<=820}
+function im(){return H.getAttribute('data-im')==='1'}
+function on(){return im()&&innerWidth<=820}
+/* without the design the column is used only when the chats button floats, which is the case that overlapped */
+function base(){return!im()&&innerWidth<=820&&vis(document.querySelector('#tlc-btn.fab'))}
+function css(){if(document.getElementById('tl-fabs-css'))return;var st=document.createElement('style');st.id='tl-fabs-css';var p='html.tl-fabs:not([data-im="1"]) ';
+ st.textContent=p+'#tla-fab{bottom:var(--im-fab-a,92px)!important}'+p+'#tlm-fab{bottom:var(--im-fab-m,146px)!important}'+p+'#tlc-btn.fab{bottom:var(--im-fab-c,200px)!important}'+p+'#tlx2-tools{bottom:var(--im-fab-t,258px)!important}';document.head.appendChild(st)}
 function vis(e){return!!(e&&e.getClientRects().length)}
-function clear(){act=false;IDS.forEach(function(x){H.style.removeProperty('--im-fab-'+x[1])});H.classList.remove('im-fabs','im-fabs-away')}
+function clear(){act=false;IDS.forEach(function(x){H.style.removeProperty('--im-fab-'+x[1])});H.classList.remove('im-fabs','im-fabs-away','tl-fabs')}
 /* the places are handed to the stylesheet as custom properties, so other modules that rewrite a button's own style do not undo them */
-function lay(){try{if(!on()){if(act)clear();return}
+function lay(){try{var d=on(),b=!d&&base();if(!d&&!b){if(act)clear();return}if(b)css();
  var bar=document.querySelector('nav.mg-bar'),up=bar&&vis(bar)&&!bar.classList.contains('mg-hide'),y=(up?Math.round(innerHeight-bar.getBoundingClientRect().top):0)+14;
  IDS.forEach(function(x){var e=document.querySelector(x[0]),k='--im-fab-'+x[1];if(!vis(e)){H.style.removeProperty(k);return}var v=y+'px';if(H.style.getPropertyValue(k)!==v)H.style.setProperty(k,v);y+=e.offsetHeight+10});
- act=true;H.classList.add('im-fabs')}catch(e){}}
+ act=true;H.classList.toggle('im-fabs',d);H.classList.toggle('tl-fabs',b);if(b)H.classList.remove('im-fabs-away')}catch(e){}}
 /* the page may scroll on the window or on the root element, so both are read; the bottom bar's own hidden state is followed too */
 function top(){var se=document.scrollingElement||H;return Math.max(window.scrollY||0,se.scrollTop||0)}
 function scr(){if(!on())return;var y=top(),bar=document.querySelector('nav.mg-bar'),away=H.classList.contains('im-fabs-away');
