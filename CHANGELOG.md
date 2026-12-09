@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-209 · Intelligence in Motion: header figures as a ruled row, chart tooltip and legend polish (202612091345)
+- Minor · FR-UX-22 (new), FR-UX-19, FR-UX-21, ADR-0009. web/tl_im_shell.css and web/tl_im_motion.js; chart defaults only, no series, scale or value change; opt-in only.
+
 ## CR-2026-208 · Intelligence in Motion: home with data (tiles as an index, stage line from the real 12-week series) (202612091330)
 - Major · FR-UX-21 (new), FR-UX-18, FR-HOME, ADR-0009. web/tl_im_shell.css and web/tl_im_motion.js; reads the series the home already draws, no calculation, data, permission or vault change; opt-in only.
 

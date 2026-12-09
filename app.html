@@ -8985,7 +8985,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612091330',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612091345',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -17146,6 +17146,12 @@ html[data-im="1"] body #tlh2 .tile .ft .btns button:not(#_){background:none!impo
 html[data-im="1"] body #tlh2 .tile .ft .btns button.st:not(#_){color:var(--im-red-600)!important;border:1.5px solid var(--im-red-600)!important;border-radius:999px!important;padding:3px 12px!important}
 html[data-im="1"] body #tlh2 .pan:not(#_){background:var(--im-line-soft)!important;border:0!important;border-inline-start:2px solid var(--im-red-600)!important;border-radius:0!important;box-shadow:none!important}
 html[data-im="1"] body #tl-home .tl-main:has(#tlh2 .tile) #tl-grid{display:none!important}
+/* with data: header figures as a ruled row, chart tooltip and legend polish, story pill (CR-2026-209) */
+html[data-im="1"] body .tlx-hero.tlx-hero .tlx-k>div:not(#_){background:none!important;border:0!important;border-inline-start:1px solid var(--im-line)!important;border-radius:0!important;box-shadow:none!important;padding:2px 18px!important}
+html[data-im="1"] body .tlx-hero.tlx-hero .tlx-k>div:first-child:not(#_){border-inline-start:0!important;padding-inline-start:0!important}
+html[data-im="1"] body .tlx-hero.tlx-hero .tlx-k .l{color:var(--im-muted)!important}
+html[data-im="1"] body .tlx-hero.tlx-hero .tlx-k .v{color:var(--im-ink)!important;font-variant-numeric:tabular-nums}
+html[data-im="1"] body #tlh2 .tile .ft .btns button.st:not(#_){min-height:0!important;height:auto!important;line-height:1.7!important;display:inline-flex!important;align-items:center;gap:4px}
 </style><script>/* TAX Lens · Intelligence in Motion · Cinematic Motion Orchestrator (CR-2026-203).
    The single owner of script-driven motion (Web Animations API + View Transition API). CSS owns hover/focus through the --im-d-* tokens.
    Honours prefers-reduced-motion: nothing moves, content is simply there. */
@@ -17174,7 +17180,12 @@ function once(key,fn){try{if(sessionStorage.getItem('im:'+key))return false;sess
    Source today: this device (remembered after an enabled user signs in). The per-user flag set by the admin feeds set(). */
 var KEY='tl_im';
 function isOn(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
-function apply(){var on=isOn(),h=document.documentElement;if(on)h.setAttribute('data-im','1');else h.removeAttribute('data-im');
+/* Chart polish (CR-2026-209): tooltip and legend defaults only; series, scales and values are untouched. Restored when the design is off. */
+function charts(on){var C=window.Chart;if(!C||!C.defaults||!C.defaults.plugins)return;var T=C.defaults.plugins.tooltip,L=C.defaults.plugins.legend&&C.defaults.plugins.legend.labels;if(!T||!L)return;
+ if(on&&!charts.prev){charts.prev={bg:T.backgroundColor,cr:T.cornerRadius,pad:T.padding,ups:L.usePointStyle,bw:L.boxWidth,bh:L.boxHeight};T.backgroundColor='#071430';T.cornerRadius=6;T.padding=10;L.usePointStyle=true;L.boxWidth=8;L.boxHeight=8}
+ else if(!on&&charts.prev){var p=charts.prev;T.backgroundColor=p.bg;T.cornerRadius=p.cr;T.padding=p.pad;L.usePointStyle=p.ups;L.boxWidth=p.bw;L.boxHeight=p.bh;charts.prev=null}else return;
+ try{Object.keys(C.instances||{}).forEach(function(k){C.instances[k].update('none')})}catch(e){}}
+function apply(){var on=isOn(),h=document.documentElement;if(on)h.setAttribute('data-im','1');else h.removeAttribute('data-im');charts(on);
  try{document.dispatchEvent(new CustomEvent('tl-im',{detail:on}))}catch(e){}}
 function setOn(v){try{if(v)localStorage.setItem(KEY,'1');else localStorage.removeItem(KEY)}catch(e){}apply()}
 /* Home trend (CR-2026-208): the red line on the home stage is the real 12-week series the platform already draws in the first tile
