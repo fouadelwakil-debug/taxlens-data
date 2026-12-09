@@ -36,7 +36,7 @@
 | FR-SIMP-03 | Simplified regime | `صفحة التقارير الأسبوعية` | Download a week; opens in Excel | NFR-PRIV-01, ADR-0007 |
 | FR-SIMP-04 | Simplified regime | `«الأنشطة»: اختيار نشاط أو أكتر + تصدير الشركات` | Pick 2 activities; counts match; export opens in Excel | NFR-PRIV-01, ADR-0007 |
 | FR-SIMP-05 | Simplified regime | `«المسجلين في الفاتورة»: موقف ممولين التسهيلات من البوابة` | Upload sheet; lookup shows status; tab totals add up | NFR-PRIV-01, ADR-0007 |
-| FR-SIMP-06 | Simplified regime | `القراءة التحليلية (CR-2026-219)` | Open Facilitation > Analytical reading: the alerts card lists each indicator whose latest week differs from the four-week average by more than the threshold (or says there are none), and the three messages match the totals on the leadership view. | NFR-PRIV-01, ADR-0007 |
+| FR-SIMP-06 | Simplified regime | `القراءة التحليلية (CR-2026-219)` | Open Facilitation > Analytical reading: the alerts card lists SAP and Excel applications when the latest week differs from the four-week average by more than 15% (or says there are none), shows how many of the week's applications are still under review, and the three messages match the totals on the leadership view. | NFR-PRIV-01, ADR-0007 |
 | FR-TSRF-SIM-02 | Real estate disposals | `«التوسّع لمحافظات جديدة»: محاكي تشغيل التصرفات في محافظات تانية` | Pick 2 governorates at 60%; totals match per-governorate rows |  |
 | FR-PAY-01 | Payroll | `«منظومة المرتبات»` | Non-super user cannot see card | RISK-03 |
 | FR-MON-01 | Monitoring | `تبويب «رصد»` | Grant monitoring; tab appears | ADR-0008 |
