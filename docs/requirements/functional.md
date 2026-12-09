@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612100115`.
+Priority: all listed requirements are **implemented** in build `202612100130`.
 
 
 ## Portal
@@ -79,6 +79,7 @@ Priority: all listed requirements are **implemented** in build `202612100115`.
 | **FR-SIMP-04** | On the Activities tab, users with the simp key shall pick one or more activities by code or name and see taxpayers in SAP, Excel and both; they may export the matching taxpayers to Excel. Data comes from the encrypted simpx shards and is computed on the device; nothing new is published. Admin can hide the export with feature simp_actx. | Pick 2 activities; counts match; export opens in Excel |
 | **FR-SIMP-05** | The lookup shall show whether the taxpayer is registered on the e-invoice/e-receipt portal, and a tab shall analyse simp taxpayers by portal registration and export the ones to follow up. The portal sheet is read on the admin device; only simp taxpayers are published, encrypted with the simp key (ADR-0012). | Upload sheet; lookup shows status; tab totals add up |
 | **FR-SIMP-06** | The simp platform shall offer an analytical reading screen with this week's alerts and three key messages. Alerts use the same rule as the Transactions platform (FR-TSRF-04, applied here in CR-2026-248): the difference between the latest week and the average of the four weeks before it raises an alert when it falls outside the indicator's own usual range (median plus or minus two robust standard deviations of that difference over up to 12 earlier weeks) or exceeds 15%; the alert states the usual range. Alerts cover application counts only (SAP and Excel): acceptance and rejection are counted by submission week and the latest week is not fully decided, so they are left out and the screen says so with the number still under review. Every figure comes from the published simp aggregates; no new figure is introduced. | Open Facilitation > Analytical reading: the alerts card lists SAP and Excel applications when the latest week differs from the four-week average by more than 15% (or says there are none), shows how many of the week's applications are still under review, and the three messages match the totals on the leadership view. |
+| **FR-SIMP-07** | The review-load and forecast screen shall show a range around the month-end forecast and how accurate the method has been: the same forecast (month to date plus the mean of the last 28 days times the days left) is replayed on each earlier complete month at the same number of days left, and the ratio of actual to forecast gives the range (over the last 12 months, lowest and highest ratio after dropping the two furthest values; lowest and highest when fewer than 10 months; no range under 6 months). The screen shows the range, the median error and the bias of the method, a fan drawing from the month to date to the range, and the table of forecast-at-the-time against actual. The forecast figure and its method are unchanged; SAP applications only. | Local test against an independent recomputation of the replay on the same data: range, median error, bias and table rows identical; Arabic and English, desktop and phone |
 
 ## Real estate disposals
 
