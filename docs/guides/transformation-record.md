@@ -2,7 +2,7 @@
 
 The persistent record asked for by the directive (section 36). Update it after each phase; a new session resumes from here.
 
-Last update: 2026-12-09 · live app version 202612091930 (CR-2026-231).
+Last update: 2026-12-09 · live app version 202612091950 (CR-2026-232).
 
 ## 1. Where the work stands
 
@@ -28,7 +28,7 @@ Three directions were built and compared on the same three screens (executive ov
 | Strongest | static quality, typography, authority, clarity, accessibility, cheapest to run | originality and the link to the name; interaction | first impression |
 | Weakest | least motion by itself | overview drifts toward soft glass cards; dimmed rows cost contrast; widening a bar can be read as a larger value | dark only; dense analysis is harder to read; stacked colours go muddy |
 
-Owner decision 2026-12-09: the home page follows **B (optical)**, not A; A read as empty and pale on the real home. Analysis screens keep A's ruled sections until the owner reviews them.
+Owner decision 2026-12-09: the home page follows **B (optical)**, not A; A read as empty and pale on the real home. CR-2026-232: analysis screens moved to the same optical language (soft field, sections as sheets) so the home and the platforms read as one design. The same change restores the home actions on wide screens: since CR-2026-223 the new home hid the header line that carries them (leadership story, tax map, data status, operations room) for users whose header holds the admin button; they now sit beside the weekly news.
 
 Initial selection by the reviewer: **A as the foundation, with B's optical behaviours as the interaction layer, and C reserved for two moments** (application launch and sign-in, and the story/presentation stage).
 
