@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-260 · Phase II P-05: registration cohort table by channel on the channels screen (published figures only) (202612100415)
+- Minor · FR-TSRF-10.
+
 ## CR-2026-259 · Phase II P-19 (part 2): Facilitation second-axis series moved to their own panel; Transactions legends name the lower panel (202612100400)
 - Minor · FR-SIMP-12, FR-TSRF-09.
 
