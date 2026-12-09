@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-265 · Egypt in Focus step 1 refinement after the live check: legend under the map instead of over it, unit beside the legend title, readable selected label, tighter phone framing (202612100530)
+- Minor · FR-GEO-13.
+
 ## CR-2026-264 · Egypt in Focus step 1 (ADR-0016): MapLibre GL JS as the one map engine, on demand with SRI and no external map service; the Transactions governorate map drawn by it from embedded administrative boundaries, SVG map kept as fallback (202612100515)
 - Architectural · ADR-0016, FR-GEO-13.
 
