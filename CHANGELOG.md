@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-226 · Intelligence in Motion: home in the optical composition chosen by the owner (figure in focus with brackets and measuring scale, platforms as sheets); replaces the architectural home of CR-2026-223 (202612091750)
+- Major · FR-UX-29 (rewritten), ADR-0009. web/tl_im_home.js, web/tl_im_shell.css. Presentation only: every value, line and button is read from the existing home tiles; no calculation, data, key or permission change; opt-in only (unassigned user checked locally).
+
 ## CR-2026-225 · Intelligence in Motion: the weekly figure in focus lists counts only (the latest week's rejection rate is left out: its decisions are incomplete) (202612091730)
 - Minor · FR-UX-30, FR-SIMP-06. web/tl_im_focus.js. Found on the live platform with real data; opt-in only.
 
