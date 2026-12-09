@@ -2,7 +2,7 @@
 
 The persistent record asked for by the directive (section 36). Update it after each phase; a new session resumes from here.
 
-Last update: 2026-12-09 · live app version 202612092030 (CR-2026-234).
+Last update: 2026-12-09 · live app version 202612092050 (CR-2026-235).
 
 ## 1. Where the work stands
 
