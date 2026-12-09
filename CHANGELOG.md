@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-262 · Phase II P-19 (part 3): Payroll and foreign-buyers second-axis series moved to their own panel (202612100445)
+- Minor · FR-PAY-02.
+
 ## CR-2026-261 · Phase II P-12: scenario lab on the Transactions what-if simulator (saved scenarios side by side, one-at-a-time sensitivity) (202612100430)
 - Minor · FR-TSRF-11.
 
