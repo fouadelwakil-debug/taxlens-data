@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-248 · Phase II wave 1 for Facilitation: alerts by the two-test rule (usual range or 15%) and the indicator dictionary in the analytical reading; opened dictionary entries survive the pane redraw (202612100115)
+- Minor · FR-SIMP-06, FR-AN-21.
+
 ## CR-2026-247 · Phase II P-08: indicator dictionary in the Transactions analytical reading (Arabic and English name, definition, calculation, source, limits, calculation field) (202612100100)
 - Minor · FR-AN-21.
 
