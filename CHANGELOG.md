@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-216 · Intelligence in Motion: one overlay surface, page arrival motion; Media Monitoring no longer throws when the chat is ready before a topic is selected (202612091525)
+- Minor · FR-UX-27 (new), FR-UX-24, NFR-ACC-01, ADR-0009. web/tl_im_shell.css (opt-in only); web/mon_tab.js one guard (SH.p) on the tl-chat-ready listener, fixes an uncaught TypeError seen in the live console when the page reloads on #plat-mon; no data, key or permission change.
+
 ## CR-2026-215 · Intelligence in Motion: English reads left to right (page frame mirrored, right-pinned text mirrored); admin label no longer says sign-in only; flat counter without glow overflow (202612091510)
 - Major · FR-UX-26 (new), FR-UX-17, NFR-ACC-01, ADR-0009. web/tl_im_shell.css, web/tl_im_motion.js, build/remote_admin.js (label text only). No data, key or permission change; opt-in only; Arabic and other designs unchanged (checked locally with an unassigned user).
 
