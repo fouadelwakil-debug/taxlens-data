@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-256 · Phase II P-07: leadership brief on the Transactions leadership view (seven rule-written lines from the platform's own calculations) (202612100315)
+- Minor · FR-TSRF-08.
+
 ## CR-2026-255 · Phase II P-10: review signals list on the Facilitation risk-indicators screen (ordered, with reason and source; prompts for human review only); slope tiles two per row on phones (202612100300)
 - Minor · FR-SIMP-10, FR-AN-21, FR-TSRF-07.
 
