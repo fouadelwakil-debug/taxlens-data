@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-245 · Phase II P-02: Transactions alerts by each indicator's own usual range (median +/- 2 robust SD of the last 12 weeks) instead of a fixed 15% for all; fixed rule kept for short or flat history (202612100030)
+- Minor · FR-TSRF-04, FR-SIMP-06 (wording).
+
 ## CR-2026-244 · Phase II P-01: collection bridge in the weekly analysis (why the collected amount changed between two weeks: paid-claim count, average paid claim, penalties) (202612100005)
 - Minor · FR-TSRF-03.
 
