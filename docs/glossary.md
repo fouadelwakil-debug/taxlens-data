@@ -3,7 +3,7 @@
 | Term | Arabic | Meaning |
 |---|---|---|
 | Platform | منصة | A module of TAX Lens for one tax system (tsrf, reta, simp, pay, mon) |
-| Disposals (`tsrf`) | التصرفات العقارية | Real-estate disposal transactions and their tax |
+| Real Estate Transactions (`tsrf`) | التصرفات العقارية | Real-estate transactions (sales of units) and their tax; in English always «transactions», never «disposals» (CR-2026-201) |
 | RETA (`reta`) | الضرائب العقارية | Real Estate Tax Authority e-declaration system |
 | Simplified regime (`simp`) | التسهيلات الضريبية / نظام المحاسبة المبسط | Registrations in the simplified accounting regime |
 | Payroll (`pay`) | منظومة المرتبات | Wage and salary tax system |

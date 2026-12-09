@@ -35,7 +35,7 @@ Organised by ISO/IEC 25010 quality characteristics. **Status** gives today's mea
 | **NFR-PERF-02** | First open / new version | ≤ 20 s on 10 Mbps for the 5.2 MB app; progress shown; 45 s timeout then cached fallback | Met (CR-2026-200: ready in 2.3 s on emulated 9 Mbps phone, 10.5 s on 1.6 Mbps; login pressed early is queued) |
 | **NFR-PERF-03** | Sign-in (key derivation + decrypt all platforms) | ≤ 4 s on mid-range phone | Met (CR-2026-200: sign-in 0.2–0.9 s, home ready 0.9–2.3 s, phone CPU ×4) |
 | **NFR-PERF-04** | Single-record lookup | Downloads 1 of 64 shards (~330 KB) | Met |
-| **NFR-PERF-05** | App bundle size budget | ≤ 6 MB; alert at 5.5 MB | Met, at alert level (5.53 MB raw, 1.85 MB gzip, CR-2026-200) |
+| **NFR-PERF-05** | App bundle size budget | ≤ 6 MB; alert at 5.5 MB | Met, above alert level (5.65 MB raw after the English activity and office names, CR-2026-201; lazy loading proposed) |
 
 ## Reliability and availability
 

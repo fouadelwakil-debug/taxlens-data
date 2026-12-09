@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612082145`.
+Priority: all listed requirements are **implemented** in build `202612082359`.
 
 
 ## Portal
@@ -126,6 +126,7 @@ Priority: all listed requirements are **implemented** in build `202612082145`.
 |---|---|---|
 | **FR-UX-01** | The system shall offer a daily morning brief, a personal board of pinned questions, deep links (#p=<platform>), an onboarding tour and adjustable font size. | Use each |
 | **FR-UX-02** | Every page shall have an Arabic/English switch. | Switch to English |
+| **FR-UX-16** | In English every interface text, tooltip, placeholder, notice, chart label, admin screen and story-player control shall be in English with consistent terms (Real Estate Transactions, Tax Facilitation, Payroll, tax office, taxpayer); activity names shall use ISIC titles and tax-office and place names shall be translated or transliterated; switching language shall keep the current screen and restore Arabic fully when switching back; the page language (lang) shall follow the choice from the sign-in screen. Taxpayer and user names stay as entered. | Switch to English on every screen and check no Arabic interface text remains; switch back to Arabic on the same screen |
 | **FR-UX-03** | The v2 interface shall provide a unified top bar, side navigation and a Ctrl+K command bar. | Press Ctrl+K |
 | **FR-UX-04** | Every metric shall have contextual help (ⓘ). | Hover ⓘ |
 | **FR-UX-05** | No chart shall render empty on any platform. | Load platform with missing series |

@@ -16,7 +16,7 @@ The Lens presentation layer (ADR-0009) speaks plain Egyptian Arabic to senior le
 |---|---|---|
 | الموقف الحالي | The executive home view | الموقف دلوقتي، لوحة القيادة |
 | المتحصلات | Money collected, always with its source platform tag | الإيرادات، التحصيل (as a page title) |
-| عمليات التصرف | tsrf disposal operations | الصفقات |
+| عمليات التصرف | tsrf transactions (English: «transactions») | الصفقات |
 | طلبات التسهيلات | simp requests | الطلبات (without the platform) |
 | نسبة التقديم | Payroll submission rate | معدل الالتزام |
 | اللي اتغيّر | The change strip on the home page | المستجدات |
@@ -49,3 +49,10 @@ Leadership asked for a modern, moving interface. Motion is always tied to an act
 ## Reports
 
 PowerPoint and PDF reports (`report_deck.js`) already use the same palette: navy `#14306A`, red `#D6202E`, blue `#2F6FD0`, light `#EEF3FA`. Keep new report slides on these colours.
+
+## English (CR-2026-201)
+
+- Real Estate Transactions (not Disposals), Tax Facilitation, Payroll, Media monitoring, tax office, taxpayer, seller, inquirer.
+- Activity names use ISIC Rev.4 titles; tax-office and place names are translated or transliterated on screen (the data itself stays Arabic).
+- Taxpayer and user names are shown as entered.
+- Lens («الموقف الحالي») is Arabic only for now: in English the current design is shown.

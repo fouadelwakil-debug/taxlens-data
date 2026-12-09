@@ -51,6 +51,7 @@
 | FR-AN-03 | Analytics | `freshness, leadership summary and alerts` | Stale data produces an alert |  |
 | FR-UX-01 | Experience | `ملخص الصباح، لوحتي` | Use each |  |
 | FR-UX-02 | Experience | `زرار اللغة في أول كل صفحة` | Switch to English |  |
+| FR-UX-16 | Experience | `CR-2026-201: نصوص الواجهة اللي كانت لسه عربي` | Switch to English on every screen and check no Arabic interface text remains; switch back to Arabic on the same screen |  |
 | FR-UX-03 | Experience | `TAX Lens v2 shell` | Press Ctrl+K |  |
 | FR-UX-04 | Experience | `metric help` | Hover ⓘ |  |
 | FR-UX-05 | Experience | `حارس الرسومات` | Load platform with missing series |  |
