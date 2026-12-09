@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-231 · Organisation marks: ministry and authority first and larger, eTax after them and smaller, on the sign-in band, the home footer and the side-menu block (all users) (202612091930)
+- Minor · FR-UX-32 (new), FR-UX-31. web/tl_orglogos.js, web/tl_im_shell.css. Presentation only: order and size of the marks; the sign-in form and its logic are untouched.
+
 ## CR-2026-230 · Intelligence in Motion home footer: ministry and authority marks first and larger, eTax mark after them, smaller and without the white plate (202612091910)
 - Minor · FR-UX-31. web/tl_im_shell.css. Presentation only; opt-in only.
 
