@@ -8985,7 +8985,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612091810',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612091830',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -13795,7 +13795,7 @@ function dataStatus(){var I=window.TLX_INFO?TLX_INFO():{},R=[];
 function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function delta(x){if(!x)return'';if(x[2]!=null)return(x[2]>=0?'▲ ':'▼ ')+Math.abs(x[2]*100).toFixed(1)+'% عن الأسبوع اللي فات';return x[3]||''}
 function Q4(p,k){var f=function(i,l){return k[i]?[l||lab(k[i]),k[i][1]]:null};var L=p==='simp'?[f(0,'الطلبات'),f(1,'اتقبلت'),f(3,'تحت المراجعة')]:p==='tsrf'?[f(2,'المتحصلات'),f(1,'عمليات التصرف'),f(0,'المسجلين')]:p==='reta'?[f(2,'المحصّل'),f(1,'الإقرارات'),f(0,'الحسابات')]:[f(0),f(1),f(2)];return L.filter(Boolean)}
-function spk(v,col){var n=v.length;if(n<3)return'';var mx=Math.max.apply(0,v),mn=Math.min.apply(0,v),r=mx-mn||1,W=100,H=26;var pts=v.map(function(x,i){return[(i*W/(n-1)).toFixed(1),(H-3-(x-mn)/r*(H-7)).toFixed(1)]});return'<svg class="sp" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="'+col+'" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" points="'+pts.map(function(q){return q.join(',')}).join(' ')+'"/><circle cx="'+pts[0][0]+'" cy="'+pts[0][1]+'" r="2.6" fill="'+col+'"/></svg>'}
+function spk(v,col){var n=v.length;if(n<3)return'';var mx=Math.max.apply(0,v),mn=Math.min.apply(0,v),r=mx-mn||1,W=100,H=26;var pts=v.map(function(x,i){return[(i*W/(n-1)).toFixed(1),(H-3-(x-mn)/r*(H-7)).toFixed(1)]});return'<svg class="sp" data-v="'+v.join(',')+'" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="'+col+'" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" points="'+pts.map(function(q){return q.join(',')}).join(' ')+'"/><circle cx="'+pts[0][0]+'" cy="'+pts[0][1]+'" r="2.6" fill="'+col+'"/></svg>'}
 function WK(p){var I=window.TLX_INFO&&TLX_INFO()[p],k=I&&I.k||[],o={l:'الأسبوع ده',v:'—'};try{var d=window.dash&&dash.data(p),D=d&&d.status==='ok'&&d.data;
  if(p==='simp'&&D){var m={};(D.daily||[]).concat((D.xl&&D.xl.daily)||[]).forEach(function(x){m[x.d]=(m[x.d]||0)+(x.n||0)});var ds=Object.keys(m).sort(),last=Date.parse((D.asof||ds[ds.length-1])+'T00:00:00Z'),W=[0,0,0,0,0,0,0,0];ds.forEach(function(x){var i=Math.floor((last-Date.parse(x+'T00:00:00Z'))/6048e5);if(i>=0&&i<8)W[i]+=m[x]});o.v='+'+W[0].toLocaleString('en-US')+' طلب';o.c=W[0]>=W[1]?'up':'dn';o.sp=spk(W,W[0]>=W[1]?'#1a7f4b':'#c0392b')}
  else if(p==='tsrf'){var x=k[2];o.v=x&&x[3]?x[3].replace(' في آخر أسبوع',''):'—';o.c='up';var wd=window.dash&&dash.data('weekly'),w=wd&&wd.status==='ok'&&Array.isArray(wd.data)?wd.data:null;if(w&&w.length>3){var a=w.slice(-8).map(function(r){return(+r.tax_paid||0)+(+r.penalty_paid||0)}).reverse();/* اللون والخط من نفس الرقم المعروض: المتحصلات الأسبوعية */o.c=a[0]>=a[1]?'up':'dn';o.sp=spk(a,o.c==='up'?'#1a7f4b':'#c0392b')}}
@@ -17303,8 +17303,12 @@ html[data-im="1"] body .im-b-stk h3{grid-column:1/-1;margin:0 0 4px;font-size:19
 html[data-im="1"] body .im-b-stk .v{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}
 html[data-im="1"] body .im-b-stk .v b{font-size:clamp(34px,3.4vw,48px);font-weight:800;line-height:1.05;letter-spacing:-.02em;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums lining-nums}
 html[data-im="1"] body .im-b-stk .v span{font-size:13.5px;font-weight:700;color:#4D5B72}
-html[data-im="1"] body .im-b-stk svg.sp{display:block;width:100%;height:38px;overflow:visible;direction:ltr}
-html[data-im="1"] body .im-b-stk svg.sp polyline{fill:none;stroke:#0B1E46;stroke-width:1.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+html[data-im="1"] body .im-b-stk .wkb{min-width:0}
+html[data-im="1"] body .im-b-stk .wkb .cap{margin-bottom:5px;font-size:12px;font-weight:700;line-height:1.5;color:#4D5B72}
+html[data-im="1"] body .im-b-stk .wkb .bs{display:flex;align-items:flex-end;gap:4px;height:42px;direction:ltr;border-bottom:1px solid #8493AD}
+html[data-im="1"] body .im-b-stk .wkb .bs i{flex:1 1 0;min-height:1px;background:#6F82A3}
+html[data-im="1"] body .im-b-stk .wkb .bs i.now{background:#D6202E}
+html[data-im="1"] body .im-b-stk .x .key{display:inline-block;width:9px;height:9px;margin-inline-end:6px;background:#D6202E}
 html[data-im="1"] body .im-b-stk .x{font-size:14px;font-weight:700;color:#4D5B72}
 html[data-im="1"] body .im-b-stk .ft{display:flex;justify-content:flex-end}
 html[data-im="1"] body .im-b-stk .bt{display:flex;gap:16px}
@@ -17530,8 +17534,8 @@ window.TL_IM_NAV={map:MAP,sections:SEC,redraw:function(){sig='';tick()}};
 })();
 </script><script>/* TAX Lens · Intelligence in Motion · home in the selected language (CR-2026-223, optical composition since CR-2026-226).
    One platform is in focus at a time: its main figure stands inside focus brackets with a measuring scale that shows where the
-   newest week sits between the lowest and highest week of its line; the platforms sit beside it as sheets, and pointing at one
-   brings it into focus. Every word, figure, line and button is read from the home tiles the platform already draws
+   newest week sits between the lowest and highest week of its line; the platforms sit beside it as sheets, each with its last
+   weeks as bars from zero (CR-2026-228), and pointing at one brings it into focus. Every word, figure, line and button is read from the home tiles the platform already draws
    (same values, same translations, same buttons); nothing is calculated here. */
 (function(){'use strict';
 var H=document.documentElement,sig='',F=0;
@@ -17541,7 +17545,8 @@ function tx(e){return e?(e.textContent||'').replace(/\s+/g,' ').replace(/[٠-٩]
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function read(t){var q=[].slice.call(t.querySelectorAll('.q4 > .q')),wk=t.querySelector('.q4 > .q.wk'),sv=wk&&wk.querySelector('svg'),p=sv&&sv.querySelector('polyline');
  return{name:tx(t.querySelector('.hd h3')),q:q.filter(function(x){return x!==wk}).map(function(x){return[tx(x.querySelector('span')),tx(x.querySelector('b'))]}),
-  wk:wk?[tx(wk.querySelector('span')),tx(wk.querySelector('b')),(wk.querySelector('b')||{}).className||'']:null,vb:sv?sv.getAttribute('viewBox'):null,d:p?p.getAttribute('points'):null,
+  wk:wk?[tx(wk.querySelector('span')),tx(wk.querySelector('b')),(wk.querySelector('b')||{}).className||'']:null,d:p?p.getAttribute('points'):null,
+  v:sv&&sv.getAttribute('data-v')?sv.getAttribute('data-v').split(',').map(Number).filter(function(x){return isFinite(x)}):null,
   upd:tx(t.querySelector('.ft small')),bt:[].slice.call(t.querySelectorAll('.ft .btns button')).map(tx),old:!!t.querySelector('.live.old')}}
 function split(v){var m=/^([+\-−]?[\d.,]+%?)\s*(.*)$/.exec(v);return m?[m[1],m[2]]:[v,'']}
 /* a figure keeps its own left-to-right order (sign, digits) inside Arabic text */
@@ -17551,7 +17556,12 @@ var TXT={ar:{f:'في البؤرة',w:{lo:'أقل أسبوع',hi:'أعلى أسب
  en:{f:'In focus',w:{lo:'Lowest week',hi:'Highest week',cp:function(n){return'Where the newest week sits between the lowest and highest of the last '+n+' weeks'}},r:{lo:'Lowest reading',hi:'Highest reading',cp:function(n){return'Where the newest reading sits between the lowest and highest of the last '+n+' readings'}}}};
 /* the platform draws the line scaled between its lowest and highest point, newest week first: the newest point's height is its place on the scale */
 function place(t){if(!t.d)return null;var n=t.d.match(/-?\d+(\.\d+)?/g)||[];if(n.length<6)return null;var ys=[],i;for(i=1;i<n.length;i+=2)ys.push(+n[i]);var lo=Math.max.apply(0,ys),hi=Math.min.apply(0,ys);if(lo===hi)return null;return{p:(lo-ys[0])/(lo-hi)*100,n:ys.length}}
-function focal(t){var L0=TXT[H.lang==='en'?'en':'ar'],L=/أسبوع|week/i.test(t.wk?t.wk[0]:'')?L0.w:L0.r,m=t.q[0]||['',''],sp=split(m[1]),pl=place(t);
+/* the tile's own series (newest first) as bars from zero, oldest to newest left to right as in the platform's weekly charts; the newest bar is the red one */
+var CAPB={ar:{w:function(n){return'آخر '+n+' أسابيع'},r:function(n){return'آخر '+n+' قراءة · الأحمر أحدث قراءة'}},en:{w:function(n){return'Last '+n+' weeks'},r:function(n){return'Last '+n+' readings · red is the newest'}}};
+function weekly(t){return/أسبوع|week/i.test(t.wk?t.wk[0]:'')}
+function bars(t){var v=t.v;if(!v||v.length<3)return'';var mx=Math.max.apply(0,v),mn=Math.min.apply(0,v);if(!(mx>0)||mn<0)return'';var a=v.slice().reverse(),c=CAPB[H.lang==='en'?'en':'ar'][weekly(t)?'w':'r'](a.length);
+ return'<div class="wkb" role="img" aria-label="'+esc(c)+'"><div class="cap">'+esc(c)+'</div><div class="bs">'+a.map(function(x,i){return'<i'+(i===a.length-1?' class="now"':'')+' style="height:'+(x/mx*100).toFixed(1)+'%"></i>'}).join('')+'</div></div>'}
+function focal(t){var L0=TXT[H.lang==='en'?'en':'ar'],L=weekly(t)?L0.w:L0.r,m=t.q[0]||['',''],sp=split(m[1]),pl=place(t);
  return'<div class="eyb">'+esc(t.name)+(m[0]?' · '+esc(m[0]):'')+'</div>'+
   '<div class="fx"><i></i><i></i><i></i><i></i><em>'+esc(L0.f)+'</em><div class="n">'+esc(sp[0])+'</div>'+(sp[1]?'<div class="u">'+esc(sp[1])+'</div>':'')+'</div>'+
   (pl?'<div class="sc" role="img" aria-label="'+esc(L.cp(pl.n))+'"><i class="mk" style="left:'+pl.p.toFixed(1)+'%"></i><span class="lo">'+esc(L.lo)+'</span><span class="hi">'+esc(L.hi)+'</span></div><p class="cp">'+esc(L.cp(pl.n))+'</p>':'')+
@@ -17572,8 +17582,8 @@ function tick(){try{var h=document.getElementById('tl-home');if(!on()||!h||h.hid
  st.innerHTML='<div class="im-b-foc">'+focal(T[F])+'</div><div class="im-b-stk">'+T.map(function(t,i){var k=t.q[0]||['',''],ks=split(k[1]);
    return'<div class="sy '+(i===F?'near':'far')+'" data-i="'+i+'" tabindex="0" role="link" aria-label="'+esc(t.name)+'"><div class="no">'+(i<9?'0':'')+(i+1)+'</div><h3>'+esc(t.name)+'</h3>'+
     '<div class="v"><b>'+esc(ks[0])+'</b><span>'+esc((ks[1]?ks[1]+' · ':'')+k[0])+'</span></div>'+
-    (t.d?'<svg class="sp" viewBox="'+esc(t.vb||'0 0 100 26')+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+esc(t.d)+'"/></svg>':'')+
-    (t.wk?'<div class="x">'+esc(t.wk[0])+' <b class="'+esc(t.wk[2])+'">'+val(t.wk[1])+'</b></div>':'')+
+    bars(t)+
+    (t.wk?'<div class="x">'+(weekly(t)&&bars(t)?'<i class="key" aria-hidden="true"></i>':'')+esc(t.wk[0])+' <b class="'+esc(t.wk[2])+'">'+val(t.wk[1])+'</b></div>':'')+
     '<div class="ft"><span class="bt">'+t.bt.map(function(b,j){return'<span><button type="button" data-b="'+j+'">'+esc(b)+'</button></span>'}).join('')+'</span></div></div>'}).join('')+'</div>';
  h.classList.add('im-b-on');
  if(window.TL_IM&&TL_IM.once)TL_IM.once('home-b',function(){TL_IM.enter(st.querySelectorAll('.im-b-foc,.im-b-stk .sy'),{y:14,stagger:80,duration:TL_IM.D?TL_IM.D.page:420})});

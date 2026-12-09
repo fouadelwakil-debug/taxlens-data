@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-228 · Intelligence in Motion home: the unlabeled lines on the sheets are replaced by captioned bars of the last weeks from zero, newest week in red; the home tile exposes the series it already draws (202612091830)
+- Minor · FR-UX-29. web/tl_home2.js (data-v on the existing line), web/tl_im_home.js, web/tl_im_shell.css. Presentation only: the same aggregated weekly values the tile already plots; no new data, key or permission change.
+
 ## CR-2026-227 · Intelligence in Motion home: the measuring scale names weeks only when the tile's own line is weekly; any other line is described as readings (202612091810)
 - Minor · FR-UX-29. web/tl_im_home.js. Wording only; no value, data, key or permission change.
 
