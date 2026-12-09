@@ -2,7 +2,7 @@
 
 The persistent record asked for by the directive (section 36). Update it after each phase; a new session resumes from here.
 
-Last update: 2026-12-09 · live app version 202612092010 (CR-2026-233).
+Last update: 2026-12-09 · live app version 202612092030 (CR-2026-234).
 
 ## 1. Where the work stands
 
@@ -28,7 +28,7 @@ Three directions were built and compared on the same three screens (executive ov
 | Strongest | static quality, typography, authority, clarity, accessibility, cheapest to run | originality and the link to the name; interaction | first impression |
 | Weakest | least motion by itself | overview drifts toward soft glass cards; dimmed rows cost contrast; widening a bar can be read as a larger value | dark only; dense analysis is harder to read; stacked colours go muddy |
 
-Owner decision 2026-12-09: the home page follows **B (optical)**, not A; A read as empty and pale on the real home. CR-2026-232: analysis screens moved to the same optical language (soft field, sections as sheets) so the home and the platforms read as one design. The same change restores the home actions on wide screens: since CR-2026-223 the new home hid the header line that carries them (leadership story, tax map, data status, operations room) for users whose header holds the admin button; they now sit beside the weekly news. CR-2026-233 (FR-UX-33): the Transactions collected total became the figure in focus on the field, and Media Monitoring moved to the same language (title on the field, sections as sheets).
+Owner decision 2026-12-09: the home page follows **B (optical)**, not A; A read as empty and pale on the real home. CR-2026-232: analysis screens moved to the same optical language (soft field, sections as sheets) so the home and the platforms read as one design. The same change restores the home actions on wide screens: since CR-2026-223 the new home hid the header line that carries them (leadership story, tax map, data status, operations room) for users whose header holds the admin button; they now sit beside the weekly news. CR-2026-233 (FR-UX-33): the Transactions collected total became the figure in focus on the field, and Media Monitoring moved to the same language (title on the field, sections as sheets). CR-2026-234 (FR-UX-34): on phones the floating buttons stand in one column and leave with the bottom bar while scrolling down (web/tl_im_fabs.js). Known outside the design: for users without it, the chats button still sits over the ask button on phones.
 
 Initial selection by the reviewer: **A as the foundation, with B's optical behaviours as the interaction layer, and C reserved for two moments** (application launch and sign-in, and the story/presentation stage).
 

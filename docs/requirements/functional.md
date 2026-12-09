@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612092010`.
+Priority: all listed requirements are **implemented** in build `202612092030`.
 
 
 ## Portal
@@ -191,6 +191,7 @@ Priority: all listed requirements are **implemented** in build `202612092010`.
 | **FR-UX-31** | For users assigned the Intelligence in Motion design, the home page shall fit one screen on desktop without vertical scrolling: the stage, the weekly news with the home actions beside it, and a one-line footer with the logos; sizes follow the window height. In the footer the Ministry of Finance and the Egyptian Tax Authority marks come first and are the larger marks; the eTax mark follows them, smaller and without a white plate. On phones and on windows shorter than about 700 pixels the page scrolls. | On the live platform with the design on at 1440x900 and 1366x768: the page height equals the window height and the footer ends at the bottom edge; every home action (leadership story, tax map, data status and the rest) is visible beside the weekly news and can be clicked; a user without the design sees the previous home. |
 | **FR-UX-32** | Wherever the organisation marks are shown together (sign-in band, home footer, side-menu block), the Ministry of Finance and the Egyptian Tax Authority marks shall come first and be the larger marks; the eTax mark follows them and is smaller, on a plate no taller than about 60% of the seals. | On the sign-in screen and the home footer, desktop and phone: the two seals have equal height, the eTax plate is shorter than the seals and placed after them, and nothing overflows sideways. |
 | **FR-UX-33** | For users assigned the Intelligence in Motion design, the collected total on the Transactions overview shall stand as the figure in focus on the field (focus brackets, no navy block) with the same rolling digits and the same sentences under it, the Transactions content shall sit on the same soft field as the home, and Media Monitoring shall use the same optical language: title on the field, topic tabs, and content sections as sheets. No value or control is added or removed. | On the live platform with the design on: the collected total shows the same value as before inside brackets with no sideways scroll on desktop and phone; the Media Monitoring title, source chips, topic tabs, story button and pin button are all readable on the light field and work as before. |
+| **FR-UX-34** | For users assigned the Intelligence in Motion design, on phones the floating buttons (ask your data, voice, chats, tools) shall stand in one column above the bottom bar without overlapping each other, leave the screen while the reader scrolls down, and return on scrolling up. The buttons and their actions are unchanged; wider screens and users without the design are not affected. | On a phone-width window with the design on: no two floating buttons overlap; after scrolling down they are hidden and content is uncovered; scrolling up shows them again; on desktop and for a user without the design positions are as before. |
 
 ## Analytics
 
