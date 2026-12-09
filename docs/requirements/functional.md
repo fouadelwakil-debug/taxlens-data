@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612092150`.
+Priority: all listed requirements are **implemented** in build `202612092210`.
 
 
 ## Portal
@@ -194,6 +194,7 @@ Priority: all listed requirements are **implemented** in build `202612092150`.
 | **FR-UX-34** | For users assigned the Intelligence in Motion design, on phones the floating buttons (ask your data, voice, chats, tools) shall stand in one column above the bottom bar without overlapping each other, leave the screen while the reader scrolls down, and return on scrolling up. On the home page the sheets keep their content clear of that column, and the Media Monitoring topic tabs stay on one line and scroll sideways. The buttons and their actions are unchanged; wider screens and users without the design are not affected. | On a phone-width window with the design on: no two floating buttons overlap; after scrolling down they are hidden and content is uncovered; scrolling up shows them again; on desktop and for a user without the design positions are as before. |
 | **FR-UX-35** | In the Intelligence in Motion design, text on the home, Transactions, Facilitation and Media Monitoring screens shall meet WCAG AA contrast on the field and on sheets; the home sheets shall be named groups whose own buttons are the keyboard path, with no control nested inside another; and on phones the sheet buttons shall be at least 44 pixels high. | Measured on the built app: every text and background pair on the home passes AA; focusing a sheet button with the keyboard brings that platform into focus and Enter opens it; on a 390 pixel window the sheet buttons measure 44 pixels or more in height. |
 | **FR-UX-36** | On phones, for every user, the chats button shall not sit over the ask or voice buttons: when the chats button floats, the floating buttons stand in one column above the bottom bar. Users without the Intelligence in Motion design keep the buttons always visible; nothing else in their layout changes. | On a phone-width window signed in as a user without the design, with the chats button floating: no two floating buttons overlap and they stay visible while scrolling; on desktop positions are as before. |
+| **FR-UX-37** | In the Intelligence in Motion design the unified menu shall stay on screen without blanking when a section is opened: the six sections are restored in the same turn in which the platform redraws its side menu. One marker slides to the section in use, the switches in the page have a sliding thumb, the sections arrive in order on entering a platform, the opened screen rises into place, and keyboard focus stays on the section that was activated. All motion is switched off under the reduced-motion setting. | Recorded frame by frame on the built app while opening three sections: no frame without the six sections; the marker passes through intermediate positions; the focused section keeps the focus after activation; a user without the design is unaffected. |
 
 ## Analytics
 
