@@ -41,6 +41,7 @@ TAX Lens بوابة تحليلات واحدة لمتابعة تشغيل المن
 | 13 | [Lens voice, terms and motion](guides/lens-voice-and-motion.md) | Words and motion rules for the Lens presentation layer | — |
 | 13 | [Roadmap & Open Questions](roadmap.md) | Planned work, items needing owner confirmation | — |
 | 14 | [Source Map](architecture/source-map.md) | Each live script → its source file, or *missing* | — |
+| 15 | [Intelligence in Motion design](guides/intelligence-in-motion.md) | The opt-in third design: how users get it, files, coverage, technology decisions, what was verified | — |
 
 ## How these docs are tied to the code
 
