@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-220 · Facilitation analytical reading: alerts on application counts only; acceptance and rejection left out because the latest week is not fully decided (stated on screen with the pending count) (202612091615)
+- Minor · FR-SIMP-06. web/simp_app.js, web/tl_en.js. Found on the live platform with real data right after CR-2026-219: decisions are counted by submission week, so the latest week always looked lower; no data or calculation change elsewhere.
+
 ## CR-2026-219 · Facilitation: analytical reading screen (this week's alerts with the Transactions rule, three key messages); unified menu puts the reading under Overview in both platforms (202612091605)
 - Major · FR-SIMP-06 (new), FR-UX-28, FR-SIMP-01. web/simp_app.js (new pane s19, read-only, existing aggregates only), web/tl_v2.js and web/tl_pro.js (menu group), web/tl_im_nav.js, web/tl_en.js (English phrases). No data, pipeline, key or vault schema change; no existing calculation changed.
 
