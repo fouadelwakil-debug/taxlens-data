@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-264 · Egypt in Focus step 1 (ADR-0016): MapLibre GL JS as the one map engine, on demand with SRI and no external map service; the Transactions governorate map drawn by it from embedded administrative boundaries, SVG map kept as fallback (202612100515)
+- Architectural · ADR-0016, FR-GEO-13.
+
 ## CR-2026-263 · Owner decisions: value bands counted on pounds (sheet is in piasters) with truthful labels for existing data; Facilitation brief uses the combined SAP and Excel acceptance (202612100500)
 - Minor · FR-TSRF-12, FR-SIMP-11.
 
