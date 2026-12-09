@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-229 · Intelligence in Motion home fits one screen on desktop: stage sized by window height, weekly news and actions in one band, one-line footer (202612091850)
+- Minor · FR-UX-31 (new), FR-UX-29. web/tl_im_shell.css. Layout only; no value, data, key or permission change; opt-in only.
+
 ## CR-2026-228 · Intelligence in Motion home: the unlabeled lines on the sheets are replaced by captioned bars of the last weeks from zero, newest week in red; the home tile exposes the series it already draws (202612091830)
 - Minor · FR-UX-29. web/tl_home2.js (data-v on the existing line), web/tl_im_home.js, web/tl_im_shell.css. Presentation only: the same aggregated weekly values the tile already plots; no new data, key or permission change.
 
