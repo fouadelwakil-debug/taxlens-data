@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612081930`.
+Priority: all listed requirements are **implemented** in build `202612090222`.
 
 
 ## Portal
@@ -44,10 +44,11 @@ Priority: all listed requirements are **implemented** in build `202612081930`.
 
 | ID | Requirement | Acceptance check |
 |---|---|---|
-| **FR-DATA-01** | The data update centre shall read source files from a local folder on the admin device, aggregate them in the browser, encrypt and publish; source files never leave the device. | Run update; inspect network: only encrypted payloads |
+| **FR-DATA-01** | The data update centre shall read source files from a local folder on the admin device, or from files the admin drops or picks on any trusted device, aggregate them in the browser, encrypt and publish; source files are never uploaded (only the Facilitation history of ADR-0015 is kept, encrypted with an admin-only key). | Run update; inspect network: only encrypted payloads |
 | **FR-DATA-02** | Disposals (tsrf) shall be updated from the Daily Data sheet of tasrofat.xlsx. | Upload sheet; weekly totals match source |
 | **FR-DATA-03** | Disposals appointment bookings shall be processed in the browser into aggregated counts only, without booking or transaction numbers. | Process file; output has counts only |
 | **FR-DATA-04** | Simplified-regime (simp) data shall be computed with the same logic as simp_prep.py and simp_xl.py; registration numbers are used only to de-duplicate and are not written to outputs. | Compare totals with Python output |
+| **FR-DATA-11** | The data update centre shall offer «ملفات من أي جهاز»: drop or pick files or a folder on any browser, recognise each file and show what was recognised or needs a type, run the same processing, download the weekly Facilitation report instead of writing it to a folder, and keep the Facilitation history on the platform encrypted with an admin-only key so the next update can come from any device (ADR-0005 amendment, ADR-0015, CR-2026-202). | On a second computer: drop the week's files, check the recognised list, publish; figures match a folder update; simph/state.json updated |
 | **FR-DATA-05** | RETA data shall be read from RETA performance reports (pptx) with the same logic as reta_update.js. | Load report; figures match slides |
 | **FR-DATA-06** | Payroll data shall be read from the weekly 'system operation statistics' PDF with the same logic as run2.py/build.py. | Load PDF; figures match |
 | **FR-DATA-07** | New data published while a user has TAX Lens open shall be decrypted and redrawn in place. | Publish while signed in |

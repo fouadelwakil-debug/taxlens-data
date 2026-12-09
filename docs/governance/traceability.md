@@ -23,6 +23,7 @@
 | FR-DATA-02 | Data update | `disposals data upload (tasrofat.xlsx)` | Upload sheet; weekly totals match source | NFR-PRIV-01, ADR-0005 |
 | FR-DATA-03 | Data update | `معالجة ملف حجز المواعيد` | Process file; output has counts only | NFR-PRIV-01, ADR-0005 |
 | FR-DATA-04 | Data update | `simp_prep.py + simp_xl.py` | Compare totals with Python output | NFR-PRIV-01, ADR-0005 |
+| FR-DATA-11 | Data update | `ملفات من أي جهاز` | On a second computer: drop the week's files, check the recognised list, publish; figures match a folder update; simph/state.json updated | NFR-PRIV-01, ADR-0005 |
 | FR-DATA-05 | Data update | `reta_update.js` | Load report; figures match slides | NFR-PRIV-01, ADR-0005 |
 | FR-DATA-06 | Data update | `run2.py/build.py` | Load PDF; figures match | NFR-PRIV-01, ADR-0005 |
 | FR-DATA-07 | Data update | `live data refresh` | Publish while signed in | NFR-PRIV-01, ADR-0005 |
