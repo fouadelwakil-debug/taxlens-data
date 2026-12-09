@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-255 · Phase II P-10: review signals list on the Facilitation risk-indicators screen (ordered, with reason and source; prompts for human review only); slope tiles two per row on phones (202612100300)
+- Minor · FR-SIMP-10, FR-AN-21, FR-TSRF-07.
+
 ## CR-2026-254 · Phase II P-18: period comparison as slope tiles above the table, and a flag when the later period is not complete (Transactions) (202612100245)
 - Minor · FR-TSRF-07.
 
