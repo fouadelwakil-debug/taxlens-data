@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-233 · Intelligence in Motion: Transactions collected total as the figure in focus on the field; Media Monitoring in the same optical language (202612092010)
+- Major · FR-UX-33 (new), FR-UX-30. web/tl_im_shell.css. Presentation only; same values and controls; no data, key or permission change; opt-in only.
+
 ## CR-2026-232 · Intelligence in Motion: home actions restored on wide screens (hidden since CR-2026-223) and placed beside the weekly news; analysis screens in the same optical language as the home; phone actions wrap (202612091950)
 - Major · FR-UX-30 (rewritten), FR-UX-31. web/tl_im_shell.css. Presentation only; restores existing actions; no value, data, key or permission change; opt-in only.
 
