@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-250 · Phase II P-04: concentration of tax due, disposals and inspection referrals across tax offices (top 5, top 10, offices making 80%, cumulative curve) on the map and offices screen (202612100145)
+- Minor · FR-TSRF-05, FR-AN-21.
+
 ## CR-2026-249 · Phase II P-03: forecast range and accuracy in Facilitation (the month-end forecast replayed on earlier months at the same days left; range, median error, bias, fan drawing, forecast-vs-actual table) (202612100130)
 - Minor · FR-SIMP-07, FR-AN-21.
 
