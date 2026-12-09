@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-241 · Intelligence in Motion: executive summary header on Transactions in the same language (no navy block); what-if percentages at AA contrast; findings of the live sweep recorded (202612092250)
+- Minor · FR-UX-33. web/tl_im_shell.css. Presentation only; opt-in only.
+
 ## CR-2026-240 · Intelligence in Motion menu: keyboard focus returns to the section that was activated even when focus events were not delivered (202612092230)
 - Minor · FR-UX-37. web/tl_im_nav.js. Focus handling only; opt-in only.
 
