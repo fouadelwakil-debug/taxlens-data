@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-267 · Egypt in Focus step 2 (ADR-0016): the Egypt tax map and operations room draw the governorate shapes with the one map engine as a base under the existing overlay; previous shapes kept as fallback (202612100600)
+- Major · ADR-0016, FR-GEO-14.
+
 ## CR-2026-266 · Owner decision: tax due and transaction value from the disposals sheet shown in pounds (the sheet is in piasters); corrected at the single read point for published data and in the aggregation for new uploads (202612100545)
 - Minor · FR-TSRF-13, FR-TSRF-12.
 

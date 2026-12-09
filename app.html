@@ -1212,8 +1212,8 @@ html[data-theme=dark] .eif .eif-ctl button[aria-pressed=true] { background: #EAF
 @media (max-width: 700px) { .eif { height: clamp(380px, 62vh, 560px); } .eif .eif-lg { inset-inline: 8px; bottom: 56px; max-width: none; } .eif .eif-sw span { min-width: 0; } .eif .eif-sw em { font-size: 10.5px; } }
 @media (prefers-reduced-motion: reduce) { .maplibregl-cooperative-gesture-screen { transition: none; } }
 .eif .eif-sw em { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 3px; }
-.eif .maplibregl-canvas-container { width: 100%; height: 100%; }
-.eif canvas.maplibregl-canvas { max-width: none; max-height: none; }
+.maplibregl-map .maplibregl-canvas-container { width: 100%; height: 100%; }
+.maplibregl-map canvas.maplibregl-canvas { max-width: none; max-height: none; }
 /* CR-2026-265: map stage with the legend under it; clearer selected label */
 .eif { height: auto; overflow: visible; border-radius: 0; }
 .eif .eif-stage { position: relative; height: clamp(380px, 62vh, 640px); border-radius: 14px; overflow: hidden; }
@@ -7084,7 +7084,34 @@ window.TL_EG_GEO={"src":"HDX COD-AB Egypt (2017), administrative level 0 and 1, 
         home: function () { fly(null); }, map: map, state: function () { return { v3: st.v3, selected: st.o.selected, labels: lb.children.length, zoom: map.getZoom(), pitch: map.getPitch() }; }, set3d: function (v) { (v ? b3 : b2).onclick(); } });
     });
   }
-  window.TL_EIF = { mount: mount };
+  /* CR-2026-267: a still, see-through base layer for a screen that keeps its own overlay. The caller mirrors per-governorate
+     fill, stroke, stroke width and opacity into it, and reads the projection to place its overlay. */
+  function base(host) {
+    var G = window.TL_EG_GEO; if (!G || !window.TL_LIB) return Promise.reject(new Error('eif: no geometry or loader'));
+    return TL_LIB('maplibre').then(function () {
+      var ML = window.maplibregl; if (!ML) throw new Error('eif: library missing');
+      var cv = document.createElement('canvas'); if (!(cv.getContext('webgl2') || cv.getContext('webgl'))) throw new Error('eif: no WebGL');
+      return new Promise(function (ok, no) {
+        var F = G.adm1.features, EG = bbox(G.adm0), done = false, last = '', NONE = 'rgba(0,0,0,0)';
+        var map = new ML.Map({ container: host, style: { version: 8, sources: {}, layers: [] }, bounds: EG, interactive: false, attributionControl: false, renderWorldCopies: false, fadeDuration: 0 });
+        map.on('error', function (e) { if (!done) { done = true; try { map.remove(); } catch (x) { } no(e && e.error || new Error('eif: map error')); } });
+        map.on('load', function () {
+          map.addSource('a1', { type: 'geojson', data: G.adm1 });
+          var lp = { 'line-color': ['to-color', ['coalesce', ['feature-state', 's'], NONE], NONE], 'line-width': ['coalesce', ['feature-state', 'w'], .8], 'line-opacity': ['coalesce', ['feature-state', 'o'], 1] };
+          map.addLayer({ id: 'fill', type: 'fill', source: 'a1', paint: { 'fill-color': ['to-color', ['coalesce', ['feature-state', 'f'], NONE], NONE], 'fill-opacity': ['coalesce', ['feature-state', 'o'], 1] } });
+          map.addLayer({ id: 'line', type: 'line', source: 'a1', paint: lp });
+          map.addLayer({ id: 'top', type: 'line', source: 'a1', filter: ['in', ['id'], ['literal', []]], paint: lp });
+          done = true;
+          ok({ project: function (lon, lat) { var p = map.project([lon, lat]); return { x: p.x, y: p.y }; },
+            set: function (S) { var k = JSON.stringify(S); if (k === last) return; last = k; var top = []; F.forEach(function (f) { var s = S[f.properties.g]; if (!s) return; map.setFeatureState({ source: 'a1', id: f.id }, { f: s.f, s: s.s, w: s.w, o: s.o }); if (s.w > 1.3) top.push(f.id); }); map.setFilter('top', ['in', ['id'], ['literal', top]]); },
+            fit: function (pad) { map.resize(); map.fitBounds(EG, { padding: pad, duration: 0 }); },
+            pick: function (x, y) { var r = map.queryRenderedFeatures([x, y], { layers: ['fill'] }); return r.length ? r[0].properties.g : null; },
+            remove: function () { map.remove(); }, map: map });
+        });
+      });
+    });
+  }
+  window.TL_EIF = { mount: mount, base: base };
 })();
 </script><script>;(function(){/* التصرفات العقارية · تبويب «الخريطة والمأموريات» — من شيت retr.xlsx (بيانات التصرف + عقارات تم التصرف بها) */
 var GOV27=['شمال سيناء','جنوب سيناء','أسوان','البحر الأحمر','مطروح','الوادي الجديد','الإسكندرية','الإسماعيلية','السويس','الغربية','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','الجيزة','المنوفية','البحيرة','القاهرة','القليوبية','الدقهلية','دمياط','كفر الشيخ','بورسعيد','الشرقية'];
@@ -10071,7 +10098,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612100545',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612100600',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -15665,7 +15692,7 @@ function open(){if(root)close();M=model();if(!M.dates.length){var t=new Date().t
   // مراكز المحافظات
   setTimeout(function(){[].forEach.call(gG.children,function(pa){var b=pa.getBBox();cent[pa.dataset.g]=[b.x+b.width/2,b.y+b.height/2]});
     var fixC={'البحر الأحمر':[-30,-40],'مطروح':[0,-60],'الوادي الجديد':[0,-30],'جنوب سيناء':[0,10]};Object.keys(fixC).forEach(function(k){if(cent[k]){cent[k][0]+=fixC[k][0];cent[k][1]+=fixC[k][1]}});
-    paint();intro()},30);
+    paint();intro();eifBase(mw,svg,gG)},30);
   document.addEventListener('keydown',esc)}
 /* ---------- النسخة الأوتوماتيك (فيلم الحكاية): من غير أي ضغط ---------- */
 var runId=0;
@@ -15708,7 +15735,27 @@ function tour(){if(!root)open();var my=++runId,L=gmLines();root.classList.add('t
     gSay(it,function(){setTimeout(function(){go(i+1)},500)})};
   var A=window.TL_STORY_AUDIO?TL_STORY_AUDIO('lead',L).catch(function(){return{}}):Promise.resolve({});A.then(function(o){GAD=o||{};go(0)})}
 function esc(e){if(e.key==='Escape')close()}
-function close(){runId++;XPON=false;window.TL_KIOSK=false;clearInterval(OPST);stop();clearTimeout(OPS);try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(GAU){try{GAU.pause()}catch(e){}GAU=null}if(root)root.remove();root=null;document.documentElement.classList.remove('tlq-on');document.removeEventListener('keydown',esc)}
+/* CR-2026-267 (ADR-0016): the governorate shapes are drawn by the one map engine under the SVG. The SVG keeps the lights, tags, lines and its own paths (now unseen), whose computed style is mirrored to the engine so every mode keeps its look; positions come from the engine's projection. Without the library or WebGL the SVG paths stay visible as before. */
+var EB=null,EBH=null,EBT=null,EBR=null,EPROJ=null,EBG=null;
+function eifOff(){clearInterval(EBT);EBT=null;if(EBR){try{EBR.disconnect()}catch(e){}EBR=null}if(EB){try{EB.remove()}catch(e){}EB=null}EBH=null;EPROJ=null;EBG=null}
+function eifSync(){if(!EB||!root||!root._r)return;var r=root._r,m=r.svg.getScreenCTM(),k=m?Math.abs(m.a):1,S={};[].forEach.call(r.gG.children,function(pa){var c=getComputedStyle(pa),f=c.fill;S[pa.dataset.g]={f:!f||f==='none'||/^url/.test(f)?'rgba(0,0,0,0)':f,s:!c.stroke||c.stroke==='none'?'rgba(0,0,0,0)':c.stroke,w:+((parseFloat(c.strokeWidth)||.8)*k).toFixed(2),o:+(+c.opacity).toFixed(2)}});EB.set(S)}
+function eifLayout(){if(!EB||!root||!root._r)return;var r=root._r,mw=EBH.parentNode,a=r.svg.getBoundingClientRect(),b=mw.getBoundingClientRect(),m=r.svg.getScreenCTM();if(!m||!a.width)return;
+  EBH.style.left=(a.left-b.left)+'px';EBH.style.top=(a.top-b.top)+'px';EBH.style.width=a.width+'px';EBH.style.height=a.height+'px';
+  var bb=r.gG.getBBox(),pt=r.svg.createSVGPoint(),sc=function(x,y){pt.x=x;pt.y=y;return pt.matrixTransform(m)},p0=sc(bb.x,bb.y),p1=sc(bb.x+bb.width,bb.y+bb.height);
+  EB.fit({left:Math.max(0,p0.x-a.left),top:Math.max(0,p0.y-a.top),right:Math.max(0,a.right-p1.x),bottom:Math.max(0,a.bottom-p1.y)});
+  var inv=m.inverse(),vb=function(p){pt.x=a.left+p.x;pt.y=a.top+p.y;var q=pt.matrixTransform(inv);return[q.x,q.y]};
+  window.TL_EG_GEO.adm1.features.forEach(function(f){cent[f.properties.g]=vb(EB.project(f.properties.c[0],f.properties.c[1]))});EPROJ=function(lat,lon){return vb(EB.project(lon,lat))};paint();eifSync()}
+function eifBase(mw,svg,gG){if(!window.TL_EIF||!TL_EIF.base||!window.TL_EG_GEO)return;var my=root,h=el('div','tlq-eif');h.style.cssText='position:absolute;z-index:0;pointer-events:none';mw.insertBefore(h,svg);
+  TL_EIF.base(h).then(function(B){if(root!==my||!root){try{B.remove()}catch(e){}return}EB=B;EBH=h;svg.style.position='relative';svg.style.zIndex='1';gG.style.opacity='0';gG.style.pointerEvents='none';
+    var path=function(g){return[].filter.call(gG.children,function(p){return p.dataset.g===g})[0]},at=function(e){if(e.target!==svg||!EB)return null;var a=svg.getBoundingClientRect();return EB.pick(e.clientX-a.left,e.clientY-a.top)};
+    var leave=function(){if(EBG){var p=path(EBG);EBG=null;if(p&&p.onmouseleave)p.onmouseleave()}svg.style.cursor=''};
+    svg.addEventListener('mousemove',function(e){var g=at(e);if(!g){leave();return}var p=path(g);if(g!==EBG){leave();EBG=g;if(p&&p.onmouseenter)p.onmouseenter(e)}else if(p&&p.onmousemove)p.onmousemove(e);svg.style.cursor='pointer'});
+    svg.addEventListener('mouseleave',leave);
+    svg.addEventListener('click',function(e){var g=at(e);if(!g)return;var p=path(g);if(p&&p.onclick){e.stopImmediatePropagation();p.onclick(e)}},true);
+    eifLayout();EBT=setInterval(eifSync,300);try{EBR=new ResizeObserver(function(){clearTimeout(eifLayout._t);eifLayout._t=setTimeout(eifLayout,150)});EBR.observe(svg)}catch(e){}
+  }).catch(function(e){h.remove();console.warn('map engine not used:',e&&e.message)})}
+window.TL_LEADMAP_EIF=function(){return EB};
+function close(){eifOff();runId++;XPON=false;window.TL_KIOSK=false;clearInterval(OPST);stop();clearTimeout(OPS);try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(GAU){try{GAU.pause()}catch(e){}GAU=null}if(root)root.remove();root=null;document.documentElement.classList.remove('tlq-on');document.removeEventListener('keydown',esc)}
 function play(){var r=root._r;if(idx>=M.dates.length-1)idx=0;r.pb.textContent='⏸';sel=null;playT=setInterval(function(){idx++;if(idx>=M.dates.length-1){idx=M.dates.length-1;stop()}r.rg.value=idx;paint()},Math.max(60,9000/M.dates.length))}
 function stop(){if(playT)clearInterval(playT);playT=null;if(root)root._r.pb.textContent='▶'}
 function intro(){var gs=root._r.gL;gs.classList.add('intro');setTimeout(function(){gs&&gs.classList.remove('intro')},1600)}
@@ -15735,7 +15782,7 @@ function paint(){if(!root)return;var r=root._r,d=M.dates[idx];r.dl.textContent=d
 /* طبقة المأموريات (CR-2026-040): مقار مصلحة الضرائب بإحداثياتها المنشورة، والنقطة على قد عمليات التصرف في المأمورية. المطابقة بالاسم جوه نفس المحافظة بس */
 var OFC=false,OFL=null;function nz(s){return String(s||'').replace(/^(الإدارة العامة ل|الادارة العامة ل|إدارة )?(مأمورية|مامورية) (ضرائب )?/,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
 function nzo(s){return nz(s).replace(/\s(اول|ثان|ثاني|ثالث|رابع|خامس)$/,'').trim()}
-function proj(lat,lon){return[6+(lon-24.7)/12.2*651,7+(31.67-lat)/9.68*581]}
+function proj(lat,lon){if(EPROJ)return EPROJ(lat,lon);return[6+(lon-24.7)/12.2*651,7+(31.67-lat)/9.68*581]}
 function ofcList(){if(OFL)return OFL;var O=((window.TSRF_GEO_DATA&&TSRF_GEO_DATA())||{}).offices||[],E=(window.TL_ETA_OFC||[]).filter(function(r){return r[3]&&r[4]}),out=[],un=0;
   O.forEach(function(o){var g=govOf(o.g)||o.g,n=nz(o.o),EG=E.filter(function(r){return(govOf(r[1])||r[1])===g}),m=EG.filter(function(r){return nz(r[0])===n})[0]||EG.filter(function(r){var a=nz(r[0]);return a.indexOf(n)>=0||n.indexOf(a)>=0})[0]||EG.filter(function(r){return nzo(r[0])===nzo(o.o)})[0];
     if(m)out.push({o:o.o,g:g,n:+o.n||0,tax:+o.tax||0,lat:m[3],lon:m[4]});else un++});OFL={L:out,un:un,tot:O.length};return OFL}
