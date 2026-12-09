@@ -8985,7 +8985,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612091320',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612091330',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -17120,6 +17120,32 @@ html[data-im="1"] body .ex .ex-card:not(#_):not(#_).accent{border-inline-start:2
 html[data-im="1"] body .ex .ex-take:not(#_):not(#_){box-shadow:none!important;border:0!important;border-inline-start:2px solid var(--im-red-600)!important;border-radius:0!important;background:var(--im-line-soft)!important;background-image:none!important}
 html[data-im="1"] body .ex .ex-stale:not(#_):not(#_){box-shadow:none!important;background:none!important;border:0!important;border-bottom:1px solid var(--im-line)!important;border-radius:0!important}
 html[data-im="1"] body .ex .ex-head h1,html[data-im="1"] body .ex .ex-head h2{color:var(--im-ink)!important;-webkit-text-fill-color:var(--im-ink)!important}
+/* home with data: platform tiles as an index with figures; the red line carries the real 12-week trend (CR-2026-208) */
+html[data-im="1"] body #tl-home .im-trend{position:relative;align-self:stretch;height:clamp(44px,9vh,84px);margin:16px 0 0;margin-inline-end:calc(14px - clamp(20px,5vw,72px))}
+html[data-im="1"] body #tl-home .im-trend svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+html[data-im="1"] body #tl-home .im-trend path{stroke:var(--im-red-on-dark);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+html[data-im="1"] body #tl-home .im-trend i{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--im-red-on-dark);box-shadow:0 0 0 5px rgba(229,72,79,.22);transform:translate(-50%,-50%)}
+html[data-im="1"] body #tl-home .im-trend span{position:absolute;inset-inline-end:14px;bottom:-24px;font:600 12px/1.4 var(--im-font);color:var(--im-blue-200)}
+html[data-im="1"] body #tl-home.tl-home .tl-hero.tl-hero.im-has-trend p:first-of-type{margin-top:32px!important;padding-top:0!important}
+html[data-im="1"] body #tl-home.tl-home .tl-hero.tl-hero.im-has-trend p:first-of-type::before,html[data-im="1"] body #tl-home.tl-home .tl-hero.tl-hero.im-has-trend p:first-of-type::after{display:none!important}
+html[data-im="1"] body #tl-home .tl-hero .acts{gap:6px 22px!important}
+html[data-im="1"] body #tl-home .tl-hero .acts button:not(#_),html[data-im="1"] body #tl-home .tl-hero #tl-radm:not(#_){background:none!important;background-image:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.35)!important;border-radius:0!important;box-shadow:none!important;color:#fff!important;font-weight:700!important;padding:6px 2px!important;transition:border-color var(--im-d-control) var(--im-e-std)}
+html[data-im="1"] body #tl-home .tl-hero .acts button:not(#_):hover,html[data-im="1"] body #tl-home .tl-hero #tl-radm:not(#_):hover{border-bottom-color:var(--im-red-on-dark)!important}
+html[data-im="1"] body #tl-home .tl-hero .acts button:focus-visible,html[data-im="1"] body #tl-home .tl-hero #tl-radm:focus-visible{outline:3px solid var(--im-focus)!important;outline-offset:3px}
+html[data-im="1"] body #tl-home #tlh2:not(#_){background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+html[data-im="1"] body #tlh2 .tiles{counter-reset:imt;gap:28px clamp(20px,3vw,48px)!important}
+html[data-im="1"] body #tlh2 .tile:not(#_){counter-increment:imt;background:none!important;background-image:none!important;border:0!important;border-top:2px solid var(--im-ink)!important;border-radius:0!important;box-shadow:none!important;padding:18px 0 16px!important}
+html[data-im="1"] body #tlh2 .tile:not(#_)::before{content:counter(imt,decimal-leading-zero)!important;position:static!important;display:block!important;width:auto!important;height:auto!important;background:none!important;font:300 40px/1 var(--im-font);color:var(--im-red-600);margin:0 0 12px;font-variant-numeric:tabular-nums}
+html[data-im="1"] body #tlh2 .tile .hd h3{font-size:clamp(20px,1.8vw,26px)!important;font-weight:800!important;color:var(--im-ink)!important}
+html[data-im="1"] body #tlh2 .tile .hd .ic{display:none!important}
+html[data-im="1"] body #tlh2 .tile .q span{color:var(--im-muted)!important}
+html[data-im="1"] body #tlh2 .tile .q b{font-variant-numeric:tabular-nums}
+html[data-im="1"] body #tlh2 .tile .q.wk svg.sp polyline,html[data-im="1"] body #tlh2 .tile .tlp-spk path.ln{stroke:var(--im-red-600)!important}
+html[data-im="1"] body #tlh2 .tile .ft{border-top:1px solid var(--im-line)!important}
+html[data-im="1"] body #tlh2 .tile .ft .btns button:not(#_){background:none!important;border:0!important;box-shadow:none!important;color:var(--im-navy-700)!important;font-weight:800!important;border-radius:0!important;padding:6px 2px!important}
+html[data-im="1"] body #tlh2 .tile .ft .btns button.st:not(#_){color:var(--im-red-600)!important;border:1.5px solid var(--im-red-600)!important;border-radius:999px!important;padding:3px 12px!important}
+html[data-im="1"] body #tlh2 .pan:not(#_){background:var(--im-line-soft)!important;border:0!important;border-inline-start:2px solid var(--im-red-600)!important;border-radius:0!important;box-shadow:none!important}
+html[data-im="1"] body #tl-home .tl-main:has(#tlh2 .tile) #tl-grid{display:none!important}
 </style><script>/* TAX Lens · Intelligence in Motion · Cinematic Motion Orchestrator (CR-2026-203).
    The single owner of script-driven motion (Web Animations API + View Transition API). CSS owns hover/focus through the --im-d-* tokens.
    Honours prefers-reduced-motion: nothing moves, content is simply there. */
@@ -17151,6 +17177,20 @@ function isOn(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false
 function apply(){var on=isOn(),h=document.documentElement;if(on)h.setAttribute('data-im','1');else h.removeAttribute('data-im');
  try{document.dispatchEvent(new CustomEvent('tl-im',{detail:on}))}catch(e){}}
 function setOn(v){try{if(v)localStorage.setItem(KEY,'1');else localStorage.removeItem(KEY)}catch(e){}apply()}
+/* Home trend (CR-2026-208): the red line on the home stage is the real 12-week series the platform already draws in the first tile
+   (same points, same title). Nothing is computed or invented here; without that series the plain line stays. */
+function trend(){var h=document.getElementById('tl-home');if(!h||h.hidden||!isOn())return true;var hero=h.querySelector('.tl-hero');if(!hero||hero.querySelector('.im-trend'))return true;
+ var w=h.querySelector('#tlh2 .tile .tlp-spw'),ln=w&&w.querySelector('svg path.ln');if(!ln)return false;
+ var d=ln.getAttribute('d')||'',m=d.match(/-?\d+(\.\d+)?/g);if(!m||m.length<4)return true;
+ var vb=(ln.ownerSVGElement.getAttribute('viewBox')||'0 0 150 34').split(/\s+/).map(Number),x=parseFloat(m[m.length-2]),y=parseFloat(m[m.length-1]);
+ var box=document.createElement('div');box.className='im-trend';
+ box.innerHTML='<svg preserveAspectRatio="none" aria-hidden="true"><path fill="none" vector-effect="non-scaling-stroke"></path></svg><i></i><span></span>';
+ var sv=box.firstChild,pa=sv.firstChild,dot=box.children[1];sv.setAttribute('viewBox',vb.join(' '));pa.setAttribute('d',d);
+ dot.style.left=(x/vb[2]*100)+'%';dot.style.top=(y/vb[3]*100)+'%';box.children[2].textContent=w.getAttribute('title')||'';
+ var p=hero.querySelector('p');if(!p)return true;hero.insertBefore(box,p);hero.classList.add('im-has-trend');
+ animate(sv,[{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0)'}],{duration:D.brand,easing:E.out});
+ animate(dot,[{opacity:0},{opacity:1}],{duration:D.component,delay:D.brand-150});return true}
+function watchTrend(){var n=0,tv=setInterval(function(){if(trend()||++n>45)clearInterval(tv)},700)}
 window.TL_IM={D:D,E:E,reduced:reduced,animate:animate,enter:enter,tween:tween,count:count,flip:flip,view:view,once:once,design:{on:isOn,set:setOn}};
 apply();
 /* Per-user assignment (CR-2026-203): the admin sets «التصميم» = motion in the user's bundle; unlock exposes it as TL_UIRAW after sign-in.
@@ -17159,6 +17199,7 @@ apply();
 var Q=/[?&]nomotion\b/.test(location.search)?'0':/[?&]motion\b/.test(location.search)?'1':null,tries=0;
 var iv=setInterval(function(){if(typeof window.TL_UIRAW!=='string'){if(++tries>7200)clearInterval(iv);return}clearInterval(iv);
  var want=Q==='0'?false:(window.TL_UIRAW==='motion'||(Q==='1'&&!!window.TL_ADMINKEY));if(want!==isOn())setOn(want);
+ if(want)watchTrend();
  if(want)setTimeout(function(){var h=document.getElementById('tl-home');if(!h||h.hidden)return;once('home',function(){
   enter(h.querySelectorAll('.tl-hero h1,.tl-hero p'),{y:20,stagger:90,duration:D.data});
   enter(h.querySelectorAll('#tl-grid .tl-card'),{y:16,stagger:70,delay:180,duration:D.page})})},80)},500);

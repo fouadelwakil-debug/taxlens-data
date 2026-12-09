@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-208 · Intelligence in Motion: home with data (tiles as an index, stage line from the real 12-week series) (202612091330)
+- Major · FR-UX-21 (new), FR-UX-18, FR-HOME, ADR-0009. web/tl_im_shell.css and web/tl_im_motion.js; reads the series the home already draws, no calculation, data, permission or vault change; opt-in only.
+
 ## CR-2026-207 · Intelligence in Motion: content surfaces of the leadership view (hairlines, flat counter, narrative line) (202612091320)
 - Minor · FR-UX-20 (new), FR-UX-19, ADR-0009. CSS only in web/tl_im_shell.css, surface properties only (no size or position change), scoped to the opt-in design.
 
