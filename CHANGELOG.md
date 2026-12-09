@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-237 · Intelligence in Motion: AA contrast for the breadcrumb current page and separator and for the collected total's thousands separators, found by the live scan (202612092130)
+- Minor · FR-UX-35. web/tl_im_shell.css. Colour only; opt-in only.
+
 ## CR-2026-236 · Intelligence in Motion accessibility pass: home sheets as named groups with their buttons as the keyboard path, 44px sheet buttons on phones, AA contrast for small red labels and the breadcrumb separator on the field; measurements recorded (202612092110)
 - Minor · FR-UX-35 (new), FR-UX-29. web/tl_im_home.js, web/tl_im_shell.css. Presentation and semantics only; no value, data, key or permission change.
 
