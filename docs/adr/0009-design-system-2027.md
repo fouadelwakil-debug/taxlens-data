@@ -26,3 +26,16 @@ Rewriting each platform's header (rejected: high regression risk across 62 tabs)
 
 ## Update 2026-12-01 (CR-2026-044)
 The owner approved one design for everyone. `lux` is now the default for every user; `clean` and `pro` are no longer applied. The old look stays as a fallback (`ui=legacy`, `?legacy`, or `localStorage.tl_legacy=1`) for two weeks, then `tl_clean.js`, `tl_clean2.js` and `tl_pro.js` are removed if no issues are reported.
+
+
+## Update 2026-12-08 (CR-2026-196, preview)
+A second layer, `web/tl_lens.js` ("Lens"), follows the same rule: presentation only, opt-in (`?lens`, `localStorage.tl_lens=1`; `?nolens` or the in-page "الشكل الحالي" button returns to the current look without reloading). It adds an executive view on home and an explore view for disposals. Colour rule tightened: brand red `#D6202E` marks the brand only (logo, the 4 px rule beside the page title) and is never used for data or actions; decreases use `#B54708` with ▼, increases `#067647` with ▲. Platform-header KPIs for tsrf open the explore view on their metric. Charts are plain SVG; no new library.
+
+## Update 2026-12-08 (CR-2026-197, preview)
+`web/tl_lens_plat.js` extends the Lens layer into Real-Estate Disposals, Tax Facilitation and Payroll: one sticky navigation of six sections with view chips replaces the side list, the group bar and the duplicate page headings. Original tabs are views that the layer clicks, so every feature keeps working; new unified views (trend, alerts, tsrf funnel and forecast, payroll regions map) render in a separate host and hide the original page area while active. Media monitoring and Real-Estate Tax are out of scope for now.
+
+## Update 2026-12-08 (CR-2026-199, preview)
+The presentation layer gains a UX and motion module (`web/tl_lens_ux.js`, FR-UX-14) loaded after `tl_lens_plat.js`. Like the rest of Lens it only restyles and regroups what already exists: secondary buttons and floating tools are proxied (the originals keep working), notifications are queued rather than removed, and presentation mode navigates the same home and platform pages. It is off in English, off with `?nolens`, and all motion stops under reduced motion.
+
+## Update 2026-12-08 (CR-2026-200, preview)
+Lens is assigned per user through the existing `ui` field of the user bundle (`ui='lens'`) instead of a URL flag, so administrators decide who sees it; no new vault key and no change to encryption. Users who have it can return to the current design for the session; others do not see the switch.

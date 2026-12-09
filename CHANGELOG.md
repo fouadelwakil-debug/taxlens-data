@@ -2,6 +2,25 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-201 · Full English review: missing text, terms and language switching (preview branch, not released)
+- Minor · FR-UX-16 (new), FR-UX-02, FR-STORY-05. A crawl of every screen in English found 448 Arabic texts left (whole E-invoice tab, admin screens, story settings, notices, tooltips and placeholders, monitoring settings) and 589 untranslated tax-office and 374 activity names. Added `web/tl_en5.js` (408 ISIC activity titles, tax-office/place rules with transliteration fallback, interface texts); «Disposals» renamed «Transactions» in all English text (owner decision); tooltips and placeholders now translate when they change and inside input fields (`tl_en.js`); Arabic-Indic digits in notices shown as Western digits; story player controls translated and the story opens in English for English users (`tl_story.js`); Google map loads in the chosen language (`tsrf_ofcmap.js`); page `lang` follows the choice on the sign-in screen too (`tl_langbtn.js`). Arabic unchanged. Remaining Arabic in English is by design: user and taxpayer names, Arabic-name examples in the story greeting, and Lens (Arabic only).
+
+## CR-2026-200 · Lens design per user + full functional and performance test pass (preview branch, not released)
+- Major · FR-UX-15 (new), FR-UX-12, FR-UX-13, FR-UX-14, NFR-PERF-02, NFR-PERF-03, NFR-PERF-05, ADR-0009. User bundle `ui` gains the value `lens` (no new top-level vault key): `build/unlock.js` exposes it, `web/tl_lens.js` turns Lens on only for assigned users (temporary return to the current design per session), `build/remote_admin.js` adds the option, the list label and «طبّق على الأعضاء» per group with confirmation; `build/build_single.js` passes `ui` through for test builds. «إدارة المنصة» added to «المزيد» (it was unreachable from the Lens home).
+- Fixes found by the test pass: login pressed before the app finished loading was silently ignored on slow networks (now queued with a message, `web/index.html`); idle CPU on phones cut by about 60% (`web/tl_v2.js` no longer reads the text of every large block on each DOM change; Lens header motion moved to a GPU layer); Leaflet NaN errors when leaving the offices map tab (`web/tsrf_ofcmap.js`); negative bar widths on narrow screens (`web/tl_lens.js`); the «اسأل» button did nothing on the home page (`web/tl_ask.js`); top-bar overflow on tablets in the current design; untranslated top-bar labels in English (`web/tl_en3.js`).
+
+## CR-2026-199 · Lens UX and motion across the system (preview branch, not released)
+- Major · FR-UX-14 (new), FR-UX-12, FR-UX-13, NFR-ACC-01, ADR-0009. New file `web/tl_lens_ux.js`: one-at-a-time notifications, «المزيد» menu and «وضع العرض» presentation mode, single floating button, line icons, Chart.js theme, chart/table switch, unified tables and cards, loading skeleton, first-visit guide, navy login, sliding section indicator, staggered menus, directional transitions. `tl_lens.js` keeps focus when the explore view redraws and catches aborted view transitions. Voice, terms and motion guide in `docs/guides/lens-voice-and-motion.md`. Report palette already matches (no change). No calculation, data, permission or vault change.
+
+## CR-2026-198 · Lens data corrections and missing analytics (preview branch, not released)
+- Major · FR-AN-20 (new), FR-UX-12, FR-UX-13, FR-UX-10, ADR-0009. Incomplete periods, moving collection rate, payroll breaks, outstanding claims, anomaly flags, goals, per-capita/per-office comparison; tsrf governorate drop alert gated on coverage (tl_imap.js); activity score hidden in Lens; `TL_POP` exposed from tl_leadmap.js. Simp acceptance rate left as is (owner decision).
+
+## CR-2026-197 · Lens platform shell: one 6-section navigation for tsrf, simp and pay + unified views (preview branch, not released)
+- Major · FR-UX-13 (new), FR-UX-11, FR-UX-06, NFR-ACC-01, ADR-0009, RISK-06. New file `web/tl_lens_plat.js`; original tabs untouched and reachable; no calculation, data, permission or vault change. Payroll regions map groups existing region figures by governorate.
+
+## CR-2026-196 · Lens redesign preview: executive view on home + disposals explore path, opt-in with ?lens (202612082030, preview branch, not released)
+- Major · FR-UX-12 (new), FR-UX-04/05/06/07, NFR-ACC-01, NFR-PERF-05, ADR-0009, RISK-06. New file `web/tl_lens.js`; no calculation, data, permission or vault change. Governorate figures by contract date are flagged as partial when they cover <70% of the system figure for the same weeks.
+
 ## CR-2026-195 · Studio narration check waits on the data load itself (202612081930)
 - Minor · FR-STORY-10.
 

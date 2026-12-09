@@ -38,6 +38,7 @@ TAX Lens بوابة تحليلات واحدة لمتابعة تشغيل المن
 | 10 | [Change Process](governance/change-process.md) | How any change is assessed and recorded | — |
 | 11 | [Traceability Matrix](governance/traceability.md) | Requirement → code anchor → verification | — |
 | 12 | [Glossary](glossary.md) | Shared vocabulary, Arabic ↔ English | — |
+| 13 | [Lens voice, terms and motion](guides/lens-voice-and-motion.md) | Words and motion rules for the Lens presentation layer | — |
 | 13 | [Roadmap & Open Questions](roadmap.md) | Planned work, items needing owner confirmation | — |
 | 14 | [Source Map](architecture/source-map.md) | Each live script → its source file, or *missing* | — |
 

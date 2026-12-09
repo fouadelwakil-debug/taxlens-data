@@ -51,6 +51,7 @@
 | FR-AN-03 | Analytics | `freshness, leadership summary and alerts` | Stale data produces an alert |  |
 | FR-UX-01 | Experience | `ملخص الصباح، لوحتي` | Use each |  |
 | FR-UX-02 | Experience | `زرار اللغة في أول كل صفحة` | Switch to English |  |
+| FR-UX-16 | Experience | `CR-2026-201: نصوص الواجهة اللي كانت لسه عربي` | Switch to English on every screen and check no Arabic interface text remains; switch back to Arabic on the same screen |  |
 | FR-UX-03 | Experience | `TAX Lens v2 shell` | Press Ctrl+K |  |
 | FR-UX-04 | Experience | `metric help` | Hover ⓘ |  |
 | FR-UX-05 | Experience | `حارس الرسومات` | Load platform with missing series |  |
@@ -77,6 +78,11 @@
 | FR-GEO-12 | Geography | `الفرصة الضايعة` | Egypt tax map: click a system, a governorate; 🗺 الأقاليم, ⚖ مقارنة, ⬇ صورة |  |
 | FR-UX-10 | UX | `الخريطة لحد` | Open a platform map with stale map data; hover the (i) on a KPI |  |
 | FR-UX-11 | UX | `التقارير والبيانات` | Open any platform; Home → 📋 حالة البيانات; Ask about a governorate |  |
+| FR-UX-12 | UX | `TAX Lens · Lens (CR-2026-196` | Open the app with ?lens; change the period; click a KPI; pick a week and a governorate; sort, export, press Esc |  |
+| FR-UX-13 | UX | `قالب المنصات الموحّد (CR-2026-197` | Open the app with ?lens; enter each platform; open every section and view chip; switch trend granularity and metric; export CSV |  |
+| FR-UX-14 | UX | `تجربة الاستخدام والحركة (CR-2026-199` | Open the app with ?lens; check one toast at a time, «المزيد» menu, «وضع العرض» with arrows and Esc, the floating button, the chart/table switch, the first-visit guide, and the login screen; repeat with reduced motion |  |
+| FR-UX-15 | UX | `CR-2026-200: 'lens' = تصميم Lens` | Assign Lens to one user and to a group from الإدارة → المجموعات; sign in as an assigned and an unassigned user; use «الشكل الحالي» and «جرّب التصميم الجديد» |  |
+| FR-AN-20 | Analytics | `CR-2026-198: آخر يوم في التسهيلات` | Open Lens: simp trend shows the partial last day note; tsrf monthly shows the partial month comparison; pay trend shows break notes; tsrf risk shows المستحقات |  |
 | FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |
 | FR-LAUNCH-01 | Events | `وضع حفل الإطلاق` | Start ceremony mode offline |  |
 | FR-UX-06 | Experience | `رأس وشريط موحد لكل منصة` | Open each platform with ui=lux; same header and order; every button opens the original feature |  |
