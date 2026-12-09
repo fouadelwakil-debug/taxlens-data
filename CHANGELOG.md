@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-263 · Owner decisions: value bands counted on pounds (sheet is in piasters) with truthful labels for existing data; Facilitation brief uses the combined SAP and Excel acceptance (202612100500)
+- Minor · FR-TSRF-12, FR-SIMP-11.
+
 ## CR-2026-262 · Phase II P-19 (part 3): Payroll and foreign-buyers second-axis series moved to their own panel (202612100445)
 - Minor · FR-PAY-02.
 
