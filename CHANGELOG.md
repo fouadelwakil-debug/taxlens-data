@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-242 · Intelligence in Motion: Media Monitoring negative colour darkened for AA contrast on the negative flag and report button; sweep results for Facilitation and Media Monitoring recorded (202612092310)
+- Minor · FR-UX-35. web/tl_im_shell.css. Colour only; opt-in only.
+
 ## CR-2026-241 · Intelligence in Motion: executive summary header on Transactions in the same language (no navy block); what-if percentages at AA contrast; findings of the live sweep recorded (202612092250)
 - Minor · FR-UX-33. web/tl_im_shell.css. Presentation only; opt-in only.
 
