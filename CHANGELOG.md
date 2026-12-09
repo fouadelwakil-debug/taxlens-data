@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-204 · Intelligence in Motion: signed-in shell (top bar, home stage, platform index) (202612090250)
+- Major · FR-UX-18 (new), FR-UX-17, NFR-ACC-01, ADR-0009. New file web/tl_im_shell.css, entrance sequence in web/tl_im_motion.js; opt-in only, no markup, calculation, data, permission or vault change.
+
 ## CR-2026-203 · Intelligence in Motion: opt-in design per user (ui=motion), design tokens, motion module and optical sign-in screen (202612090240)
 - Major · FR-UX-17 (new), FR-UX-15, NFR-ACC-01, ADR-0009. New files web/tl_tokens.css, web/tl_im_auth.css, web/tl_im_motion.js, web/tl_optic.js; build/remote_admin.js adds the option for a user and for a group. No library added, no calculation, data, permission or vault-schema change; users without the assignment see no difference.
 

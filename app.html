@@ -8985,7 +8985,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612090240',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612090250',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -17033,6 +17033,51 @@ html[data-im="1"] #tl-login .tl-hero h1{font-size:clamp(48px,15vw,76px)!importan
 html[data-im="1"] #tl-login .tl-main{align-items:flex-start;padding:28px 24px 32px!important;min-height:auto}
 html[data-im="1"] #tl-login .tl-lbox{max-width:none!important}
 html[data-im="1"] #tl-login .pt-band{margin:0!important;padding:14px 24px 18px!important;border-top-color:var(--im-line)!important;background:var(--im-navy-900)!important}}
+</style><style>/* TAX Lens · Intelligence in Motion · signed-in shell: top bar, home stage, platform index (CR-2026-204).
+   Opt-in: applies only when <html data-im="1">. Visual layer only; no markup, data or permission change. */
+html[data-im="1"] body header.v2-top.v2-top.v2-top{background:var(--im-navy-950)!important;background-image:none!important;box-shadow:none!important;border-bottom:1px solid rgba(255,255,255,.08)!important}
+html[data-im="1"] #tl-home.tl-home{background:var(--im-surface)!important;background-image:none!important;padding:0!important;display:flex;flex-direction:column;font-family:var(--im-font)}
+html[data-im="1"] #tl-home.tl-home[hidden]{display:none!important}
+/* the optical stage */
+html[data-im="1"] body #tl-home.tl-home .tl-hero.tl-hero.tl-hero{position:relative;overflow:hidden;isolation:isolate;margin:0!important;max-width:none!important;width:auto!important;box-sizing:border-box;min-height:clamp(230px,36vh,360px);padding:clamp(24px,4vw,56px) clamp(20px,5vw,72px)!important;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:start!important;color:#fff;
+background:radial-gradient(55vmax 55vmax at 10% -30%,rgba(47,111,208,.30),transparent 60%),linear-gradient(160deg,var(--im-navy-950),var(--im-navy-900) 75%)!important}
+html[data-im="1"] #tl-home .tl-hero>svg,html[data-im="1"] #tl-home .tl-hero .tl-eyebrow{display:none!important}
+html[data-im="1"] #tl-home .tl-hero::after{content:"";position:absolute;z-index:-1;top:50%;inset-inline-end:clamp(-40px,6vw,120px);width:clamp(260px,62vh,560px);aspect-ratio:1;transform:translateY(-44%);border-radius:50%;border:1.5px solid rgba(160,195,255,.75);
+background:radial-gradient(circle at 36% 62%,var(--im-red-on-dark) 0 5px,rgba(229,72,79,.22) 6px 15px,transparent 16px),repeating-radial-gradient(circle,transparent 0 16.6%,rgba(120,160,240,.16) 16.6% calc(16.6% + 1px)),radial-gradient(circle at 30% 25%,rgba(47,111,208,.34),rgba(11,30,70,0) 62%);
+box-shadow:0 0 0 14px rgba(160,195,255,.05),3px 3px 0 0 rgba(229,72,79,.55)}
+html[data-im="1"] body #tl-home.tl-home .tl-hero.tl-hero h1{font-size:clamp(44px,6.4vw,104px)!important;line-height:.95!important;font-weight:800!important;letter-spacing:-.02em!important;margin:0!important;padding:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;text-shadow:none!important;white-space:nowrap}
+html[data-im="1"] body #tl-home.tl-home .tl-hero.tl-hero h1 b{color:var(--im-red-on-dark)!important;-webkit-text-fill-color:var(--im-red-on-dark)!important;font-weight:800!important;position:static!important;font-size:inherit!important;background:none!important}
+html[data-im="1"] body #tl-home.tl-home .tl-hero.tl-hero p{font-size:clamp(15px,1.4vw,20px)!important;line-height:1.6!important;font-weight:600!important;color:var(--im-blue-200)!important;-webkit-text-fill-color:var(--im-blue-200)!important;opacity:1!important;margin:14px 0 0!important;padding:0!important;text-shadow:none!important;max-width:none}
+html[data-im="1"] #tl-home .tl-uchip{display:none!important}
+/* platform index: rules and numerals instead of boxed cards */
+html[data-im="1"] #tl-home .tl-main{max-width:none!important;width:auto!important;margin:0!important;padding:clamp(24px,3.4vw,48px) clamp(20px,5vw,72px)!important;background:none!important;flex:1}
+html[data-im="1"] #tl-grid.tl-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))!important;gap:28px clamp(20px,3vw,48px)!important;padding:0!important;margin:0!important;counter-reset:im}
+html[data-im="1"] #tl-grid .tl-card{counter-increment:im;position:relative;display:flex!important;flex-direction:column;align-items:flex-start;text-align:start!important;background:none!important;background-image:none!important;border:0!important;border-top:2px solid var(--im-ink)!important;border-radius:0!important;box-shadow:none!important;padding:18px 0 20px!important;margin:0!important;min-height:0!important;height:auto!important;overflow:visible!important;transform:none!important;cursor:pointer;font-family:var(--im-font);transition:border-color var(--im-d-control) var(--im-e-std)}
+html[data-im="1"] #tl-grid .tl-card::before{content:counter(im,decimal-leading-zero);font:300 46px/1 var(--im-font);color:var(--im-red-600);margin-bottom:16px;direction:ltr;font-variant-numeric:tabular-nums}
+html[data-im="1"] #tl-grid .tl-card::after{display:none!important}
+html[data-im="1"] #tl-grid .tl-card:hover,html[data-im="1"] #tl-grid .tl-card:focus-visible{border-top-color:var(--im-red-600)!important}
+html[data-im="1"] #tl-grid .tl-card:focus-visible{outline:3px solid var(--im-focus)!important;outline-offset:6px}
+html[data-im="1"] #tl-grid .tl-card .tl-mark{display:none!important}
+html[data-im="1"] #tl-grid .tl-card .tl-clogo{position:absolute!important;top:18px!important;inset-inline-end:0!important;inset-inline-start:auto!important;left:auto;right:auto;height:40px!important;width:auto!important;margin:0!important}
+html[data-im="1"] #tl-grid .tl-card .tl-name{font-size:clamp(22px,2vw,28px)!important;line-height:1.3!important;font-weight:800!important;color:var(--im-ink)!important;margin:0!important}
+html[data-im="1"] #tl-grid .tl-card .tl-en{font-size:12px!important;font-weight:700!important;letter-spacing:.04em;color:var(--im-muted)!important;margin:2px 0 0!important;direction:ltr}
+html[data-im="1"] #tl-grid .tl-card .tl-desc{font-size:15px!important;line-height:1.75!important;color:var(--im-muted)!important;margin:8px 0 0!important;white-space:normal!important;overflow:visible!important;display:block!important;-webkit-line-clamp:unset!important;max-width:44ch}
+html[data-im="1"] #tl-grid .tl-card .tl-go{font-size:14.5px!important;font-weight:800!important;color:var(--im-navy-700)!important;margin:18px 0 0!important;padding:0!important;background:none!important;border:0!important;transition:transform var(--im-d-control) var(--im-e-out)}
+html[data-im="1"] #tl-grid .tl-card:hover .tl-go{transform:translateX(-6px);color:var(--im-red-600)!important}
+html[data-im="1"][lang="en"] #tl-grid .tl-card:hover .tl-go{transform:translateX(6px)}
+html[data-im="1"] #tl-grid .tl-card .tls-cb{position:absolute!important;bottom:16px!important;left:auto!important;right:auto!important;inset-inline-end:0!important;background:none!important;color:var(--im-red-600)!important;border:1.5px solid var(--im-red-600)!important;box-shadow:none!important;padding:3px 12px!important;font-family:var(--im-font)!important}
+html[data-im="1"] #tl-grid .tl-card .tls-cb:hover{background:var(--im-red-600)!important;color:#fff!important}
+/* institutional band: quiet, on white */
+html[data-im="1"] #tl-home .pt-home{background:var(--im-surface)!important;background-image:none!important;border:0!important;border-top:1px solid var(--im-line)!important;box-shadow:none!important;margin:0 clamp(20px,5vw,72px)!important;padding:16px 0 0!important;height:auto!important;width:auto!important}
+html[data-im="1"] #tl-home .pt-home::before,html[data-im="1"] #tl-home .pt-home::after{display:none!important}
+html[data-im="1"] #tl-home .pt-home .og{justify-content:flex-start!important;padding:0!important;margin:0!important;gap:20px;transform:scale(.82);transform-origin:100% 50%}
+html[data-im="1"][lang="en"] #tl-home .pt-home .og{transform-origin:0 50%}
+html[data-im="1"] #tl-home .pt-home .pt-cr{background:none!important;border:0!important;color:var(--im-muted)!important;text-align:start!important;padding:6px 0 14px!important;font-size:12.5px!important}
+@media (max-width:899px){
+html[data-im="1"] #tl-home .tl-hero{min-height:200px;padding-top:88px!important}
+html[data-im="1"] #tl-home .tl-hero::after{width:240px;opacity:.7;inset-inline-end:-70px}
+html[data-im="1"] #tl-grid .tl-card::before{font-size:36px;margin-bottom:10px}}
+@media (prefers-reduced-motion:reduce){html[data-im="1"] #tl-grid .tl-card .tl-go{transition:none}}
 </style><script>/* TAX Lens · Intelligence in Motion · Cinematic Motion Orchestrator (CR-2026-203).
    The single owner of script-driven motion (Web Animations API + View Transition API). CSS owns hover/focus through the --im-d-* tokens.
    Honours prefers-reduced-motion: nothing moves, content is simply there. */
@@ -17071,7 +17116,10 @@ apply();
    ?motion previews it for admins only; ?nomotion turns it off for this page. */
 var Q=/[?&]nomotion\b/.test(location.search)?'0':/[?&]motion\b/.test(location.search)?'1':null,tries=0;
 var iv=setInterval(function(){if(typeof window.TL_UIRAW!=='string'){if(++tries>7200)clearInterval(iv);return}clearInterval(iv);
- var want=Q==='0'?false:(window.TL_UIRAW==='motion'||(Q==='1'&&!!window.TL_ADMINKEY));if(want!==isOn())setOn(want)},500);
+ var want=Q==='0'?false:(window.TL_UIRAW==='motion'||(Q==='1'&&!!window.TL_ADMINKEY));if(want!==isOn())setOn(want);
+ if(want)setTimeout(function(){var h=document.getElementById('tl-home');if(!h||h.hidden)return;once('home',function(){
+  enter(h.querySelectorAll('.tl-hero h1,.tl-hero p'),{y:20,stagger:90,duration:D.data});
+  enter(h.querySelectorAll('#tl-grid .tl-card'),{y:16,stagger:70,delay:180,duration:D.page})})},80)},500);
 if(Q==='0')document.documentElement.removeAttribute('data-im');
 })();
 </script><script>/* TAX Lens · Intelligence in Motion · Optical Focus Engine, sign-in field (CR-2026-203).
