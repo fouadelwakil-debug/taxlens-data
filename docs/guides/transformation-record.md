@@ -2,7 +2,7 @@
 
 The persistent record asked for by the directive (section 36). Update it after each phase; a new session resumes from here.
 
-Last update: 2026-12-09 · live app version 202612091830 (CR-2026-228).
+Last update: 2026-12-09 · live app version 202612091850 (CR-2026-229).
 
 ## 1. Where the work stands
 
@@ -55,7 +55,7 @@ Unchanged from `guides/intelligence-in-motion.md`: CSS tokens, Web Animations AP
 | Screen | Selected direction applied | Verified live |
 |---|---|---|
 | Sign-in | no | — |
-| Home | yes, CR-2026-226 (FR-UX-29): optical composition (figure in focus with brackets and measuring scale, platforms as sheets). The architectural version of CR-2026-223 was rejected by the owner as empty and pale. CR-2026-228: the owner found the unlabeled lines on the sheets meaningless, so each sheet shows its last weeks as captioned bars from zero with the newest week in red | pending |
+| Home | yes, CR-2026-226 (FR-UX-29): optical composition (figure in focus with brackets and measuring scale, platforms as sheets). The architectural version of CR-2026-223 was rejected by the owner as empty and pale. CR-2026-228: the owner found the unlabeled lines on the sheets meaningless, so each sheet shows its last weeks as captioned bars from zero with the newest week in red. CR-2026-229 (FR-UX-31): at the owner's request the home fits one screen on desktop, with the news and actions in one band and a one-line footer | pending |
 | Transactions (15 tabs) | partly, CR-2026-224: ruled sections instead of cards; tables magnify the picked row; the collected-total counter is still the previous block | pending |
 | Facilitation (20 tabs) | partly, CR-2026-224 (FR-UX-30): ruled sections on every tab; weekly trend has the figure in focus, brackets and scale; tables magnify the picked row | pending |
 | Media Monitoring | no | — |
