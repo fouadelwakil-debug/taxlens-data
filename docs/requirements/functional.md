@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612100430`.
+Priority: all listed requirements are **implemented** in build `202612100445`.
 
 
 ## Portal
@@ -109,6 +109,7 @@ Priority: all listed requirements are **implemented** in build `202612100430`.
 | ID | Requirement | Acceptance check |
 |---|---|---|
 | **FR-PAY-01** | The payroll platform shall show obligation, registration, submission, regions, offices and forms, and stays hidden to all but the super-admin until released. | Non-super user cannot see card |
+| **FR-PAY-02** | Where a Payroll chart showed a second series on a second value axis (forms over time, integration, employees covered, tax due with net income), and on the foreign buyers chart of units by governorate, that series shall be drawn in its own captioned panel under the main chart on the same periods or governorates, with both value axes held at one width so the points line up. The figures are unchanged. | Local test with synthetic payroll and foreign-buyer figures: each of the five charts renders two canvases whose plot areas share the same left and right edges and whose points sit at the same horizontal positions, each with one value axis; desktop and phone, no page errors |
 
 ## Monitoring
 

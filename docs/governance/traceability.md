@@ -54,6 +54,7 @@
 | FR-SIMP-12 | Simplified regime | `CR-2026-259 (P-19, part 2): a series that used a second value axis` | Local test: each of the three charts renders two canvases whose plot areas share the same left and right edges, each with one value axis, and the caption names the lower series; the panels survive the periodic redraw; Arabic and English, desktop and phone, no page errors | NFR-PRIV-01, ADR-0007 |
 | FR-TSRF-SIM-02 | Real estate disposals | `«التوسّع لمحافظات جديدة»: محاكي تشغيل التصرفات في محافظات تانية` | Pick 2 governorates at 60%; totals match per-governorate rows |  |
 | FR-PAY-01 | Payroll | `«منظومة المرتبات»` | Non-super user cannot see card | RISK-03 |
+| FR-PAY-02 | Payroll | `CR-2026-262 (P-19, part 3): a series that used a second value axis` | Local test with synthetic payroll and foreign-buyer figures: each of the five charts renders two canvases whose plot areas share the same left and right edges and whose points sit at the same horizontal positions, each with one value axis; desktop and phone, no page errors | RISK-03 |
 | FR-MON-01 | Monitoring | `تبويب «رصد»` | Grant monitoring; tab appears | ADR-0008 |
 | FR-MON-02 | Monitoring | `إنذار مبكر` | Open analysis tab | ADR-0008 |
 | FR-MON-03 | Monitoring | `أدوات الشغل` | Use each tool | ADR-0008 |
