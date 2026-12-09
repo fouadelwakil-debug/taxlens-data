@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612091525`.
+Priority: all listed requirements are **implemented** in build `202612091540`.
 
 
 ## Portal
@@ -184,6 +184,7 @@ Priority: all listed requirements are **implemented** in build `202612091525`.
 | **FR-UX-25** | For users assigned the Intelligence in Motion design, on phones every platform page shall keep one 16px page margin for the breadcrumb, header, figures row, tabs and content; figure labels and notes shall wrap instead of being cut; and the top bar shall fit all its buttons without cutting the brand mark. | At 390px wide on the live platform with real data: no text touches the screen edge, no figure note ends with an ellipsis, no horizontal scroll, and all top-bar buttons are visible. |
 | **FR-UX-26** | For users assigned the Intelligence in Motion design, English shall read left to right: every element takes the left-to-right direction, the side menu sits on the left, floating buttons and the assistant panel on the right, and text the platform pins to the right is left-aligned; Arabic stays right to left and users on the other designs are not affected. | On the live platform in English with the design on: sentences end with their full stop on the right, the side menu is on the left, labels and menu items are left-aligned and no page scrolls sideways; switching back to Arabic restores the right-to-left layout; a user without the design sees no change in either language. |
 | **FR-UX-27** | For users assigned the Intelligence in Motion design, menus, tips and the studio reminder shall share one surface (hairline, 12px corners, one soft shadow), and a platform page shall arrive with one short fade and its header with a short rise, with no movement when the device asks for reduced motion. | On the live platform with the design on: opening a platform shows one short fade; the platform menu has a hairline and 12px corners; with reduced motion set the page simply appears; nothing shifts after the animation ends. |
+| **FR-UX-28** | For users assigned the Intelligence in Motion design, the Transactions and Facilitation platforms shall share one menu shape: six sections in the same order (overview, trend over time, map, analyses, forecast and what-if, reports and data); a section lists its analyses, and an analysis that exists in several cuts (week, month, compare two periods; several maps) is one entry with a switch. Every entry activates the platform's own tab, so no analysis is removed and a tab hidden by permissions stays hidden. | On the live platform with the design on: the side menu of each of the two platforms shows at most six sections with the same names; Trend over time shows one switch with week, month and compare; returning to a section restores the last cut; every analysis reachable before is still reachable; a user without the design sees the previous menu. |
 
 ## Analytics
 
