@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-217 · Intelligence in Motion: one menu shape for Transactions and Facilitation (six sections, analyses, cut switch) (202612091540)
+- Major · FR-UX-28 (new), FR-UX-19, FR-UX-23, ADR-0009. New web/tl_im_nav.js, web/index.html (script tag), web/tl_im_shell.css. Navigation only: every entry clicks the platform's own tab; no calculation, data, key or permission change; tabs hidden by permissions stay hidden; opt-in only (unassigned user checked locally: previous menu).
+
 ## CR-2026-216 · Intelligence in Motion: one overlay surface, page arrival motion; Media Monitoring no longer throws when the chat is ready before a topic is selected (202612091525)
 - Minor · FR-UX-27 (new), FR-UX-24, NFR-ACC-01, ADR-0009. web/tl_im_shell.css (opt-in only); web/mon_tab.js one guard (SH.p) on the tl-chat-ready listener, fixes an uncaught TypeError seen in the live console when the page reloads on #plat-mon; no data, key or permission change.
 
