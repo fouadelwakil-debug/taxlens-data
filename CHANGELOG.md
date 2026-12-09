@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-225 · Intelligence in Motion: the weekly figure in focus lists counts only (the latest week's rejection rate is left out: its decisions are incomplete) (202612091730)
+- Minor · FR-UX-30, FR-SIMP-06. web/tl_im_focus.js. Found on the live platform with real data; opt-in only.
+
 ## CR-2026-224 · Intelligence in Motion: selected language on analysis screens (ruled sections, Facilitation weekly figure in focus with brackets and measuring scale, magnified table row); one numeral form on the home stage (202612091720)
 - Major · FR-UX-30 (new), FR-UX-20, FR-UX-24, FR-UX-29, ADR-0009. New web/tl_im_focus.js, web/index.html (script tag), web/tl_im_shell.css, web/tl_im_home.js (digits shown in one form, values unchanged). Presentation only: figures read from the screen's own table and SIMP_MODEL; no calculation, data, key or permission change; opt-in only (unassigned user checked locally).
 

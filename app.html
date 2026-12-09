@@ -8985,7 +8985,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612091720',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612091730',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -17584,7 +17584,8 @@ function lead(){var P=document.querySelector('#plat-simp .spane#s2.on');if(!P)re
  var b=document.createElement('div');b.className='im-lead';b.__s=sig;
  b.innerHTML='<div class="im-fb"><i></i><i></i><i></i><i></i><div class="l">'+esc(th[0]+' '+td[0]+' · '+td[1])+'</div><div class="n">'+esc(td[2])+'</div><div class="u">'+esc(th[2])+'</div></div>'+
   '<div class="im-side">'+(pos!=null?'<div class="im-sc" role="img" aria-label="'+esc(CAP[H.lang==='en'?'en':'ar']+': '+f(lo)+' – '+f(hi))+'"><i class="mk" style="left:'+pos.toFixed(1)+'%"></i><span class="lo">'+f(lo)+'</span><span class="hi">'+f(hi)+'</span></div><p class="cp">'+esc(CAP[H.lang==='en'?'en':'ar'])+'</p>':'')+
-  '<dl>'+[3,4,5,6].map(function(i){return td[i]!=null?'<div><dt>'+esc(th[i]||'')+'</dt><dd>'+esc(td[i])+'</dd></div>':''}).join('')+'</dl></div>';
+  /* counts only: the latest week's rate is left out because its decisions are not complete (see FR-SIMP-06) */
+  '<dl>'+[3,4,5].map(function(i){return td[i]!=null?'<div><dt>'+esc(th[i]||'')+'</dt><dd>'+esc(td[i])+'</dd></div>':''}).join('')+'</dl></div>';
  P.insertBefore(b,P.firstChild);if(!t.querySelector('tr.im-f'))t.tBodies[0].rows[0].classList.add('im-f')}
 function clear(){[].forEach.call(document.querySelectorAll('.im-lead'),function(e){e.remove()});[].forEach.call(document.querySelectorAll('tr.im-f'),function(e){e.classList.remove('im-f')})}
 var was=false;
