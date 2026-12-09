@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-219 · Facilitation: analytical reading screen (this week's alerts with the Transactions rule, three key messages); unified menu puts the reading under Overview in both platforms (202612091605)
+- Major · FR-SIMP-06 (new), FR-UX-28, FR-SIMP-01. web/simp_app.js (new pane s19, read-only, existing aggregates only), web/tl_v2.js and web/tl_pro.js (menu group), web/tl_im_nav.js, web/tl_en.js (English phrases). No data, pipeline, key or vault schema change; no existing calculation changed.
+
 ## CR-2026-218 · Intelligence in Motion: unified menu rows no longer hidden on Facilitation (each button in its own wrapper) (202612091550)
 - Minor · FR-UX-28. web/tl_im_nav.js, web/tl_im_shell.css. Found on the live platform: the current design treated the new analyses row as the platform tab bar and hid it; opt-in only.
 
