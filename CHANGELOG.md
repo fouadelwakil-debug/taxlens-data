@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-211 · Intelligence in Motion: Facilitation and Media Monitoring content surfaces (202612091415)
+- Minor · FR-UX-24 (new), FR-UX-20, ADR-0009. CSS only in web/tl_im_shell.css, surface properties only; opt-in only.
+
 ## CR-2026-210 · Intelligence in Motion: analysis tabs (flat filter bar, table header rule and tabular figures) (202612091400)
 - Minor · FR-UX-23 (new), FR-UX-20, ADR-0009. CSS only in web/tl_im_shell.css; opt-in only.
 

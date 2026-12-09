@@ -8985,7 +8985,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612091400',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612091415',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -17157,6 +17157,12 @@ html[data-im="1"] body .ex .ex-ctrl:not(#_){box-shadow:none!important;background
 html[data-im="1"] body .ex table th{border-bottom:1.5px solid var(--im-ink)!important;color:var(--im-ink-2)!important;font-weight:700!important}
 html[data-im="1"] body .ex table td{color:var(--im-ink)!important;font-variant-numeric:tabular-nums}
 html[data-im="1"] body .ex table tbody tr:hover td{background:var(--im-line-soft)!important}
+/* Facilitation and Media Monitoring content surfaces: hairline cards, flat figure tiles, summary marked by the red line (CR-2026-211). html[data-im="1"] body urface only. */
+html[data-im="1"] body #plat-simp .sp-card:not(#_),html[data-im="1"] body #plat-mon .m-cd:not(#_){box-shadow:none!important;border:1px solid var(--im-line)!important;border-radius:12px!important}
+html[data-im="1"] body #plat-simp .sp-k:not(#_),html[data-im="1"] body #plat-mon .m-k:not(#_){box-shadow:none!important;border-radius:0!important;background:none!important;background-image:none!important;border-top:1px solid var(--im-line)!important;border-bottom:0!important;border-inline-end:0!important}
+html[data-im="1"] body #plat-simp .sp-say:not(#_){box-shadow:none!important;border:0!important;border-inline-start:2px solid var(--im-red-600)!important;border-radius:0!important;background:var(--im-line-soft)!important;background-image:none!important}
+html[data-im="1"] body #plat-simp table th,html[data-im="1"] body #plat-mon table th{border-bottom:1.5px solid var(--im-ink)!important;color:var(--im-ink-2)!important;font-weight:700!important}
+html[data-im="1"] body #plat-simp table td,html[data-im="1"] body #plat-mon table td{font-variant-numeric:tabular-nums}
 </style><script>/* TAX Lens · Intelligence in Motion · Cinematic Motion Orchestrator (CR-2026-203).
    The single owner of script-driven motion (Web Animations API + View Transition API). CSS owns hover/focus through the --im-d-* tokens.
    Honours prefers-reduced-motion: nothing moves, content is simply there. */
