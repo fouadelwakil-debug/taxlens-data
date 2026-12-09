@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-247 · Phase II P-08: indicator dictionary in the Transactions analytical reading (Arabic and English name, definition, calculation, source, limits, calculation field) (202612100100)
+- Minor · FR-AN-21.
+
 ## CR-2026-246 · Phase II P-02: Transactions alerts raised by either test (outside the indicator's usual range, or beyond the fixed 15% / 5 points), with the usual range stated in the alert (202612100045)
 - Minor · FR-TSRF-04.
 
