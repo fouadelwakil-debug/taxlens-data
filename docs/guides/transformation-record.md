@@ -2,7 +2,7 @@
 
 The persistent record asked for by the directive (section 36). Update it after each phase; a new session resumes from here.
 
-Last update: 2026-12-09 · live app version 202612092110 (CR-2026-236).
+Last update: 2026-12-09 · live app version 202612092130 (CR-2026-237).
 
 ## 1. Where the work stands
 
@@ -84,5 +84,7 @@ Measured on the built app with stand-in tiles (local, Chromium):
 - Keyboard: the home sheets were links with buttons inside them and a label that hid their figures from assistive technology. They are now named groups; their own buttons are the keyboard path. Focusing a sheet button brings that platform into focus; Enter opens it.
 - Touch targets on phones: sheet buttons measured 34 pixels high; now 46.
 - Idle cost on the home over 10 seconds: 300 ms of task time with the design on, 283 ms with it off (script 169 against 158 ms).
+
+Live scan with real data (admin, 1440x900, CR-2026-236 build): home 20 pairs, Media Monitoring header 9 pairs, all pass; Facilitation 23 pairs and Transactions 27 pairs, with three findings fixed in CR-2026-237: the current-page name in the breadcrumb (3.09), its separator (4.34) and the thousands separators of the collected total (2.61 against the 3 needed for large text).
 
 Not measured: a real screen reader, a physical phone, load time on the live host.
