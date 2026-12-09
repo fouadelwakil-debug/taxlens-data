@@ -91,6 +91,7 @@
 | FR-UX-22 | UX | `Chart polish (CR-2026-209)` | Open a platform as an assigned user: header figures show in full in a ruled row and chart tooltips are dark navy; switch the design off: charts return to the current style |  |
 | FR-UX-23 | UX | `analysis tabs: flat filter bar, tables with an ink header rule and tabular figures (CR-2026-210)` | Open التحليل الأسبوعي and a tab with a table as an assigned user: the filter bar is flat and tables follow the design with every value in full; as an unassigned user they are unchanged |  |
 | FR-UX-24 | UX | `Facilitation and Media Monitoring content surfaces: hairline cards, flat figure tiles, summary marked by the red line (CR-2026-211)` | Open التسهيلات and الرصد as an assigned user: cards have no shadow and every figure shows in full; as an unassigned user both are unchanged |  |
+| FR-UX-25 | UX | `top bar fits its buttons (CR-2026-214)` | At 390px wide on the live platform with real data: no text touches the screen edge, no figure note ends with an ellipsis, no horizontal scroll, and all top-bar buttons are visible. |  |
 | FR-AN-20 | Analytics | `CR-2026-198: آخر يوم في التسهيلات` | Open Lens: simp trend shows the partial last day note; tsrf monthly shows the partial month comparison; pay trend shows break notes; tsrf risk shows المستحقات |  |
 | FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |
 | FR-LAUNCH-01 | Events | `وضع حفل الإطلاق` | Start ceremony mode offline |  |
