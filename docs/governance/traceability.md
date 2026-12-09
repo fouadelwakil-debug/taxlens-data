@@ -34,6 +34,7 @@
 | FR-TSRF-05 | Disposals | `CR-2026-250 (Phase II, P-04): concentration across tax offices` | Node check against a direct recomputation (top 5, top 10, 80% count); card renders in Arabic and English, desktop and phone, and the measure switch works by keyboard |  |
 | FR-TSRF-06 | Disposals | `CR-2026-251 (Phase II, P-06): inspection backlog in days` | Node check: days = backlog / (4-week inspections / 28), shares and furthest reason on a constructed case, small cell suppressed; cards render in Arabic and English, desktop and phone, figures at AA contrast |  |
 | FR-TSRF-07 | Disposals | `CR-2026-254 (P-18): period comparison as slope tiles` | Local test: ten tiles for weeks and months, none when both periods are the same, the provisional flag shown for an unfinished month and hidden for a finished week; Arabic and English, desktop and phone |  |
+| FR-TSRF-08 | Disposals | `CR-2026-256 (Phase II, P-07): leadership brief for Transactions` | Local test: seven lines with figures equal to the source calculations; Arabic and English, desktop and phone |  |
 | FR-RETA-01 | RETA | `RETA runtime adapter` | Open RETA; all sections render |  |
 | FR-RETA-02 | RETA | `النسخة الجديدة` | Compare one day manually |  |
 | FR-SIMP-01 | Simplified regime | `«التسهيلات الضريبية»: نماذج التسجيل` | Totals equal simpr/index.json st counts | NFR-PRIV-01, ADR-0007 |
