@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-205 · Intelligence in Motion: lens artwork replaced by large type and one red signal line (owner decision) (202612090300)
+- Minor · FR-UX-17, FR-UX-18, NFR-PERF-05. web/tl_optic.js (WebGL lens) removed; the line is CSS only in web/tl_im_auth.css and web/tl_im_shell.css; sign-in entrance moved to web/tl_im_motion.js. Opt-in design only.
+
 ## CR-2026-204 · Intelligence in Motion: signed-in shell (top bar, home stage, platform index) (202612090250)
 - Major · FR-UX-18 (new), FR-UX-17, NFR-ACC-01, ADR-0009. New file web/tl_im_shell.css, entrance sequence in web/tl_im_motion.js; opt-in only, no markup, calculation, data, permission or vault change.
 
