@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-253 · Phase II P-11: e-invoice adoption funnel and widest gaps on the portal-registration screen (Facilitation) (202612100230)
+- Minor · FR-SIMP-09, FR-AN-21.
+
 ## CR-2026-252 · Phase II P-09: decision-time service level in Facilitation (days by which 50/80/90% are decided, cumulative curve, age of pending forms, recency caveat) (202612100215)
 - Minor · FR-SIMP-08, FR-AN-21.
 
