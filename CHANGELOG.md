@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-258 · Phase II P-19 (part 1): rate drawn in its own panel under the bars instead of a second axis; governorate ring replaced by sorted bars (Transactions) (202612100345)
+- Minor · FR-TSRF-09.
+
 ## CR-2026-257 · Phase II P-07: leadership brief on the Facilitation leadership view (seven rule-written lines from the platform's own figures) (202612100330)
 - Minor · FR-SIMP-11.
 

@@ -2294,14 +2294,24 @@ dash.calc('quality', {
     });
     const scales = { x: { stacked: !!o.stacked, grid: { display: false }, ticks: { autoSkip: true, maxRotation: 0, font: { family: 'Cairo' } } },
       y: { stacked: !!o.stacked, beginAtZero: true, ticks: { callback: (v) => clean(yFmt(v)), maxTicksLimit: 6, font: { family: 'Cairo' } } } };
+    // CR-2026-258 (P-19): a rate no longer shares the bars' frame on a second axis. It is drawn in its own panel under the bars,
+    // on the same periods, with both value axes held at one width so the columns line up.
+    let cv2 = null; const AXW = 62, fit = (sc) => { sc.width = AXW; };
     if (kind === 'bar' && o.line) {
-      ds.push({ type: 'line', label: o.line.label, data: rows.map((r) => (r[o.line.key] == null ? null : r[o.line.key])), borderColor: o.line.color, backgroundColor: o.line.color, pointRadius: 3.5, borderWidth: 2.5, yAxisID: 'y1', spanGaps: true, _fmt: pct, order: -1 });
-      scales.y1 = { position: 'right', beginAtZero: true, grid: { display: false }, ticks: { callback: (v) => d3.format('.0%')(v), maxTicksLimit: 5, font: { family: 'Cairo' } } };
+      scales.y.afterFit = fit; scales.x.ticks.display = false; scales.x.afterFit = (sc) => { sc.paddingLeft = 0; sc.paddingRight = 0; };
+      const w2 = document.createElement('div'); w2.className = 'ex-cj ex-cj2'; w2.style.cssText = 'position:relative;height:' + (box.clientWidth < 520 ? 104 : 118) + 'px;width:100%;margin-top:4px';
+      cv2 = document.createElement('canvas'); w2.appendChild(cv2); box.insertBefore(w2, wrap.nextSibling);
     }
     new Chart(cv, { data: { labels, datasets: ds }, options: { responsive: true, maintainAspectRatio: false, animation: { duration: 400 }, interaction: { mode: 'index', intersect: false },
       plugins: { legend: { display: false }, tooltip: { rtl: true, textDirection: 'rtl', titleFont: { family: 'Cairo' }, bodyFont: { family: 'Cairo' },
         callbacks: { title: (it) => (it.length ? clean(o.tipHead ? o.tipHead(rows[it[0].dataIndex]) : labels[it[0].dataIndex]) : ''), label: (c) => ' ' + c.dataset.label + ': ' + (c.raw == null ? '—' : clean((c.dataset._fmt || int)(c.raw))) } } },
       scales } });
+    if (cv2) new Chart(cv2, { data: { labels, datasets: [{ type: 'line', label: o.line.label, data: rows.map((r) => (r[o.line.key] == null ? null : r[o.line.key])), borderColor: o.line.color, backgroundColor: o.line.color, pointRadius: 3, pointHoverRadius: 5, borderWidth: 2.5, spanGaps: true, _fmt: pct }] },
+      options: { layout: { autoPadding: false }, responsive: true, maintainAspectRatio: false, animation: { duration: 400 }, interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false }, tooltip: { rtl: true, textDirection: 'rtl', titleFont: { family: 'Cairo' }, bodyFont: { family: 'Cairo' },
+          callbacks: { title: (it) => (it.length ? clean(o.tipHead ? o.tipHead(rows[it[0].dataIndex]) : labels[it[0].dataIndex]) : ''), label: (c) => ' ' + c.dataset.label + ': ' + (c.raw == null ? '—' : clean(pct(c.raw))) } } },
+        scales: { x: { grid: { display: false }, offset: true, afterFit: (sc) => { sc.paddingLeft = 0; sc.paddingRight = 0; }, ticks: { autoSkip: true, maxRotation: 0, font: { family: 'Cairo' } } },
+          y: { beginAtZero: true, afterFit: fit, ticks: { callback: (v) => d3.format('.0%')(v), maxTicksLimit: 4, font: { family: 'Cairo' } } } } } });
   }
 
 
@@ -6936,8 +6946,9 @@ function charts(D){var ink=css('--ex-ink','#141413'),sl=css('--ex-slate','#4A587
     options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:fnt,color:sl}},tooltip:Object.assign({},tip,{callbacks:{label:function(it){return' '+it.dataset.label+': '+fM(it.raw)+' ج'}}})},scales:{x:{grid:{display:false},ticks:{font:fnt,color:sl}},y:{grid:{color:ln},ticks:{font:fnt,color:sl,callback:function(v){return fM(v)}}}}}});
   var P=GOV27.map(function(g){return D.G[g]}).filter(function(x){return x.props>0}).sort(function(a,b){return b.props-a.props}),tp=P.reduce(function(a,x){return a+x.props},0),T=P.slice(0,6),rest=P.slice(6).reduce(function(a,x){return a+x.props},0);
   var lab=T.map(function(x){return x.g}).concat(rest?['باقي المحافظات ('+(P.length-6)+')']:[]),dv=T.map(function(x){return x.props}).concat(rest?[rest]:[]);
-  mk('tg-c3',{type:'doughnut',data:{labels:lab,datasets:[{data:dv,backgroundColor:['#14306A','#2F6FD0','#5B8FDF','#8DB2EA','#B9CFF1','#D6202E','#C9D1DC'],borderColor:css('--ex-page','#fff'),borderWidth:2}]},
-    options:{maintainAspectRatio:false,cutout:'58%',plugins:{legend:{position:'left',labels:{font:fnt,color:sl,boxWidth:12,generateLabels:function(c){return c.data.labels.map(function(l,i){return{text:l+'  '+fN(dv[i])+' · '+(dv[i]/tp*100).toFixed(0)+'%',fillStyle:c.data.datasets[0].backgroundColor[i],strokeStyle:'transparent',index:i,fontColor:sl}})}}},tooltip:Object.assign({},tip,{callbacks:{label:function(it){return' '+fN(it.raw)+' عملية تصرف · '+(it.raw/tp*100).toFixed(1)+'%'}}})}}})}
+  /* CR-2026-258 (P-19): seven shares read poorly as a ring; sorted horizontal bars, each labelled with its count and share */
+  mk('tg-c3',{type:'bar',data:{labels:lab.map(function(l,k){return l+' · '+fN(dv[k])+' · '+(dv[k]/tp*100).toFixed(0)+'%'}),datasets:[{data:dv,backgroundColor:lab.map(function(l,k){return rest&&k===lab.length-1?'#8A94A6':'#14306A'}),borderRadius:4,maxBarThickness:26}]},
+    options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:Object.assign({},tip,{callbacks:{label:function(it){return' '+fN(it.raw)+' عملية تصرف · '+(it.raw/tp*100).toFixed(1)+'%'}}})},scales:{x:{beginAtZero:true,grid:{color:ln},ticks:{font:fnt,color:sl,maxTicksLimit:5}},y:{grid:{display:false},ticks:{font:fnt,color:sl}}}}})}
 function insights(D){var A=GOV27.map(function(g){return D.G[g]}),H=A.filter(function(x){return x.has}),P=A.filter(function(x){return x.props>0}).sort(function(a,b){return b.props-a.props}),tp=P.reduce(function(a,x){return a+x.props},0),O=D.raw.offices,L=[];
   if(P.length>=3){var t3=P[0].props+P[1].props+P[2].props;L.push(P[0].g+' و'+P[1].g+' و'+P[2].g+' فيهم '+Math.round(t3/tp*100)+'% من عمليات التصرف.')}
   var noOff=P.filter(function(x){return!x.has&&x.props>=100});if(noOff.length)L.push(noOff.map(function(x){return x.g+' ('+fN(x.props)+' عملية تصرف)'}).join(' و')+' فيها عمليات بيع كتير، ولسه المنظومة ما اتنشرتش في مأمورياتها.');
@@ -9712,7 +9723,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612100330',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612100345',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
