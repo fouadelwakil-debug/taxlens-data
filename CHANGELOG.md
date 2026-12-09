@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-266 · Owner decision: tax due and transaction value from the disposals sheet shown in pounds (the sheet is in piasters); corrected at the single read point for published data and in the aggregation for new uploads (202612100545)
+- Minor · FR-TSRF-13, FR-TSRF-12.
+
 ## CR-2026-265 · Egypt in Focus step 1 refinement after the live check: legend under the map instead of over it, unit beside the legend title, readable selected label, tighter phone framing (202612100530)
 - Minor · FR-GEO-13.
 
