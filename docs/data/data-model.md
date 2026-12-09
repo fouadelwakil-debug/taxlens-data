@@ -71,6 +71,8 @@ vault.json
 
 Every platform blob decrypts to `{ <dataId>: dataset }`. Each dataset is registered in `window.TL_DATA` and read by modules through `dash.data(id)`. Known data ids: `daily` (tsrf daily sheet), `tsrf_appts`, `reta_snapshots`, `reta_actions`, `geo`. <!-- VERIFY: complete list per platform by decrypting a sample in the admin console with `TL_PLATKEYS` -->
 
+**Value bands in `geo` (CR-2026-263).** The disposals sheet carries `trans_value` in piasters. The aggregate's value bands (`frn.tx.*.bins`, `imap.vb`) are counted on pounds from CR-2026-263 on, and such an aggregate carries `vu: 1`. An aggregate without `vu` was banded on piasters, so the screens name its bands by what they hold in pounds (under 50 thousand / 50 to 200 thousand / over 200 thousand, and the six map bands likewise). The summed amounts (`val`, `tax`) are stored as read from the sheet and are not rescaled.
+
 ## 3. Client-side storage
 
 | Store | Key | Content |
