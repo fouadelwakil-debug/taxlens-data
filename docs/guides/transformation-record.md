@@ -2,7 +2,7 @@
 
 The persistent record asked for by the directive (section 36). Update it after each phase; a new session resumes from here.
 
-Last update: 2026-12-09 · live app version 202612092050 (CR-2026-235).
+Last update: 2026-12-09 · live app version 202612092110 (CR-2026-236).
 
 ## 1. Where the work stands
 
@@ -74,3 +74,15 @@ Unchanged from `guides/intelligence-in-motion.md`: CSS tokens, Web Animations AP
 - The prototypes use representative figures, not platform data.
 - Prototype review so far is desktop 1440x900; phone and English compositions of the new language are not designed yet.
 - No performance or accessibility measurement has been run on the new language.
+
+## Measurements, 2026-12-09 (CR-2026-236)
+
+Measured on the built app with stand-in tiles (local, Chromium):
+
+- Contrast on the home: 17 text and background pairs on desktop, 16 on phone, all pass WCAG AA. Lowest: weekly change in green on the field, 4.59 (large bold text, needs 3); sheet number in red on a resting sheet, 4.67 (needs 4.5).
+- Contrast on analysis screens after the field background: two findings, both fixed in this change. Small red labels on the field measured 4.3 and now use the darker red (#B3261E, 5.5); the breadcrumb separator measured 3.09 and was darkened.
+- Keyboard: the home sheets were links with buttons inside them and a label that hid their figures from assistive technology. They are now named groups; their own buttons are the keyboard path. Focusing a sheet button brings that platform into focus; Enter opens it.
+- Touch targets on phones: sheet buttons measured 34 pixels high; now 46.
+- Idle cost on the home over 10 seconds: 300 ms of task time with the design on, 283 ms with it off (script 169 against 158 ms).
+
+Not measured: a real screen reader, a physical phone, load time on the live host.
