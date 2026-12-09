@@ -8986,7 +8986,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612092010',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612092030',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -17436,6 +17436,21 @@ html[data-im="1"] body #plat-mon header.mp-mast .mp-tp button.on:not(#_){backgro
 html[data-im="1"] body #plat-mon header.mp-mast .tlfb-bar button:not(#_){color:#0B1E46!important;background:rgba(255,255,255,.7)!important;border-color:#B9C6DA!important}
 html[data-im="1"] body #plat-mon .mp-sv:not(#_){background:rgba(230,236,244,.94)!important}
 html[data-im="1"] body #plat-mon .m-cd:not(#_):not(#_){background:#FBFCFE!important;border:0!important;border-radius:18px!important;box-shadow:inset 0 0 0 1px #fff,0 26px 50px -34px rgba(11,30,70,.45)!important}
+/* CR-2026-234: floating buttons on phones stand in one column and leave with the bottom bar while scrolling down */
+@media (max-width:820px){
+html[data-im="1"] body #tlc-btn.fab:not(#_){width:44px!important;height:44px!important;left:12px!important;right:auto!important;font-size:19px!important}
+html[data-im="1"] body #tlx2-tools:not(#_){left:15px!important;right:auto!important}
+html[data-im="1"][lang="en"] body #tla-fab:not(#_),html[data-im="1"][lang="en"] body #tlm-fab:not(#_),html[data-im="1"][lang="en"] body #tlc-btn.fab:not(#_){left:auto!important;right:12px!important}
+html[data-im="1"][lang="en"] body #tlx2-tools:not(#_){left:auto!important;right:15px!important}
+html[data-im="1"].im-fabs body #tla-fab:not(#_):not(#_){bottom:var(--im-fab-a,92px)!important}
+html[data-im="1"].im-fabs body #tlm-fab:not(#_):not(#_){bottom:var(--im-fab-m,146px)!important}
+html[data-im="1"].im-fabs body #tlc-btn.fab:not(#_):not(#_){bottom:var(--im-fab-c,200px)!important}
+html[data-im="1"].im-fabs body #tlx2-tools:not(#_):not(#_){bottom:var(--im-fab-t,254px)!important}
+html[data-im="1"].im-fabs body #tla-fab:not(#_):not(#_),html[data-im="1"].im-fabs body #tlm-fab:not(#_):not(#_),html[data-im="1"].im-fabs body #tlc-btn.fab:not(#_):not(#_),html[data-im="1"].im-fabs body #tlx2-tools:not(#_):not(#_){transition:transform var(--im-d-control) var(--im-e-out),opacity var(--im-d-control) var(--im-e-std),visibility 0s}
+html[data-im="1"].im-fabs.im-fabs-away body #tla-fab:not(#_):not(#_),html[data-im="1"].im-fabs.im-fabs-away body #tlm-fab:not(#_):not(#_),html[data-im="1"].im-fabs.im-fabs-away body #tlc-btn.fab:not(#_):not(#_),html[data-im="1"].im-fabs.im-fabs-away body #tlx2-tools:not(#_):not(#_){transform:translateX(-84px)!important;opacity:0!important;visibility:hidden!important;transition:transform var(--im-d-control) var(--im-e-out),opacity var(--im-d-control) var(--im-e-std),visibility 0s var(--im-d-control)}
+html[data-im="1"][lang="en"].im-fabs.im-fabs-away body #tla-fab:not(#_):not(#_),html[data-im="1"][lang="en"].im-fabs.im-fabs-away body #tlm-fab:not(#_):not(#_),html[data-im="1"][lang="en"].im-fabs.im-fabs-away body #tlc-btn.fab:not(#_):not(#_),html[data-im="1"][lang="en"].im-fabs.im-fabs-away body #tlx2-tools:not(#_):not(#_){transform:translateX(84px)!important}
+}
+@media (max-width:820px) and (prefers-reduced-motion:reduce){html[data-im="1"].im-fabs body #tla-fab:not(#_):not(#_),html[data-im="1"].im-fabs body #tlm-fab:not(#_):not(#_),html[data-im="1"].im-fabs body #tlc-btn.fab:not(#_):not(#_),html[data-im="1"].im-fabs body #tlx2-tools:not(#_):not(#_){transition:none!important}}
 </style><script>/* TAX Lens · Intelligence in Motion · Cinematic Motion Orchestrator (CR-2026-203).
    The single owner of script-driven motion (Web Animations API + View Transition API). CSS owns hover/focus through the --im-d-* tokens.
    Honours prefers-reduced-motion: nothing moves, content is simply there. */
@@ -17685,6 +17700,30 @@ setInterval(function(){try{if(on()){was=true;lead()}else if(was){was=false;clear
 /* tables: one row in focus at a time */
 document.addEventListener('click',function(e){if(!on())return;var r=e.target.closest&&e.target.closest('#plat-simp table.sp-t tbody tr, #plat-tsrf .ex table tbody tr');if(!r||e.target.closest('a,button,input,select'))return;
  var f=r.classList.contains('im-f');[].forEach.call(r.parentNode.querySelectorAll('tr.im-f'),function(x){x.classList.remove('im-f')});if(!f)r.classList.add('im-f')});
+})();
+</script><script>/* TAX Lens · Intelligence in Motion · floating buttons on phones (CR-2026-234).
+   On phones the ask, voice, chat and tools buttons sat on top of each other and over the content. Here they stand in one column
+   above the bottom bar, in a fixed order, and leave the screen together with the bottom bar while the reader scrolls down;
+   scrolling up brings them back. Nothing is removed: the same buttons, the same actions. Wider screens are untouched. */
+(function(){'use strict';
+var H=document.documentElement,IDS=[['#tla-fab','a'],['#tlm-fab','m'],['#tlc-btn.fab','c'],['#tlx2-tools','t']],lastY=0,act=false;
+function on(){return H.getAttribute('data-im')==='1'&&innerWidth<=820}
+function vis(e){return!!(e&&e.getClientRects().length)}
+function clear(){act=false;IDS.forEach(function(x){H.style.removeProperty('--im-fab-'+x[1])});H.classList.remove('im-fabs','im-fabs-away')}
+/* the places are handed to the stylesheet as custom properties, so other modules that rewrite a button's own style do not undo them */
+function lay(){try{if(!on()){if(act)clear();return}
+ var bar=document.querySelector('nav.mg-bar'),up=bar&&vis(bar)&&!bar.classList.contains('mg-hide'),y=(up?Math.round(innerHeight-bar.getBoundingClientRect().top):0)+14;
+ IDS.forEach(function(x){var e=document.querySelector(x[0]),k='--im-fab-'+x[1];if(!vis(e)){H.style.removeProperty(k);return}var v=y+'px';if(H.style.getPropertyValue(k)!==v)H.style.setProperty(k,v);y+=e.offsetHeight+10});
+ act=true;H.classList.add('im-fabs')}catch(e){}}
+/* the page may scroll on the window or on the root element, so both are read; the bottom bar's own hidden state is followed too */
+function top(){var se=document.scrollingElement||H;return Math.max(window.scrollY||0,se.scrollTop||0)}
+function scr(){if(!on())return;var y=top(),bar=document.querySelector('nav.mg-bar'),away=H.classList.contains('im-fabs-away');
+ if(y>lastY+6&&y>160)away=true;else if(y<lastY-4||y<=160)away=false;
+ if(bar&&vis(bar)&&bar.classList.contains('mg-hide'))away=true;
+ lastY=y;H.classList.toggle('im-fabs-away',away)}
+window.addEventListener('scroll',function(e){var t=e.target;if(t===document||t===H||t===document.body)setTimeout(scr,0)},{passive:true,capture:true});
+window.addEventListener('hashchange',function(){H.classList.remove('im-fabs-away')});
+window.addEventListener('resize',lay);setInterval(lay,700);
 })();
 </script>
 </body>

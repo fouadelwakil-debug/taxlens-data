@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-234 · Intelligence in Motion: phone floating buttons in one column, hidden while scrolling down (202612092030)
+- Minor · FR-UX-34 (new). web/tl_im_fabs.js (new), web/tl_im_shell.css, web/index.html. Presentation only: same buttons and actions; no data, key or permission change; opt-in only.
+
 ## CR-2026-233 · Intelligence in Motion: Transactions collected total as the figure in focus on the field; Media Monitoring in the same optical language (202612092010)
 - Major · FR-UX-33 (new), FR-UX-30. web/tl_im_shell.css. Presentation only; same values and controls; no data, key or permission change; opt-in only.
 
