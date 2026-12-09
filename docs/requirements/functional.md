@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612092330`.
+Priority: all listed requirements are **implemented** in build `202612100005`.
 
 
 ## Portal
@@ -59,6 +59,7 @@ Priority: all listed requirements are **implemented** in build `202612092330`.
 |---|---|---|
 | **FR-TSRF-01** | The disposals platform shall provide: leadership view, executive summary, weekly and monthly analysis, registration channels, map & offices, foreigners, interactive maps, period comparison, audit-referral reasons, new jobs (appointments), offices map, weekly story, what-if simulation, analytical reading, debt & instalments, detailed table. | Each tab renders with data |
 | **FR-TSRF-02** | Weekly totals shall sum daily figures per week starting Sunday. | Sum check against daily.csv |
+| **FR-TSRF-03** | The weekly analysis shall show a collection bridge: the change in collected amount (tax + penalties) between a week and the one before it, split into the effect of the number of paid claims, the effect of the average value of a paid claim, and the change in penalties (midpoint decomposition; the effects add up to the difference, any remainder is shown as its own line). The user can step to earlier weeks, and an incomplete latest week is flagged. | Unit check: effects sum to the difference for every week pair; card visible in the weekly tab in Arabic and English, desktop and phone |
 
 ## RETA
 

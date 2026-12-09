@@ -29,6 +29,7 @@
 | FR-DATA-07 | Data update | `live data refresh` | Publish while signed in | NFR-PRIV-01, ADR-0005 |
 | FR-TSRF-01 | Disposals | `data-tab="readings"` | Each tab renders with data |  |
 | FR-TSRF-02 | Disposals | `الإجماليات الأسبوعية` | Sum check against daily.csv |  |
+| FR-TSRF-03 | Disposals | `CR-2026-244: collection bridge` | Unit check: effects sum to the difference for every week pair; card visible in the weekly tab in Arabic and English, desktop and phone |  |
 | FR-RETA-01 | RETA | `RETA runtime adapter` | Open RETA; all sections render |  |
 | FR-RETA-02 | RETA | `النسخة الجديدة` | Compare one day manually |  |
 | FR-SIMP-01 | Simplified regime | `«التسهيلات الضريبية»: نماذج التسجيل` | Totals equal simpr/index.json st counts | NFR-PRIV-01, ADR-0007 |
