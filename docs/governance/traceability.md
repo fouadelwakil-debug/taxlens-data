@@ -47,6 +47,7 @@
 | FR-SIMP-08 | Simplified regime | `CR-2026-252 (P-09): decision-time service level` | Local test against a direct recomputation of the cumulative shares and pending-age shares; Arabic and English, desktop and phone | NFR-PRIV-01, ADR-0007 |
 | FR-SIMP-09 | Simplified regime | `CR-2026-253 (Phase II, P-11): e-invoice adoption funnel` | Unit check of rates, gaps and ordering on a constructed statistics object; card renders in Arabic and English, desktop and phone | NFR-PRIV-01, ADR-0007 |
 | FR-SIMP-10 | Simplified regime | `CR-2026-255 (P-10): review signals` | Local test against the expected order and shares on constructed figures; Arabic and English, desktop and phone | NFR-PRIV-01, ADR-0007 |
+| FR-SIMP-11 | Simplified regime | `CR-2026-257 (P-07): leadership brief for Facilitation` | Local test: the brief's forecast, range, decision-time bands, signals and weekly change equal the figures on the forecast, speed, risk and reading screens for the same data; Arabic and English, desktop and phone | NFR-PRIV-01, ADR-0007 |
 | FR-TSRF-SIM-02 | Real estate disposals | `«التوسّع لمحافظات جديدة»: محاكي تشغيل التصرفات في محافظات تانية` | Pick 2 governorates at 60%; totals match per-governorate rows |  |
 | FR-PAY-01 | Payroll | `«منظومة المرتبات»` | Non-super user cannot see card | RISK-03 |
 | FR-MON-01 | Monitoring | `تبويب «رصد»` | Grant monitoring; tab appears | ADR-0008 |
