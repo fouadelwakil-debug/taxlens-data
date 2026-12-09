@@ -8985,7 +8985,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612091615',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612091630',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -17385,7 +17385,7 @@ function entName(M,ent){return ent.e.name?ent.e.name[en()?1:0]:txt(M,ent.ids[0])
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ico(d){return'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'}
-function clear(){sig='';[].forEach.call(document.querySelectorAll('.im-nav,.im-sec'),function(e){e.remove()});[].forEach.call(document.querySelectorAll('.im-nav-on'),function(e){e.classList.remove('im-nav-on')});var sd=document.querySelector('nav.v2-side');if(sd)sd.classList.remove('im-nav-side')}
+function clear(){sig='';[].forEach.call(document.querySelectorAll('.im-nav,.im-sec'),function(e){e.remove()});[].forEach.call(document.querySelectorAll('.im-nav-on'),function(e){e.classList.remove('im-nav-on')});var sd=document.querySelector('nav.v2-side');if(sd){sd.classList.remove('im-nav-side');[].forEach.call(sd.querySelectorAll(':scope>button.nv'),function(b){b.hidden=false})}}
 function go(p,M,id){var t=M.by[id];if(!t||!t.vis)return;var f=find(M,id);if(f){LAST[p+'|'+M.secs[f.si].s[0]]=id;LAST[p+'|'+M.secs[f.si].s[0]+'|'+f.ei]=id}t.b.click();setTimeout(function(){sig='';tick()},70)}
 function pick(M,ids,want){return want&&ids.indexOf(want)>=0?want:ids[0]}
 function goSec(p,M,si){var S=M.secs[si],all=[];S.ents.forEach(function(x){all=all.concat(x.ids)});go(p,M,pick(M,all,LAST[p+'|'+S.s[0]]))}
@@ -17397,18 +17397,20 @@ function tick(){try{
  var M=model(p);if(!M.secs.length)return;var act=M.act||M.secs[0].ents[0].ids[0],f=find(M,act)||{si:0,ei:0};
  LAST[p+'|'+M.secs[f.si].s[0]]=act;LAST[p+'|'+M.secs[f.si].s[0]+'|'+f.ei]=act;
  var side=document.querySelector('nav.v2-side'),sideOn=!!(side&&!side.hidden&&getComputedStyle(side).display!=='none'&&side.getBoundingClientRect().width>120);
- var s2=[p,H.lang,sideOn?1:0,act,M.T.map(function(t){return t.id+(t.vis?'':'-')+'='+t.b.textContent.length}).join(',')].join('|');
+ /* phones: the platform's bottom bar lists the side menu's buttons, so it carries the sections and the row in the page is not repeated */
+ var mgOn=H.classList.contains('mg')&&!!document.querySelector('nav.mg-bar:not(.mg-none)');
+ var s2=[p,H.lang,sideOn?1:0,mgOn?1:0,act,M.T.map(function(t){return t.id+(t.vis?'':'-')+'='+t.b.textContent.length}).join(',')].join('|');
  var bar=sec.querySelector(':scope>.im-nav'),need=s2!==sig||!bar||(side&&!side.querySelector('.im-sec'));
  if(!need)return;sig=s2;
  /* side menu: the six sections */
  if(side){side.classList.add('im-nav-side');[].forEach.call(side.querySelectorAll('.im-sec'),function(e){e.remove()});var col=side.querySelector(':scope>.nv.col');
-  M.secs.forEach(function(S,i){var nm=S.s[en()?2:1],b=el('button','nv im-sec'+(i===f.si?' on':''),ico(S.s[3])+'<span class="lb">'+esc(nm)+'</span>');b.type='button';b.title=nm;if(i===f.si)b.setAttribute('aria-current','page');b.onclick=function(){goSec(p,model(p),i)};side.insertBefore(b,col||null)})}
+  M.secs.forEach(function(S,i){var nm=S.s[en()?2:1],b=el('button','nv im-sec'+(i===f.si?' on':''),ico(S.s[3])+'<span class="lb">'+esc(nm)+'</span>');b.type='button';b.title=nm;if(i===f.si)b.setAttribute('aria-current','page');b.onclick=function(){goSec(p,model(p),i)};side.insertBefore(b,col||null)});[].forEach.call(side.querySelectorAll(':scope>button.nv:not(.col):not(.im-sec)'),function(b){b.hidden=true})}
  /* each button sits in its own wrapper: the current design treats three sibling buttons as the platform's tab bar and would hide them */
  /* in the page: sections (when the side menu is not on screen), the section's analyses, and the switch between cuts of one analysis */
  if(!bar){bar=el('div','im-nav');bar.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;var P=plat();if(!P)return;var m=model(P),a=m.act,ff=(a&&find(m,a))||{si:0,ei:0};
    if(b.dataset.s!=null)goSec(P,m,+b.dataset.s);else if(b.dataset.e!=null)goEnt(P,m,ff.si,+b.dataset.e);else if(b.dataset.id)go(P,m,b.dataset.id)})}
  var S=M.secs[f.si],E=S.ents[f.ei],h='';
- if(!sideOn)h+='<div class="im-nav-s" role="tablist" aria-label="'+(en()?'Sections':'الأقسام')+'">'+M.secs.map(function(x,i){return'<span class="im-i"><button type="button" role="tab" data-s="'+i+'" aria-selected="'+(i===f.si)+'"'+(i===f.si?' class="on"':'')+'>'+esc(x.s[en()?2:1])+'</button></span>'}).join('')+'</div>';
+ if(!sideOn&&!mgOn)h+='<div class="im-nav-s" role="tablist" aria-label="'+(en()?'Sections':'الأقسام')+'">'+M.secs.map(function(x,i){return'<span class="im-i"><button type="button" role="tab" data-s="'+i+'" aria-selected="'+(i===f.si)+'"'+(i===f.si?' class="on"':'')+'>'+esc(x.s[en()?2:1])+'</button></span>'}).join('')+'</div>';
  if(S.ents.length>1)h+='<div class="im-nav-e" role="tablist" aria-label="'+esc(S.s[en()?2:1])+'">'+S.ents.map(function(x,i){return'<span class="im-i"><button type="button" role="tab" data-e="'+i+'" aria-selected="'+(i===f.ei)+'"'+(i===f.ei?' class="on"':'')+'>'+esc(entName(M,x))+'</button></span>'}).join('')+'</div>';
  if(E.ids.length>1)h+='<div class="im-nav-v" role="group" aria-label="'+esc(S.ents.length>1?entName(M,E):S.s[en()?2:1])+'">'+E.ids.map(function(id){return'<span class="im-i"><button type="button" data-id="'+esc(id)+'" aria-pressed="'+(id===act)+'"'+(id===act?' class="on"':'')+'>'+esc(cutName(M,E,id))+'</button></span>'}).join('')+'</div>';
  if(bar.__h!==h){bar.innerHTML=h;bar.__h=h}bar.hidden=!h;
