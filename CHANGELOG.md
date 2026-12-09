@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-244 · Phase II P-01: collection bridge in the weekly analysis (why the collected amount changed between two weeks: paid-claim count, average paid claim, penalties) (202612100005)
+- Minor · FR-TSRF-03.
+
 ## CR-2026-243 · Intelligence in Motion: heat cells with dark figures on a lighter tint (Appointments, Media Monitoring analysis) so every figure meets AA (202612092330)
 - Minor · FR-UX-35. web/tl_im_shell.css. Colour only: same values, same hue and order; opt-in only.
 
