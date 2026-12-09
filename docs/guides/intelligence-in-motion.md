@@ -1,6 +1,6 @@
 # Intelligence in Motion: the opt-in design
 
-Status: live, opt-in per user. Decision record: ADR-0009 (design system). Requirements: FR-UX-17 to FR-UX-27.
+Status: live, opt-in per user. Decision record: ADR-0009 (design system). Requirements: FR-UX-17 to FR-UX-28.
 
 ## What it is
 
@@ -27,6 +27,7 @@ The assignment travels in the user bundle field `ui` (`motion`); it is a display
 | `web/tl_im_auth.css` | sign-in screen |
 | `web/tl_im_shell.css` | top bar, home, platform pages, content surfaces, phones, English left-to-right frame, overlays, page arrival |
 | `web/tl_im_motion.js` | `window.TL_IM`: Web Animations helpers, per-user switch, home trend line, English text-alignment mirroring |
+| `web/tl_im_nav.js` | `window.TL_IM_NAV`: the six-section menu, analyses row and cut switch |
 
 The platform's own `window.TL_MOTION` (`web/tl_motion.js`) is separate and unchanged.
 
@@ -43,6 +44,30 @@ The platform's own `window.TL_MOTION` (`web/tl_motion.js`) is separate and uncha
 | Interactive maps (full-screen 3D stage) | left as is: already a dark, self-contained stage |
 | Admin pages | not restyled; not reviewed by screenshot (the page holds a password field) |
 | Payments and Real Estate Tax (reta) platforms | not reviewed: no access from the test account; reta is not to be reopened |
+
+## One menu shape (FR-UX-28)
+
+With the design on, Transactions and Facilitation share six sections in the same order. `web/tl_im_nav.js` holds the map; every entry clicks the platform's own tab, so links, favourites, stories and per-screen permissions are untouched, and a tab the map does not know lands under Analyses.
+
+| Section | Transactions | Facilitation |
+|---|---|---|
+| Overview | leadership view, executive summary, analytical reading | leadership view, analytical reading, both systems |
+| Trend over time | week, month, compare two periods (one switch) | week, month, compare two periods (one switch) |
+| Map | governorates and offices, interactive, offices map (one switch) | interactive map (tab «خريطة المأموريات») |
+| Analyses | channels, foreigners, inspection referral reasons, new features | user journey, processing speed, activities (summary, in depth, search), taxpayer profile, EGP 20 M limit, risk indicators, revenue basis, e-invoice registrations |
+| Forecast and what-if | what-if simulation | review load and forecast, what-if |
+| Reports and data | story of the week, detail table (when visible) | registration number lookup |
+
+The same menu is not yet applied to users on the other designs, nor to the reta and Payments platforms.
+
+### Parity between the two platforms
+
+| Analysis | Transactions | Facilitation | Note |
+|---|---|---|---|
+| Analytical reading (alerts, key messages) | yes | yes, since CR-2026-219 (FR-SIMP-06) | Facilitation alerts cover application counts only: decisions of the latest week are incomplete |
+| Interactive 3D map | yes | yes | same module (`tl_imap.js`, `imap3d.js`) |
+| Processing speed, taxpayer profile, risk indicators | no | yes | not derivable for Transactions: its source is a daily totals sheet (counts and amounts per day), with no per-step durations or taxpayer attributes |
+| Foreigners, inspection referral reasons | yes | no | specific to Transactions sources |
 
 ## Technology decisions
 
