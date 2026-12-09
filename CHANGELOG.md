@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-218 · Intelligence in Motion: unified menu rows no longer hidden on Facilitation (each button in its own wrapper) (202612091550)
+- Minor · FR-UX-28. web/tl_im_nav.js, web/tl_im_shell.css. Found on the live platform: the current design treated the new analyses row as the platform tab bar and hid it; opt-in only.
+
 ## CR-2026-217 · Intelligence in Motion: one menu shape for Transactions and Facilitation (six sections, analyses, cut switch) (202612091540)
 - Major · FR-UX-28 (new), FR-UX-19, FR-UX-23, ADR-0009. New web/tl_im_nav.js, web/index.html (script tag), web/tl_im_shell.css. Navigation only: every entry clicks the platform's own tab; no calculation, data, key or permission change; tabs hidden by permissions stay hidden; opt-in only (unassigned user checked locally: previous menu).
 
