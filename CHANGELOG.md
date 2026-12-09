@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-252 · Phase II P-09: decision-time service level in Facilitation (days by which 50/80/90% are decided, cumulative curve, age of pending forms, recency caveat) (202612100215)
+- Minor · FR-SIMP-08, FR-AN-21.
+
 ## CR-2026-251 · Phase II P-06: inspection backlog in days and referral reason by tax office on the reasons screen (cells under 5 cases not shown) (202612100200)
 - Minor · FR-TSRF-06, FR-AN-21.
 
