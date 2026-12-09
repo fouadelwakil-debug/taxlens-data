@@ -84,6 +84,7 @@
 | FR-UX-14 | UX | `تجربة الاستخدام والحركة (CR-2026-199` | Open the app with ?lens; check one toast at a time, «المزيد» menu, «وضع العرض» with arrows and Esc, the floating button, the chart/table switch, the first-visit guide, and the login screen; repeat with reduced motion |  |
 | FR-UX-15 | UX | `CR-2026-200: 'lens' = تصميم Lens` | Assign Lens to one user and to a group from الإدارة → المجموعات; sign in as an assigned and an unassigned user; use «الشكل الحالي» and «جرّب التصميم الجديد» |  |
 | FR-UX-17 | UX | `Per-user assignment (CR-2026-203)` | Assign «Intelligence in Motion» to one user from الإدارة; sign in as that user and reopen the portal: the new sign-in screen shows; sign in as an unassigned user: the current design returns |  |
+| FR-UX-18 | UX | `signed-in shell: top bar, home stage, platform index (CR-2026-204)` | Sign in as an assigned user on a phone, a laptop and a large screen: the home shows the stage and the numbered index and a platform opens from it; sign in as an unassigned user: the home is unchanged |  |
 | FR-AN-20 | Analytics | `CR-2026-198: آخر يوم في التسهيلات` | Open Lens: simp trend shows the partial last day note; tsrf monthly shows the partial month comparison; pay trend shows break notes; tsrf risk shows المستحقات |  |
 | FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |
 | FR-LAUNCH-01 | Events | `وضع حفل الإطلاق` | Start ceremony mode offline |  |
