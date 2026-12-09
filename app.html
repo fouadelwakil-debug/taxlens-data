@@ -8985,7 +8985,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612091850',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612091910',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -17320,10 +17320,15 @@ html[data-im="1"] body .im-b-stk .bt button:focus-visible{outline:3px solid var(
 @media (prefers-reduced-motion:reduce){html[data-im="1"] body .im-b-stk .sy,html[data-im="1"] body .im-b-foc .sc .mk{transition:none}}
 /* Home on one screen (CR-2026-229): the stage, the weekly news with the actions beside it and a one-line footer fit the window on desktop; sizes follow the window height */
 html[data-im="1"] body #tl-home.im-b-on .pt-home:not(#_){display:flex!important;flex-wrap:wrap;align-items:center!important;justify-content:flex-start!important;gap:6px 18px!important;background:none!important;margin:clamp(8px,1.4vh,14px) clamp(20px,5vw,72px) 0!important;padding:8px 0 10px!important;border-top:1px solid #C3CEDF!important}
-html[data-im="1"] body #tl-home.im-b-on .pt-home .og:not(#_){transform:none!important;gap:12px!important;align-items:center!important}
-html[data-im="1"] body #tl-home.im-b-on .pt-home img.sl:not(#_){width:34px!important;height:34px!important}
-html[data-im="1"] body #tl-home.im-b-on .pt-home .et:not(#_){padding:4px 10px!important;border-radius:8px!important;box-shadow:none!important}
-html[data-im="1"] body #tl-home.im-b-on .pt-home .et img:not(#_){height:20px!important;width:auto!important}
+/* footer marks (CR-2026-230): the ministry and the authority lead and are the larger marks; the eTax mark follows them, smaller and without a plate */
+html[data-im="1"] body #tl-home.im-b-on .pt-home .og:not(#_){transform:none!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:16px!important;align-items:center!important}
+html[data-im="1"] body #tl-home.im-b-on .pt-home .pg:not(#_){gap:12px!important;align-items:center!important}
+html[data-im="1"] body #tl-home.im-b-on .pt-home .pg.pg1:not(#_){order:-1;flex-direction:row-reverse}
+html[data-im="1"] body #tl-home.im-b-on .pt-home .pg.pg1:not(#_)::before{display:none!important}
+html[data-im="1"] body #tl-home.im-b-on .pt-home .pg:not(.pg1):not(#_)::before{content:"";display:block;width:1px;height:26px;background:#AEBBD0}
+html[data-im="1"] body #tl-home.im-b-on .pt-home img.sl:not(#_){width:auto!important;height:46px!important}
+html[data-im="1"] body #tl-home.im-b-on .pt-home .et:not(#_){height:auto!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html[data-im="1"] body #tl-home.im-b-on .pt-home .et img:not(#_){height:21px!important;width:auto!important;mix-blend-mode:multiply}
 html[data-im="1"] body #tl-home.im-b-on .pt-home .pt-cr:not(#_){padding:0!important}
 @media (min-width:901px){
 html[data-im="1"] body #tl-home.im-b-on:not(#_){display:flex!important;flex-direction:column!important;min-height:calc(100vh - 64px)!important}

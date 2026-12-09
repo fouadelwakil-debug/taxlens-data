@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-230 · Intelligence in Motion home footer: ministry and authority marks first and larger, eTax mark after them, smaller and without the white plate (202612091910)
+- Minor · FR-UX-31. web/tl_im_shell.css. Presentation only; opt-in only.
+
 ## CR-2026-229 · Intelligence in Motion home fits one screen on desktop: stage sized by window height, weekly news and actions in one band, one-line footer (202612091850)
 - Minor · FR-UX-31 (new), FR-UX-29. web/tl_im_shell.css. Layout only; no value, data, key or permission change; opt-in only.
 
