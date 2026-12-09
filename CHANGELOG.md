@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-251 · Phase II P-06: inspection backlog in days and referral reason by tax office on the reasons screen (cells under 5 cases not shown) (202612100200)
+- Minor · FR-TSRF-06, FR-AN-21.
+
 ## CR-2026-250 · Phase II P-04: concentration of tax due, disposals and inspection referrals across tax offices (top 5, top 10, offices making 80%, cumulative curve) on the map and offices screen (202612100145)
 - Minor · FR-TSRF-05, FR-AN-21.
 
