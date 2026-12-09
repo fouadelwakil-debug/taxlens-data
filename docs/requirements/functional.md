@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612091640`.
+Priority: all listed requirements are **implemented** in build `202612091700`.
 
 
 ## Portal
@@ -186,6 +186,7 @@ Priority: all listed requirements are **implemented** in build `202612091640`.
 | **FR-UX-26** | For users assigned the Intelligence in Motion design, English shall read left to right: every element takes the left-to-right direction, the side menu sits on the left, floating buttons and the assistant panel on the right, and text the platform pins to the right is left-aligned; Arabic stays right to left and users on the other designs are not affected. | On the live platform in English with the design on: sentences end with their full stop on the right, the side menu is on the left, labels and menu items are left-aligned and no page scrolls sideways; switching back to Arabic restores the right-to-left layout; a user without the design sees no change in either language. |
 | **FR-UX-27** | For users assigned the Intelligence in Motion design, menus, tips and the studio reminder shall share one surface (hairline, 12px corners, one soft shadow), and a platform page shall arrive with one short fade and its header with a short rise, with no movement when the device asks for reduced motion. | On the live platform with the design on: opening a platform shows one short fade; the platform menu has a hairline and 12px corners; with reduced motion set the page simply appears; nothing shifts after the animation ends. |
 | **FR-UX-28** | For users assigned the Intelligence in Motion design, the Transactions and Facilitation platforms shall share one menu shape: six sections in the same order (overview, trend over time, map, analyses, forecast and what-if, reports and data); a section lists its analyses, and an analysis that exists in several cuts (week, month, compare two periods; several maps) is one entry with a switch. Every entry activates the platform's own tab, so no analysis is removed and a tab hidden by permissions stays hidden. | On the live platform with the design on: the side menu of each of the two platforms shows at most six sections with the same names; Trend over time shows one switch with week, month and compare; returning to a section restores the last cut; every analysis reachable before is still reachable; a user without the design sees the previous menu. |
+| **FR-UX-29** | For users assigned the Intelligence in Motion design, the home page shall use the selected architectural language: the first platform's main figure set large on a rule with its own weekly line under it, and the platforms listed as a numbered index without cards. Every word, figure, line and button is read from the home tiles the platform already draws; no value is calculated, and when no tile is available the previous home is shown. | On the live platform with the design on: the large figure equals the first tile's main figure; each index entry shows the same figures as its tile; Enter and Story open the same targets; phone width stacks the index with no sideways scroll; English reads left to right; a user without the design sees the previous home. |
 
 ## Analytics
 

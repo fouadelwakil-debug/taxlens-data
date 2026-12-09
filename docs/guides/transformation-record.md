@@ -2,7 +2,7 @@
 
 The persistent record asked for by the directive (section 36). Update it after each phase; a new session resumes from here.
 
-Last update: 2026-12-09 · live app version 202612091640 (CR-2026-222) · no app change in the exploration phase.
+Last update: 2026-12-09 · live app version 202612091700 (CR-2026-223).
 
 ## 1. Where the work stands
 
@@ -11,7 +11,7 @@ Last update: 2026-12-09 · live app version 202612091640 (CR-2026-222) · no app
 | 1 Discovery and baseline | done earlier: audit (109 JS, 13 CSS, 134 Chart.js charts, 625 colours, 1,058 `!important`), screen inventory, checkpoints `pre-im-checkpoint` and `pre-ultimate-checkpoint` (local tags in both repos) |
 | 2 Creative exploration | done: three directions x three screens as working prototypes (`taxlens-src/design/exploration/`), rendered at 1440x900 with motion off |
 | 3 Art direction and technology strategy | direction selected (section 3); typography and technology decisions below |
-| 4 Design and experience architecture | not started for the selected direction; the opt-in layer from CR-2026-203 to 222 is the base |
+| 4 Design and experience architecture | started: home built in the selected language (`web/tl_im_home.js`); the opt-in layer from CR-2026-203 to 222 is the base |
 | 5 to 10 | not started |
 
 ## 2. Honest assessment of what exists in the app
@@ -53,7 +53,7 @@ Unchanged from `guides/intelligence-in-motion.md`: CSS tokens, Web Animations AP
 | Screen | Selected direction applied | Verified live |
 |---|---|---|
 | Sign-in | no | — |
-| Home | no | — |
+| Home | yes, CR-2026-223 (FR-UX-29): figure on a rule, weekly line, numbered index; desktop, phone and English checked locally with stand-in tiles | pending |
 | Transactions (15 tabs) | no | — |
 | Facilitation (20 tabs) | no | — |
 | Media Monitoring | no | — |
@@ -63,8 +63,8 @@ Unchanged from `guides/intelligence-in-motion.md`: CSS tokens, Web Animations AP
 
 ## 7. Next steps
 
-1. Owner looks at the three directions and confirms or changes the selection.
-2. Build the selected language on three real screens inside the opt-in design: home, Facilitation trend, tax offices table, with real data.
+1. Verify the new home on the live platform with real data.
+2. Build the selected language on the next two real screens inside the opt-in design: Facilitation trend and the tax offices table.
 3. Static screen test and jury review on those three, then roll out screen by screen and fill section 6.
 
 ## 8. Known limits
