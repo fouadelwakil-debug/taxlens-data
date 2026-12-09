@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-214 · Intelligence in Motion: phone layout for platform pages (one page margin, figures never cut, top bar fits), flat stage on Facilitation and Media Monitoring (202612091455)
+- Minor · FR-UX-25 (new), FR-UX-19, FR-UX-24, NFR-ACC-01, ADR-0009. CSS only in web/tl_im_shell.css; found on the live platform at phone width with real data; opt-in only.
+
 ## CR-2026-213 · Intelligence in Motion: home tiles keep the full width on phones (202612091440)
 - Minor · FR-UX-21, NFR-ACC-01. CSS only in web/tl_im_shell.css; found on the live platform at phone width with real data; opt-in only.
 
