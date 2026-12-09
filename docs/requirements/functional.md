@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612091400`.
+Priority: all listed requirements are **implemented** in build `202612091415`.
 
 
 ## Portal
@@ -180,6 +180,7 @@ Priority: all listed requirements are **implemented** in build `202612091400`.
 | **FR-UX-21** | For users assigned the Intelligence in Motion design the home with data shall present the platform tiles as a numbered index with their figures (rules instead of boxed cards, sparklines in the brand red) and shall draw the red line on the home stage from the real 12-week series the platform already shows in the first tile, with the same points and its title as a caption; nothing is computed or invented for it, and when that series is not available the plain line stays; figures, targets and buttons are unchanged and unassigned users see no change. | Sign in as an assigned user with data: the stage line follows the first tile's 12-week series and carries its title; tiles show every figure in full; as an unassigned user the home is unchanged |
 | **FR-UX-22** | For users assigned the Intelligence in Motion design the figures in a platform header shall be shown as a ruled row instead of boxed cards, and charts shall use the design's tooltip and legend style (dark navy tooltip, point-style legend) through chart defaults only; series, scales, colours and values are untouched, and the previous defaults are restored when the design is switched off. | Open a platform as an assigned user: header figures show in full in a ruled row and chart tooltips are dark navy; switch the design off: charts return to the current style |
 | **FR-UX-23** | For users assigned the Intelligence in Motion design the analysis tabs shall follow it: the period filter bar is flat with a rule under it, and tables use an ink rule under the header, tabular figures and a soft row highlight on hover; font sizes, column widths and values are unchanged and unassigned users see no change. | Open التحليل الأسبوعي and a tab with a table as an assigned user: the filter bar is flat and tables follow the design with every value in full; as an unassigned user they are unchanged |
+| **FR-UX-24** | For users assigned the Intelligence in Motion design the Facilitation and Media Monitoring platforms shall use the same content surfaces as the Transactions platform: cards with hairlines instead of shadows, flat figure tiles that keep their meaning-colour edge, the summary marked by the red line and tables with the ink header rule; sizes, positions, colours of meaning and values are unchanged and unassigned users see no change. | Open التسهيلات and الرصد as an assigned user: cards have no shadow and every figure shows in full; as an unassigned user both are unchanged |
 
 ## Analytics
 
