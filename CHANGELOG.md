@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-202 · Update centre: files from any device + encrypted facilitation history (202612090222)
+- Architectural (owner-approved) · FR-DATA-11 (new), FR-DATA-01, ADR-0015 (new), ADR-0005, RISK-17 (new). «ملفات من أي جهاز» in the update centre reads dropped files in the browser; the Facilitation history is saved encrypted with an admin-derived key in simph/state.json.
+
 ## CR-2026-201 · Full English review: missing text, terms and language switching (released 202612090205)
 - Minor · FR-UX-16 (new), FR-UX-02, FR-STORY-05. A crawl of every screen in English found 448 Arabic texts left (whole E-invoice tab, admin screens, story settings, notices, tooltips and placeholders, monitoring settings) and 589 untranslated tax-office and 374 activity names. Added `web/tl_en5.js` (408 ISIC activity titles, tax-office/place rules with transliteration fallback, interface texts); «Disposals» renamed «Transactions» in all English text (owner decision); tooltips and placeholders now translate when they change and inside input fields (`tl_en.js`); Arabic-Indic digits in notices shown as Western digits; story player controls translated and the story opens in English for English users (`tl_story.js`); Google map loads in the chosen language (`tsrf_ofcmap.js`); page `lang` follows the choice on the sign-in screen too (`tl_langbtn.js`). Arabic unchanged. Remaining Arabic in English is by design: user and taxpayer names, Arabic-name examples in the story greeting, and Lens (Arabic only).
 
