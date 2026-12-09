@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-261 · Phase II P-12: scenario lab on the Transactions what-if simulator (saved scenarios side by side, one-at-a-time sensitivity) (202612100430)
+- Minor · FR-TSRF-11.
+
 ## CR-2026-260 · Phase II P-05: registration cohort table by channel on the channels screen (published figures only) (202612100415)
 - Minor · FR-TSRF-10.
 
