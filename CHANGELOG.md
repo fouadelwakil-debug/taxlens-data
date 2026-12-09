@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-227 · Intelligence in Motion home: the measuring scale names weeks only when the tile's own line is weekly; any other line is described as readings (202612091810)
+- Minor · FR-UX-29. web/tl_im_home.js. Wording only; no value, data, key or permission change.
+
 ## CR-2026-226 · Intelligence in Motion: home in the optical composition chosen by the owner (figure in focus with brackets and measuring scale, platforms as sheets); replaces the architectural home of CR-2026-223 (202612091750)
 - Major · FR-UX-29 (rewritten), ADR-0009. web/tl_im_home.js, web/tl_im_shell.css. Presentation only: every value, line and button is read from the existing home tiles; no calculation, data, key or permission change; opt-in only (unassigned user checked locally).
 
