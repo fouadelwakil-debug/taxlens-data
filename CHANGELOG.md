@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-203 · Intelligence in Motion: opt-in design per user (ui=motion), design tokens, motion module and optical sign-in screen (202612090240)
+- Major · FR-UX-17 (new), FR-UX-15, NFR-ACC-01, ADR-0009. New files web/tl_tokens.css, web/tl_im_auth.css, web/tl_im_motion.js, web/tl_optic.js; build/remote_admin.js adds the option for a user and for a group. No library added, no calculation, data, permission or vault-schema change; users without the assignment see no difference.
+
 ## CR-2026-202 · Update centre: files from any device + encrypted facilitation history (202612090222)
 - Architectural (owner-approved) · FR-DATA-11 (new), FR-DATA-01, ADR-0015 (new), ADR-0005, RISK-17 (new). «ملفات من أي جهاز» in the update centre reads dropped files in the browser; the Facilitation history is saved encrypted with an admin-derived key in simph/state.json.
 
