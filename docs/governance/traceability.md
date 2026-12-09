@@ -30,7 +30,7 @@
 | FR-TSRF-01 | Disposals | `data-tab="readings"` | Each tab renders with data |  |
 | FR-TSRF-02 | Disposals | `الإجماليات الأسبوعية` | Sum check against daily.csv |  |
 | FR-TSRF-03 | Disposals | `CR-2026-244: collection bridge` | Unit check: effects sum to the difference for every week pair; card visible in the weekly tab in Arabic and English, desktop and phone |  |
-| FR-TSRF-04 | Disposals | `CR-2026-245: usual range of` | Unit check on constructed series: a small move in a stable indicator alerts, a large move in a volatile one does not, short history falls back to the fixed rule, steady growth raises no alert; readings tab in Arabic and English |  |
+| FR-TSRF-04 | Disposals | `CR-2026-245: usual range of` | Unit check on constructed series: a small move in a stable indicator alerts by range, a large move in a volatile one alerts by the fixed limit and is marked inside its range, steady growth raises no alert; readings tab in Arabic and English |  |
 | FR-RETA-01 | RETA | `RETA runtime adapter` | Open RETA; all sections render |  |
 | FR-RETA-02 | RETA | `النسخة الجديدة` | Compare one day manually |  |
 | FR-SIMP-01 | Simplified regime | `«التسهيلات الضريبية»: نماذج التسجيل` | Totals equal simpr/index.json st counts | NFR-PRIV-01, ADR-0007 |

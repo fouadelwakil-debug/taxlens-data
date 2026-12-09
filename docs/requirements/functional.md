@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612100030`.
+Priority: all listed requirements are **implemented** in build `202612100045`.
 
 
 ## Portal
@@ -60,7 +60,7 @@ Priority: all listed requirements are **implemented** in build `202612100030`.
 | **FR-TSRF-01** | The disposals platform shall provide: leadership view, executive summary, weekly and monthly analysis, registration channels, map & offices, foreigners, interactive maps, period comparison, audit-referral reasons, new jobs (appointments), offices map, weekly story, what-if simulation, analytical reading, debt & instalments, detailed table. | Each tab renders with data |
 | **FR-TSRF-02** | Weekly totals shall sum daily figures per week starting Sunday. | Sum check against daily.csv |
 | **FR-TSRF-03** | The weekly analysis shall show a collection bridge: the change in collected amount (tax + penalties) between a week and the one before it, split into the effect of the number of paid claims, the effect of the average value of a paid claim, and the change in penalties (midpoint decomposition; the effects add up to the difference, any remainder is shown as its own line). The user can step to earlier weeks, and an incomplete latest week is flagged. | Unit check: effects sum to the difference for every week pair; card visible in the weekly tab in Arabic and English, desktop and phone |
-| **FR-TSRF-04** | Weekly alerts shall be raised when the latest week falls outside the indicator's own usual range: for each indicator the difference between a week and the average of the four weeks before it is computed for up to 12 earlier weeks, and the usual range is the median of those differences plus or minus two robust standard deviations (1.4826 x MAD). The range is a statistical baseline, not a target. With fewer than 6 comparable earlier weeks, or a flat history, the fixed rule applies (15%, or 5 points for the collection rate). The alert text states the usual range, and an indicator outside it is tagged on its trend readout. Backlog growth and exceptional-claims-week alerts are unchanged. | Unit check on constructed series: a small move in a stable indicator alerts, a large move in a volatile one does not, short history falls back to the fixed rule, steady growth raises no alert; readings tab in Arabic and English |
+| **FR-TSRF-04** | Weekly alerts shall be raised by either of two tests on the difference between the latest week and the average of the four weeks before it: (1) it falls outside the indicator's own usual range, taken from the same difference over up to 12 earlier weeks as the median plus or minus two robust standard deviations (1.4826 x MAD); or (2) it exceeds the fixed limit (15%, or 5 points for the collection rate). The usual range is a statistical baseline, not a target, and is not computed with fewer than 6 comparable earlier weeks or a flat history. The alert text states the usual range and says when a move that passed the fixed limit is still inside it; an indicator outside its range is tagged on its trend readout. Backlog growth and exceptional-claims-week alerts are unchanged. | Unit check on constructed series: a small move in a stable indicator alerts by range, a large move in a volatile one alerts by the fixed limit and is marked inside its range, steady growth raises no alert; readings tab in Arabic and English |
 
 ## RETA
 
