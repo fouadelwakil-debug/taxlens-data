@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612100415`.
+Priority: all listed requirements are **implemented** in build `202612100430`.
 
 
 ## Portal
@@ -72,6 +72,7 @@ Priority: all listed requirements are **implemented** in build `202612100415`.
 |---|---|---|
 | **FR-TSRF-09** | Where a Transactions chart shows bars together with a rate, the rate shall be drawn in its own panel under the bars on the same periods, with both value axes held at one width so the columns line up, instead of sharing the bars' frame on a second axis. The distribution of disposals by governorate (six governorates plus the rest) shall be drawn as sorted horizontal bars, each labelled with its count and share, instead of a ring. The figures are unchanged. | Local test: each bars-and-rate chart renders two canvases whose plot areas have the same left and right edges and each has one value axis; the governorate chart is a horizontal bar chart with seven labelled rows; desktop and phone, no page errors |
 | **FR-TSRF-10** | The registration channels screen shall carry a cohort table: one row per registration week (the latest 16 full weeks, newest first, with a total row) and one column per channel plus all channels, each cell showing the share of sellers registered in that week through that channel who have a disposal so far, with the two counts behind it. A cell with fewer than 5 registrants is not shown. The table states that later cohorts are still open and that no time-to-disposal curve is drawn, because the published figures carry no disposal date. | Local test with synthetic channel figures: 16 weekly rows plus the total; totals and the newest row equal an independent sum of the injected figures; cells under 5 registrants are hidden; no horizontal overflow on phone; Arabic and English, no page errors |
+| **FR-TSRF-11** | The what-if simulator shall carry a scenario lab: up to three saved slider settings compared side by side with the baseline and the current scenario over the same horizon, each computed by the unchanged simulation model, with the drivers each scenario changes listed as its assumptions and each output shown with its change against the baseline; and a one-at-a-time sensitivity that ranks the six drivers by the range of tax payments across each slider's own range. Saved scenarios are kept in the page only and are not written to any storage. The lab states that these are assumptions, not a forecast. | Local test: the baseline column equals an independent calculation from the last four weeks at two horizons; save three, the fourth is refused with a message; remove and load work; the sensitivity rows are sorted by range and the inspection driver is reported as not changing payments; Arabic and English, desktop and phone, no page errors |
 
 ## RETA
 
