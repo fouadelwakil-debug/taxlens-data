@@ -63,7 +63,7 @@ vault.json
 | `lk` | Apps Script `ADMIN_KEY`: reads the activity log, presence and password requests; sets e-mail recipients | Admins |
 | `el` | ElevenLabs API key | Story admins **(sensitive)** |
 | `s` | Allowed screens per platform `{tsrf:[tabIds], …}`; `null` = all | Per user |
-| `x` | Disabled features / grants (`grant_force`, `grant_announce`, `grant_mon_<plat>`) | Per user |
+| `x` | Disabled features / grants (`grant_force`, `grant_announce`, `grant_studio`, `grant_mon_<plat>`) | Per user |
 | `r` | Can generate reports | Per user |
 | `ui` | Design for this user. Since CR-2026-044 everyone gets `lux` (2027 design, ADR-0009); `legacy` keeps the old look as a fallback (also `?legacy` in the URL or `localStorage.tl_legacy=1`). Older values `clean`/`pro` now map to `lux`. Since CR-2026-200 `lens` gives the user the Lens design («الموقف الحالي», FR-UX-12…15) on top of `lux`; admins set it per user or for a whole group at once | Per user |
 

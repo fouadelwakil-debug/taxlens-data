@@ -224,7 +224,7 @@ sequenceDiagram
 | Concept | Implementation |
 |---|---|
 | **Encryption** | WebCrypto only. AES-256-GCM with random 96-bit IVs. PBKDF2-SHA256 200k for password keys. RSA-OAEP-256 for password-change requests. HMAC-SHA256 for blind indexes |
-| **Authorisation** | Groups (`admin`, `ret_team`, `reta_team`) + per-user platform list + per-user screens (`s`) and disabled features (`x`) + grants (`grant_force`, `grant_announce`, `grant_mon_<platform>`) |
+| **Authorisation** | Groups (`admin`, `ret_team`, `reta_team`) + per-user platform list + per-user screens (`s`) and disabled features (`x`) + grants (`grant_force`, `grant_announce`, `grant_studio`, `grant_mon_<platform>`) |
 | **Data minimisation** | Only aggregates are published. Registration numbers are used only to de-duplicate and are never written to output (`simp`) |
 | **Data-driven UI** | `dash.data(id)` registry + `dash.onData`. Modules draw when their data is present |
 | **Chart guard** | Prevents any empty chart rendering on any platform |

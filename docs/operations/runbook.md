@@ -28,6 +28,7 @@
 | Disable user | Toggle disabled → publish. Their session ends ≤ 2 min. If they held platform keys that must stay secret, rotate keys (§5) |
 | Reset password | Set a new password → publish. Or approve the user's encrypted change request in the users screen |
 | Grant monitoring | Add `grant_mon_<platform>` |
+| Give one user the Stories Studio | Users screen → edit the user → tick «استديو الحكايات» under permissions → apply → publish (adds `grant_studio`). Whole groups are enabled from the story settings instead |
 
 ## 4. Rollback
 
