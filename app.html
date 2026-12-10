@@ -10465,7 +10465,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612110012',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612110026',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -15624,14 +15624,21 @@ var SHOTS={tsrf:[
   ['s_news',[['news',0,9.5]]],
   ['s_lights',[['egl',0,21.5],['outro',21.5,26.5]]]]};
 /* برّه القطع السينمائي: week و montage و m_rise و m_dots، لأن كلامهم بيعيد أرقام مشاهد تانية في نفس اللقطة. وفي التسهيلات: فاصل الأنشطة والمونتاج */
-/* متاح فين دلوقتي: التصرفات والتسهيلات، عربي، عرضي. الباقي بيتضاف على مراحل (السجل، بند 6) */
-function okFor(p,lang,ratio){if(!SHOTS[p])return'الشكل السينمائي متاح دلوقتي لحكاية التصرفات العقارية وحكاية التسهيلات الضريبية.';if(lang&&lang!=='ar')return'الشكل السينمائي متاح بالعربي دلوقتي.';if(ratio==='9x16')return'الشكل السينمائي متاح بالمقاس العرضي دلوقتي.';return''}
+/* متاح فين دلوقتي: التصرفات والتسهيلات والقيادة (فصل التصرفات وفصل التسهيلات)، عربي، عرضي. الباقي بيتضاف على مراحل (السجل، بند 6) */
+function okFor(p,lang,ratio){if(!SHOTS[p]&&p!=='lead')return'الشكل السينمائي متاح دلوقتي لحكايات التصرفات والتسهيلات والقيادة.';if(lang&&lang!=='ar')return'الشكل السينمائي متاح بالعربي دلوقتي.';if(ratio==='9x16')return'الشكل السينمائي متاح بالمقاس العرضي دلوقتي.';return''}
 window.TL_STORY_CX_OK=okFor;
-window.TL_STORY_CX=function(p,scenes){var lang=window.TL_STORY_LANG||'ar';if(!scenes||!scenes.length||okFor(p,lang))return null;if(!window.TL_EG_GEO||!window.dash)return null;if(p==='simp'&&!(window.SIMP_MODEL&&SIMP_MODEL()))return null;
-  var B={},out=[];scenes.forEach(function(x){B[baseId(x)]=x});
-  /* «مصر بتنوّر» من غير مشهدها الأصلي مالهاش بيانات: اللقطة بتتشال ويفضل الختام */
-  SHOTS[p].forEach(function(sh){var bs=sh[1].filter(function(b){return B[b[0]]}),lt=/lights$/.test(sh[0]);if(lt&&!B.egl)bs=[];if(lt&&bs.length&&!(B.egl.cfg&&B.egl.cfg.layers&&B.egl.cfg.layers.length))bs=[];
-    bs.forEach(function(b){var x=B[b[0]];x.cx={shot:sh[0],a:b[1],b:b[2],p:p};x.minLen=Math.max(.5,b[2]-b[1]);/* مع التسجيل: مدة المشهد على قد الكلام، والصورة بتتمط أو بتسرع معاه لحد 1.65 مرة */x.cxMin=Math.max(2.5,(b[2]-b[1])*.6);/* «مصر بتنوّر» بتاخد مدتها كاملة حتى لو كلامها أقصر: النور بيطلع على مهله */if(lt&&b[0]==='egl')x.cxMin=b[2]-b[1];delete x.lenS;out.push(x)})});
+function avail(pl){if(pl==='tsrf'){var Wd=window.dash&&dash.data('weekly');return!!(Wd&&Wd.status==='ok'&&Wd.data&&Wd.data.length>=5)}return pl==='simp'?!!(window.SIMP_MODEL&&SIMP_MODEL()):false}
+function seat(out,x,shot,a,b,pl){x.cx={shot:shot,a:a,b:b,p:pl};x.minLen=Math.max(.5,b-a);/* مع التسجيل: مدة المشهد على قد الكلام، والصورة بتتمط أو بتسرع معاه لحد 1.65 مرة */x.cxMin=Math.max(2.5,(b-a)*.6);/* «مصر بتنوّر» بتاخد مدتها كاملة حتى لو كلامها أقصر: النور بيطلع على مهله */if(/lights$/.test(shot)&&x.kind==='egl')x.cxMin=b-a;delete x.lenS;out.push(x)}
+/* «مصر بتنوّر» من غير مشهدها الأصلي مالهاش بيانات: اللقطة بتتشال */
+function cutOf(out,pl,B,only){SHOTS[pl].forEach(function(sh){if(only&&!only(sh[0]))return;var bs=sh[1].filter(function(b){return B[b[0]]}),lt=/lights$/.test(sh[0]);if(lt&&!(B.egl&&B.egl.cfg&&B.egl.cfg.layers&&B.egl.cfg.layers.length))bs=[];bs.forEach(function(b){seat(out,B[b[0]],sh[0],b[1],b[2],pl)})})}
+window.TL_STORY_CX=function(p,scenes){var lang=window.TL_STORY_LANG||'ar';if(!scenes||!scenes.length||okFor(p,lang))return null;if(!window.TL_EG_GEO||!window.dash)return null;var out=[],B={};
+  if(p!=='lead'){if(!avail(p))return null;scenes.forEach(function(x){B[baseId(x)]=x});cutOf(out,p,B);return out.length>=3?out:null}
+  /* القيادة: افتتاح وملخص، وبعده فصل لكل منظومة ليها شكل سينمائي (كل فصل على مسرحه وأرقامه)، والختام «مصر بتنوّر» بكل المنظومات. الفصول التانية (العقارية والمرتبات) برّه القطع لحد ما يتعمل شكلها */
+  var PL=['tsrf','simp'].filter(function(pl){return avail(pl)&&scenes.some(function(x){return x.plat===pl})});if(!PL.length)return null;
+  var Lv={};scenes.forEach(function(x){if(!x.plat&&!/^(tsrf|reta|simp|pay|mon)_/.test(x.id))Lv[x.id]=x});
+  if(Lv.intro)seat(out,Lv.intro,'l_intro',0,7.5,PL[0]);if(Lv.duo)seat(out,Lv.duo,'l_intro',7.5,14,PL[0]);
+  PL.forEach(function(pl){var Bp={},ch=null;scenes.forEach(function(x){if(x.plat===pl)Bp[baseId(x)]=x;if(x.id===pl+'_ch')ch=x});if(ch)seat(out,ch,pl==='tsrf'?'intro':'s_intro',0,7.5,pl);cutOf(out,pl,Bp,function(n){return!/intro$|lights$/.test(n)})});
+  var lp=PL[PL.length-1],ls=lp==='simp'?'s_lights':'lights';if(Lv.egl&&Lv.egl.cfg&&Lv.egl.cfg.layers&&Lv.egl.cfg.layers.length){seat(out,Lv.egl,ls,0,21.5,lp);if(Lv.outro)seat(out,Lv.outro,ls,21.5,26.5,lp)}
   return out.length>=3?out:null};
 
 /* ---------- الأرقام: من مشاهد الحكاية نفسها ومن نفس مصادرها ---------- */
@@ -15682,7 +15689,7 @@ function mkData(sc){var B={};sc.forEach(function(x){B[baseId(x)]=x});
     var w0={},wsrc=cfg.layers[0]&&cfg.layers[0].w||{};D.PIL.forEach(function(g){w0[g]=+wsrc[g]||1});if(ly.length&&D.PIL.length)D.EGL={kick:cfg.kick||'',open:cfg.open||['',''],w:w0,layers:ly}}
   var idd=B.intro&&B.intro.d,f0=idd&&idd.f?D0(idd.f):D0(W[0].week_start),t0=idd&&idd.t?D0(idd.t):ends[NW-1];
   D.PERIOD='من '+lab(f0)+' '+f0.getUTCFullYear()+' لحد '+lab(t0)+' '+t0.getUTCFullYear();D.LAUNCH='من الإطلاق في '+lab(f0)+' لحد '+lab(t0)+' '+t0.getUTCFullYear();
-  S.WEEKS=D.WK;S.TOTAL=D.OPS;S.clamp=function(x,a,b){return x<a?a:x>b?b:x};return{D:D,S:S}}
+  D.LEAD=B.duo?{title:B.intro&&B.intro.title||'',sub:B.intro&&B.intro.sub||'',parts:(B.duo.parts||[]).slice(0,4)}:null;S.WEEKS=D.WK;S.TOTAL=D.OPS;S.clamp=function(x,a,b){return x<a?a:x>b?b:x};return{D:D,S:S}}
 
 /* ---------- التسهيلات: الأرقام من مشاهد حكاية التسهيلات نفسها ومن نموذجها (SIMP_MODEL) ---------- */
 function mkDataSimp(sc){var B={};sc.forEach(function(x){B[baseId(x)]=x});var M0=window.SIMP_MODEL&&SIMP_MODEL();if(!M0||!M0.W||M0.W.length<5)return null;
@@ -15721,7 +15728,7 @@ function mkDataSimp(sc){var B={};sc.forEach(function(x){B[baseId(x)]=x});var M0=
   Z.tops=[1,2,3].map(function(i){var x=B['acts_top'+i];return x?{title:String(x.title||''),vals:cl(x.vals),order:(x.order||[]).map(gn).filter(Boolean)}:null});
   var tg=B.acts_map&&B.acts_map.tags;Z.tags=tg?Object.keys(tg).map(function(k){return[gn(k),String(tg[k])]}).filter(function(x){return x[0]}):[];
   var nw=B.news;Z.news=nw?{title:nw.title||'',items:(nw.items||[]).map(function(x){return[String(x[0]),+x[1]||0]})}:null;
-  D.SIMP=Z;S.WEEKS=D.WK;S.TOTAL=D.OPS;S.clamp=function(x,a,b){return x<a?a:x>b?b:x};return{D:D,S:S}}
+  D.SIMP=Z;D.LEAD=B.duo?{title:B.intro&&B.intro.title||'',sub:B.intro&&B.intro.sub||'',parts:(B.duo.parts||[]).slice(0,4)}:null;S.WEEKS=D.WK;S.TOTAL=D.OPS;S.clamp=function(x,a,b){return x<a?a:x>b?b:x};return{D:D,S:S}}
 
 /* ---------- الفيلم: المسرح واللقطات (منقول من النموذج المعتمد v4) ---------- */
 function film(st,S,D,ORDER,LOGOS){
@@ -15891,7 +15898,7 @@ function chartState(fr,full,fc){var hd0=at(fr);line.setAttribute('stroke-dashoff
   gB.style.opacity=fc.b;crf.setAttribute('width',L(fpts[0][0],fpts[NF][0],fc.p)+4);fline.style.visibility=fc.p>0?'visible':'hidden';band.setAttribute('opacity',.20*fc.band);decT.style.opacity=fc.dec;return{hd:hd0,li:li}}
 function trFrac(u){return u<5.8?FPK*eio(U(u,1.2,5.8)):L(FPK,1,eio(U(u,7.6,8.5)))}
 scene({id:'trend',dur:17,chap:'عمليات التصرف أسبوع بأسبوع',cam:[552,505,.87,1800,55,1,.42,.58],mapA:.12,scr:0,raw:1,
- build:function(el,o){o.h=hd(el,'عمليات التصرف أسبوع بأسبوع',LAUNCH)},
+ build:function(el,o){o.h=hd(el,'عمليات التصرف أسبوع بأسبوع',pk[0]>1000?'':LAUNCH)},
  dom:function(u,o){var out=1-U(u,16.2,16.9),fall=eio(U(u,16.0,17.0));rv(o.h,eo(U(u,.2,1.0))*out,16);V(cw,eo(U(u,.1,1.0))*out,'translateY('+(150*fall)+'px) rotateX('+(72*fall)+'deg) scale('+L(1,.9,fall)+')');
   var fr=trFrac(u),st2=chartState(u>1.2?fr:0,0,{b:0,p:0,band:0,dec:0}),hd0=st2.hd;ro.innerHTML='الأسبوع المنتهي '+WK[st2.li][0]+' · <b class="cx-num">'+fmt(WK[st2.li][1])+'</b>';ro.style.left=hd0[0]+'px';ro.style.top=(hd0[1]-30)+'px';V(ro,(u>1.5&&u<5.75?1:0)+(u>8.1?U(u,8.1,8.5)*(1-U(u,9.2,9.6)):0));
   drop.style.opacity=eo(U(u,5.9,6.5))*.9;gMon.style.opacity=eo(U(u,9.0,10.2));V(wow,eo(U(u,11.0,11.7))*out);var a=U(u,5.85,6.4);V(tag,(a>0?1:0)*Math.min(1,a*3)*out,'translate(-50%,-100%) scale('+L(1.28,1,eo(a))+')',8*(1-eo(a)))},
@@ -16210,6 +16217,16 @@ scene({id:'s_news',dur:9.5,chap:'اللي جاي · الجديد الأسبوع 
 if(ALL.lights){var LB0=ALL.lights,SE1=[590,330,1.5,1400,48,-8,.33,.60],SE2=[585,380,1.32,1500,48,-4,.33,.60],SE3=[570,440,1.05,1700,50,-3,.35,.58];
  scene({id:'s_lights',dur:LB0.dur,chap:'',cam:SE3,mapA:1,scr:.8,raw:1,camf:function(u){var a=mixP(WIDE,SE1,eio(U(u,.3,3.2)));a=mixP(a,SE2,U(u,3.2,T1e));return mixP(a,SE3,eio(U(u,T1e+.4,T1e+6)))},prg:LB0.prg,build:LB0.build,lights:LB0.lights,map:LB0.map,dom:LB0.dom,fx:LB0.fx})}
 })()}
+/* ================= القيادة: الافتتاح، وبعده ملخص المنظومات (مشهد duo) ================= */
+if(D.LEAD){scene({id:'l_intro',dur:14,chap:'',cam0:ALL.intro.cam0,cam:ALL.intro.cam,mv:7,mapA:1,scr:1,raw:1,
+ build:function(el,o){var LD=D.LEAD,big=String(LD.title).length<=18;o.w=h('div','right:'+M+'px;top:236px;white-space:nowrap;text-align:right;transform-origin:100% 0',null,el);
+  o.ttl=h('div','position:relative;font-weight:800;font-size:'+(big?150:104)+'px;line-height:1.35;white-space:nowrap',LD.title,o.w);o.ttl.className='cx-kufi';o.ttl.id='cx-ttl';
+  o.sub=h('div','position:relative;font-weight:600;font-size:50px;white-space:nowrap;margin-top:14px',LD.sub,o.w);
+  var n=LD.parts.length,cw2=n>2?420:700,gap=30,tot=n*cw2+(n-1)*gap;
+  o.c=LD.parts.map(function(pt,i){var e=h('div','left:'+(W-M-cw2-i*(cw2+gap)-(W-2*M-tot)/2)+'px;top:480px;width:'+cw2+'px','<div class="cx-kufi" style="font-weight:800;font-size:'+(n>2?38:50)+'px;color:'+GOLD+';margin-bottom:8px">'+pt.t+'</div>'+(pt.k||[]).slice(0,3).map(function(r){return'<div style="display:flex;justify-content:space-between;align-items:baseline;direction:rtl;gap:18px;margin-top:10px"><span style="font:600 '+(n>2?23:29)+'px Cairo;color:#C9D4EE">'+String(r[0]).replace(/\s*\(ج\.م\)/,'')+'</span><span class="cx-num" style="font-weight:800;font-size:'+(n>2?36:56)+'px">'+r[1]+'</span></div>'}).join(''),el);e.className='cx-t3';return e})},
+ dom:function(u,o){var out=1-U(u,13.1,13.7),tr=eo(U(u,2.4,3.6)),k2=eio(U(u,7.3,8.3)),a=eo(U(u,3.8,4.7));o.ttl.style.clipPath='inset(-20% -5% -20% '+(100-100*tr)+'%)';o.ttl.style.backgroundPosition=(100*U(u,3.5,5.4))+'% 0';
+  V(o.w,(tr>0?1:0)*out,'translateY('+(-86*k2)+'px) scale('+L(1,.6,k2)+')',10*(1-tr));o.sub.style.opacity=a;o.c.forEach(function(e,i){var b=eo(U(u,8.3+i*.7,9.1+i*.7));V(e,b*out,'translateY('+L(22,0,b)+'px) scale('+L(1.06,1,b)+')',8*(1-b))})},
+ fx:function(u,o,k){ALL.intro.fx(u,o,k);o.c.forEach(function(e,i){var a=Math.sin(PI*U(u,8.3+i*.7,9.9+i*.7));streak(F,parseFloat(e.style.left)+parseFloat(e.style.width)/2,470,360*a+1,4,'255,232,170',.7*a)})}})}
 /* ---------------- chrome ---------------- */
 var SC=[];ORDER.forEach(function(id){var o=ALL[id];if(!o)return;o.el=h('div','inset:0');o.el.className='cx-sc';SC.push(o);try{if(o.build)o.build(o.el,o)}catch(e){o.bad=1;console.error('cx',id,e)}});
 var vig=h('div','inset:0;background:radial-gradient(120% 95% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);pointer-events:none');
@@ -16266,16 +16283,20 @@ function chunks(x){if(x.__cc)return x.__cc;var t=String(x.say||'').replace(/\s+/
   var out=[];ph.forEach(function(p){var l=out[out.length-1];if(l&&(l+' '+p).length<=76)out[out.length-1]=l+' '+p;else out.push(p)});out=out.map(function(s){return s.replace(/[،:؛.]$/,'')});return x.__cc=out}
 function capAt(x,u,len){var C=chunks(x);if(!C.length)return['',0];var tot=C.reduce(function(a,s){return a+s.length+12},0),t0=.5,span=Math.max(1,len-.9),acc=0,i;for(i=0;i<C.length;i++){var d=(C[i].length+12)/tot*span,a=t0+acc,b=a+d;if(u>=a&&u<b||i===C.length-1)return[C[i],Math.min(pr(u,a,a+.35),1-pr(u,b-.3,b))];acc+=d}return['',0]}
 var CX={};
-CX.mount=function(P,root){css();var MD=P.p==='simp'?mkDataSimp(P.scenes):mkData(P.scenes);if(!MD)return null;var wrap=document.createElement('div'),st=document.createElement('div');wrap.className='tlcx';st.className='tlcx-st';wrap.appendChild(st);
-  var order=[];P.scenes.forEach(function(x){if(x.cx&&order.indexOf(x.cx.shot)<0)order.push(x.cx.shot)});
-  var Fm=film(st,MD.S,MD.D,order,logos());root.insertBefore(wrap,root.firstChild);root.classList.add('cx');
-  var c={wrap:wrap,st:st,F:Fm,sw:0,sh:0};CX.fit(c,root);return c};
-CX.fit=function(c,root){var w=root.clientWidth||window.innerWidth,hh=root.clientHeight||window.innerHeight;if(w===c.sw&&hh===c.sh)return;c.sw=w;c.sh=hh;c.st.style.transform='scale('+Math.min(w/1920,hh/1080)+')'};
-CX.frame=function(P,t){var c=P.cx;if(!c||!c.F)return;CX.fit(c,P.root);var sc=P.scenes,n=sc.length,i=0,acc=0,l;if(!n)return;var total=0;for(l=0;l<n;l++)total+=LEN(sc[l]);t=Math.max(0,Math.min(total-.002,t));
-  while(i<n-1&&acc+LEN(sc[i])<=t){acc+=LEN(sc[i]);i++}var x=sc[i];if(!x.cx)return;var u=t-acc,len=LEN(x),shot=x.cx.shot,o=c.F.ALL[shot];if(!o)return;
-  var j=i,us=u;while(j>0&&sc[j-1].cx&&sc[j-1].cx.shot===shot){j--;us+=LEN(sc[j])}var prev=j>0&&sc[j-1].cx?sc[j-1].cx.shot:null,last=!(sc[i+1]&&sc[i+1].cx&&sc[i+1].cx.shot===shot),tail=o.raw?1:.8,a=x.cx.a,b=x.cx.b,tau;
+CX.mount=function(P,root){css();var pls=[];P.scenes.forEach(function(x){if(x.cx&&pls.indexOf(x.cx.p)<0)pls.push(x.cx.p)});if(!pls.length)return null;
+  var wrap=document.createElement('div'),Fs={},sts={},ok=true;wrap.className='tlcx';
+  pls.forEach(function(pl){if(!ok)return;/* أرقام كل مسرح: مشاهد منظومته، ومعاها مشاهد الحكاية العامة (الافتتاح والملخص و«مصر بتنوّر» والختام) */var sub=P.scenes.filter(function(x){return x.cx&&(x.cx.p===pl||!/^(tsrf|simp)_/.test(x.id))}),MD=pl==='simp'?mkDataSimp(sub):mkData(sub);if(!MD){ok=false;return}
+    var st=document.createElement('div'),order=[];st.className='tlcx-st';wrap.appendChild(st);P.scenes.forEach(function(x){if(x.cx&&x.cx.p===pl&&order.indexOf(x.cx.shot)<0)order.push(x.cx.shot)});Fs[pl]=film(st,MD.S,MD.D,order,logos());sts[pl]=st});
+  if(!ok)return null;pls.slice(1).forEach(function(pl){wrap.removeChild(sts[pl])});root.insertBefore(wrap,root.firstChild);root.classList.add('cx');
+  var c={wrap:wrap,st:sts[pls[0]],sts:sts,Fs:Fs,F:Fs[pls[0]],cur:pls[0],sw:0,sh:0};CX.fit(c,root);return c};
+CX.fit=function(c,root){var w=root.clientWidth||window.innerWidth,hh=root.clientHeight||window.innerHeight;if(w===c.sw&&hh===c.sh)return;c.sw=w;c.sh=hh;var k;for(k in c.sts)c.sts[k].style.transform='scale('+Math.min(w/1920,hh/1080)+')'};
+CX.frame=function(P,t){var c=P.cx;if(!c||!c.Fs)return;CX.fit(c,P.root);var sc=P.scenes,n=sc.length,i=0,acc=0,l;if(!n)return;var total=0;for(l=0;l<n;l++)total+=LEN(sc[l]);t=Math.max(0,Math.min(total-.002,t));
+  while(i<n-1&&acc+LEN(sc[i])<=t){acc+=LEN(sc[i]);i++}var x=sc[i];if(!x.cx)return;var u=t-acc,len=LEN(x),shot=x.cx.shot,pl=x.cx.p,F=c.Fs[pl],o=F&&F.ALL[shot];if(!o)return;
+  if(c.cur!==pl){var k;for(k in c.sts){if(k===pl){if(!c.sts[k].parentNode)c.wrap.appendChild(c.sts[k])}else if(c.sts[k].parentNode)c.wrap.removeChild(c.sts[k])}c.cur=pl}
+  /* كل مسرح ليه ساعته: الفصل بيبدأ من الأسود والخريطة بتترسم، وبيقفل على الأسود قبل الفصل اللي بعده */var r0=acc,r1=acc+len,m;for(m=i;m>0&&sc[m-1].cx&&sc[m-1].cx.p===pl;m--)r0-=LEN(sc[m-1]);for(m=i+1;m<n&&sc[m].cx&&sc[m].cx.p===pl;m++)r1+=LEN(sc[m]);
+  var j=i,us=u;while(j>0&&sc[j-1].cx&&sc[j-1].cx.p===pl&&sc[j-1].cx.shot===shot){j--;us+=LEN(sc[j])}var prev=j>0&&sc[j-1].cx&&sc[j-1].cx.p===pl?sc[j-1].cx.shot:null,last=!(sc[i+1]&&sc[i+1].cx&&sc[i+1].cx.p===pl&&sc[i+1].cx.shot===shot),tail=o.raw?1:.8,a=x.cx.a,b=x.cx.b,tau;
   var end=last?o.dur-tail:b,seg=Math.max(.01,end-a),av=Math.max(.01,last?len-tail:len),sp=seg/av;/* الكلام أطول بكتير من الحركة: الحركة بتمشي على نص سرعتها وتثبت (القياس بالتسجيلات الحقيقية يوم 10 ديسمبر) */if(sp<.5)sp=.5;tau=last&&u>=len-tail?end+(u-(len-tail)):Math.min(a+u*sp,end-.001);
-  var silent=P.muted||!(P.audio&&P.audio[x.id]),cc=silent?capAt(x,u,len):['',0];c.F.render(t,shot,tau,us,prev,cc[0],cc[1],pr(t,total-.7,total))};
+  var silent=P.muted||!(P.audio&&P.audio[x.id]),cc=silent?capAt(x,u,len):['',0];F.render(t-r0,shot,tau,us,prev,cc[0],cc[1],Math.max(pr(t,total-.7,total),r1<total-.01?pr(t,r1-.45,r1-.02):0))};
 CX.unmount=function(P){var c=P&&P.cx;if(c&&c.wrap&&c.wrap.parentNode)c.wrap.parentNode.removeChild(c.wrap);if(P)P.cx=null};
 window.TL_CX=CX;
 })();

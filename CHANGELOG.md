@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-293 · Cinematic story form: the leadership story (202612110026)
+- Major · FR-STORY-13 (extended). Owner's «كمل», 11 Dec 2026. `web/tl_cx.js` only. The leadership cut: opening and summary cards (`intro`, `duo`), a chapter for Transactions and one for Facilitation (the chapter card plays the platform's own opening shot, then its shots), and the closing lights with the leadership layers (`egl`, `outro`). One film per chapter with its own figures and clock; chapters of platforms without cinematic shots are not in the cut. Same scenes, texts and recordings as the classic leadership story. Transactions `trend` header drops its second line when the peak label sits under it. No change to keys, vault, build or external services. Verified on a local build with synthetic data (whole timeline with no shot in error, external edition without money text, cuts with scenes removed, an 87.5 s MP4 across both chapters; classic leadership, Transactions and Facilitation checks unchanged). Not verified: real figures and recordings, the cut watched at normal speed. Record: `taxlens-src/design/cinematic-form/RECORD.md` §9.
+
 ## CR-2026-292 · Administration screen, slice 3: users and the edit form on a phone (202612110012)
 - Minor · FR-ADM-09. A user block is 223 to 247 px where it was 460 px; the edit form is one column at 16 px. Display layer only (web/tl_admin2.js), phone widths only. Verified on a local build with a throwaway local admin at 390x844, 360x740 and 1366x768. A real phone, the permission matrix on a phone and the English form were not exercised.
 
