@@ -93,6 +93,10 @@
 | FR-GEO-07 | Geography | `خريطة مصر الضريبية` | Home → 🗺 خريطة مصر الضريبية; click a system card; switch the measure |  |
 | FR-GEO-08 | Geography | `🎯 أهداف المنظومات` | Admin: 🎯 الأهداف on the Egypt tax map; switch to الهدف |  |
 | FR-GEO-09 | Geography | `gm_intro` | Egypt tax map: 🎙 جولة الوزير / ▶ فيلم الانتشار |  |
+| FR-GEO-15 | Geography | `function geoApproved` | Open Interactive maps: Giza, Luxor and Aswan have the same outlines as on the governorate screen; flow, offices and foreign views show all of Egypt between the bars |  |
+| FR-GEO-16 | Geography | `function stackMax` | Tick the forecast on the last observed date: the map does not change; play split columns: the columns grow; choose circles in 3D: the flat map shows with a note |  |
+| FR-GEO-17 | Geography | `function syncPlay` | Press play: the button reads pause; exit full screen five times: one rail while open, none after; on a 390 px screen date, total, legend and timeline are all visible |  |
+| FR-GEO-18 | Geography | `.tlq[data-n] .tlq-main` | Open the Egypt tax map at 360 px: the map is about 340 px wide with all governorates; the comparison dialog has no clipped edge |  |
 | FR-TSRF-14 | Transactions | `id="imap-sub"` | Open Interactive maps: the top bar shows Maps | Foreigners; Foreigners opens its page with the switch above it and Interactive maps stays the selected menu entry; Maps returns to a drawn map; no menu lists Foreigners |  |
 | FR-GEO-10 | Geography | `غرفة العمليات الموحّدة` | Home → 🖥 غرفة العمليات; first sign-in of the day |  |
 | FR-GEO-11 | Geography | `من غير إحداثيات منشورة` | Egypt tax map: 📍 المأموريات |  |

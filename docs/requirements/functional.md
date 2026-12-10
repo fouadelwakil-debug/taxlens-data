@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612100615`.
+Priority: all listed requirements are **implemented** in build `202612100630`.
 
 
 ## Portal
@@ -183,6 +183,10 @@ Priority: all listed requirements are **implemented** in build `202612100615`.
 | **FR-GEO-07** | The Egypt tax map shall colour governorates by any system the user can see, by count, per 1,000 residents (CAPMAS population) or an engagement index (100 = national average), with top and bottom rankings. | Home → 🗺 خريطة مصر الضريبية; click a system card; switch the measure |
 | **FR-GEO-08** | Admins shall set a national goal per system; each governorate is shown as % of its population-share goal. Goals are stored in vault.goals, encrypted with each platform key. | Admin: 🎯 الأهداف on the Egypt tax map; switch to الهدف |
 | **FR-GEO-09** | The Egypt tax map shall offer a narrated minister tour across all systems the user can see (approved voice when recorded with the leadership story) and a timelapse film from the first saved report. | Egypt tax map: 🎙 جولة الوزير / ▶ فيلم الانتشار |
+| **FR-GEO-15** | The interactive maps shall draw the governorates from the approved administrative boundaries embedded in the app (the same ones the governorate screen and the Egypt tax map use), in every mode and in true 3D, with anchors at the boundaries' own centroids and no hand adjustment; no river curve is drawn (the river and lakes show as the gaps the boundaries leave). The older hand-drawn paths remain only as a fallback. In full screen the flat views fit between the top and bottom bars and every encoding opens on the national frame. | Open Interactive maps: Giza, Luxor and Aswan have the same outlines as on the governorate screen; flow, offices and foreign views show all of Egypt between the bars |
+| **FR-GEO-16** | Interactive-map encodings shall keep one scale for the whole timeline per metric (columns, split columns, circles); a forecast or scenario shall not rescale observed figures; circle area shall follow the value; selection shall not change a column's height; true 3D shall fall back to the flat map for encodings it does not draw (split columns, circles, foreign layer, actions). Every legend shall state unit and period, whole-period layers shall say they do not change with the timeline, forecast and scenario shall be named apart, the date shall carry its year and the total shall be the dated period's figure. No arc shall link a nationality to a governorate. | Tick the forecast on the last observed date: the map does not change; play split columns: the columns grow; choose circles in 3D: the flat map shows with a note |
+| **FR-GEO-17** | The interactive map shall show a change of mode or metric without blending two encodings; the play button's name and pressed state shall follow playback; reduced-motion users shall get cuts instead of camera moves and no ambient redraw; a wheel or drag shall take the camera back from a running move; the full-screen stage shall remove everything it added on exit, shall not re-open by itself, shall close when its page is hidden and shall not draw while hidden. On phones the full-screen stage shall keep a fixed order (timeline, tools, date and total, legend, map) with a visible legend. | Press play: the button reads pause; exit full screen five times: one rail while open, none after; on a 390 px screen date, total, legend and timeline are all visible |
+| **FR-GEO-18** | On phones the Egypt tax map shall use one column with the map first at full width, and its comparison dialog shall stay inside the screen with one map per row. | Open the Egypt tax map at 360 px: the map is about 340 px wide with all governorates; the comparison dialog has no clipped edge |
 
 ## Transactions
 
