@@ -10465,7 +10465,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612102339',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612102357',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -13342,7 +13342,10 @@ setInterval(tick,400);
 </script>
 <script>/* إدارة المستخدمين: تبويبات بدل الصفحة الطويلة + بحث + قائمة/مصفوفة */
 (function(){
-var TABS=[['users','المستخدمين',/^(المستخدمين|إضافة مستخدم|مصفوفة الصلاحيات)/],['groups','المجموعات',/^المجموعات/],['activity','النشاط',/نشاط|إحصاءات|الاستخدام/],['comms','الإشعارات والتقارير',/إشعار|التقرير المجدول|التقارير المجدولة/],['story','الحكاية',/الحكاية|المعاينة/],['settings','الإعدادات',/./]];
+/* ADM-S2: four groups by task and a start page, in place of six tabs by code section. Cards are still the ones the screen renders; this layer only decides which group shows them. */
+var TABS=[['home','البداية',null],['people','الناس',/^(المستخدمين|إضافة مستخدم|مصفوفة الصلاحيات|المجموعات)/],['watch','المتابعة',/نشاط|إحصاءات|الاستخدام/],['comms','التواصل',/إشعار|التقرير المجدول|التقارير المجدولة/],['platform','المنصة',/./]];
+var OLD={users:'people',groups:'people',activity:'watch',story:'platform',settings:'platform'};
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
 var css=`
 #tl-radmin .tla-tabs{display:flex;gap:2px;border-bottom:1px solid #E5E7EB;margin:6px -12px 22px;padding:8px 12px 0;position:sticky;top:var(--tla-top,64px);background:rgba(243,246,251,.94);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);z-index:20;overflow-x:auto;transition:box-shadow .2s}#tl-radmin .tla-tabs.stuck{box-shadow:0 8px 18px -10px rgba(16,32,72,.25)}
@@ -13371,38 +13374,60 @@ var css=`
 #tl-radmin .ef .efdet{grid-column:1/-1;border:1px solid #ECEEF2;border-radius:12px;padding:10px 14px;margin-top:6px}
 #tl-radmin .ef .efdet summary{cursor:pointer;font-weight:600;color:#1F4C9A}
 #tl-radmin .tla-empty{padding:18px;color:#6B7280;text-align:center}
+#tl-radmin.tla-home-on .bar.tla-idle{display:none}#tl-radmin .tla-home{max-width:1150px;margin:0 auto 18px}#tl-radmin .tla-home[hidden],#tl-radmin .tla-srow[hidden]{display:none!important}
+#tl-radmin .tla-hs{color:var(--im-muted,#4D5B72);font-size:13.5px;margin:0 0 14px}#tl-radmin .tla-hs:after{content:"";display:block;width:56px;height:3px;border-radius:2px;background:var(--im-red-600,#D6202E);margin-top:10px}
+#tl-radmin .tla-hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+#tl-radmin .tla-hg button{display:flex;flex-direction:column;gap:6px;text-align:start;background:#fff;border:1px solid var(--im-line,#DDE3EC);border-radius:14px;padding:16px 18px;font:inherit;cursor:pointer;min-height:92px}
+#tl-radmin .tla-hg button b{font-size:16px;color:var(--im-navy-700,#14306A)}#tl-radmin .tla-hg button span{font-size:13px;line-height:1.6;color:var(--im-muted,#4D5B72)}
+#tl-radmin .tla-hg button:hover{border-color:var(--im-navy-700,#14306A)}#tl-radmin .tla-hg button:focus-visible,#tl-radmin .tla-srow button:focus-visible{outline:3px solid var(--im-focus,#F2B705);outline-offset:2px}
+#tl-radmin .tla-srow{max-width:1150px;margin:0 auto 14px;box-sizing:border-box;background:#fff;border:1px solid var(--im-line,#DDE3EC);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#tl-radmin .tla-srow b{display:block;color:var(--im-navy-700,#14306A);font-size:15px}#tl-radmin .tla-srow span{font-size:13px;color:var(--im-muted,#4D5B72)}
 /* ADM-1 (slice 1): the platform's own navy and red signal line in place of neutral black; visible focus; the publish bar rests while there is nothing to publish and stays clear of the floating buttons */
 #tl-radmin .tla-tabs button.on{color:var(--im-navy-700,#14306A)}#tl-radmin .tla-tabs button.on:after{background:var(--im-red-600,#D6202E);height:3px}
 #tl-radmin .tla-tabs b{background:#E8EEF8;color:var(--im-navy-700,#14306A)}
 #tl-radmin .tla-add{background:var(--im-navy-700,#14306A)}#tl-radmin .tla-tools .seg button.on{color:var(--im-navy-700,#14306A)}
 #tl-radmin .tla-tabs button:focus-visible,#tl-radmin .tla-tools button:focus-visible,#tl-radmin .btn:focus-visible,#tl-radmin .tla-tools input:focus-visible{outline:3px solid var(--im-focus,#F2B705);outline-offset:2px}
-#tl-radmin .bar{padding-left:96px}html.tla-bar-on #tlp-toasts{bottom:calc(var(--tla-bar,72px) + 12px)}
+#tl-radmin .bar{padding-left:96px}html.tla-bar-on #tlp-toasts{bottom:calc(var(--tla-bar,72px) + 12px)!important}
 #tl-radmin .bar.tla-idle{position:static;box-shadow:none;border-top:1px solid var(--l,#D9E0EA);background:none;padding:8px 14px}#tl-radmin .bar.tla-idle .acts{display:none}
-@media(max-width:700px){#tl-radmin .bar{padding-left:68px}#tl-radmin .tla-tabs{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}}
+@media(max-width:700px){#tl-radmin .bar{padding-left:68px}#tl-radmin .tla-tabs button{padding:12px 10px;font-size:14px}#tl-radmin .tla-tabs.tla-more{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}}
 `;
 function css1(){if(document.getElementById('tla-css'))return;var s=document.createElement('style');s.id='tla-css';s.textContent=css;document.head.appendChild(s)}
 function title(c){var h=c.querySelector('h2,h3');return h?h.textContent.trim():''}
-function tabOf(c){var t=title(c);for(var i=0;i<TABS.length-1;i++)if(TABS[i][2].test(t))return TABS[i][0];return 'settings'}
-function cur(){return ls('tla_tab')||'users'}
-function apply(sec){var tab=cur();var cards=[].slice.call(sec.querySelectorAll('.card'));var cnt={};
+function tabOf(c){var t=title(c);for(var i=1;i<TABS.length-1;i++)if(TABS[i][2].test(t))return TABS[i][0];return 'platform'}
+function cur(){var t=ls('tla_tab')||'home';return OLD[t]||t}
+function homeFill(sec,home){var nU=sec.querySelectorAll('[data-tla="users-list"] tr[data-u]').length,pd=sec.querySelector('[data-r=pending]'),pt=pd?pd.textContent:'';
+ var A=[['add','أضيف مستخدم','حساب جديد بمجموعته ومنصاته'],['edit','أعدّل مستخدم أو صلاحية','ابحث بالاسم وغيّر المجموعة أو المنصات أو كلمة السر'],['who','أشوف مين دخل','حالة المستخدمين وسجل الحركات والاستخدام'],['notify','أبعت إشعار للمستخدمين','رسالة جوه المنصة أو إيميل للكل'],['report','التقرير المجدول','مواعيد إرسال التقرير وتجربته'],['data','أرجّع البيانات لنسخة سابقة','سجل تحديثات البيانات والرجوع']];
+ var h='<p class="tla-hs">'+(nU?'المستخدمين: '+nU+' · ':'')+esc(pt)+'</p><div class="tla-hg">'+A.map(function(a){return'<button type="button" data-go="'+a[0]+'"><b>'+a[1]+'</b><span>'+a[2]+'</span></button>'}).join('')+'</div>';
+ if(home.__h!==h){home.__h=h;home.innerHTML=h}}
+function go(sec,g){var M={add:'people',edit:'people',who:'watch',notify:'comms',report:'comms',data:'platform'};ls('tla_tab',M[g]||'home');apply(sec);window.scrollTo({top:0});
+ setTimeout(function(){if(g==='add'){var c=sec.querySelector('[data-tla="users-add"]'),ab=sec.querySelector('.tla-add');if(c&&ab&&c.hasAttribute('data-tla-closed'))ab.click()}else if(g==='edit'){var q=sec.querySelector('.tla-q');q&&q.focus()}
+  else{var rx={notify:/إشعار/,report:/التقرير المجدول|التقارير المجدولة/,data:/سجل تحديثات/}[g];if(rx){var c2=[].filter.call(sec.querySelectorAll('.card'),function(c){return !c.hasAttribute('data-tla-hide')&&rx.test(title(c))})[0];if(c2)try{c2.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}}},80)}
+function storyRow(sec){var d=document.createElement('div');d.className='tla-srow';var st=document.getElementById('tls2-btn');
+ d.innerHTML='<div><b>ضبط الحكاية وترتيب المشاهد</b><span>إعدادات طويلة، فمقفولة لحد ما تحتاجها.</span></div><div class="acts">'+(st?'<button type="button" class="btn p" data-s="studio">افتح استديو الحكايات</button>':'')+'<button type="button" class="btn" data-s="toggle"></button></div>';
+ d.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;if(b.dataset.s==='studio'){var x=document.getElementById('tls2-btn');x&&x.click()}else{ls('tla_story',ls('tla_story')==='1'?'0':'1');apply(sec)}});return d}
+function apply(sec){var tab=cur();var cards=[].slice.call(sec.querySelectorAll('.card'));var cnt={home:1},firstStory=null;
  cards.forEach(function(c){if(c.parentElement&&c.parentElement.closest('.card'))return;if(c.hidden&&!c.hasAttribute('data-tla-hide'))return;var t=tabOf(c);c.dataset.tlaTab=t;cnt[t]=(cnt[t]||0)+1;
   var tt=title(c);if(/^المستخدمين/.test(tt))c.dataset.tla='users-list';else if(/^إضافة مستخدم/.test(tt))c.dataset.tla='users-add';else if(/^مصفوفة الصلاحيات/.test(tt))c.dataset.tla='users-matrix';
-  var show=t===tab;if(t==='users'){var v=ls('tla_view')||'list';if(c.dataset.tla==='users-matrix'&&v!=='matrix')show=false;if(c.dataset.tla==='users-list'&&v==='matrix')show=false}
+  var story=t==='platform'&&/الحكاية|المعاينة/.test(tt);if(story&&!firstStory)firstStory=c;
+  var show=t===tab;if(t==='people'){var v=ls('tla_view')||'list';if(c.dataset.tla==='users-matrix'&&v!=='matrix')show=false;if(c.dataset.tla==='users-list'&&v==='matrix')show=false}
+  if(story&&ls('tla_story')!=='1')show=false;
   if(show)c.removeAttribute('data-tla-hide');else c.setAttribute('data-tla-hide','')});
- var bar=sec.querySelector('.tla-tabs');if(bar)[].forEach.call(bar.children,function(b){b.classList.toggle('on',b.dataset.t===tab);b.hidden=!cnt[b.dataset.t];var n=b.querySelector('b');if(n)n.remove();if(b.dataset.t==='users'){var nU=sec.querySelectorAll('[data-tla="users-list"] tr[data-u]').length;if(nU){var x=document.createElement('b');x.textContent=nU;b.appendChild(x)}}});
- var tools=sec.querySelector('.tla-tools');if(tools)tools.hidden=tab!=='users';filter(sec);
+ var bar=sec.querySelector('.tla-tabs');if(bar)[].forEach.call(bar.children,function(b){b.classList.toggle('on',b.dataset.t===tab);b.setAttribute('aria-selected',String(b.dataset.t===tab));b.hidden=!cnt[b.dataset.t];var n=b.querySelector('b');if(n)n.remove();if(b.dataset.t==='people'){var nU=sec.querySelectorAll('[data-tla="users-list"] tr[data-u]').length;if(nU){var x=document.createElement('b');x.textContent=nU;b.appendChild(x)}}});
+ var tools=sec.querySelector('.tla-tools');if(tools)tools.hidden=tab!=='people';filter(sec);
+ sec.classList.toggle('tla-home-on',tab==='home');var home=sec.querySelector('.tla-home');if(home){home.hidden=tab!=='home';if(tab==='home')homeFill(sec,home)}
+ var sr=sec.querySelector('.tla-srow');if(!sr&&firstStory){sr=storyRow(sec);firstStory.parentNode.insertBefore(sr,firstStory)}if(sr){sr.hidden=tab!=='platform';var tb=sr.querySelector('[data-s=toggle]'),tx=ls('tla_story')==='1'?'اخفي الإعدادات':'اعرض الإعدادات هنا';if(tb&&tb.textContent!==tx)tb.textContent=tx}
  /* ADM-1: the screen is named for what it is; the editing hint belongs to the users tab; the publish bar shows its actions only while something waits */
- var h1=sec.querySelector('.top h1');if(h1&&h1.textContent==='إدارة المستخدمين')h1.textContent='إدارة المنصة';var sb=sec.querySelector('.top .sub');if(sb)sb.hidden=tab!=='users';
+ var h1=sec.querySelector('.top h1');if(h1&&h1.textContent==='إدارة المستخدمين')h1.textContent='إدارة المنصة';var sb=sec.querySelector('.top .sub');if(sb)sb.hidden=tab!=='people';
  var pbar=sec.querySelector('.bar'),pd=sec.querySelector('[data-r=pending]');if(pbar){pbar.classList.toggle('tla-idle',!pd||/مفيش تعديلات/.test(pd.textContent));var pb=pbar.querySelector('[data-a=pub]');if(pb&&pb.textContent==='إعادة محاولة النشر')pb.textContent='نشر التغييرات'}
  /* notification toasts sit at the bottom too: while the bar is active they stand above it */
  var act=!!(pbar&&!pbar.classList.contains('tla-idle'));document.documentElement.classList.toggle('tla-bar-on',act);if(act)document.documentElement.style.setProperty('--tla-bar',pbar.offsetHeight+'px');
- if(bar){var on=bar.querySelector('button.on');if(on&&bar.scrollWidth>bar.clientWidth+4&&sec.__tlaTab!==tab){sec.__tlaTab=tab;try{on.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}}}
+ if(bar){bar.classList.toggle('tla-more',bar.scrollWidth>bar.clientWidth+4);var on=bar.querySelector('button.on');if(on&&bar.scrollWidth>bar.clientWidth+4&&sec.__tlaTab!==tab){sec.__tlaTab=tab;try{on.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}}}
 function filter(sec){var q=((sec.querySelector('.tla-q')||{}).value||'').trim().toLowerCase();var rows=sec.querySelectorAll('[data-tla="users-list"] tr[data-u], [data-tla="users-matrix"] tbody tr');[].forEach.call(rows,function(r){r.style.display=!q||r.textContent.toLowerCase().indexOf(q)>=0||(r.dataset.u||'').toLowerCase().indexOf(q)>=0?'':'none'})}
 function build(sec){if(sec.$tla)return;sec.$tla=1;css1();var w=sec.querySelector('.w');if(!w)return;var top=w.querySelector('.top')||w.firstElementChild;
  var bar=document.createElement('div');bar.className='tla-tabs';bar.setAttribute('role','tablist');
  TABS.forEach(function(t){var b=document.createElement('button');b.type='button';b.dataset.t=t[0];b.setAttribute('role','tab');b.textContent=t[1];b.onclick=function(){ls('tla_tab',t[0]);apply(sec);window.scrollTo({top:0})};bar.appendChild(b)});
  var tools=document.createElement('div');tools.className='tla-tools';tools.innerHTML='<input class="tla-q" type="search" placeholder="ابحث باسم المستخدم أو الاسم أو المجموعة…"><div class="seg"><button type="button" data-v="list">قائمة</button><button type="button" data-v="matrix">مصفوفة الصلاحيات</button></div><button type="button" class="tla-add">+ مستخدم جديد</button>';
- top.after(bar);bar.after(tools);
+ top.after(bar);bar.after(tools);var home=document.createElement('div');home.className='tla-home';tools.after(home);home.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)go(sec,b.dataset.go)});
  tools.querySelector('.tla-q').addEventListener('input',function(){filter(sec)});
  tools.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){ls('tla_view',b.dataset.v);tools.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===b)});apply(sec)}});
  var v=ls('tla_view')||'list';tools.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});
@@ -13410,7 +13435,8 @@ function build(sec){if(sec.$tla)return;sec.$tla=1;css1();var w=sec.querySelector
  apply(sec);
  var t=null;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){var a=sec.querySelector('[data-tla="users-add"]');apply(sec);if(a&&!a.$init){a.$init=1;a.setAttribute('data-tla-closed','')}},120)}).observe(sec,{childList:true,subtree:true});
  setTimeout(function(){var a=sec.querySelector('[data-tla="users-add"]');if(a&&!a.$init){a.$init=1;a.setAttribute('data-tla-closed','')}},300)}
-setInterval(function(){var s=document.getElementById('tl-radmin');if(s&&!s.hidden)build(s);else document.documentElement.classList.remove('tla-bar-on')},600);
+/* every time the screen is opened it starts at the start page */
+setInterval(function(){var s=document.getElementById('tl-radmin');if(s&&!s.hidden){if(!s.__vis){s.__vis=1;ls('tla_tab','home');if(s.$tla)apply(s)}build(s)}else{if(s)s.__vis=0;document.documentElement.classList.remove('tla-bar-on')}},600);
 })();
 </script><script>/* Ctrl+K: شريط أوامر سريع (للتصميم الجديد) */
 (function(){
