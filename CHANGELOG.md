@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-292 · Administration screen, slice 3: users and the edit form on a phone (202612110012)
+- Minor · FR-ADM-09. A user block is 223 to 247 px where it was 460 px; the edit form is one column at 16 px. Display layer only (web/tl_admin2.js), phone widths only. Verified on a local build with a throwaway local admin at 390x844, 360x740 and 1366x768. A real phone, the permission matrix on a phone and the English form were not exercised.
+
 ## CR-2026-291 · Administration screen, slice 2: a start page with direct actions and four groups by task (202612102357)
 - Major · FR-ADM-08. Six tabs by code section become a start page and four groups; the 7,200 px story settings are folded behind one row, nothing removed. Also fixes a CR-2026-290 defect: on phone widths a notification toast could sit over the active publish bar. Display layer only (web/tl_admin2.js). Verified on a local build with a throwaway local admin at 1366x768 and 390x844. The English form of the new texts, publishing from the screen, the owner's own account and screen readers were not exercised.
 
