@@ -18,6 +18,9 @@
 | FR-ADM-03 | Admin | `admin force-update` | Set force; clients reload | NFR-SEC-06, RISK-02, RISK-03 |
 | FR-ADM-04 | Admin | `Interface version switch` | Set uiAll=v2 | NFR-SEC-06, RISK-02, RISK-03 |
 | FR-ADM-05 | Admin | `التقرير المجدول` | Open as manager after schedule | NFR-SEC-06, RISK-02, RISK-03 |
+| FR-NOT-02 | Notifications | `function nPump` | Raise ten mixed messages within half a second at 390 and 1440 px: no card overlaps another, the limit holds, failures are visible at once; hover a card past its time: it stays |  |
+| FR-UX-38 | UX | `tl-overlay` | On a phone open Transactions, switch to Facilitations and tap the second dock item: Facilitations changes page; press Escape with the switcher open: it closes and its button has the focus |  |
+| FR-UX-39 | UX | `TL_NAV_HIST` | Open Transactions, two pages, then Facilitations: Back walks the same places in reverse down to the home page; Forward returns |  |
 | FR-NOT-01 | Notifications | `dismissed notifications are kept in localStorage and IndexedDB` | Publish notice; dismiss; sign in again |  |
 | FR-DATA-01 | Data update | `مركز تحديث البيانات` | Run update; inspect network: only encrypted payloads | NFR-PRIV-01, ADR-0005 |
 | FR-DATA-02 | Data update | `disposals data upload (tasrofat.xlsx)` | Upload sheet; weekly totals match source | NFR-PRIV-01, ADR-0005 |

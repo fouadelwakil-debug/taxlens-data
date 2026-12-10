@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612100645`.
+Priority: all listed requirements are **implemented** in build `202612100700`.
 
 
 ## Portal
@@ -33,6 +33,19 @@ Priority: all listed requirements are **implemented** in build `202612100645`.
 | **FR-ADM-03** | Admins with grant_force shall force every client onto the latest app version. | Set force; clients reload |
 | **FR-ADM-04** | Admins shall choose the interface version (v1, v2, clean) per user or for everyone. | Set uiAll=v2 |
 | **FR-ADM-05** | A leadership summary shall be e-mailed once a week, on the first opening by the manager's account after the scheduled time. | Open as manager after schedule |
+
+## Notifications
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-NOT-02** | Transient messages shall have one owner and one host: at most three cards on wide screens and two on phones, the rest queued; a failure is shown before routine messages and replaces the oldest routine card in place; the same event repeats as one card with a count; a burst of waiting routine messages becomes one line; timers start when a card is shown and pause under the pointer or the focus; every card has a close button and never takes focus; one polite announcement per burst and an alert for failures; no motion under reduced motion. The host sits above the phone dock and the map bars and inside the fullscreen element. During a presentation (meeting mode, map presentation, operations room) routine messages wait. The bell history is unchanged. | Raise ten mixed messages within half a second at 390 and 1440 px: no card overlaps another, the limit holds, failures are visible at once; hover a card past its time: it stays |
+
+## UX
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-UX-38** | On phones the dock shall act on the platform that is open, shall not appear on the home page and shall mark its current item; the header shall show and announce the full name of the open system; Escape shall close the system switcher, the user menu and the notifications panel and return focus to the button that opened them, and the notifications panel shall not stay open together with a header menu. | On a phone open Transactions, switch to Facilitations and tap the second dock item: Facilitations changes page; press Escape with the switcher open: it closes and its button has the focus |
+| **FR-UX-39** | Back and Forward shall stay inside the app in every design: one history entry per settled place (platform and page), restored through the platform's own controls so permissions keep applying. | Open Transactions, two pages, then Facilitations: Back walks the same places in reverse down to the home page; Forward returns |
 
 ## Notifications
 
