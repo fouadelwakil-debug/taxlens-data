@@ -83,7 +83,7 @@
 | FR-UX-05 | Experience | `حارس الرسومات` | Load platform with missing series |  |
 | FR-STORY-01 | Story | `«مصر بتنوّر»` | Play story | RISK-02 |
 | FR-STORY-02 | Story | `ضبط الحكاية + أصوات ElevenLabs` | Generate voice; play as user | RISK-02 |
-| FR-STORY-03 | Story | `نطق الأرقام بالعامية المصرية` | Play story; check TL_STORY_TEXTS | RISK-02 |
+| FR-STORY-03 | Story | `نطق الأرقام بالعامية المصرية` | Play story; check TL_STORY_TEXTS: 1.84 مليار reads «مليار وتُمنُمِيّة وأربعين مليون», «4 محافظات» reads «أربع محافظات» | RISK-02 |
 | FR-STORY-04 | Story | `تشغيل فعلي على مستوى الجمهورية` | Play story as rasha; check TL_STORY_TEXTS | RISK-02 |
 | FR-STORY-05 | Story | `Plateforme de suivi des systèmes fiscaux` | Play story in EN/FR as rasha; check audio packs | RISK-02 |
 | FR-STORY-06 | Story | `سباق المحافظات` | Play tsrf and simp stories in AR/EN; check news, chn, race scenes | RISK-02 |

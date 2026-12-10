@@ -10459,7 +10459,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612102238',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612102247',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -14000,28 +14000,39 @@ var M=['يناير','فبراير','مارس','أبريل','مايو','يوني�
 function D0(s){return new Date(String(s).slice(0,10)+'T12:00:00')}function dA(s){var d=D0(s);return d.getDate()+' '+M[d.getMonth()]}
 function fN(v){return Math.round(v||0).toLocaleString('en-US')}
 function fC(v){var a=Math.abs(+v||0),s=v<0?'-':'';return a>=1e9?s+(a/1e9).toFixed(2)+LL(' مليار',' billion',' milliard'):a>=1e6?s+(a/1e6).toFixed(1)+LL(' مليون',' million',' million'):a>=1e3?s+(a/1e3).toFixed(1)+LL(' ألف','K',' k'):s+fN(a)}
-/* ---------- نطق الأرقام بالعامية المصرية (CR-2026-017) ----------
-   أي رقم في النص المنطوق بيتقرّب لأقرب رقم صحيح في أكبر وحدة (مليار/مليون/ألف) وقبله «حوالي»، وبيتكتب بالكلام المصري عشان الصوت ما يقراهوش فصحى. */
+/* ---------- نطق الأرقام بالعامية المصرية (CR-2026-017، واتعدّل في CR-2026-285 باختيار صاحب المنصة بعد عينتين صوت) ----------
+   الرقم بيتقال بالدقة اللي على الشاشة: المليار بملايينه (لأقرب 10 مليون)، والمليون بمئات الألوف، والألوف بالمئات، وأقل من 10 آلاف بالظبط.
+   «حوالي» مرة واحدة في الجملة ولما الرقم اتقرّب بس. العدد من 3 لـ10 قبل المعدود بصيغته القصيرة (أربع محافظات، تمن أسابيع).
+   الكلمات اللي الصوت ممكن يقراها غلط متشكّلة (مِيّة، مِيتين، سِتّ، تَمَن)، وحروف الجر مش مفصولة بشَرطة (بحوالي، لخمسة). */
 var EG1=['','واحد','اتنين','تلاتة','أربعة','خمسة','ستة','سبعة','تمانية','تسعة','عشرة','حداشر','اتناشر','تلاتاشر','أربعتاشر','خمستاشر','ستاشر','سبعتاشر','تمنتاشر','تسعتاشر'],
-  EGT=['','','عشرين','تلاتين','أربعين','خمسين','ستين','سبعين','تمانين','تسعين'],EGH=['','مية','ميتين','تلتمية','ربعمية','خمسمية','ستمية','سبعمية','تمنمية','تسعمية'],
-  EGS=['','','','تلات','أربع','خمس','ست','سبع','تمن','تسع','عشر'];
+  EGT=['','','عشرين','تلاتين','أربعين','خمسين','ستين','سبعين','تمانين','تسعين'],EGH=['','مِيّة','مِيتين','تُلتُمِيّة','رُبعُمِيّة','خُمسُمِيّة','سُتُّمِيّة','سُبعُمِيّة','تُمنُمِيّة','تُسعُمِيّة'],
+  EGS=['','','','تَلات','أربع','خمس','سِتّ','سبع','تَمَن','تسع','عشر'],EGNOUN='محافظات|أسابيع|عمليات|منصات|مأموريات|أيام|شهور|خطوات|أنشطة|قطاعات|جنسيات|وحدات|مشاهد|منظومات|سنين|مرات|نقط|مناطق|طلبات';
 function eg999(n){n=Math.round(n);var h=Math.floor(n/100),r=n%100,o=[];if(h)o.push(EGH[h]);if(r)o.push(r<20?EG1[r]:(r%10?EG1[r%10]+' و':'')+EGT[Math.floor(r/10)]);return o.join(' و')}
-function egN(n){n=Math.round(n);if(n===0)return'صفر';if(n>=1e6){var m=Math.floor(n/1e6),rm=n%1e6;return egScale(m,'مليون','ملايين','اتنين مليون')+(rm?' و'+egN(rm):'')}
-  if(n>=1000){var t=Math.floor(n/1000),rt=n%1000;return egScale(t,'ألف','آلاف','ألفين')+(rt?' و'+eg999(rt):'')}return eg999(n)}
-function egScale(n,one,pl,two){if(n===1)return one;if(n===2)return two;if(n<=10)return EGS[n]+' '+(pl==='آلاف'?'تلاف':pl);return eg999(n)+' '+one}
+function egScale(n,one,pl,two){if(n===1)return one;if(n===2)return two;if(n<=10)return EGS[n]+' '+(pl==='آلاف'?'تَلاف':pl);return eg999(n)+' '+one}
+function egK(k){return egScale(k,'ألف','آلاف','ألفين')}function egM(m){return egScale(m,'مليون','ملايين','اتنين مليون')}function egB(b){return b===1?'مليار':b===2?'اتنين مليار':(b<=10?EGS[b]:eg999(b))+' مليار'}
+function egN(n){n=Math.round(n);if(n===0)return'صفر';if(n>=1e6){var m=Math.floor(n/1e6),rm=n%1e6;return egM(m)+(rm?' و'+egN(rm):'')}
+  if(n>=1000){var t=Math.floor(n/1000),rt=n%1000;return egK(t)+(rt?' و'+eg999(rt):'')}return eg999(n)}
+/* [الكلام، القيمة اللي اتقالت] */
+function egSay(a){
+  if(a>=1e9){var b=Math.floor(a/1e9),m=Math.round((a-b*1e9)/1e7)*10;if(m>=1000){b++;m=0}return[egB(b)+(m?' و'+(m===500?'نُصّ':egM(m)):''),b*1e9+m*1e6]}
+  if(a>=1e8){var mm=Math.round(a/1e6);return mm>=1000?egSay(1e9):[egM(mm),mm*1e6]}
+  if(a>=1e6){var q=Math.floor(a/1e6),k=Math.round((a-q*1e6)/1e5)*100;if(k>=1000){q++;k=0}return[egM(q)+(k?' و'+(k===500?'نُصّ':eg999(k)+' ألف'):''),q*1e6+k*1e3]}
+  if(a>=1e5){var t=Math.round(a/1e3);return t>=1000?egSay(1e6):[egK(t),t*1e3]}
+  if(a>=1e4){var t2=Math.floor(a/1e3),h=Math.round((a-t2*1e3)/100);if(h>=10){t2++;h=0}return[egK(t2)+(h?' و'+EGH[h]:''),t2*1e3+h*100]}
+  var n=Math.round(a);return[egN(n),n]}
 var EGMON='يناير|فبراير|مارس|أبريل|إبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر';
+var EGRX=new RegExp('([.!؟:\\n]\\s*)|(حوالي|نحو|تقريباً|تقريبا)?(\\s*)([+\\-−]?)(?<![A-Za-z\\d.])(\\d[\\d,]*(?:\\.\\d+)?)(?:\\s*(مليار|مليون|ألف))?(\\s*%)?(\\s+(?:'+EGNOUN+')(?![\\u0621-\\u0652]))?','g');
 function SAY(t){if(!t)return t;if(window.TL_SL&&TL_SL.lang()!=='ar')return String(t);t=String(t).replace(/٫/g,'.').replace(/[٠-٩]/g,function(d){return'٠١٢٣٤٥٦٧٨٩'.indexOf(d)});
   t=t.replace(new RegExp('(?<![\\w.])(\\d{1,2})\\s+('+EGMON+')(\\s+(20\\d\\d))?','g'),function(_,d,m,_y,y){return eg999(+d)+' '+m+(y?' ألفين و'+eg999(+y-2000):'')});
-  return t.replace(/(حوالي|نحو|تقريباً|تقريبا)?(\s*)([+\-−]?)(?<![A-Za-z\d.])(\d[\d,]*(?:\.\d+)?)(?:\s*(مليار|مليون|ألف))?(\s*%)?/g,function(all,pre,sp,sg,num,u,pc){
-    var v=parseFloat(num.replace(/,/g,''));if(!isFinite(v))return all;var mul=u==='مليار'?1e9:u==='مليون'?1e6:u==='ألف'?1e3:1,a=v*mul,w,ex;
-    if(!u&&!pc&&/^(19|20)\d\d$/.test(num)){return pre?all:sp+'ألفين'+(v>2000?' و'+eg999(v-2000):'')}
-    if(pc){var r=Math.round(v);ex=r===v;w=eg999(r)+' في المية'}
-    else if(a>=1e9){var b=Math.round(a/1e9);ex=b*1e9===a;w=b===1?'مليار':(b===2?'اتنين':b<=10?EG1[b]:eg999(b))+' مليار'}
-    else if(a>=1e6){var mm=Math.round(a/1e6);ex=mm*1e6===a;w=mm>=1000?'مليار':egScale(mm,'مليون','ملايين','اتنين مليون')}
-    else if(a>=1e4){var k=Math.round(a/1e3);ex=k*1e3===a;w=k>=1000?'مليون':egScale(k,'ألف','آلاف','ألفين')}
-    else if(a>=1000){var hh=Math.round(a/100)*100;ex=hh===a;w=egN(hh)}
-    else{ex=Math.round(a)===a;w=egN(a)}
-    return(pre?pre+sp:sp+(ex?'':'حوالي '))+(sg==='-'||sg==='−'?'ناقص ':'')+w})}
+  var said=false;
+  t=t.replace(EGRX,function(all,stop,pre,sp,sg,num,u,pc,noun){if(stop){said=false;return all}
+    var v=parseFloat(num.replace(/,/g,''));if(!isFinite(v))return all;var mul=u==='مليار'?1e9:u==='مليون'?1e6:u==='ألف'?1e3:1,a=v*mul,w,ex;noun=noun||'';
+    if(!u&&!pc&&/^(19|20)\d\d$/.test(num)){return pre?all:sp+'ألفين'+(v>2000?' و'+eg999(v-2000):'')+noun}
+    if(pc){var r=Math.round(v);ex=Math.abs(r-v)<.05;w=eg999(r)+' في المِيّة'}
+    else{var W=egSay(a);w=W[0];ex=Math.abs(W[1]-a)<=Math.max(.5,a*.0005);if(noun&&!u&&v===Math.round(v)&&v>=3&&v<=10)w=EGS[v]}
+    var ap=!pre&&!ex&&!said?'حوالي ':'';if(pre||!ex)said=true;
+    return(pre?pre+sp:sp+ap)+(sg==='-'||sg==='−'?'ناقص ':'')+w+noun});
+  return t.replace(/(^|[\s(«])((?:و|ف)?(?:لل|ال|[بلك]))ـ\s*(?=[ء-ْ])/g,'$1$2')}
 window.TL_SAY=SAY;
 function fP(x){return(x>=0?'+':'')+x.toFixed(1)+'%'}
 function rows(id){var d=window.dash&&dash.data(id);return d&&d.status==='ok'&&Array.isArray(d.data)?d.data:null}

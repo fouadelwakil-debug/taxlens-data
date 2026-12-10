@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612102201`.
+Priority: all listed requirements are **implemented** in build `202612102238`.
 
 
 ## Portal
@@ -178,7 +178,7 @@ Priority: all listed requirements are **implemented** in build `202612102201`.
 |---|---|---|
 | **FR-STORY-01** | Each platform shall have a narrated weekly story computed from the latest data, ending with the 'Egypt lights up' map scene, with an optional personal spoken welcome. | Play story |
 | **FR-STORY-02** | Admins shall generate story narration with ElevenLabs and publish it encrypted per scene with the key of the platform whose figures the scene speaks (both keys for a scene with two platforms), so a user hears only figures whose key they hold (ADR-0014, CR-2026-191). | Generate voice; play as user |
-| **FR-STORY-03** | Spoken story numbers shall be rounded to the largest whole unit, prefixed with «حوالي» and written in Egyptian colloquial words; the media-monitoring story shall have recorded narration. | Play story; check TL_STORY_TEXTS |
+| **FR-STORY-03** | Spoken story numbers shall be written in Egyptian colloquial words at the precision the screen shows (a billion with its millions to the nearest ten million, a million with its hundreds of thousands, thousands with their hundreds, exact under ten thousand); «حوالي» is said once per sentence and only when a figure was rounded; three to ten before a counted noun take the short form; number words a voice can misread carry diacritics, and an attached preposition is not separated by a tatweel (CR-2026-285, owner's choice after two voice samples); the media-monitoring story shall have recorded narration. | Play story; check TL_STORY_TEXTS: 1.84 مليار reads «مليار وتُمنُمِيّة وأربعين مليون», «4 محافظات» reads «أربع محافظات» |
 | **FR-STORY-04** | The Facilitation and Disposals stories (and the leadership story built from them) shall open with the reporting period from launch to the video date, show the Egyptian Tax Authority and eTax logos on every scene, state the operating mode (Disposals pilot for Cairo, Giza, Qalyubia and Alexandria sellers; Facilitation nationwide), focus Facilitation on activities, and exclude system names (SAP/Excel) and negative figures (rejections, declines, the 20M limit). | Play story as rasha; check TL_STORY_TEXTS |
 | **FR-STORY-05** | The Disposals, Facilitation and leadership stories shall be available in Arabic, English and French, chosen on the story start screen; governorate names and ISIC Rev.4 activity titles (UN, English/French) are translated, and narration is recorded per language in separate encrypted packs (story/<platform>-<lang>.json). | Play story in EN/FR as rasha; check audio packs |
 | **FR-STORY-06** | The Transactions and Facilitation stories shall open with a weekly 'new this week' scene, show registration channels (mobile/web share and weekly stacked trend) and animated races (governorates by transactions, activities by applications), all drawn on-device from published aggregates. | Play tsrf and simp stories in AR/EN; check news, chn, race scenes |

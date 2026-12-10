@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-285 · Spoken numbers in the narration follow the screen (202612102247)
+- Minor · FR-STORY-03 (reworded). Owner's report on the «العمدة» narration and his choice between two voice samples, 10 Dec 2026. `SAY()` now speaks a figure at the precision the screen shows instead of the nearest whole unit (1.84 billion was spoken as «حوالي اتنين مليار»), says «حوالي» once per sentence and only when a figure was rounded, uses the short form of three to ten before a counted noun, adds diacritics to number words a voice can misread and drops the tatweel after an attached preposition. Consequence: every Arabic scene whose spoken text has a number has a new narration hash and stays silent until it is recorded again in the admin recorder (voice credits); English and French recordings are untouched. Verified on a local build with synthetic data (spoken texts of the Transactions story, classic and cinematic stories play). The new recordings can only be judged by the owner.
+
 ## CR-2026-284 · Cinematic story form: the picture follows the narration (202612102238)
 - Minor · FR-STORY-13. Owner's report after the first run with the real recordings: sound and picture apart in some scenes. A scene with a recording now lasts as long as the recording and its part of the shot is spread over that length; each recording sits on what it talks about (first month to today, the standing, the top-five line, the river's total, the closing line after «مصر بتنوّر»); the `m_rise` and `m_dots` recordings leave the cinematic cut because they repeat figures already spoken on the same shot; the forecast shot shows the two figures its recording says. The classic story is unchanged. Verified on a local build with synthetic data and a stand-in length per scene; the real recordings can only be heard on the owner's device.
 
