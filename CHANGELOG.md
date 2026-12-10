@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-270 · Foreigners is the fourth map view beside Governorates and offices, Interactive and Offices map; the Maps | Foreigners switch inside the interactive map is removed (202612100645)
+- Minor · FR-TSRF-14.
+
 ## CR-2026-269 · Interactive maps on the approved boundaries with honest scales and legends: one scale per timeline, forecast and scenario named apart, no blended transitions, play state, reduced motion, clean full-screen exit, phone stage order; Egypt tax map usable on phones (202612100630)
 - Major · ADR-0016, FR-GEO-15, FR-GEO-16, FR-GEO-17, FR-GEO-18.
 
