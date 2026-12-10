@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612100600`.
+Priority: all listed requirements are **implemented** in build `202612100615`.
 
 
 ## Portal
@@ -183,6 +183,17 @@ Priority: all listed requirements are **implemented** in build `202612100600`.
 | **FR-GEO-07** | The Egypt tax map shall colour governorates by any system the user can see, by count, per 1,000 residents (CAPMAS population) or an engagement index (100 = national average), with top and bottom rankings. | Home → 🗺 خريطة مصر الضريبية; click a system card; switch the measure |
 | **FR-GEO-08** | Admins shall set a national goal per system; each governorate is shown as % of its population-share goal. Goals are stored in vault.goals, encrypted with each platform key. | Admin: 🎯 الأهداف on the Egypt tax map; switch to الهدف |
 | **FR-GEO-09** | The Egypt tax map shall offer a narrated minister tour across all systems the user can see (approved voice when recorded with the leadership story) and a timelapse film from the first saved report. | Egypt tax map: 🎙 جولة الوزير / ▶ فيلم الانتشار |
+
+## Transactions
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-TSRF-14** | The Foreigners screen shall be reached from inside Interactive maps: a two-way switch (Maps | Foreigners) sits in the full-screen top bar of Interactive maps and above both pages, and the Foreigners tab is out of every menu. Existing links to Foreigners keep working. A user without the Foreigners screen sees no switch; a user with Foreigners but without Interactive maps keeps Foreigners as a tab. The interactive map redraws after any resize without waiting for pointer movement. | Open Interactive maps: the top bar shows Maps | Foreigners; Foreigners opens its page with the switch above it and Interactive maps stays the selected menu entry; Maps returns to a drawn map; no menu lists Foreigners |
+
+## Geography
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
 | **FR-GEO-10** | A unified operations room shall show the Egypt tax map full screen, cycling through the systems every 12 seconds with a clock and a ticker of headline figures; the morning brief shall add the top and bottom governorates from the map with a button that opens it. | Home → 🖥 غرفة العمليات; first sign-in of the day |
 | **FR-GEO-11** | The Egypt tax map shall show tax offices at their published coordinates, sized by disposals handled, matched by name within the same governorate only, and state how many offices lack published coordinates. | Egypt tax map: 📍 المأموريات |
 | **FR-GEO-12** | The Egypt tax map shall be light by default (dark optional; dark in the operations room), hide systems the user has no key for, and offer: the missed opportunity if every governorate reached the national per-capita average, a full governorate card across systems, weekly risers and fallers with arrows, a 6-region grouping, a side-by-side comparison of two systems, and a PNG export. | Egypt tax map: click a system, a governorate; 🗺 الأقاليم, ⚖ مقارنة, ⬇ صورة |

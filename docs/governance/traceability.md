@@ -93,6 +93,7 @@
 | FR-GEO-07 | Geography | `خريطة مصر الضريبية` | Home → 🗺 خريطة مصر الضريبية; click a system card; switch the measure |  |
 | FR-GEO-08 | Geography | `🎯 أهداف المنظومات` | Admin: 🎯 الأهداف on the Egypt tax map; switch to الهدف |  |
 | FR-GEO-09 | Geography | `gm_intro` | Egypt tax map: 🎙 جولة الوزير / ▶ فيلم الانتشار |  |
+| FR-TSRF-14 | Transactions | `id="imap-sub"` | Open Interactive maps: the top bar shows Maps | Foreigners; Foreigners opens its page with the switch above it and Interactive maps stays the selected menu entry; Maps returns to a drawn map; no menu lists Foreigners |  |
 | FR-GEO-10 | Geography | `غرفة العمليات الموحّدة` | Home → 🖥 غرفة العمليات; first sign-in of the day |  |
 | FR-GEO-11 | Geography | `من غير إحداثيات منشورة` | Egypt tax map: 📍 المأموريات |  |
 | FR-GEO-12 | Geography | `الفرصة الضايعة` | Egypt tax map: click a system, a governorate; 🗺 الأقاليم, ⚖ مقارنة, ⬇ صورة |  |
