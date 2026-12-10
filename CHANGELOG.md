@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-286 · Menus and panels of the interactive map close reliably, stop crowding the map and move safely (202612102256)
+- Minor · FR-GEO-26. Owner report: menus cover the map and cannot be moved or closed. Audit before the change: the close button of every rail menu lay under the drag handle; no close on Escape or outside press; the drawer had no close control and opened with the card; 78% of the stage covered on a phone. Verified on a local build with synthetic data at 1366x768 and 390x844. A real phone, native full-screen Escape and screen readers were not exercised.
+
 ## CR-2026-285 · Spoken numbers in the narration follow the screen (202612102247)
 - Minor · FR-STORY-03 (reworded). Owner's report on the «العمدة» narration and his choice between two voice samples, 10 Dec 2026. `SAY()` now speaks a figure at the precision the screen shows instead of the nearest whole unit (1.84 billion was spoken as «حوالي اتنين مليار»), says «حوالي» once per sentence and only when a figure was rounded, uses the short form of three to ten before a counted noun, adds diacritics to number words a voice can misread and drops the tatweel after an attached preposition. Consequence: every Arabic scene whose spoken text has a number has a new narration hash and stays silent until it is recorded again in the admin recorder (voice credits); English and French recordings are untouched. Verified on a local build with synthetic data (spoken texts of the Transactions story, classic and cinematic stories play). The new recordings can only be judged by the owner.
 
