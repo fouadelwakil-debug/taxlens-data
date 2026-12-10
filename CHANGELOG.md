@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-280 · The engine trial of the interactive map keeps the column mode in night, forecast and comparison, with eased values and the overlay marks (202612102134)
+- Minor · FR-GEO-24. The trial stays off for users. Verified on a local build with synthetic data (night, forecast, playback, comparison, note mark). Alert pulses, the English form of the new key lines and a real device were not exercised.
+
 ## CR-2026-279 · The column scene of the map engine: calm tilt, exact fit, key colours equal to the map, names above columns (202612102109)
 - Minor · FR-GEO-23. Used only by the interactive map's engine trial, which stays off for users. Verified on a local build with synthetic data at 1440x900, 1024x768 and 390x844. The dark theme and a real device were not exercised.
 
