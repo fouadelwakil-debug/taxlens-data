@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-275 · The interactive map has a governorate list and keyboard control (202612101657)
+- Minor · FR-GEO-19. Verified on a local build with synthetic data; screen readers not exercised.
+
 ## CR-2026-274 · Unread notices after sign-in and the live-update message appear in the one notification stack (202612101611)
 - Minor · FR-NOT-03 (presentation change in build/unlock.js with the owner's approval of 10 Dec; sign-in, keys and read state untouched). The live-update message was not exercised in a test: it needs published data to change during a session.
 

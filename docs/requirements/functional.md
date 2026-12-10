@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612101552`.
+Priority: all listed requirements are **implemented** in build `202612101611`.
 
 
 ## Portal
@@ -205,6 +205,7 @@ Priority: all listed requirements are **implemented** in build `202612101552`.
 | **FR-GEO-16** | Interactive-map encodings shall keep one scale for the whole timeline per metric (columns, split columns, circles); a forecast or scenario shall not rescale observed figures; circle area shall follow the value; selection shall not change a column's height; true 3D shall fall back to the flat map for encodings it does not draw (split columns, circles, foreign layer, actions). Every legend shall state unit and period, whole-period layers shall say they do not change with the timeline, forecast and scenario shall be named apart, the date shall carry its year and the total shall be the dated period's figure. No arc shall link a nationality to a governorate. | Tick the forecast on the last observed date: the map does not change; play split columns: the columns grow; choose circles in 3D: the flat map shows with a note |
 | **FR-GEO-17** | The interactive map shall show a change of mode or metric without blending two encodings; the play button's name and pressed state shall follow playback; reduced-motion users shall get cuts instead of camera moves and no ambient redraw; a wheel or drag shall take the camera back from a running move; the full-screen stage shall remove everything it added on exit, shall not re-open by itself, shall close when its page is hidden and shall not draw while hidden. On phones the full-screen stage shall keep a fixed order (timeline, tools, date and total, legend, map) with a visible legend. | Press play: the button reads pause; exit full screen five times: one rail while open, none after; on a 390 px screen date, total, legend and timeline are all visible |
 | **FR-GEO-18** | On phones the Egypt tax map shall use one column with the map first at full width, and its comparison dialog shall stay inside the screen with one map per row. | Open the Egypt tax map at 360 px: the map is about 340 px wide with all governorates; the comparison dialog has no clipped edge |
+| **FR-GEO-19** | On the interactive map a governorate shall be choosable without a pointer: a list of all governorates in the map bar (also in full screen) that stays in step with a press on the map, arrow keys on the focused map that walk the governorates in the order of the current measure with Home, End and Escape, and a status line that states the choice in words for assistive technology, in English when the interface is English. No figure, boundary or map provider changes (CR-2026-275). | Open the interactive map, choose a governorate from the list: its card opens; focus the map and press Down twice: the first then the second governorate by the current measure; press Escape: the choice is cleared |
 
 ## Transactions
 
