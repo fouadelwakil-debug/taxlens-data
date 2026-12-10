@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-290 · Administration screen, slice 1: its name, the platform's colours, a publish bar that rests when nothing waits (202612102339)
+- Minor · FR-ADM-07. First slice of the owner's request to make the screen simple and direct (audit and direction in the source record). Display layer only (web/tl_admin2.js); build/remote_admin.js untouched. Verified on a local build with a throwaway local admin at 1366x768 and 390x844. Publishing from the screen, the English form and the owner's own account were not exercised.
+
 ## CR-2026-289 · Cinematic story form: «مصر بتنوّر» keeps its full length (202612102329)
 - Minor · FR-STORY-13. First reading of the Facilitation cut on the owner's signed-in session after CR-2026-288 (counts, lengths and error flags only): 23 scenes, all recorded, no shot in error, 237 s; the closing lights ran 1.67 times faster than designed because their sentence is short. The lights beat now lasts its designed length for both stories, and the week readout of the Facilitation chart stays inside the frame. `web/tl_cx.js` only. Verified on the local synthetic build (Facilitation cut over its whole timeline, no shot in error). Not verified: the pictures with real figures. Record: `taxlens-src/design/cinematic-form/RECORD.md` §9.
 

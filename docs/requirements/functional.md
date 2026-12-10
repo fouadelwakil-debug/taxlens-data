@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612102323`.
+Priority: all listed requirements are **implemented** in build `202612102329`.
 
 
 ## Portal
@@ -34,6 +34,7 @@ Priority: all listed requirements are **implemented** in build `202612102323`.
 | **FR-ADM-04** | Admins shall choose the interface version (v1, v2, clean) per user or for everyone. | Set uiAll=v2 |
 | **FR-ADM-05** | A leadership summary shall be e-mailed once a week, on the first opening by the manager's account after the scheduled time. | Open as manager after schedule |
 | **FR-ADM-06** | An account that holds the admin key shall reach «إدارة المنصة» on every home design: the button is shown on the Intelligence in Motion home as on the classic home, and the user menu lists the entry whenever the button exists. The right is unchanged: the button is created only after the admin key in the account's bundle has opened the admin directory, so an account without the key has neither the button nor the menu entry (CR-2026-287). | Sign in with an admin account on the Intelligence in Motion home: «إدارة المنصة» shows near the action row and in the user menu, and opens the administration screen; sign in with a normal account: neither is there |
+| **FR-ADM-07** | The administration screen shall be titled «إدارة المنصة», show its editing hint on the users tab only, and use the platform's navy, red signal line and focus ring on its tabs and tools. Its publish bar shall rest at the end of the page as one line without buttons while nothing waits, and be fixed at the bottom with the number of waiting changes, «إلغاء كل التعديلات» and «نشر التغييرات» while changes wait, with its buttons clear of the floating buttons and with notification toasts standing above it. On phone widths the tab row shall fade at its edges and bring the chosen tab into view. The display layer alone is changed; the screen's encryption and rights logic is not (CR-2026-290). | Open «إدارة المنصة»: the title reads so and no bar is fixed at the bottom; edit a user's name and apply: the bar appears with one waiting change and both buttons can be pressed; cancel all: the bar rests again |
 
 ## Notifications
 

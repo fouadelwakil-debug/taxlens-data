@@ -19,6 +19,7 @@
 | FR-ADM-04 | Admin | `Interface version switch` | Set uiAll=v2 | NFR-SEC-06, RISK-02, RISK-03 |
 | FR-ADM-05 | Admin | `التقرير المجدول` | Open as manager after schedule | NFR-SEC-06, RISK-02, RISK-03 |
 | FR-ADM-06 | Admin | `:has(#tl-radm)` | Sign in with an admin account on the Intelligence in Motion home: «إدارة المنصة» shows near the action row and in the user menu, and opens the administration screen; sign in with a normal account: neither is there | NFR-SEC-06, RISK-02, RISK-03 |
+| FR-ADM-07 | Admin | `tla-idle` | Open «إدارة المنصة»: the title reads so and no bar is fixed at the bottom; edit a user's name and apply: the bar appears with one waiting change and both buttons can be pressed; cancel all: the bar rests again | NFR-SEC-06, RISK-02, RISK-03 |
 | FR-NOT-02 | Notifications | `function nPump` | Raise ten mixed messages within half a second at 390 and 1440 px: no card overlaps another, the limit holds, failures are visible at once; hover a card past its time: it stays |  |
 | FR-NOT-03 | Notifications | `TL_NOTIFY_CLOSE` | Print the Transactions report where printing is blocked: one preparing card in the shared place, gone when the final message arrives; the final message can be closed |  |
 | FR-UX-38 | UX | `tl-overlay` | On a phone open Transactions, switch to Facilitations and tap the second dock item: Facilitations changes page; press Escape with the switcher open: it closes and its button has the focus |  |
