@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-282 · Docs only: the ElevenLabs entry names the narration model the app offers (Eleven v4 now, not v3) and records that model training on the account's data is off (10 Dec 2026)
+- Minor (documentation) · FR-STORY-02, FR-STORY-03 · `docs/integrations/integrations.md`. No change to the app, data or `version.json`.
+
 ## CR-2026-281 · The interactive map's column mode is drawn by the map engine for every user (202612102201)
 - Major · FR-GEO-25 (FR-GEO-21, 23 and 24 reworded: no longer a trial). Owner decision «افتحه للكل» on the status board, 10 Dec 2026. One device can switch it off; the earlier canvas drawing is the fallback. Verified on a local build with synthetic data at desktop and phone widths (list and keys, exports, night, forecast, comparison). A real device, a device without WebGL and alert pulses were not exercised.
 
