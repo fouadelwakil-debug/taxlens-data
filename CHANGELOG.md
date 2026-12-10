@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-279 · The column scene of the map engine: calm tilt, exact fit, key colours equal to the map, names above columns (202612102109)
+- Minor · FR-GEO-23. Used only by the interactive map's engine trial, which stays off for users. Verified on a local build with synthetic data at 1440x900, 1024x768 and 390x844. The dark theme and a real device were not exercised.
+
 ## CR-2026-278 · On a phone the interactive map shows one sheet at a time for a chosen governorate, with the governorate visible above it (202612102038)
 - Minor · FR-GEO-22. Before: 7 to 9 overlapping pairs at 390 and 360 px; after: none (local build, synthetic data). A real phone and landscape were not exercised.
 

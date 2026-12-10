@@ -7126,8 +7126,8 @@ window.TL_EG_GEO={"src":"HDX COD-AB Egypt (2017), administrative level 0 and 1, 
   var RM = function () { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
   var dark = function () { return document.documentElement.getAttribute('data-theme') === 'dark'; };
   var TH = function () {
-    return dark() ? { bg: '#0B1730', ramp: ['#1B3466', '#27518F', '#3474C0', '#5FA2E8', '#B4D8FF'], zero: '#16264A', out: '#111D38', line: 'rgba(170,200,250,.45)', edge: '#7FA7E6', sel: '#FF6B76', col: '#9CC4FF' }
-      : { bg: '#F3F5F9', ramp: ['#DCE5F3', '#B5C7E5', '#7F9DD0', '#3F68B0', '#14306A'], zero: '#EEF1F5', out: '#E3E7EE', line: '#FFFFFF', edge: '#14306A', sel: '#D6202E', col: '#14306A' };
+    return dark() ? { bg: '#0B1730', ramp: ['#1B3466', '#27518F', '#3474C0', '#5FA2E8', '#B4D8FF'], zero: '#16264A', out: '#111D38', line: 'rgba(170,200,250,.45)', edge: '#7FA7E6', sel: '#FF6B76', col: '#9CC4FF', ramp3: ['#1C3364', '#22437F', '#2B569F', '#386CC2', '#4C86E0'], col3: '#D8E8FF' }
+      : { bg: '#F3F5F9', ramp: ['#DCE5F3', '#B5C7E5', '#7F9DD0', '#3F68B0', '#14306A'], zero: '#EEF1F5', out: '#E3E7EE', line: '#FFFFFF', edge: '#14306A', sel: '#D6202E', col: '#14306A', ramp3: ['#DFE7F4', '#C4D2EC', '#A3B8E0', '#7C98D1', '#5378BE'], col3: '#14306A' };
   };
   var LOC = { 'CooperativeGesturesHandler.WindowsHelpText': 'اضغط Ctrl مع عجلة الماوس لتكبير الخريطة', 'CooperativeGesturesHandler.MacHelpText': 'اضغط ⌘ مع التمرير لتكبير الخريطة', 'CooperativeGesturesHandler.MobileHelpText': 'استخدم إصبعين لتحريك الخريطة' };
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
@@ -7147,6 +7147,38 @@ window.TL_EG_GEO={"src":"HDX COD-AB Egypt (2017), administrative level 0 and 1, 
   function build(host, o, G, ML, ok, no) {
     var st = { o: o, v3: false, hov: null }, F = G.adm1.features, EG = bbox(G.adm0), T = TH();
     host.classList.add('eif'); host.textContent = '';
+    /* GIM-13: scene (asked for by a caller with a bare stage): a calmer tilt, class colours drawn solid so the map equals the key, the view fitted exactly inside the free area
+       with the columns counted in, and the leading names written above their columns. Everything is computed from the public camera values. */
+    var SC = o.scene || null, P3 = SC && SC.pitch > 0 ? SC.pitch : 48, HC = {}, CKM = SC ? 9 : 13;
+    function colPx() { return CKM * 1000 * 512 * Math.pow(2, map.getZoom()) / (40075016.686 * Math.cos(map.getCenter().lat * Math.PI / 180)); }
+    function hull(obj) { var a = []; (function w(x) { if (!x) return; if (x.type === 'FeatureCollection') x.features.forEach(w); else if (x.type === 'Feature') w(x.geometry); else if (x.coordinates) (function c(v) { if (typeof v[0] === 'number') a.push(v); else v.forEach(c); })(x.coordinates); })(obj);
+      a.sort(function (p, q) { return p[0] - q[0] || p[1] - q[1]; }); var cr = function (o, p, q) { return (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]); }, lo = [], up = [], i;
+      for (i = 0; i < a.length; i++) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], a[i]) <= 0) lo.pop(); lo.push(a[i]); }
+      for (i = a.length - 1; i >= 0; i--) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], a[i]) <= 0) up.pop(); up.push(a[i]); }
+      lo.pop(); up.pop(); return lo.concat(up); }
+    function hOf(g, peak) { var mx = st.o.max > 0 ? st.o.max : st.mx || 0, v = val(g), h = v > 0 && mx ? v / mx : 0; if (peak && st.o.peak && st.o.peak[g] > h) h = st.o.peak[g]; return Math.min(1, h); }
+    /* the screen point of a column's top, from the screen point of its base: the same perspective the map draws with (tilt, field of view, height in metres at this zoom) */
+    function topPt(p, h) { var W = stage.clientWidth, H = stage.clientHeight, th = map.getPitch() * Math.PI / 180; if (!st.v3 || !st.o.colFit || !(h > 0) || th < .01) return { x: p.x, y: p.y };
+      var fov = (map.getVerticalFieldOfView ? map.getVerticalFieldOfView() : 36.87) * Math.PI / 180, f = H / 2 / Math.tan(fov / 2), u = p.x - W / 2, v = p.y - H / 2, z = map.getZoom();
+      var Y = v * f / (f * Math.cos(th) + v * Math.sin(th)), D = f - Y * Math.sin(th), X = u * D / f;
+      var Z = h * 1520000 * Math.pow(.5, Math.max(3, Math.min(10, z)) - 3) * 512 * Math.pow(2, z) / (40075016.686 * Math.cos(map.getCenter().lat * Math.PI / 180)), D2 = D - Z * Math.cos(th);
+      if (D2 < f * .05) return { x: p.x, y: p.y }; return { x: W / 2 + f * X / D2, y: H / 2 + f * (Y * Math.cos(th) - Z * Math.sin(th)) / D2 }; }
+    function extent(hp, list) { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; hp.forEach(function (c) { var p = map.project(c); if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y; });
+      if (st.v3) list.forEach(function (f) { var h = hOf(f.properties.g, true); if (h <= 0) return; var t = topPt(map.project(f.properties.c), h); if (t.y - 32 < y0) y0 = t.y - 32; if (t.x - 50 < x0) x0 = t.x - 50; if (t.x + 50 > x1) x1 = t.x + 50; });
+      return [x0, y0, x1, y1]; }
+    /* the camera that puts the country, or one governorate, with its columns and their names, inside the free area: found on the real projection in the same task (nothing is drawn in between), then eased to */
+    function fitScene(g, dur) { var x = byG(g), pd = pad(), W = stage.clientWidth, H = stage.clientHeight; if (W < 60 || H < 60) return;
+      var fw = Math.max(80, W - pd.left - pd.right), fh = Math.max(80, H - pd.top - pd.bottom), cx = pd.left + fw / 2, cy = pd.top + fh / 2, mz = x ? 7.4 : 10, pitch = st.v3 ? P3 : 0, br = st.v3 && SC.bearing ? SC.bearing : 0;
+      var hp = x ? (HC[x.id] || (HC[x.id] = hull(x))) : (HC.eg || (HC.eg = hull(G.adm0))), list = x ? [x] : F;
+      try { map.stop(); var c0 = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() };
+        if (x) { fitScene(null, 0); mz = Math.min(mz, map.getZoom() + 1); }
+        var cb = map.cameraForBounds(x ? bbox(x) : EG, { padding: pd, maxZoom: mz }); if (!cb) return;
+        map.jumpTo({ center: cb.center, zoom: Math.min(mz, cb.zoom), pitch: pitch, bearing: br });
+        for (var i = 0; i < 6; i++) { var e = extent(hp, list), s = Math.min(fw / Math.max(1, e[2] - e[0]), fh / Math.max(1, e[3] - e[1]));
+          map.jumpTo({ zoom: Math.max(3, Math.min(mz, map.getZoom() + Math.log(s) / Math.LN2)) }); e = extent(hp, list);
+          map.jumpTo({ center: map.unproject([W / 2 + (e[0] + e[2]) / 2 - cx, H / 2 + (e[1] + e[3]) / 2 - cy]) }); }
+        if (dur > 0) { var c1 = { center: map.getCenter(), zoom: map.getZoom(), pitch: pitch, bearing: br, duration: dur, essential: true }; map.jumpTo(c0); map.easeTo(c1); }
+      } catch (e) { } }
     /* GIM-10: a caller that has its own legend, buttons and panels asks for the bare stage (chrome:false), gives the free area as padding (pad), and may ask for columns that keep their height on screen at any zoom (colFit) */
     if (o.chrome === false) host.classList.add('eif-bare');
     var mp = el('div', 'eif-map'), lb = el('div', 'eif-lb'), tip = el('div', 'eif-tip'), ctl = el('div', 'eif-ctl'), lg = el('div', 'eif-lg');
@@ -7154,9 +7186,10 @@ window.TL_EG_GEO={"src":"HDX COD-AB Egypt (2017), administrative level 0 and 1, 
     var btn = function (t, a, f) { var b = el('button', null, t); b.type = 'button'; b.setAttribute('aria-label', a); b.title = a; b.onclick = f; ctl.appendChild(b); return b; };
     /* CR-2026-265: the legend sits under the map, in the page flow, so it never covers the geography */
     var stage = el('div', 'eif-stage'); stage.append(mp, lb, ctl, tip); host.append(stage, lg);
-    var cols = { type: 'FeatureCollection', features: F.map(function (f) { return { type: 'Feature', id: f.id, properties: { g: f.properties.g }, geometry: { type: 'Polygon', coordinates: column(f.properties.c, 13) } }; }) };
+    var cols = { type: 'FeatureCollection', features: F.map(function (f) { return { type: 'Feature', id: f.id, properties: { g: f.properties.g }, geometry: { type: 'Polygon', coordinates: column(f.properties.c, CKM) } }; }) };
     var map = new ML.Map({ container: mp, style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': T.bg } }] }, bounds: EG, fitBoundsOptions: { padding: pad() },
       attributionControl: false, renderWorldCopies: false, maxPitch: 60, minZoom: 3, maxZoom: 10, dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: !o.freeGestures, locale: LOC, fadeDuration: 0 });
+    if (SC && SC.fov > 0 && map.setVerticalFieldOfView) try { map.setVerticalFieldOfView(SC.fov); } catch (e) { }
     var done = false; map.on('error', function (e) { if (!done) { done = true; try { map.remove(); } catch (x) { } host.classList.remove('eif'); host.textContent = ''; no(e && e.error || new Error('eif: map error')); } });
     function pad() { if (st.o.pad) { var cp = typeof st.o.pad === 'function' ? st.o.pad() : st.o.pad; if (cp) return cp; } var w = stage.clientWidth; return w < 520 ? { top: 100, bottom: 14, left: 10, right: 10 } : { top: 34, bottom: 24, left: 30, right: 30 }; }
     function val(g) { var v = st.o.values[g]; return v == null ? null : v; }
@@ -7170,14 +7203,15 @@ window.TL_EG_GEO={"src":"HDX COD-AB Egypt (2017), administrative level 0 and 1, 
       var sel0 = byG(st.o.selected), sid0 = sel0 ? sel0.id : -1;
       F.forEach(function (f) { var v = val(f.properties.g), k = v == null ? -2 : v <= 0 ? -1 : b ? (v < b[0] ? 0 : v < b[1] ? 1 : v < b[2] ? 2 : v < b[3] ? 3 : 4) : (mx > mn ? Math.min(4, Math.floor((v - mn) / (mx - mn) * 4.999)) : 4);
         map.setFeatureState({ source: 'a1', id: f.id }, { k: k, s: f.id === sid0, d: sid0 !== -1 && f.id !== sid0 }); map.setFeatureState({ source: 'col', id: f.id }, { k: k, h: v > 0 && mx ? v / mx : 0, s: f.id === sid0 }); });
-      var cx = ['match', ['coalesce', ['feature-state', 'k'], -2], -2, T.out, -1, T.zero, 0, T.ramp[0], 1, T.ramp[1], 2, T.ramp[2], 3, T.ramp[3], T.ramp[4]];
+      st.mx = mx; var S3 = SC && st.v3, RP = S3 ? T.ramp3 : T.ramp;
+      var cx = ['match', ['coalesce', ['feature-state', 'k'], -2], -2, T.out, -1, T.zero, 0, RP[0], 1, RP[1], 2, RP[2], 3, RP[3], RP[4]];
       var sel = byG(st.o.selected), sid = sel ? sel.id : -1;
       map.setPaintProperty('bg', 'background-color', T.bg); map.setPaintProperty('fill', 'fill-color', cx);
-      map.setPaintProperty('fill', 'fill-opacity', ['case', ['boolean', ['feature-state', 's'], false], 1, ['boolean', ['feature-state', 'd'], false], st.v3 ? .5 : .78, st.v3 ? .62 : 1]);
+      map.setPaintProperty('fill', 'fill-opacity', ['case', ['boolean', ['feature-state', 's'], false], 1, ['boolean', ['feature-state', 'd'], false], st.v3 ? .5 : .78, S3 ? 1 : st.v3 ? .62 : 1]);
       map.setPaintProperty('line', 'line-color', T.line); map.setPaintProperty('edge', 'line-color', T.edge); map.setPaintProperty('glow', 'line-color', T.edge);
       map.setPaintProperty('sel', 'line-opacity', ['case', ['boolean', ['feature-state', 's'], false], 1, 0]); map.setPaintProperty('sel', 'line-color', T.sel); map.setPaintProperty('hov', 'line-color', T.sel);
       map.setLayoutProperty('cols', 'visibility', st.v3 ? 'visible' : 'none');
-      map.setPaintProperty('cols', 'fill-extrusion-color', ['case', ['boolean', ['feature-state', 's'], false], T.sel, T.col]);
+      map.setPaintProperty('cols', 'fill-extrusion-color', ['case', ['boolean', ['feature-state', 's'], false], T.sel, S3 ? T.col3 : T.col]);
       var hx = ['coalesce', ['feature-state', 'h'], 0];
       map.setPaintProperty('cols', 'fill-extrusion-height', st.o.colFit ? ['interpolate', ['exponential', .5], ['zoom'], 3, ['*', hx, 1520000], 10, ['*', hx, 11875]] : ['*', hx, 190000]);
       legend(b, mn, mx, vs.length < F.length); b3.setAttribute('aria-pressed', String(st.v3)); b2.setAttribute('aria-pressed', String(!st.v3));
@@ -7185,11 +7219,11 @@ window.TL_EG_GEO={"src":"HDX COD-AB Egypt (2017), administrative level 0 and 1, 
       map.triggerRepaint();
     }
     function legend(b, mn, mx, hasOut) {
-      var f = st.o.fmtLegend || st.o.fmt || function (v) { return Math.round(v).toLocaleString('en-US'); }; lg.textContent = '';
+      var f = st.o.fmtLegend || st.o.fmt || function (v) { return Math.round(v).toLocaleString('en-US'); }, RP = SC && st.v3 ? T.ramp3 : T.ramp; lg.textContent = '';
       var hd = el('b'); hd.appendChild(el('span', null, st.o.title || '')); if (st.o.unit) hd.appendChild(el('span', 'u', st.o.unit)); lg.appendChild(hd); var sw = el('div', 'eif-sw');
       var cell = function (c, t, pre, post) { var s = el('span'), i = el('i'), m = el('em'); i.style.background = c; if (pre) m.appendChild(el('span', null, pre)); m.appendChild(el('span', null, t)); if (post) m.appendChild(el('span', null, post)); s.append(i, m); sw.appendChild(s); };
-      if (b) { cell(T.ramp[0], f(b[0]), 'أقل من'); cell(T.ramp[1], f(b[0])); cell(T.ramp[2], f(b[1])); cell(T.ramp[3], f(b[2])); cell(T.ramp[4], f(b[3]), null, 'فأكثر'); }
-      else if (mx > 0) { cell(T.ramp[0], f(mn)); cell(T.ramp[2], ''); cell(T.ramp[4], f(mx)); }
+      if (b) { cell(RP[0], f(b[0]), 'أقل من'); cell(RP[1], f(b[0])); cell(RP[2], f(b[1])); cell(RP[3], f(b[2])); cell(RP[4], f(b[3]), null, 'فأكثر'); }
+      else if (mx > 0) { cell(RP[0], f(mn)); cell(RP[2], ''); cell(RP[4], f(mx)); }
       lg.appendChild(sw);
       if (hasOut && st.o.outLabel) { var p = el('p'), i = el('i'); i.style.background = T.out; p.append(i, el('span', null, st.o.outLabel)); lg.appendChild(p); }
       if (st.v3) lg.appendChild(el('p', 'n', 'ارتفاع العمود = القيمة بمقياس خطي. للمقارنة الدقيقة ارجع للعرض المسطح.'));
@@ -7197,13 +7231,20 @@ window.TL_EG_GEO={"src":"HDX COD-AB Egypt (2017), administrative level 0 and 1, 
     function labels() {
       var W = stage.clientWidth, H = stage.clientHeight, used = [], out = [], f = st.o.fmt || function (v) { return Math.round(v).toLocaleString('en-US'); }, sel = st.o.selected;
       var order = F.slice().sort(function (a, b) { return (b.properties.g === sel) - (a.properties.g === sel) || (val(b.properties.g) || 0) - (val(a.properties.g) || 0); }), maxN = W < 520 ? 7 : 27;
+      var S3 = SC && st.v3 && st.o.colFit, CR = S3 ? colPx() : 0, colB = {}, MID = 0, NC = 0;
+      if (S3) F.forEach(function (x) { var g = x.properties.g, hh = hOf(g); if (hh <= 0) return; var q = map.project(x.properties.c), t = topPt(q, hh); if (q.y - t.y > 10) { colB[g] = [Math.min(q.x, t.x) - CR - 1, t.y - 2, Math.max(q.x, t.x) + CR + 1, q.y + 2]; MID += q.x; NC++; } }); MID = NC ? MID / NC : W / 2;
       order.forEach(function (x, i) { if (out.length >= maxN) return; var g = x.properties.g, p = map.project(x.properties.c), big = i < 5 || g === sel, w = g.length * 8.4 + 24, h = big ? 40 : 24;
+        if (S3) { var v3 = val(g), hh = hOf(g), cand, free = function (c) { var b = [c[0] - w / 2, c[1] - h / 2, c[0] + w / 2, c[1] + h / 2]; if (b[0] < 2 || b[2] > W - 2 || b[1] < 4 || b[3] > H - 2) return false; var hit = function (u) { return b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1]; };
+            return g === sel || !(used.some(hit) || Object.keys(colB).some(function (k) { return k !== g && hit(colB[k]); })); };
+          if (big && v3 > 0) { var tp = topPt(p, hh), tx = g + ' · ' + f(v3); w = tx.length * (g === sel ? 9.2 : 6.8) + (g === sel ? 22 : 12); h = g === sel ? 26 : 18; big = tx; var sd = tp.x < MID ? -1 : 1; cand = [[tp.x, tp.y - 7 - h / 2], [tp.x + sd * (CR + 4 + w / 2), tp.y + h / 2 - 3], [tp.x - sd * (CR + 4 + w / 2), tp.y + h / 2 - 3]]; }
+          else { h = 20; big = false; cand = hh > 0 ? [[p.x, p.y + CR + 10], [p.x + CR + 4 + w / 2, p.y], [p.x - CR - 4 - w / 2, p.y]] : [[p.x, p.y]]; }
+          cand = cand.filter(free)[0]; if (!cand) return; p = { x: cand[0], y: cand[1] }; }
         if (p.x < w / 2 || p.x > W - w / 2 || p.y < h / 2 + 4 || p.y > H - h / 2) return; var bx = [p.x - w / 2, p.y - h / 2, p.x + w / 2, p.y + h / 2];
         if (used.some(function (u) { return bx[0] < u[2] && bx[2] > u[0] && bx[1] < u[3] && bx[3] > u[1]; })) return; used.push(bx); out.push([g, p, big]); });
-      var key = out.map(function (q) { return q[0] + Math.round(q[1].x) + ',' + Math.round(q[1].y) + (q[2] ? 1 : 0); }).join('|') + '|' + sel + dark(); if (lb.__k === key) return; lb.__k = key; lb.textContent = '';
-      out.forEach(function (q) { var d = el('div', 'l' + (q[0] === sel ? ' on' : '')); d.style.left = q[1].x.toFixed(1) + 'px'; d.style.top = q[1].y.toFixed(1) + 'px'; d.appendChild(el('span', null, q[0])); var v = val(q[0]); if (q[2] && v != null) d.appendChild(el('small', null, f(v))); lb.appendChild(d); });
+      var key = out.map(function (q) { return q[0] + Math.round(q[1].x) + ',' + Math.round(q[1].y) + (q[2] ? (typeof q[2] === 'string' ? q[2] : 1) : 0); }).join('|') + '|' + sel + dark(); if (lb.__k === key) return; lb.__k = key; lb.textContent = '';
+      out.forEach(function (q) { var d = el('div', 'l' + (q[0] === sel ? ' on' : '')); d.style.left = q[1].x.toFixed(1) + 'px'; d.style.top = q[1].y.toFixed(1) + 'px'; d.appendChild(el('span', null, typeof q[2] === 'string' ? q[2] : q[0])); var v = val(q[0]); if (q[2] === true && v != null) d.appendChild(el('small', null, f(v))); lb.appendChild(d); });
     }
-    function fly(g) { var x = byG(g), d = RM() ? 0 : 1200; if (x) map.fitBounds(bbox(x), { padding: st.o.pad ? pad() : { top: 70, bottom: 70, left: 70, right: 70 }, maxZoom: st.o.pad ? 7.4 : 8.2, pitch: st.v3 ? 48 : 0, duration: d, essential: true }); else map.fitBounds(EG, { padding: pad(), pitch: st.v3 ? 48 : 0, bearing: 0, duration: d, essential: true }); }
+    function fly(g) { if (SC) { fitScene(g, RM() ? 0 : 1100); return; } var x = byG(g), d = RM() ? 0 : 1200; if (x) map.fitBounds(bbox(x), { padding: st.o.pad ? pad() : { top: 70, bottom: 70, left: 70, right: 70 }, maxZoom: st.o.pad ? 7.4 : 8.2, pitch: st.v3 ? 48 : 0, duration: d, essential: true }); else map.fitBounds(EG, { padding: pad(), pitch: st.v3 ? 48 : 0, bearing: 0, duration: d, essential: true }); }
     var b2, b3;
     map.on('load', function () {
       map.addSource('a0', { type: 'geojson', data: G.adm0 }); map.addSource('a1', { type: 'geojson', data: G.adm1 }); map.addSource('col', { type: 'geojson', data: cols });
@@ -7221,11 +7262,11 @@ window.TL_EG_GEO={"src":"HDX COD-AB Egypt (2017), administrative level 0 and 1, 
       map.on('movestart', function () { tip.hidden = true; });
       map.on('render', labels);
       btn('+', 'تكبير', function () { map.zoomIn({ duration: RM() ? 0 : 300 }); }); btn('−', 'تصغير', function () { map.zoomOut({ duration: RM() ? 0 : 300 }); }); btn('⟲', 'رجوع لكل مصر', function () { fly(null); });
-      b2 = btn('مسطح', 'عرض مسطح دقيق', function () { st.v3 = false; paint(); map.easeTo({ pitch: 0, duration: RM() ? 0 : 700 }); }); b3 = btn('أعمدة', 'عرض بالأعمدة', function () { st.v3 = true; paint(); map.easeTo({ pitch: 48, duration: RM() ? 0 : 700 }); });
+      b2 = btn('مسطح', 'عرض مسطح دقيق', function () { st.v3 = false; paint(); if (SC) fitScene(st.o.selected || null, RM() ? 0 : 700); else map.easeTo({ pitch: 0, duration: RM() ? 0 : 700 }); }); b3 = btn('أعمدة', 'عرض بالأعمدة', function () { st.v3 = true; paint(); if (SC) fitScene(st.o.selected || null, RM() ? 0 : 700); else map.easeTo({ pitch: 48, duration: RM() ? 0 : 700 }); });
       b2.className = b3.className = 'w';
       try { new MutationObserver(function () { paint(); lb.__k = ''; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); } catch (e) { }
       /* GIM-10: a bare stage follows its host: when the host changes size the view is fitted again, without animation */
-      try { new ResizeObserver(function () { map.resize(); if (st.o.pad) { var x = byG(st.o.selected); try { map.fitBounds(x ? bbox(x) : EG, { padding: pad(), maxZoom: x ? 7.4 : 10, pitch: st.v3 ? 48 : 0, bearing: 0, duration: 0 }); } catch (e) { } } }).observe(stage); } catch (e) { }
+      try { new ResizeObserver(function () { map.resize(); if (SC) { fitScene(st.o.selected || null, 0); return; } if (st.o.pad) { var x = byG(st.o.selected); try { map.fitBounds(x ? bbox(x) : EG, { padding: pad(), maxZoom: x ? 7.4 : 10, pitch: st.v3 ? 48 : 0, bearing: 0, duration: 0 }); } catch (e) { } } }).observe(stage); } catch (e) { }
       paint(); done = true; host.dataset.eif = '1';
       ok({ update: function (n) { var was = st.o.selected; st.o = Object.assign({}, st.o, n); paint(); lb.__k = ''; if (n.selected !== undefined && n.selected !== was && n.fly !== false) fly(n.selected); },
         /* GIM-11: one still frame for exports. The map is drawn now and read in the same task, then the names (which live in the page, not in the map) are written on top. */
@@ -7233,7 +7274,8 @@ window.TL_EG_GEO={"src":"HDX COD-AB Egypt (2017), administrative level 0 and 1, 
           lb.__k = ''; labels(); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; [].forEach.call(lb.children, function (d) { var X = parseFloat(d.style.left), Y = parseFloat(d.style.top), sm = d.querySelector('small'), t = d.firstChild ? d.firstChild.textContent : '', on = d.classList.contains('on');
             x.font = (on ? '800 15px' : '700 12.5px') + ' IBM Plex Sans Arabic, Cairo, sans-serif'; x.lineWidth = 3.5; x.strokeStyle = dark() ? '#0B1730' : '#fff'; x.fillStyle = on ? (dark() ? '#FF6B76' : '#B3261E') : (dark() ? '#EAF0FB' : '#0E1B36'); var y = sm ? Y - 7 : Y; x.strokeText(t, X, y); x.fillText(t, X, y);
             if (sm) { x.font = '600 11px IBM Plex Sans Arabic, Cairo, sans-serif'; x.strokeText(sm.textContent, X, Y + 9); x.fillText(sm.textContent, X, Y + 9); } }); return c; },
-        home: function () { fly(null); }, refit: function () { fly(st.o.selected || null); }, point: function (g) { var x = byG(g); if (!x) return null; var p = map.project(x.properties.c); return [p.x, p.y]; }, theme: function () { return TH(); }, map: map, state: function () { return { v3: st.v3, selected: st.o.selected, labels: lb.children.length, zoom: map.getZoom(), pitch: map.getPitch() }; }, set3d: function (v) { (v ? b3 : b2).onclick(); } });
+        home: function () { fly(null); }, refit: function () { fly(st.o.selected || null); }, point: function (g) { var x = byG(g); if (!x) return null; var p = map.project(x.properties.c); return [p.x, p.y]; }, reach: function (g) { var x = byG(g), v = x ? val(g) : null; if (!x) return 0; if (!(SC && st.v3 && st.o.colFit && v > 0)) return g.length * 4.2 + 12; var p = map.project(x.properties.c), t = topPt(p, hOf(g)), f = st.o.fmt || function (n) { return Math.round(n).toLocaleString('en-US'); }; return (g + ' · ' + f(v)).length * 4.6 + 11 + Math.abs(t.x - p.x); },
+        theme: function () { var t = TH(); if (SC && st.v3) { t.ramp = t.ramp3; t.col = t.col3; } return t; }, map: map, state: function () { return { v3: st.v3, selected: st.o.selected, labels: lb.children.length, zoom: map.getZoom(), pitch: map.getPitch() }; }, set3d: function (v) { (v ? b3 : b2).onclick(); } });
     });
   }
   /* CR-2026-267: a still, see-through base layer for a screen that keeps its own overlay. The caller mirrors per-governorate
@@ -8502,7 +8544,7 @@ function Map3D(host,D,rebuild){
   /* GIM-12: on a phone the chosen governorate is brought to the middle of the part of the map that stays visible above its sheet; the target is computed with the map's own projection */
   if(FSX&&NARROW()){try{phSheet()}catch(e){}if(root.__phVY){var z0=st.zoom,x0=st.panX,y0=st.panY;st.zoom=1.9;st.panX=0;st.panY=0;var q=P(c[0],c[1],0);st.zoom=z0;st.panX=x0;st.panY=y0;tweenTo({zoom:1.9,panX:W/2-q[0],panY:root.__phVY-q[1]});return}}
   tweenTo({zoom:1.9,panX:-(c[0]-MX)*sc*.9,panY:-(c[1]-MY)*sc*.5})}
- function gcPos(){if(GC&&GC.__drag)return;if(!GC||GC.style.display==='none'||!st.sel||!G[st.sel])return;var c=G[st.sel].c,p=(ENG.c&&ENG.c.point(st.sel))||P(c[0],c[1],0),w=GC.offsetWidth,h=GC.offsetHeight,x=p[0]+26;if(x+w>W-10)x=p[0]-w-26;GC.style.left=clamp(x,8,Math.max(8,W-w-8))+'px';GC.style.top=clamp(p[1]-h/2,FSX?130:8,Math.max(8,H-h-(FSX?96:8)))+'px'}
+ function gcPos(){if(GC&&GC.__drag)return;if(!GC||GC.style.display==='none'||!st.sel||!G[st.sel])return;var c=G[st.sel].c,p=(ENG.c&&ENG.c.point(st.sel))||P(c[0],c[1],0),w=GC.offsetWidth,h=GC.offsetHeight,gp=Math.max(26,ENG.c&&ENG.c.reach?ENG.c.reach(st.sel)+12:0),rt=ENG.c?Math.max(10,engPad().right-8):10,x=p[0]+gp;if(x+w>W-rt)x=p[0]-w-gp;GC.style.left=clamp(x,8,Math.max(8,W-w-Math.max(8,rt-2)))+'px';GC.style.top=clamp(p[1]-h/2,FSX?130:8,Math.max(8,H-h-(FSX?96:8)))+'px'}
  function toggleFsx(){FSX?exitFsx():enterFsx()}
  function enterFsx(){if(st.mode==='present'||st.mode==='wall')setMode('3d');FSX={moves:[],api:false};var mv=function(n,to){if(!n)return;FSX.moves.push([n,n.parentNode,n.nextSibling]);to.appendChild(n)};
   var top=el('div','im-fx-top'),tools=el('div','im-fx-tools'),bot=el('div','im-fx-bot'),drw=el('div','im-fx-side');tools.setAttribute('role','toolbar');tools.setAttribute('aria-label','أدوات الخريطة');
@@ -8592,18 +8634,21 @@ function Map3D(host,D,rebuild){
  var ENG={c:null,p:null,h:null,k:'',sc:{},n:0,ms:0};
  function engWant(){var on=false;try{on=localStorage.getItem('tl_imap_eng')==='1'}catch(e){}return on&&!ENG.x&&window.TL_EIF&&st.mode==='3d'&&!st.cmpOn&&!st.night}
  function engScale(K){if(ENG.sc[K])return ENG.sc[K];var v=[],mx=0;D.govs.forEach(function(g){(D.S[K][g]||[]).forEach(function(x){if(x>0){v.push(x);if(x>mx)mx=x}})});v.sort(function(a,b){return a-b});
-  var b=v.length>=5?[.2,.4,.6,.8].map(function(p){return v[Math.floor((v.length-1)*p)]}):null;if(b)for(var i=1;i<4;i++)if(b[i]<=b[i-1])b=null;return ENG.sc[K]={breaks:b,max:mx}}
+  var b=v.length>=5?[.2,.4,.6,.8].map(function(p){return v[Math.floor((v.length-1)*p)]}):null;if(b)for(var i=1;i<4;i++)if(b[i]<=b[i-1])b=null;var pk={};D.govs.forEach(function(g){var m=0;(D.S[K][g]||[]).forEach(function(x){if(x>m)m=x});pk[g]=mx?m/mx:0});return ENG.sc[K]={breaks:b,max:mx,peak:pk}}
  function engSync(){var K=st.metric,i=idxI(),key=K+'|'+i+'|'+(st.sel||'');if(!ENG.c&&!ENG.p){var h=ENG.h=el('div','im-eng');stage.insertBefore(h,stage.firstChild);var t0=performance.now();
    ENG.p=TL_EIF.mount(h,engOpts(K,i)).then(function(c){ENG.c=c;ENG.t=Math.round(performance.now()-t0);ENG.k='';stage.classList.add('im-eng-on');try{c.set3d(true)}catch(e){}DIRTY=true;try{legend();scaleBar();gcPos()}catch(e){}}).catch(function(e){ENG.x=1;ENG.p=null;try{h.remove()}catch(x){}console.warn('interactive map: engine not used:',e&&e.message)});return}
   if(ENG.c){var pk=JSON.stringify(engPad());if(ENG.pk!==pk){ENG.pk=pk;ENG.c.refit()}}
   if(!ENG.c||ENG.k===key)return;var t=performance.now();ENG.c.update(Object.assign(engOpts(K,i),{fly:st._snap?false:st.sel!==ENG.sel}));if(!st._snap)ENG.sel=st.sel;ENG.k=key;ENG.n++;ENG.ms+=performance.now()-t}
  function engOpts(K,i){var M=D.metrics[K],sc=engScale(K),vals={};D.govs.forEach(function(g){vals[g]=D.S[K][g][i]});
-  return{chrome:false,freeGestures:true,colFit:true,pad:engPad,values:vals,selected:st.sel||null,title:M.n,unit:M.u,breaks:sc.breaks,max:sc.max,fmt:function(v){return fC(v,M.u)},fmtLegend:function(v){return fC(v,M.u)},onSelect:function(g){choose(st.sel===g?null:g)},tip:function(g){return[g,M.n+': '+fC(vals[g],M.u)]}}}
+  return{chrome:false,freeGestures:true,colFit:true,scene:{pitch:42,fov:15},peak:sc.peak,pad:engPad,values:vals,selected:st.sel||null,title:M.n,unit:M.u,breaks:sc.breaks,max:sc.max,fmt:function(v){return fC(v,M.u)},fmtLegend:function(v){return fC(v,M.u)},onSelect:function(g){choose(st.sel===g?null:g)},tip:function(g){return[g,M.n+': '+fC(vals[g],M.u)]}}}
  /* GIM-10: the area of the stage that no bar, rail or open panel covers; the engine fits the country or the chosen governorate inside it */
  function engPad(){var S=stage.getBoundingClientRect(),p={top:24,bottom:24,left:24,right:24};if(S.width<50)return p;
   [].slice.call(root.querySelectorAll('.im-fx-top,.im-fx-bot,.im-st-rail,.im-st-pnl,.im-fx-side')).forEach(function(e){if(!e.offsetWidth||getComputedStyle(e).visibility==='hidden')return;var r=e.getBoundingClientRect();if(r.right<=S.left||r.left>=S.right||r.bottom<=S.top||r.top>=S.bottom)return;
    if(r.width>S.width*.6){if((r.top+r.bottom)/2<(S.top+S.bottom)/2)p.top=Math.max(p.top,r.bottom-S.top+16);else p.bottom=Math.max(p.bottom,S.bottom-r.top+16)}
    else if(r.height>S.height*.3){if((r.left+r.right)/2>(S.left+S.right)/2)p.right=Math.max(p.right,S.right-r.left+16);else p.left=Math.max(p.left,r.right-S.left+16)}});
+  var LG=root.querySelector('.im-legend'),CP=root.querySelector('.im-cap');
+  if(LG&&LG.offsetWidth&&getComputedStyle(LG).display!=='none'){var lr=LG.getBoundingClientRect();if(lr.height>S.height*.12&&lr.width<S.width*.45&&lr.bottom>S.top+S.height*.5){if((lr.left+lr.right)/2>(S.left+S.right)/2)p.right=Math.max(p.right,S.right-lr.left+16);else p.left=Math.max(p.left,lr.right-S.left+16)}}
+  if(CP&&CP.offsetWidth&&getComputedStyle(CP).display!=='none'){var cr=CP.getBoundingClientRect();if(cr.top>S.top+S.height*.5&&cr.bottom<=S.bottom)p.bottom=Math.max(p.bottom,S.bottom-cr.top+10)}
   var mw=S.width*.7,mh=S.height*.7;if(p.left+p.right>mw){var k=mw/(p.left+p.right);p.left*=k;p.right*=k}if(p.top+p.bottom>mh){var q=mh/(p.top+p.bottom);p.top*=q;p.bottom*=q}
   return{top:Math.round(p.top),bottom:Math.round(p.bottom),left:Math.round(p.left),right:Math.round(p.right)}}
  function engOff(){try{if(ENG.c&&ENG.c.map)ENG.c.map.remove()}catch(e){}try{ENG.h&&ENG.h.remove()}catch(e){}ENG.c=ENG.p=ENG.h=null;ENG.k='';ENG.pk=null;stage.classList.remove('im-eng-on');DIRTY=true;try{legend();scaleBar()}catch(e){}}
@@ -10402,7 +10447,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612102038',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612102109',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
