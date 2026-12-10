@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612100630`.
+Priority: all listed requirements are **implemented** in build `202612100645`.
 
 
 ## Portal
@@ -192,7 +192,7 @@ Priority: all listed requirements are **implemented** in build `202612100630`.
 
 | ID | Requirement | Acceptance check |
 |---|---|---|
-| **FR-TSRF-14** | The Foreigners screen shall be reached from inside Interactive maps: a two-way switch (Maps | Foreigners) sits in the full-screen top bar of Interactive maps and above both pages, and the Foreigners tab is out of every menu. Existing links to Foreigners keep working. A user without the Foreigners screen sees no switch; a user with Foreigners but without Interactive maps keeps Foreigners as a tab. The interactive map redraws after any resize without waiting for pointer movement. | Open Interactive maps: the top bar shows Maps | Foreigners; Foreigners opens its page with the switch above it and Interactive maps stays the selected menu entry; Maps returns to a drawn map; no menu lists Foreigners |
+| **FR-TSRF-14** | The Map section of Transactions shall offer four views side by side: Governorates and offices, Interactive, Offices map and Foreigners. Foreigners is a view of its own (it is not inside Interactive), and existing links to it keep working. The interactive map redraws after any resize without waiting for pointer movement. | Open the Map section: the switch lists the four views; Foreigners opens its page with Foreigners selected; Interactive shows no Foreigners switch in its top bar |
 
 ## Geography
 
