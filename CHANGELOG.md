@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-269 · Interactive maps on the approved boundaries with honest scales and legends: one scale per timeline, forecast and scenario named apart, no blended transitions, play state, reduced motion, clean full-screen exit, phone stage order; Egypt tax map usable on phones (202612100630)
+- Major · ADR-0016, FR-GEO-15, FR-GEO-16, FR-GEO-17, FR-GEO-18.
+
 ## CR-2026-268 · Foreigners moves inside Interactive maps: a Maps | Foreigners switch in the full-screen top bar and above both pages, the Foreigners tab out of the menus (links and screen permissions unchanged); the interactive map redraws after a resize (202612100615)
 - Minor · FR-TSRF-14.
 
