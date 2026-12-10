@@ -93,6 +93,7 @@
 | FR-STORY-10 | Story | `نسخة مختصرة` | As a user in an enabled group: open the studio, untick scenes, download; only the external edition is offered without internal permission | RISK-02 |
 | FR-STORY-11 | Story | `grant_studio` | Tick «استديو الحكايات» for a user in a group that is not enabled, publish: the studio button appears for that user only, external edition; untick and publish: it is removed | RISK-02 |
 | FR-STORY-12 | Story | `STU-6` | Open the Studio, press play on a scene row: the preview starts there and the row is marked; Tab from the menu reaches Download without stopping inside the preview; switch to English: no Arabic interface text remains | RISK-02 |
+| FR-STORY-13 | Story | `TL_STORY_CX` | In the Studio choose Transactions, Arabic, landscape and «السينمائي»: the scene list changes to the cinematic order, the preview plays shots on the map with the two marks at the top left, the external edition shows no money figure, and choosing English shows the reason and the current form | RISK-02 |
 | FR-GEO-02 | Geography | `3D حقيقي` | Toggle 3D; change metric and mode; select a governorate; dots mode falls back to 2D |  |
 | FR-GEO-03 | Geography | `🎙 جولة الوزير` | Press the tour button on any map |  |
 | FR-GEO-04 | Geography | `im-gc-of` | Click a governorate; click an office |  |

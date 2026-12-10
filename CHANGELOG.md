@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-283 · «الشكل السينمائي»: a second form of the Transactions story in the Studio, marked trial (202612102220)
+- Major · FR-STORY-13 (FR-STORY-07, 10, 12 unchanged; ADR-0013 and ADR-0014 apply as they are; RISK-15 unchanged). Owner's request and «انشر», 10 Dec 2026. The same scenes, figures and narration texts as the current story, ordered into 15 continuous shots on a tilted map (`web/tl_cx.js`); the Studio gets a «الشكل» choice; a cinematic video job takes the page snapshot on every frame. No new data, key, external script or `vault.json` key. Arabic and landscape only for now; other choices play the current form with the reason shown. Verified on a local build with synthetic data: classic story and classic export unchanged, 25 scenes in 15 shots in the player and in the Studio preview, a cut with scenes removed, the external edition without any money text, and a 67 s cinematic export read back from the file. Not exercised: real figures and the real narration recordings (owner's device), a full-length or high-quality export, a real phone or tablet. Design record in the source repository: `design/cinematic-form/RECORD.md`.
+
 ## CR-2026-282 · Docs only: the ElevenLabs entry names the narration model the app offers (Eleven v4 now, not v3) and records that model training on the account's data is off (10 Dec 2026)
 - Minor (documentation) · FR-STORY-02, FR-STORY-03 · `docs/integrations/integrations.md`. No change to the app, data or `version.json`.
 
