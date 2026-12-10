@@ -10465,7 +10465,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612102320',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612102323',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -15546,7 +15546,7 @@ var SHOTS={tsrf:[
   ['flow',[['journey',0,12.4],['flow',12.4,18]]],
   ['trend',[['trend',0,17]]],
   ['miles',[['miles',0,13]]],
-  ['spread',[['split',0,12.6],['race',12.6,16.2],['govs',16.2,20]]],
+  ['spread',[['split',0,7.6],['race',7.6,16.2],['govs',16.2,20]]],
   ['netarcs',[['m_net',0,7.2],['m_arcs',7.2,19.5]]],
   ['world',[['m_world',0,13]]],
   ['river',[['river',0,7.6],['total',7.6,13]]],
@@ -15554,16 +15554,29 @@ var SHOTS={tsrf:[
   ['appts',[['ap_flow',0,9.4],['ap_map',9.4,15.5]]],
   ['news',[['news',0,9.5]]],
   ['fc',[['forecast',0,14]]],
-  ['lights',[['egl',0,21.5],['outro',21.5,26.5]]]]};
-/* برّه القطع السينمائي: week و montage و m_rise و m_dots، لأن كلامهم بيعيد أرقام مشاهد تانية في نفس اللقطة */
-/* متاح فين دلوقتي: التصرفات، عربي، عرضي. الباقي بيتضاف على مراحل (السجل، بند 6) */
-function okFor(p,lang,ratio){if(!SHOTS[p])return'الشكل السينمائي متاح دلوقتي لحكاية التصرفات العقارية.';if(lang&&lang!=='ar')return'الشكل السينمائي متاح بالعربي دلوقتي.';if(ratio==='9x16')return'الشكل السينمائي متاح بالمقاس العرضي دلوقتي.';return''}
+  ['lights',[['egl',0,21.5],['outro',21.5,26.5]]]],
+ /* التسهيلات: نفس منهجية السرد (البداية، الحركة، المكان، الموضوع، اللي جاي، مصر بتنوّر) على مشاهد حكاية التسهيلات */
+ simp:[
+  ['s_intro',[['intro',0,7.5]]],
+  ['s_who',[['total',0,7],['types',7,14.5]]],
+  ['s_flow',[['accepted',0,7],['speed',7,13.5]]],
+  ['s_trend',[['trend',0,9.5],['pulse',9.5,20.5]]],
+  ['miles',[['miles',0,13]]],
+  ['s_map',[['s_rise',0,12.5]]],
+  ['s_acts',[['acts',0,9.5],['acts_race',9.5,22],['acts_grow',22,31]]],
+  ['s_secs',[['acts_div',0,6.5],['acts_gal',6.5,17],['acts_mos',17,26]]],
+  ['s_amap',[['acts_sec',0,8.5],['acts_top1',8.5,14],['acts_top2',14,19.5],['acts_top3',19.5,25],['acts_map',25,36]]],
+  ['s_news',[['news',0,9.5]]],
+  ['s_lights',[['egl',0,21.5],['outro',21.5,26.5]]]]};
+/* برّه القطع السينمائي: week و montage و m_rise و m_dots، لأن كلامهم بيعيد أرقام مشاهد تانية في نفس اللقطة. وفي التسهيلات: فاصل الأنشطة والمونتاج */
+/* متاح فين دلوقتي: التصرفات والتسهيلات، عربي، عرضي. الباقي بيتضاف على مراحل (السجل، بند 6) */
+function okFor(p,lang,ratio){if(!SHOTS[p])return'الشكل السينمائي متاح دلوقتي لحكاية التصرفات العقارية وحكاية التسهيلات الضريبية.';if(lang&&lang!=='ar')return'الشكل السينمائي متاح بالعربي دلوقتي.';if(ratio==='9x16')return'الشكل السينمائي متاح بالمقاس العرضي دلوقتي.';return''}
 window.TL_STORY_CX_OK=okFor;
-window.TL_STORY_CX=function(p,scenes){var lang=window.TL_STORY_LANG||'ar';if(!scenes||!scenes.length||okFor(p,lang))return null;if(!window.TL_EG_GEO||!window.dash)return null;
+window.TL_STORY_CX=function(p,scenes){var lang=window.TL_STORY_LANG||'ar';if(!scenes||!scenes.length||okFor(p,lang))return null;if(!window.TL_EG_GEO||!window.dash)return null;if(p==='simp'&&!(window.SIMP_MODEL&&SIMP_MODEL()))return null;
   var B={},out=[];scenes.forEach(function(x){B[baseId(x)]=x});
   /* «مصر بتنوّر» من غير مشهدها الأصلي مالهاش بيانات: اللقطة بتتشال ويفضل الختام */
-  SHOTS[p].forEach(function(sh){var bs=sh[1].filter(function(b){return B[b[0]]});if(sh[0]==='lights'&&!B.egl)bs=[];if(sh[0]==='lights'&&bs.length&&!(B.egl.cfg&&B.egl.cfg.layers&&B.egl.cfg.layers.length))bs=[];
-    bs.forEach(function(b){var x=B[b[0]];x.cx={shot:sh[0],a:b[1],b:b[2]};x.minLen=Math.max(.5,b[2]-b[1]);/* مع التسجيل: مدة المشهد على قد الكلام، والصورة بتتمط أو بتسرع معاه لحد 1.65 مرة */x.cxMin=Math.max(2.5,(b[2]-b[1])*.6);delete x.lenS;out.push(x)})});
+  SHOTS[p].forEach(function(sh){var bs=sh[1].filter(function(b){return B[b[0]]}),lt=/lights$/.test(sh[0]);if(lt&&!B.egl)bs=[];if(lt&&bs.length&&!(B.egl.cfg&&B.egl.cfg.layers&&B.egl.cfg.layers.length))bs=[];
+    bs.forEach(function(b){var x=B[b[0]];x.cx={shot:sh[0],a:b[1],b:b[2],p:p};x.minLen=Math.max(.5,b[2]-b[1]);/* مع التسجيل: مدة المشهد على قد الكلام، والصورة بتتمط أو بتسرع معاه لحد 1.65 مرة */x.cxMin=Math.max(2.5,(b[2]-b[1])*.6);delete x.lenS;out.push(x)})});
   return out.length>=3?out:null};
 
 /* ---------- الأرقام: من مشاهد الحكاية نفسها ومن نفس مصادرها ---------- */
@@ -15615,6 +15628,45 @@ function mkData(sc){var B={};sc.forEach(function(x){B[baseId(x)]=x});
   var idd=B.intro&&B.intro.d,f0=idd&&idd.f?D0(idd.f):D0(W[0].week_start),t0=idd&&idd.t?D0(idd.t):ends[NW-1];
   D.PERIOD='من '+lab(f0)+' '+f0.getUTCFullYear()+' لحد '+lab(t0)+' '+t0.getUTCFullYear();D.LAUNCH='من الإطلاق في '+lab(f0)+' لحد '+lab(t0)+' '+t0.getUTCFullYear();
   S.WEEKS=D.WK;S.TOTAL=D.OPS;S.clamp=function(x,a,b){return x<a?a:x>b?b:x};return{D:D,S:S}}
+
+/* ---------- التسهيلات: الأرقام من مشاهد حكاية التسهيلات نفسها ومن نموذجها (SIMP_MODEL) ---------- */
+function mkDataSimp(sc){var B={};sc.forEach(function(x){B[baseId(x)]=x});var M0=window.SIMP_MODEL&&SIMP_MODEL();if(!M0||!M0.W||M0.W.length<5)return null;
+  var R=M0.R,XL=R.xl,xby={},names={},EXT=window.TL_STORY_ED==='ext';if(XL&&XL.daily)XL.daily.forEach(function(r){xby[r.d]=(xby[r.d]||0)+(+r.n||0)});
+  window.TL_EG_GEO.adm1.features.forEach(function(f){names[f.properties.g]=1});
+  var gn=function(n){n=String(n==null?'':n).replace(/^محافظة\s+/,'').trim();return names[n]?n:null};
+  var D0=function(s){return new Date(String(s).slice(0,10)+'T12:00:00Z')},iso=function(d){return d.toISOString().slice(0,10)},lab=function(d){return d.getUTCDate()+' '+AR_M[d.getUTCMonth()]},sum=function(a){return a.reduce(function(x,y){return x+y},0)};
+  var W=M0.W,NW=W.length,ends=W.map(function(w){return D0(w.end)}),endI=ends.map(iso),wk=W.map(function(w){var t=+w.n||0,j;for(j=0;j<7;j++)t+=xby[iso(new Date(D0(w.end).getTime()-j*864e5))]||0;return t}),acc=0;
+  var D={EXT:EXT},S={},Z={has:{}};Object.keys(B).forEach(function(k){Z.has[k]=1});
+  D.WK=W.map(function(w,i){return[lab(ends[i]),wk[i]]});D.WKM=ends.map(function(d){return AR_M[d.getUTCMonth()]+' '+d.getUTCFullYear()});D.lastFull=lab(ends[NW-1])+' '+ends[NW-1].getUTCFullYear();
+  D.CUM=wk.map(function(v){return acc+=v});D.OPS=acc;D.COLW=wk.map(function(){return 0});D.COLT=0;D.REG=D.DSP=D.PAID=0;
+  D.MON=[];ends.forEach(function(d,i){var nm=AR_M[d.getUTCMonth()],l=D.MON[D.MON.length-1];if(l&&l[0]===nm)l[2]=i;else D.MON.push([nm,i,i])});S.PEAK=wk.indexOf(Math.max.apply(null,wk));
+  /* محطات الطريق: نفس عتبات المشهد الحالي، كل محطة عند أسبوعها */
+  var mi=B.miles&&B.miles.d&&B.miles.d.m||[],mt=B.miles&&B.miles.items||[];D.MILES=mt.map(function(it,i){var m=mi[i]||[],dt=String(m[1]||'').slice(0,10),wi=-1;W.forEach(function(w,k){if(dt&&dt>=w.start&&dt<=w.end)wi=k});return[wi,it[0]+' '+it[1],0]}).filter(function(m){return m[0]>=0});
+  /* اللي التصرفات بس بتستخدمه: فاضي هنا */
+  D.TOP=[];D.GT={};D.TODAY=[];D.TOP5P=0;D.rv0=function(){return 0};D.cumU=[];D.firstW={};D.FIRST=[];D.POFF={};D.NOFF=0;D.REACHG={};D.PREACH={};D.FLOWS=[];D.CROSSP=0;D.NNAT=0;D.FRN=0;D.NATS=[];D.FG=null;D.AP=null;D.rate=null;D.DEC=0;D.fcN=0;D.fcMonth='';D.types=null;D.chn=null;D.conv=0;D.total=null;D.news={r:0,ds:0,c:null,title:''};
+  S.FCST=[];S.FC_END=wk[NW-1];
+  /* «مصر بتنوّر»: طبقات المشهد الأصلي، على كل المحافظات اللي ليها وزن */
+  var cfg=B.egl&&B.egl.cfg,wsrc=cfg&&cfg.layers&&cfg.layers[0]&&cfg.layers[0].w||{},w0={};Object.keys(wsrc).forEach(function(k){var g=gn(k);if(g&&+wsrc[k]>0)w0[g]=(w0[g]||0)+(+wsrc[k])});D.PIL=Object.keys(w0).sort(function(a,b){return w0[b]-w0[a]});
+  D.EGL=null;if(cfg&&cfg.layers&&D.PIL.length){var ly=cfg.layers.filter(function(l){return!(EXT&&(l.kind==='gold'||l.money))}).map(function(l){var C=(l.cum||[]).map(function(c){return[String(c[0]).slice(0,10),+c[1]||0]}).sort(function(a,b){return a[0]<b[0]?-1:1}),T=C.length?C[C.length-1][1]:0;
+      return{name:l.name,T:T,rgb:(l.color||[200,220,255]).join(','),gold:l.kind==='gold',f:endI.map(function(e){var v=0;C.forEach(function(c){if(c[0]<=e)v=c[1]});return T?v/T:0})}}).filter(function(l){return l.T>0});
+    if(ly.length)D.EGL={kick:cfg.kick||'',open:cfg.open||['',''],w:w0,layers:ly}}
+  var idd=B.intro&&B.intro.d,f0=idd&&idd.f?D0(idd.f):D0(W[0].start),t0=idd&&idd.t?D0(idd.t):ends[NW-1];
+  D.PERIOD='من '+lab(f0)+' '+f0.getUTCFullYear()+' لحد '+lab(t0)+' '+t0.getUTCFullYear();D.LAUNCH='من الإطلاق في '+lab(f0)+' لحد '+lab(t0)+' '+t0.getUTCFullYear();
+  /* أرقام اللقطات: من المشاهد نفسها */
+  var T=M0.T,XN=XL?+XL.n||0:0;Z.NT=B.total?+B.total.value:T.n+XN;Z.UN=B.total&&B.total.d?+B.total.d.un||0:0;Z.ACC=B.accepted?+B.accepted.value:T.acc+XN;Z.pc=Math.round(Z.ACC/Math.max(1,Z.NT)*100);Z.in5=B.speed?+B.speed.value:Math.round(M0.in5*100);
+  var ty=B.types&&B.types.d;Z.IN=ty?+ty.i:0;Z.CO=ty?+ty.c:0;
+  var pu=B.pulse;Z.days=pu&&pu.days?pu.days.map(function(z){return[String(z[0]).slice(0,10),+z[1]||0]}):[];Z.best=pu&&pu.d?pu.d.b:null;Z.actDays=pu&&pu.d?pu.d.n:0;
+  var rs=B.s_rise,GV=rs&&rs.vals||{};Z.GV={};Object.keys(GV).forEach(function(k){var g=gn(k);if(g&&+GV[k]>0)Z.GV[g]=(Z.GV[g]||0)+(+GV[k])});Z.gtop=Object.keys(Z.GV).map(function(g){return[g,Z.GV[g]]}).sort(function(a,b){return b[1]-a[1]});
+  Z.acts=B.acts&&B.acts.items?B.acts.items.map(function(x){return[String(x[0]),+x[1]||0]}):[];
+  var rc=B.acts_race&&B.acts_race.race;Z.race=rc&&rc.dates&&rc.rows?{dates:rc.dates.map(function(d){var x=D0(d);return lab(x)+' '+x.getUTCFullYear()}),rows:rc.rows.slice(0,10).map(function(r){return{n:String(r.n),c:r.c.map(function(v){return+v||0})}})}:null;
+  Z.grow=B.acts_grow&&B.acts_grow.items?B.acts_grow.items.map(function(x){return[String(x[0]),+x[1]||0]}):[];
+  Z.ND=B.acts_div?+B.acts_div.value:0;Z.gal=B.acts_gal&&B.acts_gal.items?B.acts_gal.items.map(function(x){return[String(x[0]),+x[1]||0,+x[3]]}):[];Z.mos=B.acts_mos&&B.acts_mos.items?B.acts_mos.items.map(function(x){return[+x[0],+x[1]||0]}):[];
+  var cl=function(o){var r={};Object.keys(o||{}).forEach(function(k){var g=gn(k);if(g)r[g]=o[k]});return r};
+  Z.sec=B.acts_sec?{cats:cl(B.acts_sec.cats),legend:(B.acts_sec.legend||[]).slice(0,6)}:null;
+  Z.tops=[1,2,3].map(function(i){var x=B['acts_top'+i];return x?{title:String(x.title||''),vals:cl(x.vals),order:(x.order||[]).map(gn).filter(Boolean)}:null});
+  var tg=B.acts_map&&B.acts_map.tags;Z.tags=tg?Object.keys(tg).map(function(k){return[gn(k),String(tg[k])]}).filter(function(x){return x[0]}):[];
+  var nw=B.news;Z.news=nw?{title:nw.title||'',items:(nw.items||[]).map(function(x){return[String(x[0]),+x[1]||0]})}:null;
+  D.SIMP=Z;S.WEEKS=D.WK;S.TOTAL=D.OPS;S.clamp=function(x,a,b){return x<a?a:x>b?b:x};return{D:D,S:S}}
 
 /* ---------- الفيلم: المسرح واللقطات (منقول من النموذج المعتمد v4) ---------- */
 function film(st,S,D,ORDER,LOGOS){
@@ -15871,7 +15923,7 @@ ALL.miles.chap='الحركة · محطات الطريق';
 /* --- 7 spread: first month, the race week by week, and the result, all on the map --- */
 var OTH14=TODAY.filter(function(n){return FIRST9.indexOf(n)<0});function litW(n){return OTH14.indexOf(n)<0?0:(D.firstW[n]==null?NW:D.firstW[n])}var W1=Math.min(3,NW-2),TOP5P=D.TOP5P,GMAX=GT[TOP[0]];
 scene({id:'spread',dur:20,chap:'المكان · الوحدات في مصر',cam:MAPC,cam2:MAPC2,mapA:1,scr:.92,
- st:function(u){if(u<4.5)return{wi:W1,e:0,dw:W1};var f=L(W1,NW-1,U(u,4.5,12.5)),wi=Math.min(NW-2,Math.floor(f)),e=eio(pr(f-wi,.4,1));if(f>=NW-1){wi=NW-2;e=1}return{wi:wi,e:e,dw:e>.5?wi+1:wi}},
+ st:function(u){if(u<3)return{wi:W1,e:0,dw:W1};var f=u<7.6?L(W1,NW-1,eio(U(u,3,5.6))):u<8.6?L(NW-1,W1,eio(U(u,7.6,8.5))):L(W1,NW-1,U(u,8.6,15.4)),wi=Math.min(NW-2,Math.floor(f)),e=u<8.6?f-wi:eio(pr(f-wi,.4,1));if(f>=NW-1){wi=NW-2;e=1}return{wi:wi,e:e,dw:e>.5?wi+1:wi}},
  build:function(el,o){o.d=h('div','right:'+M+'px;top:170px;white-space:nowrap;text-align:right;line-height:1.15','<div style="font:600 28px Cairo;color:'+MUT+'"><span class="cx-lb"></span> <span class="cx-dd" style="color:#fff;font-weight:700"></span></div><div class="cx-num cx-kufi cx-vv" style="font-weight:800;font-size:104px;color:'+GOLD+'"></div><div style="font:600 32px Cairo">عملية تصرف · الوحدات في <span class="cx-num cx-gg" style="color:'+GOLD+';font-weight:700"></span> <span class="cx-gw"></span></div>',el);
   o.r=TOP.map(function(n){return h('div','right:'+M+'px;width:640px;height:52px;display:flex;align-items:center;direction:rtl;white-space:nowrap;font-size:30px;font-weight:600','<div style="width:190px">'+n+'</div><div style="flex:1;height:12px;position:relative;margin-left:14px"><i class="cx-gb" style="position:absolute;right:0;top:0;bottom:0;border-radius:3px"></i></div><div class="cx-num cx-vv" style="width:120px;text-align:left;font-weight:700"></div>',el)});
   o.f=h('div','right:'+M+'px;top:780px;font-weight:800;font-size:44px;white-space:nowrap','أكبر 5 محافظات: <span class="cx-num" style="color:'+GOLD+'">'+TOP5P+'%</span> من عمليات التصرف',el);o.f.className='cx-kufi';
@@ -15880,10 +15932,10 @@ scene({id:'spread',dur:20,chap:'المكان · الوحدات في مصر',cam:
  lights:function(u,o){var q=o.st(u),m={},Z=o.vals(u,o),lead=Z.dv.indexOf(Math.max.apply(null,Z.dv)),a0=eo(U(u,.8,2));TODAY.forEach(function(n){var lw=litW(n),a=lw<=q.wi?1:(lw===q.wi+1?q.e:0);m[n]=[.5*a*a0,0]});TOP.forEach(function(n,i){m[n]=[(.6+.4*Z.v[i]/GMAX)*a0,i===lead?1:0]});return m},
  map:function(u,o,k){var Z=o.vals(u,o),ap=eo(U(u,1.6,3.0))*(1-eio(U(u,19,19.8))),lead=Z.dv.indexOf(Math.max.apply(null,Z.dv));var ord=TOP.map(function(n,i){var g=gv(n);return{g:g,i:i,h:ap*230*Z.v[i]/GMAX,d:P(g.c[0],g.c[1],0,k)[2],gold:i===lead}}).filter(function(x){return x.h>.5}).sort(function(a,b){return b.d-a.d});ord.forEach(function(x){pillar(x.g.c,x.h,x.gold?GOLDA:CYA,k,7.5)});o.ord=ord},
  dom:function(u,o,k){var Z=o.vals(u,o),q=Z.q,mx=Math.max.apply(null,Z.v),lead=Z.dv.indexOf(Math.max.apply(null,Z.dv)),ng=FIRST9.length+OTH14.filter(function(n){return litW(n)<=q.dw}).length;
-  o.d.querySelector('.cx-lb').textContent=u<4.5?'أول شهر من الإطلاق · لحد':'لحد الأسبوع المنتهي';o.d.querySelector('.cx-dd').textContent=WK[q.dw][0];o.d.querySelector('.cx-vv').textContent=fmt(D.cumU[q.dw]);o.d.querySelector('.cx-gg').textContent=ng;o.d.querySelector('.cx-gw').textContent=plr(ng,'محافظة','محافظات');rv(o.d,eo(U(u,1.0,1.9)),16,6);
+  o.d.querySelector('.cx-lb').textContent=q.dw<=W1?'أول شهر من الإطلاق · لحد':'لحد الأسبوع المنتهي';o.d.querySelector('.cx-dd').textContent=WK[q.dw][0];o.d.querySelector('.cx-vv').textContent=fmt(D.cumU[q.dw]);o.d.querySelector('.cx-gg').textContent=ng;o.d.querySelector('.cx-gw').textContent=plr(ng,'محافظة','محافظات');rv(o.d,eo(U(u,1.0,1.9)),16,6);
   o.r.forEach(function(e,i){var pos=L(Z.ra[i],Z.rb[i],q.e),bb=e.querySelector('.cx-gb');e.style.top=(410+pos*58)+'px';bb.style.width=(100*Z.v[i]/mx)+'%';bb.style.background=i===lead?GOLD:'#4C7FC9';e.style.color=i===lead?GOLD:'#EAF1FF';e.querySelector('.cx-vv').textContent=fmt(Z.dv[i]);V(e,eo(U(u,1.8,2.6))*S.clamp(5.4-pos,0,1))});
-  rv(o.f,eo(U(u,16.4,17.3)),16,6);o.lab.forEach(function(e,i){var g=gv(TOP[i]),x=(o.ord||[]).filter(function(z){return z.i===i})[0],p=P(g.c[0],g.c[1],x?x.h:0,k);e.style.left=p[0]+'px';e.style.top=(p[1]-16)+'px';e.style.color=i?'#fff':'#FFE9B8';V(e,eo(U(u,13.0,13.8))*(1-U(u,18.8,19.3)),'translate(-50%,-100%)')})},
- fx:function(u,o,k){(o.ord||[]).forEach(function(x){var q=P(x.g.c[0],x.g.c[1],x.h,k),rg=x.gold?GC:CC;glow(F,q[0],q[1],x.gold?48:30,rg,.55);streak(F,q[0],q[1],x.gold?110:60,2.5,rg,.5)});OTH14.forEach(function(n){var lw=litW(n),t0=4.5+(lw-W1-1)*8/Math.max(1,NW-1-W1),x=U(u,t0,t0+1.2);if(x>0&&x<1){var g=gv(n),p=P(g.c[0],g.c[1],0,k);glow(F,p[0],p[1],30+110*x,CC,.6*(1-x))}})}});
+  rv(o.f,eo(U(u,16.4,17.3)),16,6);o.lab.forEach(function(e,i){var g=gv(TOP[i]),x=(o.ord||[]).filter(function(z){return z.i===i})[0],p=P(g.c[0],g.c[1],x?x.h:0,k);e.style.left=p[0]+'px';e.style.top=(p[1]-16)+'px';e.style.color=i?'#fff':'#FFE9B8';V(e,eo(U(u,15.2,15.9))*(1-U(u,18.8,19.3)),'translate(-50%,-100%)')})},
+ fx:function(u,o,k){(o.ord||[]).forEach(function(x){var q=P(x.g.c[0],x.g.c[1],x.h,k),rg=x.gold?GC:CC;glow(F,q[0],q[1],x.gold?48:30,rg,.55);streak(F,q[0],q[1],x.gold?110:60,2.5,rg,.5)});OTH14.forEach(function(n){var lw=litW(n),t0=8.6+(lw-W1-1)*6.8/Math.max(1,NW-1-W1),x=U(u,t0,t0+1.2);if(x>0&&x<1){var g=gv(n),p=P(g.c[0],g.c[1],0,k);glow(F,p[0],p[1],30+110*x,CC,.6*(1-x))}})}});
 /* --- 8 from the office to the unit: the network, the biggest flows, then the share --- */
 scene({id:'netarcs',dur:19.5,chap:'المكان · من المأمورية للوحدة',cam:[530,330,1.16,1400,54,-20,.33,.58],cam2:[536,330,1.22,1400,53,-10,.33,.58],mapA:1,scr:.92,
  build:function(el,o){o.h=h('div','right:'+M+'px;top:180px;font-weight:800;font-size:44px;line-height:1.4;white-space:nowrap;text-align:right','من مأمورية المتصرف لمكان الوحدة<div style="font:600 26px Cairo;color:'+MUT+'">'+fmt(OPS)+' عملية تصرف من الإطلاق</div>',el);o.h.className='cx-kufi';
@@ -15953,6 +16005,156 @@ scene({id:'lights',dur:26.5,chap:'',cam:EGW,mapA:1,scr:.8,raw:1,
   o.c.forEach(function(e,i){var l=EG.LAY[i],v=Math.round(l.T*l.f[w]),vv=e.querySelector('.cx-vv');if(l.gold)vv.innerHTML='<span class="cx-num">'+mil(v/1e6,1)[0]+'</span> '+mil(v/1e6)[1]+' جنيه';else vv.innerHTML='<span class="cx-num">'+fmt(v)+'</span>';V(e,a1)});
   rv(o.m,eo(U(u,T1e+2,T1e+2.9))*(1-U(u,25.2,25.9)),16,6);V(o.au,U(u,T1e+3.2,T1e+4)*(1-U(u,25.2,25.9)))},
  fx:function(u,o,k){var c=P(CAI[0]-30,CAI[1]-20,0,k),fb=U(u,T1e,T1e+.6)*(1-U(u,T1e+.6,T1e+2.6));if(fb>0){glow(F,c[0],c[1],620,'181,140,255',.35*fb);streak(F,c[0],c[1],520*fb+1,4,'255,240,220',.7*fb)}var a=U(u,25.2,25.7)*(1-U(u,25.8,26.5));streak(F,W*.5,H*.5,1000,4,'210,232,255',.8*a)}});
+/* ================= التسهيلات الضريبية: نفس منهجية السرد على مشاهد حكاية التسهيلات =================
+   البداية (كام طلب ومن مين، رحلة الطلب) · الحركة (أسبوع بأسبوع ونبض التشغيل، محطات الطريق) · المكان · الأنشطة (الترتيب والسباق والنمو، القطاعات، الأنشطة على الخريطة) · اللي جاي · مصر بتنوّر */
+if(D.SIMP){(function(){var Z=D.SIMP,SB='#6EA8FF',SEC=window.TL_ACT_SEC||{name:function(){return''},color:function(){return'#8FA3C8'}};
+un.textContent='طلب في الأسبوع';
+/* شهور كتير: اسم الشهر بس تحت الرسم، ومن غير سطر متوسط الشهر */
+if(MON.length>5){[].forEach.call(gMon.querySelectorAll('text'),function(t,i){t.textContent=MON.length>14&&i%2?'':MON[i][0]});[].forEach.call(gMon.querySelectorAll('line'),function(l){if(l.getAttribute('stroke-dasharray'))l.setAttribute('stroke-opacity',.35)})}
+function hx(c){c=String(c||'#8FA3C8').replace('#','');if(c.length===3)c=c.charAt(0)+c.charAt(0)+c.charAt(1)+c.charAt(1)+c.charAt(2)+c.charAt(2);return parseInt(c.substr(0,2),16)+','+parseInt(c.substr(2,2),16)+','+parseInt(c.substr(4,2),16)}
+function sh(t,n){t=String(t==null?'':t).replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1).trim()+'…':t}
+function mxOf(a){return a.length?Math.max.apply(null,a):1}
+/* أسماء على الخريطة: اللي يقع على اسم ظاهر قبله بيطلع فوقه */
+function stackY(pl,x,y,w,hh){var n=0,i,hit=true;while(hit&&n<6){hit=false;for(i=0;i<pl.length;i++){if(Math.abs(pl[i][0]-x)<w&&Math.abs(pl[i][1]-y)<hh){y=pl[i][1]-hh;hit=true}}n++}pl.push([x,y]);return y}
+function stackS(el,top,title,segs,cols,unit){var tot=segs.reduce(function(q,x){return q+x[1]},0)||1,w=h('div','left:210px;top:'+top+'px;width:1500px',null,el);
+  var tt=h('div','font:700 30px Cairo;margin-bottom:10px;text-align:right',title,w),bar=h('div','display:flex;direction:rtl;height:46px;border-radius:9px;overflow:hidden',null,w),lb=h('div','display:flex;direction:rtl;margin-top:8px',null,w),LB=[];
+  segs.forEach(function(sg,i){var p=sg[1]/tot*100;h('div','width:'+p+'%;background:'+cols[i]+';border-left:4px solid #030A1A',null,bar);
+    LB.push(h('div','width:'+p+'%;text-align:right;white-space:nowrap;line-height:1.25','<div style="font:700 30px Cairo;color:'+cols[i]+'"><span class="cx-num cx-kufi" style="font-weight:800;font-size:46px">'+Math.round(p)+'%</span> '+sg[0]+'</div><div style="font:500 24px Cairo;color:'+MUT+'"><span class="cx-num">'+fmt(sg[1])+'</span> '+unit+'</div>'+(sg[2]?'<div style="font:600 24px Cairo;color:#C9D4EE">'+sg[2]+'</div>':''),lb))});return{w:w,tt:tt,bar:bar,LB:LB}}
+function rowsOf(el,n,top,step){var a=[],i;for(i=0;i<n;i++)a.push(h('div','right:210px;top:'+(top+i*step)+'px;width:1500px;height:'+(step-12)+'px;display:flex;align-items:center;direction:rtl;white-space:nowrap;font-size:30px;font-weight:600','<div class="cx-nm" style="width:620px;overflow:hidden;text-overflow:ellipsis;text-align:right"></div><div style="flex:1;height:16px;position:relative;margin:0 18px"><i class="cx-gb" style="position:absolute;right:0;top:0;bottom:0;border-radius:4px"></i></div><div class="cx-num cx-vv" style="width:170px;text-align:left;font-weight:700"></div>',el));return a}
+function setRow(e,name,frac,txt,gold){var nmE=e.querySelector('.cx-nm'),b=e.querySelector('.cx-gb'),v=e.querySelector('.cx-vv');if(nmE.textContent!==name)nmE.textContent=name;b.style.width=(100*Math.max(0,Math.min(1,frac)))+'%';b.style.background=gold?GOLD:'#4C7FC9';e.style.color=gold?GOLD:'#EAF1FF';if(v.textContent!==txt)v.textContent=txt}
+/* ===== 1 الافتتاح ===== */
+scene({id:'s_intro',dur:7.5,chap:'',cam0:ALL.intro.cam0,cam:ALL.intro.cam,mv:7,mapA:1,scr:1,raw:1,
+ build:function(el,o){o.ttl=h('div','right:'+M+'px;top:236px;font-weight:800;font-size:150px;line-height:1.35;white-space:nowrap','التسهيلات الضريبية',el);o.ttl.className='cx-kufi';o.ttl.id='cx-ttl';
+  o.sub=h('div','right:'+M+'px;top:462px;font-weight:600;font-size:50px;white-space:nowrap','التسجيل في نظام المحاسبة المبسط',el);
+  o.sc=h('div','right:'+M+'px;top:560px;font-weight:600;font-size:30px;color:'+MUT+';white-space:nowrap;display:flex;align-items:center;gap:16px;direction:rtl','<i style="display:block;width:44px;height:4px;background:'+GOLD+'"></i>تشغيل فعلي على مستوى الجمهورية · '+PERIOD,el)},
+ dom:ALL.intro.dom,fx:ALL.intro.fx});
+/* ===== 2 كام طلب ومن مين: الإجمالي، وبعده أفراد وشركات ===== */
+scene({id:'s_who',dur:14.5,chap:'البداية · كام طلب ومن مين',cam:DIMC,mapA:.28,scr:0,
+ build:function(el,o){o.h=hd(el,'طلبات التسجيل في المحاسبة المبسطة',LAUNCH);
+  o.n=h('div','left:0;right:0;top:290px;text-align:center;white-space:nowrap;line-height:1.15;transform-origin:50% 0','<div class="cx-num cx-kufi cx-vv" style="font-weight:800;font-size:210px;color:'+GOLD+';text-shadow:0 0 40px rgba(246,196,83,.35)">0</div><div style="font:600 40px Cairo">طلب تسجيل'+(Z.UN?' · من <span class="cx-num" style="color:'+GOLD+';font-weight:700">'+fmt(Z.UN)+'</span> ممول':'')+'</div>',el);
+  o.b=Z.has.types&&Z.IN+Z.CO>0?stackS(el,650,'مين بيستفيد من التسهيلات؟',[['أفراد',Z.IN,'ممولين أفراد'],['شركات',Z.CO,'أشخاص اعتبارية']],[SB,GOLD],'طلب'):null},
+ dom:function(u,o){rv(o.h,eo(U(u,.4,1.2)),16,6);var e=eio(U(u,.9,4.4)),k2=o.b?eio(U(u,6.5,7.5)):0,a=eo(U(u,.6,1.4));o.n.querySelector('.cx-vv').textContent=fmt(Z.NT*e);V(o.n,a,'translateY('+(L(18,0,a)-34*k2)+'px) scale('+L(1,.66,k2)+')',8*(1-a));if(o.b)stk(o.b,u,7.3)},
+ fx:function(u){var a=Math.sin(PI*U(u,4.0,5.8));streak(F,W/2,548,900*a+1,5,'255,232,170',.8*a);glow(F,W/2,430,300,GC,.10*a)}});
+/* ===== 3 رحلة الطلب: اتقدّم، اتقبل، واتحسم بسرعة ===== */
+var FX3=[1560,960,360],FY3=410,FT3=[1.2,7.6,4.4];
+scene({id:'s_flow',dur:13.5,chap:'البداية · رحلة الطلب',cam:DIMC,mapA:.28,scr:0,
+ build:function(el,o){o.h=hd(el,'من الطلب لحد القبول','رحلة طلب التسجيل · '+LAUNCH);
+  var S3=[['طلب اتقدّم',fmt(Z.NT),'طلب','#fff'],['قرار سريع',Z.in5+'%','اتحسمت في 5 أيام أو أقل',CY],['طلب مقبول',fmt(Z.ACC),'طلب',GOLD]];
+  o.nm=S3.map(function(x,i){return h('div','left:'+FX3[i]+'px;top:'+(FY3+36)+'px;font-weight:700;font-size:34px;white-space:nowrap;transform:translate(-50%,0)',x[0],el)});
+  o.nu=S3.map(function(x,i){return h('div','left:'+FX3[i]+'px;top:'+(FY3+92)+'px;white-space:nowrap;text-align:center;line-height:1.15','<div class="cx-num cx-kufi" style="font-weight:800;font-size:96px;color:'+x[3]+'">'+x[1]+'</div><div style="font:600 27px Cairo;color:'+MUT+'">'+x[2]+'</div>',el)});
+  o.ch=h('div','left:'+FX3[2]+'px;top:'+(FY3-96)+'px;transform:translate(-50%,0);white-space:nowrap;font-weight:700;font-size:26px;padding:6px 18px;border-radius:999px;border:1px solid rgba(246,196,83,.55);background:rgba(3,10,26,.7);color:#FFE9B8','<span class="cx-num">'+Z.pc+'%</span> من الطلبات اتقبلت',el);
+  o.s=h('div','left:0;right:0;top:780px;text-align:center;font-weight:800;font-size:50px;white-space:nowrap','من كل <span class="cx-num">100</span> طلب، <span class="cx-num" style="color:'+GOLD+'">'+Z.pc+'</span> اتقبلوا',el);o.s.className='cx-kufi'},
+ dom:function(u,o){rv(o.h,eo(U(u,.4,1.2)),16,6);o.nm.forEach(function(e,i){e.style.color=u>=FT3[i]?'#FFE9B8':'#EAF1FF';V(e,eo(U(u,.8+i*.12,1.5+i*.12)),'translate(-50%,0)')});
+  o.nu.forEach(function(e,i){var b=eo(U(u,FT3[i]+.1,FT3[i]+.9));V(e,b,'translate(-50%,'+L(20,0,b)+'px) scale('+L(1.15,1,b)+')',8*(1-b))});V(o.ch,eo(U(u,5.0,5.7)),'translate(-50%,0)');rv(o.s,eo(U(u,10.2,11.1)),18,6)},
+ fx:function(u){var ja=U(u,.7,1.4)*(1-U(u,12.8,13.4)),e=eio(U(u,2.0,4.4)),xh=L(FX3[0],FX3[2],e);journey(FX3,FY3,u<2?FX3[0]:xh,FT3.map(function(t){return u>=t}),ja,u>2&&u<4.4,17);
+  FT3.forEach(function(tt,n){var x=U(u,tt,tt+1.1);if(x>0&&x<1){F.strokeStyle='rgba(246,196,83,'+(.9*(1-x)*ja)+')';F.lineWidth=3;F.beginPath();F.arc(FX3[n],FY3,17+110*eo(x),0,7);F.stroke();streak(F,FX3[n],FY3,360*Math.sin(PI*x)+1,4,'255,232,170',.8*Math.sin(PI*x)*ja)}});
+  var c=eo(U(u,7.7,9.4));if(c>0){F.globalCompositeOperation='source-over';F.lineCap='round';F.strokeStyle='rgba(143,211,255,'+(.22*ja)+')';F.lineWidth=8;F.beginPath();F.arc(FX3[1],FY3,48,0,7);F.stroke();F.strokeStyle='rgba(143,211,255,'+ja+')';F.beginPath();F.arc(FX3[1],FY3,48,-PI/2,-PI/2+2*PI*Z.in5/100*c);F.stroke();F.globalCompositeOperation='lighter'}}});
+/* ===== 4 الحركة: الطلبات أسبوع بأسبوع، وبعدها نبض التشغيل يوم بيوم ===== */
+var PD=Z.days,pd0=PD.length?new Date(PD[0][0]+'T12:00:00Z'):null,pof=pd0?pd0.getUTCDay():0,pnc=Math.max(1,Math.ceil((PD.length+pof)/7)),pcl=Math.min(40,1480/pnc),pgx=W/2-pnc*pcl/2-40,pgy=400,pmx=mxOf(PD.map(function(z){return z[1]})),pbi=-1;
+PD.forEach(function(z,i){if(Z.best&&z[0]===String(Z.best[0]).slice(0,10))pbi=i});if(pbi<0)PD.forEach(function(z,i){if(z[1]===pmx&&pbi<0)pbi=i});
+function pxy(i){var j=i+pof;return[pgx+Math.floor(j/7)*pcl,pgy+(j%7)*pcl]}
+scene({id:'s_trend',dur:20.5,chap:'الحركة · أسبوع بأسبوع',cam:[552,505,.87,1800,55,1,.42,.58],mapA:.12,scr:0,raw:1,
+ fr:function(u){return u<4.4?FPK*eio(U(u,1.2,4.4)):L(FPK,1,eio(U(u,5.4,6.9)))},
+ build:function(el,o){o.h=hd(el,'الطلبات أسبوع بأسبوع',pk[0]>1000?'':LAUNCH);o.h2=hd(el,'نبض التشغيل','كل مربع يوم، ولونه على قد طلباته');
+  o.dn=PD.length?['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'].map(function(n,i){return h('div','left:'+(pgx+pnc*pcl+16)+'px;top:'+(pgy+i*pcl+pcl/2-17)+'px;font:600 22px Cairo;color:'+MUT+';white-space:nowrap',n,el)}):[];
+  o.ml=[];var lm=-1;PD.forEach(function(z,i){var m=+z[0].slice(5,7)-1;if(m!==lm){lm=m;if(i===0||+z[0].slice(8,10)<=7)o.ml.push(h('div','left:'+pxy(i)[0]+'px;top:'+(pgy+7*pcl+10)+'px;font:600 22px Cairo;color:'+MUT+';white-space:nowrap',AR_M[m],el))}});
+  var bb=pbi>=0?PD[pbi]:null,bd=bb?new Date(bb[0]+'T12:00:00Z'):null,bp=bb?pxy(pbi):[0,0];
+  o.bx=bb?Math.max(260,Math.min(1040,bp[0]+pcl/2)):0;o.b=bb?h('div','left:'+o.bx+'px;top:'+(pgy-30)+'px;white-space:nowrap;text-align:center;line-height:1.2','<div style="font:600 26px Cairo;color:'+MUT+'">أعلى يوم · '+bd.getUTCDate()+' '+AR_M[bd.getUTCMonth()]+' '+bd.getUTCFullYear()+'</div><div class="cx-num cx-kufi" style="font-weight:800;font-size:66px;color:'+GOLD+'">'+fmt(bb[1])+'<span style="font:600 28px Cairo;color:#fff"> طلب</span></div>',el):null;
+  o.f=Z.actDays?h('div','left:0;right:0;top:'+(pgy+7*pcl+84)+'px;text-align:center;font-weight:800;font-size:46px;white-space:nowrap','<span class="cx-num" style="color:'+GOLD+'">'+fmt(Z.actDays)+'</span> يوم شغل من أول الإطلاق',el):null;if(o.f)o.f.className='cx-kufi'},
+ dom:function(u,o){var out=1-U(u,8.7,9.3),fall=eio(U(u,8.6,9.6));rv(o.h,eo(U(u,.2,1.0))*out,16);V(cw,eo(U(u,.1,1.0))*(1-U(u,9.0,9.6)),'translateY('+(150*fall)+'px) rotateX('+(72*fall)+'deg) scale('+L(1,.9,fall)+')');
+  var fr=o.fr(u),st2=chartState(u>1.2?fr:0,0,{b:0,p:0,band:0,dec:0}),hd0=st2.hd;ro.innerHTML='الأسبوع المنتهي '+WK[st2.li][0]+' · <b class="cx-num">'+fmt(WK[st2.li][1])+'</b>';ro.style.left=hd0[0]+'px';ro.style.top=(hd0[1]-30)+'px';V(ro,((u>1.5&&u<4.35?1:0)+(u>5.5?U(u,5.5,5.8)*(1-U(u,7.4,7.8)):0))*out);
+  drop.style.opacity=eo(U(u,4.5,5.1))*.9;gMon.style.opacity=eo(U(u,7.0,8.0));var a=U(u,4.45,5.0);V(tag,(a>0?1:0)*Math.min(1,a*3)*out,'translate(-50%,-100%) scale('+L(1.28,1,eo(a))+')',8*(1-eo(a)));
+  var pin=eo(U(u,9.8,10.6)),pout=1-U(u,19.6,20.2);rv(o.h2,pin*pout,16);o.dn.forEach(function(e){V(e,pin*pout)});o.ml.forEach(function(e){V(e,pin*pout)});
+  if(o.b){var b2=eo(U(u,15.8,16.5));V(o.b,b2*pout,'translate(-50%,-100%) scale('+L(1.2,1,b2)+')',8*(1-b2))}if(o.f)rv(o.f,eo(U(u,17.2,18.0))*pout,14,6)},
+ fx:function(u,o){var i;if(u>1.2&&u<6.95){var fr=o.fr(u),hd0=at(fr);if(!(u>4.4&&u<5.4)){glow(F,hd0[0],hd0[1],44,'205,235,255',.95);streak(F,hd0[0],hd0[1],150,3,'205,235,255',.8);for(i=1;i<14;i++){var q=at(Math.max(0,fr-i*.006));glow(F,q[0]+(rnd(i*7+Math.floor(u*30))-.5)*10,q[1]+(rnd(i*13+Math.floor(u*30))-.5)*10,7,CC,.5*(1-i/14))}}}
+  var pp=U(u,4.4,5.8),pa=U(u,4.4,4.7)*(1-U(u,8.6,9.1));if(pp>0&&pp<1){F.strokeStyle='rgba(246,196,83,'+(.8*(1-pp))+')';F.lineWidth=3;F.beginPath();F.arc(pk[0],pk[1],14+120*eo(pp),0,7);F.stroke();streak(F,pk[0],pk[1],620*Math.sin(PI*pp)+1,5,'255,232,170',.9*Math.sin(PI*pp))}
+  if(pa>0){glow(F,pk[0],pk[1],40,GC,.8*pa);F.globalCompositeOperation='source-over';F.beginPath();F.arc(pk[0],pk[1],10,0,7);F.fillStyle='rgba(255,226,150,'+pa+')';F.fill();F.globalCompositeOperation='lighter'}
+  var al=U(u,9.9,10.6)*(1-U(u,19.6,20.2));if(al<=0||!PD.length)return;var sw=L(-1,pnc+1,eio(U(u,10.5,15.2))),g=Math.max(1.5,pcl*.08);F.globalCompositeOperation='source-over';
+  for(i=0;i<PD.length;i++){var p=pxy(i),col=Math.floor((i+pof)/7),a2=Math.max(0,Math.min(1,sw-col)),t=Math.pow(PD[i][1]/pmx,.6);F.fillStyle='rgba(40,66,120,'+(.45*al)+')';F.fillRect(p[0]+g/2,p[1]+g/2,pcl-g,pcl-g);
+    if(a2>0&&PD[i][1]>0){F.fillStyle='rgba('+Math.round(L(46,L(143,246,pr(t,.75,1)),t))+','+Math.round(L(104,L(211,196,pr(t,.75,1)),t))+','+Math.round(L(190,L(255,83,pr(t,.75,1)),t))+','+((.25+.75*t)*a2*al)+')';F.fillRect(p[0]+g/2,p[1]+g/2,pcl-g,pcl-g)}}
+  F.globalCompositeOperation='lighter';if(sw>0&&sw<pnc){streak(F,pgx+sw*pcl,pgy+3.5*pcl,5,3.8*pcl,'205,235,255',.55*al)}
+  if(pbi>=0){var bx2=U(u,15.6,17.0),bp=pxy(pbi),ba=U(u,15.6,15.9)*al;if(ba>0){glow(F,bp[0]+pcl/2,bp[1]+pcl/2,pcl*1.6,GC,.7*ba);F.globalCompositeOperation='source-over';F.strokeStyle='rgba(255,233,184,'+ba+')';F.lineWidth=3;F.strokeRect(bp[0]-1,bp[1]-1,pcl+2,pcl+2);F.globalCompositeOperation='lighter'}
+    if(ba>0&&o.bx){F.globalCompositeOperation='source-over';F.strokeStyle='rgba(255,233,184,'+(.7*ba)+')';F.lineWidth=2;F.beginPath();F.moveTo(o.bx,pgy-26);F.lineTo(bp[0]+pcl/2,bp[1]-2);F.stroke();F.globalCompositeOperation='lighter'}
+    if(bx2>0&&bx2<1){F.strokeStyle='rgba(246,196,83,'+(.8*(1-bx2)*al)+')';F.lineWidth=3;F.beginPath();F.arc(bp[0]+pcl/2,bp[1]+pcl/2,pcl*.7+110*eo(bx2),0,7);F.stroke()}}}});
+/* ===== 5 محطات الطريق: نفس لقطة التصرفات ببيانات التسهيلات ===== */
+/* ===== 6 المكان: مصر بطلبات التسهيلات ===== */
+var GT2=Z.gtop,GM2=GT2.length?GT2[0][1]:1,G6=GT2.slice(0,6),GSUM=GT2.reduce(function(q,x){return q+x[1]},0)||1,GP3=Math.round(GT2.slice(0,3).reduce(function(q,x){return q+x[1]},0)/GSUM*100);
+scene({id:'s_map',dur:12.5,chap:'المكان · التسهيلات في مصر',cam:[548,430,.98,1550,56,-30,.36,.60],cam2:[552,430,1.03,1550,55,-23,.36,.60],mapA:1,scr:.92,
+ hh:function(u,i){return eo(U(u,1.4+i*.06,3.2+i*.06))*(1-eio(U(u,11.6,12.3)))*240*Math.pow(GT2[i][1]/GM2,.7)},
+ build:function(el,o){o.d=h('div','right:'+M+'px;top:170px;white-space:nowrap;text-align:right;line-height:1.25','<div class="cx-kufi" style="font-weight:800;font-size:60px">مصر بطلبات التسهيلات</div><div style="font:600 30px Cairo;color:#C9D4EE">الطلبات حسب محافظة المأمورية · <span class="cx-num" style="color:'+GOLD+';font-weight:700">'+GT2.length+'</span> محافظة</div>',el);
+  o.r=G6.map(function(x,i){return h('div','right:'+M+'px;top:'+(340+i*62)+'px;width:640px;height:52px;display:flex;align-items:center;direction:rtl;white-space:nowrap;font-size:30px;font-weight:600;color:'+(i?'#EAF1FF':GOLD),'<div style="width:190px">'+x[0]+'</div><div style="flex:1;height:12px;position:relative;margin-left:14px"><i class="cx-gb" style="position:absolute;right:0;top:0;bottom:0;border-radius:3px;background:'+(i?'#4C7FC9':GOLD)+'"></i></div><div class="cx-num cx-vv" style="width:130px;text-align:left;font-weight:700"></div>',el)});
+  o.f=GT2.length>3?h('div','right:'+M+'px;top:'+(340+G6.length*62+36)+'px;font-weight:800;font-size:44px;white-space:nowrap','أكبر 3 محافظات: <span class="cx-num" style="color:'+GOLD+'">'+GP3+'%</span> من الطلبات',el):null;if(o.f)o.f.className='cx-kufi';
+  o.lab=G6.slice(0,3).map(function(x){var e=h('div',null,x[0]+'<br><span class="cx-num" style="font-size:30px">'+fmt(x[1])+'</span>',el);e.className='cx-lab';return e})},
+ lights:function(u){var m={},a=eo(U(u,.6,1.8));GT2.forEach(function(x,i){m[x[0]]=[(i?.3+.5*Math.pow(x[1]/GM2,.6):.9)*a,i?0:1]});return m},
+ map:function(u,o,k){var ord=GT2.map(function(x,i){var g=gv(x[0]);return g?{g:g,i:i,h:o.hh(u,i),d:P(g.c[0],g.c[1],0,k)[2]}:null}).filter(function(x){return x&&x.h>.5}).sort(function(a,b){return b.d-a.d});
+  ord.forEach(function(x){pillar(x.g.c,x.h,x.i===0?GOLDA:CYA,k,x.i<6?7:5.5)});o.ord=ord},
+ dom:function(u,o,k){rv(o.d,eo(U(u,.8,1.6)),16,6);o.r.forEach(function(e,i){var a=eo(U(u,2.4+i*.5,3.2+i*.5));V(e,a,'translateX('+L(20,0,a)+'px)');e.querySelector('.cx-gb').style.width=(100*G6[i][1]/GM2*a)+'%';e.querySelector('.cx-vv').textContent=fmt(G6[i][1]*a)});if(o.f)rv(o.f,eo(U(u,7.4,8.2)),16,6);
+  var pl=[];o.lab.forEach(function(e,i){var g=gv(G6[i][0]);if(!g){V(e,0);return}var p=P(g.c[0],g.c[1],o.hh(u,i),k);e.style.left=p[0]+'px';e.style.top=(stackY(pl,p[0],p[1]-14,150,66))+'px';e.style.color=i?'#fff':'#FFE9B8';V(e,eo(U(u,4.2+i*.5,4.9+i*.5))*(1-U(u,11.3,11.8)),'translate(-50%,-100%)')})},
+ fx:function(u,o,k){(o.ord||[]).forEach(function(x){if(x.i>2)return;var q=P(x.g.c[0],x.g.c[1],x.h,k),rg=x.i?CC:GC;glow(F,q[0],q[1],x.i?30:48,rg,.5);streak(F,q[0],q[1],x.i?60:110,2.5,rg,.45)})}});
+/* ===== 7 الأنشطة: أكبر 5، وسباقهم من أول الإطلاق، والأسرع نموًا ===== */
+var AC=Z.acts.slice(0,5),ACM=mxOf(AC.map(function(x){return x[1]})),RC=Z.race,RR=RC?RC.rows.slice(0,8):[],RND=RC?RC.dates.length:0,GR=Z.grow.slice(0,5),GRM=mxOf(GR.map(function(x){return x[1]}));
+function rankOf(v){var idx=v.map(function(x,i){return i}).sort(function(a,b){return v[b]-v[a]||a-b}),r=[];idx.forEach(function(i,p){r[i]=p});return r}
+scene({id:'s_acts',dur:31,chap:'الأنشطة · مين الأكبر ومين الأسرع',cam:DIMC,mapA:.12,scr:0,raw:1,
+ build:function(el,o){o.h=hd(el,'أكبر 5 أنشطة في التسجيل',LAUNCH);o.h2=hd(el,'الأنشطة بتتسابق من أول الإطلاق','<span class="cx-dd"></span>');o.h3=hd(el,'الأنشطة الأسرع نموًا','آخر 8 أسابيع مقارنة بالـ8 أسابيع اللي قبلهم');
+  o.a=rowsOf(el,AC.length,340,92);o.r=rowsOf(el,RR.length,330,66);o.g=rowsOf(el,GR.length,340,92)},
+ dom:function(u,o){var hasR=Z.has.acts_race&&RR.length>1&&RND>1,hasG=Z.has.acts_grow&&GR.length,oA=1-U(u,9.1,9.7),iB=eo(U(u,9.8,10.5)),oB=1-U(u,21.5,22.1),iC=eo(U(u,22.3,23.0)),oC=1-U(u,30.2,30.8);
+  rv(o.h,eo(U(u,.4,1.2))*oA,16,6);o.a.forEach(function(e,i){var a=eo(U(u,1.3+i*.8,2.5+i*.8));setRow(e,sh(AC[i][0],46),AC[i][1]/ACM*a,fmt(AC[i][1]*a),i===0);V(e,U(u,1.1+i*.8,1.6+i*.8)*oA)});
+  rv(o.h2,hasR?iB*oB:0,16,6);if(hasR){var f=L(0,RND-1,U(u,10.8,20.4)),wi=Math.min(RND-2,Math.floor(f)),e2=f-wi;if(f>=RND-1){wi=RND-2;e2=1}var va=RR.map(function(r){return r.c[wi]||0}),vb=RR.map(function(r){return r.c[wi+1]||0}),v=va.map(function(x,i){return L(x,vb[i],e2)}),ra=rankOf(va),rb=rankOf(vb),mx=Math.max(1,mxOf(v)),ld=v.indexOf(mxOf(v)),em=eio(pr(e2,.3,1));
+    o.h2.querySelector('.cx-dd').textContent='لحد '+RC.dates[Math.min(RND-1,Math.round(f))];o.r.forEach(function(e,i){var pos=L(ra[i],rb[i],em);e.style.top=(330+pos*66)+'px';setRow(e,sh(RR[i].n,46),v[i]/mx,fmt(v[i]),i===ld);V(e,iB*oB)})}else o.r.forEach(function(e){V(e,0)});
+  rv(o.h3,hasG?iC*oC:0,16,6);o.g.forEach(function(e,i){var a=eo(U(u,23.0+i*.7,24.1+i*.7));setRow(e,sh(GR[i][0],46),GR[i][1]/GRM*a,'+'+Math.round(GR[i][1]*a)+'%',i===0);V(e,hasG?U(u,22.8+i*.7,23.3+i*.7)*oC:0)})},
+ fx:function(u){var a=Math.sin(PI*U(u,1.3,3.0));streak(F,1100,386,700*a+1,4,'255,232,170',.6*a);var b=Math.sin(PI*U(u,23.0,24.6));streak(F,1100,386,700*b+1,4,'255,232,170',.6*b)}});
+/* ===== 8 القطاعات: تنوّع الأنشطة، وكل نشاط فقاعة، والفقاعات بتتجمّع قطاعات ===== */
+function packC(items,cx0,cy0,sx,gap){var out=[];items.forEach(function(it){var r=it.r,a=0,d=0,x,y,ok,i,n=0;do{x=cx0+Math.cos(a)*d*sx;y=cy0+Math.sin(a)*d;ok=true;for(i=0;i<out.length;i++){if(Math.hypot(x-out[i].x,y-out[i].y)<r+out[i].r+gap){ok=false;break}}a+=.41;d+=.9;n++}while(!ok&&n<6000);out.push({x:x,y:y,r:r})});return out}
+var BU=Z.gal.slice().sort(function(a,b){return b[1]-a[1]}).slice(0,60),BUM=BU.length?BU[0][1]:1,BUS=BU.reduce(function(q,x){return q+x[1]},0)/BUM||1,BR=Math.min(150,Math.sqrt(640000*.6/(PI*BUS)));
+BU=BU.map(function(x){return{n:x[0],v:x[1],q:isNaN(x[2])?-1:x[2],r:Math.max(11,BR*Math.sqrt(x[1]/BUM))}});packC(BU,960,600,2.0,5).forEach(function(p,i){BU[i].ax=p.x;BU[i].ay=p.y});
+var MS=Z.mos.slice(0,8),MST=Z.mos.reduce(function(q,x){return q+x[1]},0)||1,MSP=MS.length>4?Math.ceil(MS.length/2):Math.max(1,MS.length),MSR=MS.length>4?2:1,MSL=1500/MSP,MSH=MSR>1?250:420,MSK=1;
+MS.forEach(function(m,i){var rw=Math.floor(i/MSP),ci=i%MSP;m.cx=1710-MSL*(ci+.5);m.cy=MSR>1?(rw?760:440):560;m.it=BU.filter(function(b){return b.q===m[0]});var ar=m.it.reduce(function(q,b){return q+b.r*b.r},0),need=Math.sqrt(ar/.55);if(need>0)MSK=Math.min(MSK,(Math.min(MSL,MSH)/2-10)/need)});MSK=Math.max(.25,Math.min(.9,MSK));
+MS.forEach(function(m){packC(m.it.map(function(b){return{r:b.r*MSK}}),m.cx+(MSR>1?70:0),m.cy,1,3).forEach(function(p,i){m.it[i].bx=p.x;m.it[i].by=p.y;m.it[i].br=p.r})});BU.forEach(function(b){if(b.bx==null){b.bx=b.ax;b.by=b.ay;b.br=0}});
+scene({id:'s_secs',dur:26,chap:'الأنشطة · التنوّع والقطاعات',cam:DIMC,mapA:.1,scr:0,raw:1,
+ build:function(el,o){o.n=h('div','left:0;right:0;top:300px;text-align:center;white-space:nowrap;line-height:1.15','<div style="font:600 36px Cairo;color:'+MUT+'">تنوّع الأنشطة</div><div class="cx-num cx-kufi cx-vv" style="font-weight:800;font-size:230px;color:'+GOLD+';text-shadow:0 0 40px rgba(246,196,83,.35)">0</div><div style="font:600 44px Cairo">نشاط مختلف</div><div style="font:600 30px Cairo;color:#C9D4EE;margin-top:10px">ممولين من أنشطة مختلفة انضموا للتسهيلات</div>',el);
+  o.h2=hd(el,'مجرّة الأنشطة','كل فقاعة نشاط، وحجمها على قد طلباته');o.h3=hd(el,'الطلبات موزّعة على القطاعات','كل لون قطاع · الفقاعات بتتجمّع حسب القطاع');
+  o.bl=BU.slice(0,6).filter(function(b){return b.r>=46}).map(function(b){var e=h('div','left:'+b.ax+'px;top:'+b.ay+'px;max-width:'+(b.r*1.9)+'px',sh(b.n,22)+'<br><span class="cx-num" style="font-size:26px">'+fmt(b.v)+'</span>',el);e.className='cx-lab';e.style.fontSize='21px';e.style.whiteSpace='normal';return e});
+  o.sl=MS.map(function(m){return MSR>1?h('div','left:'+(m.cx-MSL/2+6)+'px;top:'+(m.cy-58)+'px;width:150px;text-align:right;line-height:1.25','<div class="cx-num cx-kufi" style="font-weight:800;font-size:46px;color:'+SEC.color(m[0])+'">'+Math.round(m[1]/MST*100)+'%</div><div style="font:600 23px Cairo">'+SEC.name(m[0])+'</div>',el):h('div','left:'+(m.cx-MSL/2+4)+'px;top:820px;width:'+(MSL-8)+'px;text-align:center;line-height:1.25','<div class="cx-num cx-kufi" style="font-weight:800;font-size:44px;color:'+SEC.color(m[0])+'">'+Math.round(m[1]/MST*100)+'%</div><div style="font:600 23px Cairo">'+SEC.name(m[0])+'</div>',el)})},
+ dom:function(u,o){var hasG=Z.has.acts_gal&&BU.length,hasM=Z.has.acts_mos&&MS.length,a=eo(U(u,.5,1.3)),o1=1-U(u,5.9,6.5);o.n.querySelector('.cx-vv').textContent=fmt(Z.ND*eio(U(u,.8,3.2)));V(o.n,Z.has.acts_div?a*o1:0,'scale('+L(1.12,1,a)+')',8*(1-a));
+  var oG=1-U(u,16.6,17.2);rv(o.h2,hasG?eo(U(u,6.7,7.5))*oG:0,16,6);o.bl.forEach(function(e,i){V(e,hasG?eo(U(u,8.6+i*.35,9.2+i*.35))*oG:0,'translate(-50%,-50%)')});
+  var oM=1-U(u,25.2,25.8);rv(o.h3,hasM?eo(U(u,17.3,18.1))*oM:0,16,6);o.sl.forEach(function(e,i){rv(e,hasM?eo(U(u,19.4+i*.3,20.1+i*.3))*oM:0,12)})},
+ fx:function(u){var hasG=Z.has.acts_gal||Z.has.acts_mos,hasM=Z.has.acts_mos&&MS.length,al=hasG?U(u,6.7,7.3)*(1-U(u,25.2,25.9)):0,i;var s0=Math.sin(PI*U(u,2.6,4.4));streak(F,W/2,650,800*s0+1,5,'255,232,170',.7*s0);if(al<=0)return;
+  if(!Z.has.acts_gal&&u<17)return;var m=hasM?eio(U(u,17.3,19.4)):0;if(!hasM)al*=1-U(u,16.6,17.2);F.globalCompositeOperation='source-over';
+  for(i=BU.length-1;i>=0;i--){var b=BU[i],p=eo(U(u,6.9+i*.05,7.6+i*.05)),x=L(b.ax,b.bx,m),y=L(b.ay,b.by,m)+4*Math.sin(u*.9+i),r=L(b.r,b.br||b.r*MSK,m)*L(.3,1,p),c=hx(SEC.color(b.q));if(p<=0||r<=.5)continue;
+    F.beginPath();F.arc(x,y,r,0,7);F.fillStyle='rgba('+c+','+(.78*p*al)+')';F.fill();F.lineWidth=1.5;F.strokeStyle='rgba(255,255,255,'+(.4*p*al)+')';F.stroke()}
+  F.globalCompositeOperation='lighter';for(i=0;i<Math.min(5,BU.length);i++){var b2=BU[i];glow(F,L(b2.ax,b2.bx,m),L(b2.ay,b2.by,m),L(b2.r,b2.br||b2.r,m)*1.5,hx(SEC.color(b2.q)),.16*al)}}});
+/* ===== 9 الأنشطة على الخريطة: القطاع الغالب، تركّز أكبر 3 أنشطة، والنشاط المميّز في كل محافظة ===== */
+var TG=Z.tags.slice(0,8),AMC=[560,400,1.0,1500,52,-22,.34,.60];
+scene({id:'s_amap',dur:36,chap:'الأنشطة · على الخريطة',cam:AMC,mapA:1,scr:.92,raw:1,
+ camf:function(u){var a=mixP(DIMC,AMC,eio(U(u,0,2.4)));a=mixP(a,[565,400,1.04,1500,51,-16,.34,.60],U(u,2.4,25));return mixP(a,[585,250,1.5,1250,52,-12,.33,.60],eio(U(u,24.6,27.2)))},
+ grp:function(el,kick,title,sub){var g=h('div','right:'+M+'px;top:170px;width:760px;text-align:right;line-height:1.3',(kick?'<div style="font:600 28px Cairo;color:'+MUT+'">'+kick+'</div>':'')+'<div class="cx-kufi" style="font-weight:800;font-size:54px;white-space:nowrap">'+title+'</div>'+(sub?'<div style="font:600 27px Cairo;color:#C9D4EE;white-space:nowrap">'+sub+'</div>':'')+'<div class="cx-rw" style="margin-top:26px"></div>',el);g.rw=g.querySelector('.cx-rw');return g},
+ row:function(g,html){return h('div','position:relative;display:flex;align-items:center;gap:16px;direction:rtl;white-space:nowrap;font:600 31px Cairo;height:58px',html,g.rw)},
+ build:function(el,o){var me=this;o.G=[];
+  if(Z.sec){var g0=me.grp(el,'','القطاع الغالب في كل محافظة','لون كل محافظة = القطاع اللي عليه أكبر عدد طلبات');g0.rows=Z.sec.legend.map(function(l){return me.row(g0,'<i style="display:block;width:22px;height:22px;border-radius:5px;background:'+l[2]+'"></i><div style="width:330px">'+l[0]+'</div><div style="color:#C9D4EE"><span class="cx-num" style="color:#fff;font-weight:700">'+l[1]+'</span> '+plr(l[1],'محافظة','محافظات')+'</div>')});o.G[0]=g0}
+  Z.tops.forEach(function(tp,i){if(!tp)return;var g1=me.grp(el,'متركّز فين؟',sh(tp.title,30),'نسبة النشاط من طلبات المحافظة');g1.rows=tp.order.slice(0,3).map(function(n,j){return me.row(g1,'<div style="width:240px;color:'+(j?'#EAF1FF':GOLD)+'">'+n+'</div><div class="cx-num" style="font-weight:800;font-size:40px;color:'+(j?'#fff':GOLD)+'">'+tp.vals[n]+'%</div>')});
+    g1.lab=tp.order.slice(0,3).map(function(n){var e=h('div',null,n+'<br><span class="cx-num" style="font-size:30px">'+tp.vals[n]+'%</span>',el);e.className='cx-lab';return e});o.G[1+i]=g1});
+  if(TG.length){var g4=me.grp(el,'','النشاط المميّز في كل محافظة','النشاط اللي بيظهر في المحافظة أكتر من باقي مصر');g4.rows=TG.map(function(t){return me.row(g4,'<div style="width:190px;color:'+GOLD+';font-weight:700">'+t[0]+'</div><div style="font-size:27px">'+sh(t[1],36)+'</div>')});
+    g4.lab=TG.map(function(t){var e=h('div',null,t[0],el);e.className='cx-lab';return e});o.G[4]=g4}},
+ win:function(i){return i===0?[0,8.5]:i<4?[8.5+(i-1)*5.5,14+(i-1)*5.5]:[25,36]},
+ al:function(u,i){var w=this.win(i);return eo(U(u,w[0]+.3,w[0]+1.1))*(1-U(u,w[1]-.5,w[1]-.05))},
+ lights:function(u){var m={},a=eo(U(u,.4,1.4));GOVS.forEach(function(g){m[g.name]=[.16*a,0]});return m},
+ map:function(u,o,k){var me=this,a,fill=function(g,rgb,al2,st){ringPath(X,g.rings,0,k);X.fillStyle='rgba('+rgb+','+al2+')';X.fill('evenodd');X.strokeStyle='rgba(255,255,255,'+st+')';X.lineWidth=1.2;X.stroke()};
+  if(Z.sec&&Z.has.acts_sec){a=me.al(u,0);if(a>0)GOVS.forEach(function(g){var c=Z.sec.cats[g.name];if(c)fill(g,hx(c),.66*a,.4*a)})}
+  Z.tops.forEach(function(tp,i){if(!tp||!Z.has['acts_top'+(i+1)])return;a=me.al(u,1+i);if(a<=0)return;var vv=Object.keys(tp.vals).map(function(n){return+tp.vals[n]||0}),mx=mxOf(vv)||1,mn=Math.min.apply(null,vv.concat([mx]));GOVS.forEach(function(g){var v=+tp.vals[g.name]||0;if(v<=0)return;var t=Math.pow(mx>mn?(v-mn)/(mx-mn):1,1.4);fill(g,Math.round(L(56,246,t))+','+Math.round(L(104,196,t))+','+Math.round(L(190,83,t)),(.5+.3*t)*a,.3*a)})});
+  if(TG.length&&Z.has.acts_map){a=me.al(u,4);if(a>0)TG.forEach(function(t,i){var g=gv(t[0]),t0=26+i*(8.4/TG.length),b=eo(U(u,t0,t0+.7));if(g&&b>0)fill(g,GC,.62*a*b,.5*a*b)})}},
+ dom:function(u,o,k){var me=this;o.G.forEach(function(g,i){if(!g)return;var on=i===0?Z.has.acts_sec:i<4?Z.has['acts_top'+i]:Z.has.acts_map,w=me.win(i),a=on?me.al(u,i):0;V(g,a,'translateY('+L(16,0,Math.min(1,a*1.5))+'px)');
+   g.rows.forEach(function(e,j){var t0=i===4?26+j*(8.4/TG.length):w[0]+1.0+j*(i===0?.55:.6),b=eo(U(u,t0,t0+.6));V(e,b,'translateX('+L(20,0,b)+'px)')});
+   var pl=[];(g.lab||[]).forEach(function(e,j){var nme=i===4?TG[j][0]:Z.tops[i-1].order[j],gg=gv(nme);if(!gg){V(e,0);return}var p=P(gg.c[0],gg.c[1],0,k),t0=i===4?26+j*(8.4/TG.length):w[0]+1.2+j*.6,av=a*eo(U(u,t0,t0+.6))*(i===4?1-U(u,t0+2.2,t0+2.8)*(j<TG.length-1?1:0):1);e.style.left=p[0]+'px';e.style.top=(av>.02?stackY(pl,p[0],p[1],i===4?150:130,i===4?40:70):p[1])+'px';e.style.color=i===4||j===0?'#FFE9B8':'#fff';V(e,av,'translate(-50%,-50%)')})})},
+ fx:function(u,o,k){if(!TG.length||!Z.has.acts_map)return;TG.forEach(function(t,i){var g=gv(t[0]),t0=26+i*(8.4/TG.length),x=U(u,t0,t0+1.2);if(g&&x>0&&x<1){var p=P(g.c[0],g.c[1],0,k);glow(F,p[0],p[1],30+120*x,GC,.6*(1-x))}})}});
+/* ===== 10 اللي جاي: الجديد الأسبوع ده ===== */
+scene({id:'s_news',dur:9.5,chap:'اللي جاي · الجديد الأسبوع ده',cam:DIMC,mapA:.25,scr:0,
+ build:function(el,o){var it=Z.news?Z.news.items.slice(0,3):[];o.h=hd(el,'الجديد الأسبوع ده',Z.news?Z.news.title:'');o.t=tiles3(el,it.map(function(x,i){return[fmt(x[1]),x[0],i?null:GOLD]}),420,520,240,88)},
+ dom:function(u,o){rv(o.h,eo(U(u,.4,1.2)),16,6);o.t.forEach(function(e,i){pop(e,eo(U(u,1.3+i*1.1,2.2+i*1.1)))})},
+ fx:function(u,o){o.t.forEach(function(e,i){var a=Math.sin(PI*U(u,1.3+i*1.1,2.7+i*1.1));streak(F,parseFloat(e.style.left)+260,540,330*a+1,4,'255,232,170',.7*a)})}});
+/* ===== 11 «مصر بتنوّر» على مستوى الجمهورية: نفس لقطة التصرفات بكاميرا على مصر كلها ===== */
+if(ALL.lights){var LB0=ALL.lights,SE1=[590,330,1.5,1400,48,-8,.33,.60],SE2=[585,380,1.32,1500,48,-4,.33,.60],SE3=[570,440,1.05,1700,50,-3,.35,.58];
+ scene({id:'s_lights',dur:LB0.dur,chap:'',cam:SE3,mapA:1,scr:.8,raw:1,camf:function(u){var a=mixP(WIDE,SE1,eio(U(u,.3,3.2)));a=mixP(a,SE2,U(u,3.2,T1e));return mixP(a,SE3,eio(U(u,T1e+.4,T1e+6)))},prg:LB0.prg,build:LB0.build,lights:LB0.lights,map:LB0.map,dom:LB0.dom,fx:LB0.fx})}
+})()}
 /* ---------------- chrome ---------------- */
 var SC=[];ORDER.forEach(function(id){var o=ALL[id];if(!o)return;o.el=h('div','inset:0');o.el.className='cx-sc';SC.push(o);try{if(o.build)o.build(o.el,o)}catch(e){o.bad=1;console.error('cx',id,e)}});
 var vig=h('div','inset:0;background:radial-gradient(120% 95% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);pointer-events:none');
@@ -16009,7 +16211,7 @@ function chunks(x){if(x.__cc)return x.__cc;var t=String(x.say||'').replace(/\s+/
   var out=[];ph.forEach(function(p){var l=out[out.length-1];if(l&&(l+' '+p).length<=76)out[out.length-1]=l+' '+p;else out.push(p)});out=out.map(function(s){return s.replace(/[،:؛.]$/,'')});return x.__cc=out}
 function capAt(x,u,len){var C=chunks(x);if(!C.length)return['',0];var tot=C.reduce(function(a,s){return a+s.length+12},0),t0=.5,span=Math.max(1,len-.9),acc=0,i;for(i=0;i<C.length;i++){var d=(C[i].length+12)/tot*span,a=t0+acc,b=a+d;if(u>=a&&u<b||i===C.length-1)return[C[i],Math.min(pr(u,a,a+.35),1-pr(u,b-.3,b))];acc+=d}return['',0]}
 var CX={};
-CX.mount=function(P,root){css();var MD=mkData(P.scenes);if(!MD)return null;var wrap=document.createElement('div'),st=document.createElement('div');wrap.className='tlcx';st.className='tlcx-st';wrap.appendChild(st);
+CX.mount=function(P,root){css();var MD=P.p==='simp'?mkDataSimp(P.scenes):mkData(P.scenes);if(!MD)return null;var wrap=document.createElement('div'),st=document.createElement('div');wrap.className='tlcx';st.className='tlcx-st';wrap.appendChild(st);
   var order=[];P.scenes.forEach(function(x){if(x.cx&&order.indexOf(x.cx.shot)<0)order.push(x.cx.shot)});
   var Fm=film(st,MD.S,MD.D,order,logos());root.insertBefore(wrap,root.firstChild);root.classList.add('cx');
   var c={wrap:wrap,st:st,F:Fm,sw:0,sh:0};CX.fit(c,root);return c};
@@ -16017,7 +16219,7 @@ CX.fit=function(c,root){var w=root.clientWidth||window.innerWidth,hh=root.client
 CX.frame=function(P,t){var c=P.cx;if(!c||!c.F)return;CX.fit(c,P.root);var sc=P.scenes,n=sc.length,i=0,acc=0,l;if(!n)return;var total=0;for(l=0;l<n;l++)total+=LEN(sc[l]);t=Math.max(0,Math.min(total-.002,t));
   while(i<n-1&&acc+LEN(sc[i])<=t){acc+=LEN(sc[i]);i++}var x=sc[i];if(!x.cx)return;var u=t-acc,len=LEN(x),shot=x.cx.shot,o=c.F.ALL[shot];if(!o)return;
   var j=i,us=u;while(j>0&&sc[j-1].cx&&sc[j-1].cx.shot===shot){j--;us+=LEN(sc[j])}var prev=j>0&&sc[j-1].cx?sc[j-1].cx.shot:null,last=!(sc[i+1]&&sc[i+1].cx&&sc[i+1].cx.shot===shot),tail=o.raw?1:.8,a=x.cx.a,b=x.cx.b,tau;
-  var end=last?o.dur-tail:b,seg=Math.max(.01,end-a),av=Math.max(.01,last?len-tail:len),sp=seg/av;/* الكلام أطول بكتير من الحركة: الحركة بتمشي على 0.7 من سرعتها وتثبت */if(sp<.7)sp=.7;tau=last&&u>=len-tail?end+(u-(len-tail)):Math.min(a+u*sp,end-.001);
+  var end=last?o.dur-tail:b,seg=Math.max(.01,end-a),av=Math.max(.01,last?len-tail:len),sp=seg/av;/* الكلام أطول بكتير من الحركة: الحركة بتمشي على نص سرعتها وتثبت (القياس بالتسجيلات الحقيقية يوم 10 ديسمبر) */if(sp<.5)sp=.5;tau=last&&u>=len-tail?end+(u-(len-tail)):Math.min(a+u*sp,end-.001);
   var silent=P.muted||!(P.audio&&P.audio[x.id]),cc=silent?capAt(x,u,len):['',0];c.F.render(t,shot,tau,us,prev,cc[0],cc[1],pr(t,total-.7,total))};
 CX.unmount=function(P){var c=P&&P.cx;if(c&&c.wrap&&c.wrap.parentNode)c.wrap.parentNode.removeChild(c.wrap);if(P)P.cx=null};
 window.TL_CX=CX;
