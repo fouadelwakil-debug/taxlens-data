@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-272 · Stories Studio can be given to one user from the user edit form in platform administration (per-user grant), next to the existing per-group setting (202612100715)
+- Minor · FR-STORY-10, FR-STORY-11.
+
 ## CR-2026-271 · One notification system (single host, limits, priority, grouping, pausable timers, presentation rule) and navigation fixes (phone dock follows the open platform, full system name in the phone header, Escape and focus return on header menus and the bell, Back and Forward stay in the app) (202612100700)
 - Major · FR-NOT-02, FR-UX-38, FR-UX-39 (touches the bell UI in build/unlock.js with the owner's approval of 10 Dec).
 
