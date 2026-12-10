@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-287 · «إدارة المنصة» is reachable on the Intelligence in Motion home (202612102320)
+- Minor · FR-ADM-06. Owner report: the entry was missing for the owner's account. Cause: the home's hero rule hid the button's line, and the user menu listed the entry only while the button was visible. The right itself (admin key in the bundle) is unchanged. Verified on a local build with throwaway local accounts (admin: shown and opens; normal account: absent). The owner's own account on the platform was not exercised.
+
 ## CR-2026-286 · Menus and panels of the interactive map close reliably, stop crowding the map and move safely (202612102256)
 - Minor · FR-GEO-26. Owner report: menus cover the map and cannot be moved or closed. Audit before the change: the close button of every rail menu lay under the drag handle; no close on Escape or outside press; the drawer had no close control and opened with the card; 78% of the stage covered on a phone. Verified on a local build with synthetic data at 1366x768 and 390x844. A real phone, native full-screen Escape and screen readers were not exercised.
 

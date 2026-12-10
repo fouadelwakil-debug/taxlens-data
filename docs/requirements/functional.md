@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612102247`.
+Priority: all listed requirements are **implemented** in build `202612102256`.
 
 
 ## Portal
@@ -33,6 +33,7 @@ Priority: all listed requirements are **implemented** in build `202612102247`.
 | **FR-ADM-03** | Admins with grant_force shall force every client onto the latest app version. | Set force; clients reload |
 | **FR-ADM-04** | Admins shall choose the interface version (v1, v2, clean) per user or for everyone. | Set uiAll=v2 |
 | **FR-ADM-05** | A leadership summary shall be e-mailed once a week, on the first opening by the manager's account after the scheduled time. | Open as manager after schedule |
+| **FR-ADM-06** | An account that holds the admin key shall reach «إدارة المنصة» on every home design: the button is shown on the Intelligence in Motion home as on the classic home, and the user menu lists the entry whenever the button exists. The right is unchanged: the button is created only after the admin key in the account's bundle has opened the admin directory, so an account without the key has neither the button nor the menu entry (CR-2026-287). | Sign in with an admin account on the Intelligence in Motion home: «إدارة المنصة» shows near the action row and in the user menu, and opens the administration screen; sign in with a normal account: neither is there |
 
 ## Notifications
 
