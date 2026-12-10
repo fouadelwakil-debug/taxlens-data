@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-281 · The interactive map's column mode is drawn by the map engine for every user (202612102201)
+- Major · FR-GEO-25 (FR-GEO-21, 23 and 24 reworded: no longer a trial). Owner decision «افتحه للكل» on the status board, 10 Dec 2026. One device can switch it off; the earlier canvas drawing is the fallback. Verified on a local build with synthetic data at desktop and phone widths (list and keys, exports, night, forecast, comparison). A real device, a device without WebGL and alert pulses were not exercised.
+
 ## CR-2026-280 · The engine trial of the interactive map keeps the column mode in night, forecast and comparison, with eased values and the overlay marks (202612102134)
 - Minor · FR-GEO-24. The trial stays off for users. Verified on a local build with synthetic data (night, forecast, playback, comparison, note mark). Alert pulses, the English form of the new key lines and a real device were not exercised.
 
