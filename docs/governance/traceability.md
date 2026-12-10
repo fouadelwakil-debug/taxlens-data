@@ -108,6 +108,7 @@
 | FR-GEO-19 | Geography | `im-gsel` | Open the interactive map, choose a governorate from the list: its card opens; focus the map and press Down twice: the first then the second governorate by the current measure; press Escape: the choice is cleared |  |
 | FR-GEO-20 | Geography | `TL_OFC_FIND` | In the browser console TL_OFC_FIND('الإدارة العامة لمأمورية ضرائب بنها اول','القليوبية') returns the Banha 1 row (no point) and never Banha 2; the leadership map offices layer shows no point for it |  |
 | FR-GEO-21 | Geography | `tl_imap_eng` | On the Transactions governorates map choose a governorate: its outline and red column appear at once; the interactive map looks and behaves as before for a user who has not set the switch |  |
+| FR-GEO-22 | Geography | `phSheet` | At 390 px open the interactive map and choose a governorate from the list: one card above the rail, the governorate visible above it, the timeline reachable; press the drawer button: the card gives way to the drawer |  |
 | FR-TSRF-14 | Transactions | `ids:['geo','imap','ofcmap','frn']` | Open the Map section: the switch lists the four views; Foreigners opens its page with Foreigners selected; Interactive shows no Foreigners switch in its top bar |  |
 | FR-GEO-10 | Geography | `غرفة العمليات الموحّدة` | Home → 🖥 غرفة العمليات; first sign-in of the day |  |
 | FR-GEO-11 | Geography | `من غير إحداثيات منشورة` | Egypt tax map: 📍 المأموريات |  |

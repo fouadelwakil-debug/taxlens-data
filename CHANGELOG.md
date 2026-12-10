@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-278 · On a phone the interactive map shows one sheet at a time for a chosen governorate, with the governorate visible above it (202612102038)
+- Minor · FR-GEO-22. Before: 7 to 9 overlapping pairs at 390 and 360 px; after: none (local build, synthetic data). A real phone and landscape were not exercised.
+
 ## CR-2026-277 · «كرموز واللبان» is placed at Karmouz; the map engine shows a selection in the next frame; a switched-off trial of the interactive map on the engine (202612102004)
 - Minor · FR-GEO-20, FR-GEO-21. On the 117 office names the finder now places 90. The trial is off for every user; with it on, tests pass on a local build with software rendering, and film frame rate on a real device is not measured.
 
