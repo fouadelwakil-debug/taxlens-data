@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-274 · Unread notices after sign-in and the live-update message appear in the one notification stack (202612101611)
+- Minor · FR-NOT-03 (presentation change in build/unlock.js with the owner's approval of 10 Dec; sign-in, keys and read state untouched). The live-update message was not exercised in a test: it needs published data to change during a session.
+
 ## CR-2026-273 · Charts get a reading line, a values table and a large view, with units on axes and a result sentence on the leadership chart; links per page, a pressable path and keyboard in header menus; Story Studio playback controls, high-quality files, keyboard order and English; three more messages on the one notification system; counts on the registrants-per-governorate chart no longer carry a pound sign (202612101552)
 - Major · FR-AN-22, FR-AN-23, FR-UX-40, FR-UX-41, FR-STORY-12, FR-NOT-03. Verified on a local build with synthetic data; screen readers, real phones and the leadership story end to end are for the owner's trial after release.
 

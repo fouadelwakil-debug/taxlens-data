@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612100715`.
+Priority: all listed requirements are **implemented** in build `202612101552`.
 
 
 ## Portal
@@ -39,7 +39,7 @@ Priority: all listed requirements are **implemented** in build `202612100715`.
 | ID | Requirement | Acceptance check |
 |---|---|---|
 | **FR-NOT-02** | Transient messages shall have one owner and one host: at most three cards on wide screens and two on phones, the rest queued; a failure is shown before routine messages and replaces the oldest routine card in place; the same event repeats as one card with a count; a burst of waiting routine messages becomes one line; timers start when a card is shown and pause under the pointer or the focus; every card has a close button and never takes focus; one polite announcement per burst and an alert for failures; no motion under reduced motion. The host sits above the phone dock and the map bars and inside the fullscreen element. During a presentation (meeting mode, map presentation, operations room) routine messages wait. The bell history is unchanged. | Raise ten mixed messages within half a second at 390 and 1440 px: no card overlaps another, the limit holds, failures are visible at once; hover a card past its time: it stays |
-| **FR-NOT-03** | The milestone message, the weekly Studio reminder for the admin and the Transactions report's print messages shall go through the one notification owner (FR-NOT-02). A producer that shows progress closes its own card when the work ends; the Studio reminder appears once a day with a button that opens the Studio; the notification layer's own texts have English (CR-2026-273). | Print the Transactions report where printing is blocked: one preparing card in the shared place, gone when the final message arrives; the final message can be closed |
+| **FR-NOT-03** | The milestone message, the weekly Studio reminder for the admin and the Transactions report's print messages shall go through the one notification owner (FR-NOT-02). A producer that shows progress closes its own card when the work ends; the Studio reminder appears once a day with a button that opens the Studio; the notification layer's own texts have English (CR-2026-273). The unread notices shown after sign-in and the live-update message use the same stack: the notices are one card with a line per notice that stays until answered, «تمام» marks them read, and closing the card leaves them unread in the bell (CR-2026-274). | Print the Transactions report where printing is blocked: one preparing card in the shared place, gone when the final message arrives; the final message can be closed |
 
 ## UX
 
