@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-276 · Transactions offices are linked to the directory by confirmed names, and five office points are added to the directory (202612101915)
+- Minor · FR-GEO-20. Directory: 331 entries, 218 with a point; the five new points come from public Google Maps listings read on 10 Dec 2026, approved by the owner. On the 117 office names of the aggregate the finder places 89 (the earlier matching placed 72, five of them at another office). The leadership map was not opened in a browser before release (it needs property-tax data).
+
 ## CR-2026-275 · The interactive map has a governorate list and keyboard control (202612101657)
 - Minor · FR-GEO-19. Verified on a local build with synthetic data; screen readers not exercised.
 

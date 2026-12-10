@@ -106,6 +106,7 @@
 | FR-GEO-17 | Geography | `function syncPlay` | Press play: the button reads pause; exit full screen five times: one rail while open, none after; on a 390 px screen date, total, legend and timeline are all visible |  |
 | FR-GEO-18 | Geography | `.tlq[data-n] .tlq-main` | Open the Egypt tax map at 360 px: the map is about 340 px wide with all governorates; the comparison dialog has no clipped edge |  |
 | FR-GEO-19 | Geography | `im-gsel` | Open the interactive map, choose a governorate from the list: its card opens; focus the map and press Down twice: the first then the second governorate by the current measure; press Escape: the choice is cleared |  |
+| FR-GEO-20 | Geography | `TL_OFC_FIND` | In the browser console TL_OFC_FIND('الإدارة العامة لمأمورية ضرائب بنها اول','القليوبية') returns the Banha 1 row (no point) and never Banha 2; the leadership map offices layer shows no point for it |  |
 | FR-TSRF-14 | Transactions | `ids:['geo','imap','ofcmap','frn']` | Open the Map section: the switch lists the four views; Foreigners opens its page with Foreigners selected; Interactive shows no Foreigners switch in its top bar |  |
 | FR-GEO-10 | Geography | `غرفة العمليات الموحّدة` | Home → 🖥 غرفة العمليات; first sign-in of the day |  |
 | FR-GEO-11 | Geography | `من غير إحداثيات منشورة` | Egypt tax map: 📍 المأموريات |  |
