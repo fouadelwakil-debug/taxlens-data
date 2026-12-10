@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-295 · Administration screen, slice 5: story settings as sections that open one at a time (202612110105)
+- Minor · FR-ADM-11. The story settings card is 663 px with everything closed where it was 6,465 px (711 px on a phone); 136 fields and 207 buttons before and after. A reading of the code showed the Story Studio does not replace these settings (it never reads or writes the platform-wide story settings), so nothing is removed and the earlier plan to replace the card with a link is dropped. Display layer only (web/tl_admin2.js). Verified on a local build with a throwaway local admin at 1366x768 and 390x844: open and close, one at a time, moving a scene and resetting the order, keyboard. Save and publish from the card, dragging a scene by hand, English and a real phone were not exercised.
+
 ## CR-2026-294 · Administration screen, slice 4: groups and new texts in English, the permission matrix on a phone (202612110047)
 - Minor · FR-ADM-10. In English nearly every card sat under the last group, because card titles are translated before the display layer reads them (live since CR-2026-291); cards are now grouped by either title and keep their group. English entries for the group names, the six start actions and the story row. The permission matrix on a phone is a sideways-scrolling table with the user name pinned (card 399 px where it was 1589 px for three users). The start-page status line shows the user count without a colon. Display layer and dictionary only (web/tl_admin2.js, web/tl_en.js). Verified on a local build with a throwaway local admin: English at 1366x768, the matrix at 390x844 and 360x740. A real phone, the matrix with many users and English on a phone were not exercised.
 
