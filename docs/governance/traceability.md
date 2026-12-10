@@ -19,8 +19,11 @@
 | FR-ADM-04 | Admin | `Interface version switch` | Set uiAll=v2 | NFR-SEC-06, RISK-02, RISK-03 |
 | FR-ADM-05 | Admin | `التقرير المجدول` | Open as manager after schedule | NFR-SEC-06, RISK-02, RISK-03 |
 | FR-NOT-02 | Notifications | `function nPump` | Raise ten mixed messages within half a second at 390 and 1440 px: no card overlaps another, the limit holds, failures are visible at once; hover a card past its time: it stays |  |
+| FR-NOT-03 | Notifications | `TL_NOTIFY_CLOSE` | Print the Transactions report where printing is blocked: one preparing card in the shared place, gone when the final message arrives; the final message can be closed |  |
 | FR-UX-38 | UX | `tl-overlay` | On a phone open Transactions, switch to Facilitations and tap the second dock item: Facilitations changes page; press Escape with the switcher open: it closes and its button has the focus |  |
 | FR-UX-39 | UX | `TL_NAV_HIST` | Open Transactions, two pages, then Facilitations: Back walks the same places in reverse down to the home page; Forward returns |  |
+| FR-UX-40 | UX | `TL_IMAP_LINK` | Paste #p=simp&t=<page> before sign-in: that page opens and Back goes to the home page; a link to a system the user does not hold opens nothing; reload on a page returns to it |  |
+| FR-UX-41 | UX | `crumbCover` | Press the system part of the path: the other systems are listed and choosing one opens it; open a header menu with the keyboard and move with the arrows; open the offices map in full screen: Tab does not reach the path |  |
 | FR-NOT-01 | Notifications | `dismissed notifications are kept in localStorage and IndexedDB` | Publish notice; dismiss; sign in again |  |
 | FR-DATA-01 | Data update | `مركز تحديث البيانات` | Run update; inspect network: only encrypted payloads | NFR-PRIV-01, ADR-0005 |
 | FR-DATA-02 | Data update | `disposals data upload (tasrofat.xlsx)` | Upload sheet; weekly totals match source | NFR-PRIV-01, ADR-0005 |
@@ -87,8 +90,9 @@
 | FR-STORY-07 | Story | `استديو الحكايات` | Open the tab, queue tsrf ar and simp ar; both render in the background with progress and download as «platform - language - date».mp4 with sound; share a «للواتساب» file; check log entry and absence of money figures in ext | RISK-02 |
 | FR-STORY-08 | Story | `فيلم العروض` | Open «استديو الحكايات», choose «فيلم العروض» in English; preview runs as one continuous take; download renders an MP4 with the figures and narration | RISK-02 |
 | FR-STORY-09 | Story | `canvas.cnb` | Play the leadership story; the backdrop moves continuously and changes angle at each chapter | RISK-02 |
-| FR-STORY-10 | Story | `نسخة مختصرة (دقيقتين)` | As a user in an enabled group: open the studio, untick scenes, download; only the external edition is offered without internal permission | RISK-02 |
+| FR-STORY-10 | Story | `نسخة مختصرة` | As a user in an enabled group: open the studio, untick scenes, download; only the external edition is offered without internal permission | RISK-02 |
 | FR-STORY-11 | Story | `grant_studio` | Tick «استديو الحكايات» for a user in a group that is not enabled, publish: the studio button appears for that user only, external edition; untick and publish: it is removed | RISK-02 |
+| FR-STORY-12 | Story | `STU-6` | Open the Studio, press play on a scene row: the preview starts there and the row is marked; Tab from the menu reaches Download without stopping inside the preview; switch to English: no Arabic interface text remains | RISK-02 |
 | FR-GEO-02 | Geography | `3D حقيقي` | Toggle 3D; change metric and mode; select a governorate; dots mode falls back to 2D |  |
 | FR-GEO-03 | Geography | `🎙 جولة الوزير` | Press the tour button on any map |  |
 | FR-GEO-04 | Geography | `im-gc-of` | Click a governorate; click an office |  |
@@ -136,6 +140,8 @@
 | FR-UX-37 | UX | `CR-2026-239. The platform redraws its side menu` | Recorded frame by frame on the built app while opening three sections: no frame without the six sections; the marker passes through intermediate positions; the focused section keeps the focus after activation; a user without the design is unaffected. |  |
 | FR-AN-20 | Analytics | `CR-2026-198: آخر يوم في التسهيلات` | Open Lens: simp trend shows the partial last day note; tsrf monthly shows the partial month comparison; pay trend shows break notes; tsrf risk shows المستحقات |  |
 | FR-AN-21 | Analytics | `CR-2026-247: KPI dictionary` | Node check: every calc.field named in the dictionary exists in the output of tsrf_calcs.js; card renders 15 entries in Arabic and English, opens by keyboard, no overflow on a phone |  |
+| FR-AN-22 | Analytics | `tlp-cht` | On the weekly collections chart press Right twice: the line under the chart names the week and its value; open the values table: the same numbers; open the large view and press Escape |  |
+| FR-AN-23 | Analytics | `ex-say` | Open Transactions, leadership tab: the sentence gives the rate, the week and the change in percentage points; the chart of registrants and disposers per governorate shows counts without a pound sign |  |
 | FR-GEO-01 | Geography | `دليل مقار الضرائب` | Search an office |  |
 | FR-LAUNCH-01 | Events | `وضع حفل الإطلاق` | Start ceremony mode offline |  |
 | FR-UX-06 | Experience | `رأس وشريط موحد لكل منصة` | Open each platform with ui=lux; same header and order; every button opens the original feature |  |

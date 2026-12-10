@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-273 · Charts get a reading line, a values table and a large view, with units on axes and a result sentence on the leadership chart; links per page, a pressable path and keyboard in header menus; Story Studio playback controls, high-quality files, keyboard order and English; three more messages on the one notification system; counts on the registrants-per-governorate chart no longer carry a pound sign (202612101552)
+- Major · FR-AN-22, FR-AN-23, FR-UX-40, FR-UX-41, FR-STORY-12, FR-NOT-03. Verified on a local build with synthetic data; screen readers, real phones and the leadership story end to end are for the owner's trial after release.
+
 ## CR-2026-272 · Stories Studio can be given to one user from the user edit form in platform administration (per-user grant), next to the existing per-group setting (202612100715)
 - Minor · FR-STORY-10, FR-STORY-11.
 
