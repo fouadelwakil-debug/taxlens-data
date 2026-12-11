@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-322 · Users re-published under the stronger password protection; 2FA on the owner's accounts (operations, docs only)
+- Data-only · RISK-09, RISK-03, RISK-02, RISK-20. Owner signed in and the admin screen published users: `vault.json` now has 7 of 7 bundles at 600,000 iterations, pay key only in the super-admin bundle; open sessions asked to sign in again. Two-step verification turned on for the owner's GitHub account (Google already had it; ElevenLabs and Supabase sign in through Google and GitHub).
+
 ## CR-2026-321 · Releases are built, signed and published automatically on GitHub; the portal accepts the owner's key and the release key (ADR-0020)
 - Architectural (owner approval 11 Dec 2026) · ADR-0020, FR-PORT-05 (new), FR-PORT-04, NFR-SEC-06, RISK-20 (new), RISK-02. Workflow `.github/workflows/release.yml` in `taxlens-src`; one-time setup `3-setup-auto-sign.cmd` on the owner's computer (new key and deploy key go straight into GitHub as encrypted secrets of the `release` environment, main only); portal `PUBKEYS` list. Signatures checked against a published release with the old and new verifier: valid accepted, altered app and broken signature rejected. Runbook §2 and §5a, CLAUDE.md release rule rewritten.
 
