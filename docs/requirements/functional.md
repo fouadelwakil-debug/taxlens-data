@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612111603`.
+Priority: all listed requirements are **implemented** in build `202612111608`.
 
 
 ## Portal
@@ -28,12 +28,14 @@ Priority: all listed requirements are **implemented** in build `202612111603`.
 | **FR-AUTH-09** | Each user bundle shall record its PBKDF2 iteration count; new and re-published bundles use 600,000 iterations, older bundles (200,000) still open and are re-wrapped at the next publish from user management; new passwords shall be at least 12 characters and generated passwords about 16. | Sign in with an old and a new bundle; publish users; vault records it:600000 |
 | **FR-AUTH-10** | The payroll (pay) key shall be written only into the super-admin's bundle; the super-admin is marked in the bundle (sa), with the original username as fallback for older bundles. | Publish users; a non-super bundle holds no pay key |
 | **FR-AUTH-11** | The app shall carry a Content-Security-Policy that limits where it may send data (connect-src) and load scripts from, forbids plugins and foreign form targets, and logs any blocked request to the activity log once per session. | fetch to an unlisted host is refused and csp_block is logged |
+| **FR-AUTH-12** | The simp platform index files (simpr/index.json, simpr20/index.json, simpx/meta.json) shall be encrypted with the simp platform key when published; the app reads both the encrypted and the older plain form. | Publish a weekly report; the index on GitHub is {v:2,iv,ct} and the report list still opens |
 
 ## Portal
 
 | ID | Requirement | Acceptance check |
 |---|---|---|
 | **FR-PORT-04** | Once the owner's public signing key is set in the portal, the portal shall run only an app whose ECDSA P-256 signature (app.html.sig, app-v2.html.sig) verifies, re-check the cached copy each time, and otherwise keep running the last verified copy. | Change one byte of app.html: the portal keeps the cached copy and shows the unsigned notice |
+| **FR-PORT-05** | The portal shall accept a signature made with any key in its PUBKEYS list (the owner's key and the key of the automatic release workflow), and reject the app when no key verifies. | Tamper with app.html: the portal keeps the last verified copy; a release signed by either key runs |
 
 ## Admin
 

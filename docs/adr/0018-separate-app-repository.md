@@ -1,6 +1,6 @@
 # ADR-0018: Move the app to its own repository, separate from data publishing
 
-- **Status:** Proposed (2026-12-10), after ADR-0017 is live
+- **Status:** Deferred (architect review 2026-12-11, CR-2026-320). With ADR-0017 live a stolen data token can no longer put code in front of users; what it could still do is delete or overwrite files, which a revert undoes. Splitting now would change the release path that several sessions use every day and the docs check, for an availability gain only. Revisit if the token is misused or a second admin with publishing rights is added. Meanwhile: renew the fine-grained token at its February 2027 expiry with the shortest lifetime that suits weekly publishing.
 - **Deciders:** Platform owner
 - **Related:** RISK-02, ADR-0001, ADR-0004, ADR-0017, CR-2026-315
 

@@ -78,6 +78,10 @@ Every platform blob decrypts to `{ <dataId>: dataset }`. Each dataset is registe
 
 **Value bands in `geo` (CR-2026-263).** The disposals sheet carries `trans_value` in piasters. The aggregate's value bands (`frn.tx.*.bins`, `imap.vb`) are counted on pounds from CR-2026-263 on, and such an aggregate carries `vu: 1`. An aggregate without `vu` was banded on piasters, so the screens name its bands by what they hold in pounds (under 50 thousand / 50 to 200 thousand / over 200 thousand, and the six map bands likewise). **Amounts (CR-2026-266).** The sheet's tax due and transaction value are in piasters. Aggregates built from CR-2026-266 on are summed in pounds and carry `mu: 1`. An aggregate without `mu` holds the amounts as read; `TSRF_GEO_DATA()` (and the screen's own reader) divides `offices[].tax`, `frTx.tax`, `frn.tx.*.tax`, `frn.tx.*.val`, `frn.tx.*.top` and `imap.pt` by 100 when it is read and marks the copy with `mu`, so nothing is divided twice. Counts are never touched.
 
+### 2.3 Platform index files (CR-2026-320)
+
+`simpr/index.json`, `simpr20/index.json` and `simpx/meta.json` are `{ v: 2, iv, ct }`: AES-GCM with the simp platform key over the JSON the app uses (`list` of weekly reports with counts, or `weeks`, `asof`, `records`). The app also reads the older plain form (`v: 1`).
+
 ## 3. Client-side storage
 
 | Store | Key | Content |

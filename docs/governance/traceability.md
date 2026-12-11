@@ -18,7 +18,9 @@
 | FR-AUTH-09 | Access | `iterations:r.it\|\|200000` | Sign in with an old and a new bundle; publish users; vault records it:600000 | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-AUTH-10 | Access | `if(p==='pay'&&!sup)return` | Publish users; a non-super bundle holds no pay key | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-AUTH-11 | Access | `Content-Security-Policy` | fetch to an unlisted host is refused and csp_block is logged | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-12 | Access | `window.TL_IDX_OPEN=function` | Publish a weekly report; the index on GitHub is {v:2,iv,ct} and the report list still opens | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-PORT-04 | Portal | `index.html:function vfy(h,sig)` | Change one byte of app.html: the portal keeps the cached copy and shows the unsigned notice | NFR-PERF-01, NFR-AVL-02, ADR-0004 |
+| FR-PORT-05 | Portal | `index.html:var PUBKEYS=[` | Tamper with app.html: the portal keeps the last verified copy; a release signed by either key runs | NFR-PERF-01, NFR-AVL-02, ADR-0004 |
 | FR-ADM-01 | Admin | `user management inside the shared file` | Create user; sign in as them | NFR-SEC-06, RISK-02, RISK-03 |
 | FR-ADM-02 | Admin | `دمج: اللي غيّرته انت بيتطبق` | Two admins edit different users; both changes kept | NFR-SEC-06, RISK-02, RISK-03 |
 | FR-ADM-03 | Admin | `admin force-update` | Set force; clients reload | NFR-SEC-06, RISK-02, RISK-03 |

@@ -12,13 +12,14 @@
 
 ## 2. Releasing a new app version
 
-0. Work only in the private source repo `fouadelwakil-debug/taxlens-src`. Before any edit, run `tools/verify_build.sh <published app.html>` and confirm it prints `IDENTICAL`, so you know you start from what users run.
-1. Build: `node build_single.js <web dir> access.json credentials.csv <out.html> <vault-out.json> <remote vault url> keys.json`. The build sources live outside Git (RISK-01).
-2. Smoke test locally (Playwright or manually): sign in as one user per group; open every platform; generate one report; switch the language.
-3. Run `python3 tools/check_docs.py`. Fix any drift (update docs or anchors).
-4. Copy the build to `app.html` (and `app-v2.html`). Commit with message `version <YYYYMMDDHHmm>`.
-5. Update `version.json` → `{v, force, sha}`. `sha` must be the **commit that contains the new `app.html`**: the portal fetches the app pinned to that commit. So commit the app first, then `version.json` in a second commit. Use `force:true` only for fixes users must get now.
-6. Add a CHANGELOG entry referencing the CR.
+Automatic since 2026-12-11 (ADR-0020). Works the same from a phone or a computer; nothing to sign by hand.
+
+0. Work only in the private source repo `fouadelwakil-debug/taxlens-src`. Before any edit, run `tools/verify_build.sh <published app.html>` and confirm it prints `IDENTICAL`.
+1. Change the source, bump `var MY='YYYYMMDDHHmm'` in `web/tl_version.js` (later than the published version), build and test locally.
+2. Push to `main` of `taxlens-src` (put `[urgent]` in the commit message to publish with `force:true`). The `release` workflow builds `app.html` with the same inputs as `verify_build.sh`, syntax-checks it, runs `check_docs.py` against it, signs `app.html` and `app-v2.html` with the CI key, verifies the signatures against the portal's `PUBKEYS`, commits app + `.sig` + `lib/` to `taxlens-data`, then commits `version.json` pinned to that commit.
+3. Check that the two commits by "TAX Lens release" appeared in `taxlens-data`. If they did not, open the Actions tab of `taxlens-src` (`release` run) for the reason.
+4. Then commit the docs (requirements, `check_docs.py --generate`, CHANGELOG with the CR) to `taxlens-data` and confirm the docs-check passed.
+5. Never commit `app.html`, `app-v2.html`, their `.sig` files or `version.json` by hand while the workflow works; the manual path in §5a is for emergencies only.
 
 ## 3. User administration
 
@@ -58,7 +59,10 @@
 | pay | not recorded | by 2027-12-10 |
 | admin key | not recorded | by 2027-12-10 |
 
-## 5a. Signing key (ADR-0017)
+## 5a. Signing keys (ADR-0017, ADR-0020)
+
+- **CI key (normal path).** Made once by `Documents\TaxLens-Signing\3-setup-auto-sign.cmd` on the owner's computer and stored only as the encrypted secret `TL_SIGN_KEY` of the `release` environment of `taxlens-src` (main only), next to `TL_DATA_DEPLOY_KEY` (deploy key, write access to `taxlens-data` only). Its public key is in the portal's `PUBKEYS`. To revoke: delete the secret and the deploy key, remove the public key from `PUBKEYS`, and release with the owner's key until a new CI key is made by running the setup again.
+- **Owner's key (backup):** as below.
 
 - **In place since 2026-12-11.** The private key is in `%USERPROFILE%\TaxLens-Key` on the owner's Windows computer; the signing kit is `Documents\TaxLens-Signing` (`sign_app.js`, `1-make-key.cmd`, `2-sign-app.cmd`). To sign a release: put the new `app.html` and `app-v2.html` in that folder, double-click `2-sign-app.cmd`, then commit the two `.sig` files it writes.
 
