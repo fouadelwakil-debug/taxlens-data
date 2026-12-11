@@ -14,6 +14,9 @@ ADR-0017 made every release depend on a double-click on the owner's computer. Th
 4. The portal keeps a list `PUBKEYS` and accepts a signature from any key in it: the owner's key (kept as backup, ADR-0017) and the CI key.
 5. Sessions release by pushing source. They no longer commit `app.html`, `.sig` files or `version.json` by hand; that path stays for emergencies (runbook §5a).
 
+## Amendment (2026-12-11, CR-2026-341): platform test before signing
+After the syntax check, the workflow runs `tools/ci_test.sh`. It builds a test copy of the app with two test users on dummy data, serves it on `127.0.0.1` with the app's `lib/` folder, and walks every platform and side-menu item in Chromium (Playwright 1.63.0 from PyPI, Chromium from Playwright's download). The admin user walks every item in Intelligence in Motion, including hidden ones; the second user walks the visible items in the temporary `current` design. Any uncaught page error, any request blocked by the Content-Security-Policy, or a token left in `localStorage` fails the step, and nothing is signed or published. The JSON reports are kept as a workflow artifact for 14 days. The run adds about five minutes to a release.
+
 ## Consequences
 **Positive.** Releases need no action from the owner and work from any device. One serialized workflow (`concurrency: release`) publishes, so concurrent sessions cannot interleave app and `version.json` commits. The admin publishing token (RISK-02) still cannot sign.
 **Negative.** Trust moves from "has the owner's computer" to "can push to `main` of `taxlens-src`" (RISK-20). Workflow runs cannot be read by Claude through its GitHub proxy; Claude checks a release by the commits it leaves in `taxlens-data`.
