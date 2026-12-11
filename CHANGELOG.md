@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-299 · Interactive map: story and presentation column scenes on the engine; keyboard in the menus (202612110317)
+- Major · FR-GEO-27, FR-GEO-28 · ADR-0016 (same engine and pinned library; no new external service). The column scenes of the map story and of the presentation were drawn by the old canvas, so the same figures showed on two different maps; they now use the engine, which is set aside between scenes and mounted once per visit. A mount that finishes after the engine was switched off is discarded. Rail menus and the side panel are operable from the keyboard with the focus going in and coming back; Escape closes the side panel before it leaves the full view. Verified on a local build with synthetic data (gim17, gim18 and the earlier map tests). The wall mode (no control starts it in the current screen), the spoken tour, a device without WebGL and a screen reader were not exercised. Every shape other than the columns is still drawn by the canvas.
+
 ## CR-2026-298 · Administration screen, slice 8: English throughout, the phone hint and the add-user form (202612110222)
 - Minor · FR-ADM-14. A sweep of the screen in English found 46 Arabic strings, 37 of them drop-down entries; 39 dictionary entries and a rule for lists of known names joined by a comma leave 5 (three Arabic examples inside English text, two hover tips with a group code). Every list option carries its own value, so a translated label does not change what the admin code receives. On a phone the hint says a user is pressed first and the add-user form is one column. Display layer and dictionary only (web/tl_admin2.js, web/tl_en.js). Verified on local builds with throwaway accounts; the new entries apply wherever the same words appear, and the rest of the platform in English was not gone through page by page.
 
