@@ -3341,6 +3341,8 @@ dash.calc('quality', {
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
   root.classList.add('ex-motion');
+  // CR-2026-339: under the Intelligence in Motion design this older layer stays still, so the two do not stack
+  const TA = (el, k, o) => (document.documentElement.getAttribute('data-im') === '1' ? null : el.animate(k, o));
 
   const EASE = 'cubic-bezier(.22,1,.36,1)';
   let animUntil = Date.now() + 2500;           // first load
@@ -3352,13 +3354,13 @@ dash.calc('quality', {
   const enterCards = (scope, base = 0) => {
     const cards = scope.querySelectorAll('.ex-lead > .ex-card, .ex-kpis > .ex-card, .ex-grid > .ex-card, .ex-sm-grid > .ex-card, :scope > .ex-card, .ex-ctrl');
     cards.forEach((el, i) => {
-      el.animate([{ opacity: 0, transform: 'translateY(18px) scale(.985)' }, { opacity: 1, transform: 'none' }],
+      TA(el, [{ opacity: 0, transform: 'translateY(18px) scale(.985)' }, { opacity: 1, transform: 'none' }],
         { duration: 650, delay: base + Math.min(i, 10) * 70, easing: EASE, fill: 'backwards' });
     });
   };
   const enterHeader = () => {
     const parts = [root.querySelector('.ex-logo'), root.querySelector('.ex-eyebrow'), root.querySelector('.ex-title'), root.querySelector('.ex-sub'), root.querySelector('.ex-take'), root.querySelector('.ex-stale'), root.querySelector('.ex-tabs')];
-    parts.filter(Boolean).forEach((el, i) => el.animate(
+    parts.filter(Boolean).forEach((el, i) => TA(el, 
       [{ opacity: 0, transform: el.classList.contains('ex-logo') ? 'translateX(-16px)' : 'translateY(-10px)' }, { opacity: 1, transform: 'none' }],
       { duration: 700, delay: i * 80, easing: EASE, fill: 'backwards' }));
   };
@@ -3410,28 +3412,28 @@ dash.calc('quality', {
     const bars = svg.querySelectorAll('rect.ex-bar');
     bars.forEach((b, i) => {
       b.style.transformBox = 'fill-box'; b.style.transformOrigin = '50% 100%';
-      b.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],
+      TA(b, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],
         { duration: 750, delay: 120 + Math.min(i, 40) * 28, easing: EASE, fill: 'backwards' });
     });
     svg.querySelectorAll('path.ex-line').forEach((p, i) => {
       let L = 0; try { L = p.getTotalLength(); } catch (e) { /* hidden */ }
       if (!L) return;
       p.style.strokeDasharray = L;
-      p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 1200, delay: 300 + i * 150, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'backwards' })
+      TA(p, [{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 1200, delay: 300 + i * 150, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'backwards' })
         .finished.then(() => { p.style.strokeDasharray = ''; }).catch(() => {});
     });
     svg.querySelectorAll('circle').forEach((c, i) => {
       c.style.transformBox = 'fill-box'; c.style.transformOrigin = 'center';
-      c.animate([{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'scale(1)' }],
+      TA(c, [{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'scale(1)' }],
         { duration: 380, delay: 700 + Math.min(i, 40) * 35, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'backwards' });
     });
-    svg.querySelectorAll('text.ex-end, text.ex-dl').forEach((t, i) => t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 1100 + i * 60, fill: 'backwards' }));
+    svg.querySelectorAll('text.ex-end, text.ex-dl').forEach((t, i) => TA(t, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 1100 + i * 60, fill: 'backwards' }));
   };
 
   // bars and fills drawn as divs (funnel, collection position)
   const growDivBars = (scope) => {
     scope.querySelectorAll('.ex-fbar, .ex-cfill').forEach((b, i) => {
-      b.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      TA(b, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
         { duration: 900, delay: 250 + i * 90, easing: EASE, fill: 'backwards' });
     });
   };
@@ -3440,14 +3442,14 @@ dash.calc('quality', {
   const cascadeRows = (scope) => {
     scope.querySelectorAll('.ex-tbl tbody tr').forEach((tr, i) => {
       if (i > 24) return;
-      tr.animate([{ opacity: 0, transform: 'translateX(12px)' }, { opacity: 1, transform: 'none' }],
+      TA(tr, [{ opacity: 0, transform: 'translateX(12px)' }, { opacity: 1, transform: 'none' }],
         { duration: 380, delay: 200 + i * 30, easing: EASE, fill: 'backwards' });
     });
   };
 
   const playPage = (page, base = 0) => {
     if (!page) return;
-    page.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+    TA(page, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
     enterCards(page, base);
     countAll(page, base + 150);
     growDivBars(page);
@@ -3501,7 +3503,7 @@ dash.calc('quality', {
       if (seen.has(name)) {
         // already seen: no replay, just a short fade so the switch still feels smooth
         animUntil = 0;
-        requestAnimationFrame(() => { const page = visiblePage(); page && page.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' }); });
+        requestAnimationFrame(() => { const page = visiblePage(); page && TA(page, [{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' }); });
         return;
       }
       seen.add(name);
@@ -3525,7 +3527,8 @@ dash.calc('quality', {
 (function(){
 if(!document.documentElement.animate)return;
 var mq=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
-function off(){try{return (mq&&mq.matches)||localStorage.getItem('tl_motion')==='0'}catch(e){return mq&&mq.matches}}
+/* CR-2026-339: تصميم Intelligence in Motion ليه حركته لوحده؛ الطبقة القديمة دي بتقف معاه علشان الحركتين ما يتراكبوش (الصفحة كانت بتبان إنها بتقفل وتفتح) */
+function off(){if(document.documentElement.getAttribute('data-im')==='1')return true;try{return (mq&&mq.matches)||localStorage.getItem('tl_motion')==='0'}catch(e){return mq&&mq.matches}}
 /* CR-2026-045: قاعدة واحدة لكل المنصات: لو الجهاز طالب تقليل الحركة أو المستخدم قفلها، كل الحركات بتقف (مش بس اللي في الملف ده) */
 (function(){var st=document.createElement('style');st.textContent='html.tl-still *,html.tl-still *::before,html.tl-still *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}';document.head.appendChild(st);
  var ap=function(){document.documentElement.classList.toggle('tl-still',off())};ap();try{mq&&mq.addEventListener&&mq.addEventListener('change',ap)}catch(e){}window.__tlStill=ap})();
@@ -10658,7 +10661,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612111806',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612111830',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -19887,7 +19890,8 @@ html[data-im="1"] body .im-nav-e.im-thd button.on{background:none;border-color:t
 html[data-im="1"] body .im-nav-v.im-thd button.on{background:none}
 html[data-im="1"] body .im-nav-s.im-thd button.on{box-shadow:none}
 html[data-im="1"] body .im-nav button:active{transform:scale(.97)}
-@keyframes im-pane{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* CR-2026-339: تبديل التبويب بيبدأ من نص الوضوح مش من الصفر، علشان الصفحة ما تبانش إنها اختفت ورجعت */
+@keyframes im-pane{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
 html[data-im="1"] body #plat-simp .spane.on,html[data-im="1"] body #plat-tsrf .ex-page:not([hidden]){animation:im-pane var(--im-d-component) var(--im-e-out) backwards}
 @media (prefers-reduced-motion:reduce){html[data-im="1"] body nav.v2-side .nv.im-sec.im-in,html[data-im="1"] body #plat-simp .spane.on,html[data-im="1"] body #plat-tsrf .ex-page:not([hidden]){animation:none}html[data-im="1"] body nav.v2-side .nv.im-sec:hover svg,html[data-im="1"] body nav.v2-side .nv.im-sec:active,html[data-im="1"] body .im-nav button:active{transform:none}}
 /* CR-2026-241: found by a sweep of every Transactions tab on the live platform. The executive summary header joins the same language (no navy block), and the what-if percentages keep AA contrast on sheets */
@@ -20073,8 +20077,10 @@ function tick(){try{
   if(N.ind.parentNode!==side)side.insertBefore(N.ind,side.firstChild);
   var placed=N.btns.every(function(b){return b.parentNode===side});
   N.btns.forEach(function(b,i){var a=i===f.si;b.classList.toggle('on',a);if(a)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+   /* CR-2026-339: الشريط الجانبي بيتبني من جديد مع كل تنقّل، فالزرار اللي بيترجع مكانه ميعيدش حركة الدخول (كانت بتبان إن المنيو بيقفل ويفتح) */
+   if(!fresh)b.classList.remove('im-in');
    if(!placed)side.insertBefore(b,col||null);
-   if(fresh){b.classList.remove('im-in');b.style.animationDelay=(i*45)+'ms';void b.offsetWidth;b.classList.add('im-in')}});
+   if(fresh){b.classList.remove('im-in');b.style.animationDelay=(i*45)+'ms';void b.offsetWidth;b.classList.add('im-in');b.addEventListener('animationend',function(){b.classList.remove('im-in')},{once:true})}});
   [].forEach.call(side.querySelectorAll(':scope>button.nv:not(.col):not(.im-sec)'),function(b){b.hidden=true});
   /* a redraw by the platform takes the focused section out of the page; it is given the focus back */
   if(!placed&&FOC!=null&&N.btns[FOC]&&(document.activeElement===document.body||!document.activeElement))try{N.btns[FOC].focus({preventScroll:true})}catch(x){}
