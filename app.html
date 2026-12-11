@@ -10465,7 +10465,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612110134',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612110200',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){try{if(window.TL_USER&&window.__TL_LASTBODY){var w=where();sessionStorage.setItem('tl_resume',JSON.stringify({u:window.TL_USER,b:window.__TL_LASTBODY,plat:w.plat,tab:w.tab,y:w.y,ts:Date.now()}))}}catch(e){}
@@ -13354,6 +13354,15 @@ var css=`
 #tl-radmin .tla-tabs button.on{color:#111827;font-weight:600}#tl-radmin .tla-tabs button.on:after{content:"";position:absolute;inset:auto 12px -1px;height:2px;background:#111827;border-radius:2px}
 #tl-radmin .tla-tabs b{font:600 11.5px inherit;font-family:inherit;background:#F3F4F6;color:#374151;border-radius:99px;padding:1px 8px}
 #tl-radmin .card[data-tla-hide]{display:none!important}
+/* ADM-S7: the permission matrix as one grid with its header and names pinned */
+#tl-radmin .card[data-tla="users-matrix"] [data-tla-mw]{max-height:calc(100vh - 200px);min-height:220px;overflow:auto;border:1px solid #E1E7F0;border-radius:10px;overscroll-behavior-x:contain}
+#tl-radmin .card[data-tla="users-matrix"] [data-tla-mw] table{border-collapse:separate!important;border-spacing:0}
+#tl-radmin .card[data-tla="users-matrix"] [data-tla-mw] th{position:sticky;top:0;z-index:2}
+#tl-radmin .card[data-tla="users-matrix"] [data-tla-mw] td:first-child,#tl-radmin .card[data-tla="users-matrix"] [data-tla-mw] th:first-child{position:sticky;inset-inline-start:0;z-index:1}
+#tl-radmin .card[data-tla="users-matrix"] [data-tla-mw] td:first-child{background:#fff;box-shadow:-1px 0 0 #E1E7F0}
+#tl-radmin .card[data-tla="users-matrix"] [data-tla-mw] th:first-child{z-index:3}
+#tl-radmin .card[data-tla="users-matrix"] [data-tla-mw] td:first-child[data-tla-u]::after{content:attr(data-tla-u);display:block;font-size:11.5px;line-height:1.3;color:var(--im-muted,#4D5B72)}
+#tl-radmin .card[data-tla="users-matrix"] [data-tla-mw] tr:hover>td{background:#F6F8FC}
 /* ADM-S5: story settings as sections that open one at a time */
 #tl-radmin .card[data-tla-fold] .tlst-grid{grid-template-columns:1fr;gap:8px;max-width:820px}
 #tl-radmin .card[data-tla-fold] .tlst-sec{padding:0 16px}
@@ -13486,7 +13495,11 @@ function apply(sec){var tab=cur();var cards=[].slice.call(sec.querySelectorAll('
  /* notification toasts sit at the bottom too: while the bar is active they stand above it */
  var act=!!(pbar&&!pbar.classList.contains('tla-idle'));document.documentElement.classList.toggle('tla-bar-on',act);if(act)document.documentElement.style.setProperty('--tla-bar',pbar.offsetHeight+'px');
  if(bar){bar.classList.toggle('tla-more',bar.scrollWidth>bar.clientWidth+4);var on=bar.querySelector('button.on');if(on&&bar.scrollWidth>bar.clientWidth+4&&sec.__tlaTab!==tab){sec.__tlaTab=tab;try{on.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}}}
-function filter(sec){var q=((sec.querySelector('.tla-q')||{}).value||'').trim().toLowerCase();var rows=sec.querySelectorAll('[data-tla="users-list"] tr[data-u], [data-tla="users-matrix"] tbody tr');[].forEach.call(rows,function(r){r.style.display=!q||r.textContent.toLowerCase().indexOf(q)>=0||(r.dataset.u||'').toLowerCase().indexOf(q)>=0?'':'none'})}
+function filter(sec){var q=((sec.querySelector('.tla-q')||{}).value||'').trim().toLowerCase();matrixTag(sec);/* ADM-S7: the matrix rows sit straight under the table (no tbody), so the search never reached them */var rows=sec.querySelectorAll('[data-tla="users-list"] tr[data-u], [data-tla="users-matrix"] table tr');[].forEach.call(rows,function(r){var c=r.firstElementChild;if(!c||c.tagName==='TH')return;var d=!q||r.textContent.toLowerCase().indexOf(q)>=0||(r.dataset.u||c.getAttribute('data-tla-u')||'').toLowerCase().indexOf(q)>=0?'':'none';if(r.style.display!==d)r.style.display=d})}
+/* ADM-S7: the matrix is one framed grid that scrolls inside itself with its header and the user names pinned; each name carries its sign-in name, taken from the users list row at the same place when the two names agree */
+function matrixTag(sec){var t=sec.querySelector('[data-tla="users-matrix"] table');if(!t)return;var w=t.parentElement;if(w&&!w.hasAttribute('data-tla-mw'))w.setAttribute('data-tla-mw','');
+ var L=sec.querySelectorAll('[data-tla="users-list"] tr[data-u]'),M=[].filter.call(t.querySelectorAll('tr'),function(r){return r.firstElementChild&&r.firstElementChild.tagName==='TD'});if(L.length!==M.length)return;
+ M.forEach(function(r,i){var c=r.firstElementChild,n=L[i].querySelector('td[data-l="الاسم"]'),u=L[i].getAttribute('data-u');if(!n||!u||n.textContent.trim()!==c.textContent.trim())return;if(c.getAttribute('data-tla-u')!==u)c.setAttribute('data-tla-u',u)})}
 function build(sec){if(sec.$tla)return;sec.$tla=1;css1();var w=sec.querySelector('.w');if(!w)return;var top=w.querySelector('.top')||w.firstElementChild;
  var bar=document.createElement('div');bar.className='tla-tabs';bar.setAttribute('role','tablist');
  TABS.forEach(function(t){var b=document.createElement('button');b.type='button';b.dataset.t=t[0];b.setAttribute('role','tab');b.textContent=t[1];b.onclick=function(){ls('tla_tab',t[0]);apply(sec);window.scrollTo({top:0})};bar.appendChild(b)});

@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612110105`.
+Priority: all listed requirements are **implemented** in build `202612110134`.
 
 
 ## Portal
@@ -40,6 +40,7 @@ Priority: all listed requirements are **implemented** in build `202612110105`.
 | **FR-ADM-10** | The administration screen shall place every card in its group by its Arabic or its English title and keep it there when the language changes, shall show its group names, start actions and story row in English when English is chosen, and on phone widths shall show the permission matrix as a table that scrolls sideways inside its card with the user name kept in view. The display layer alone is changed (CR-2026-294). | Choose English and open the administration screen: Users and Groups are under People, activity under Activity, notices and the scheduled report under Contact; on a phone open the permission matrix: it scrolls sideways and the user name stays in view |
 | **FR-ADM-11** | When the story settings are shown, the administration screen shall list their sections as rows that open one at a time, and inside the scenes section list each story as a row with its scene count that opens one at a time, with the row titles operable by keyboard and stating whether they are open. No setting, control or the save button is removed or moved. The display layer alone is changed (CR-2026-295). | Open the administration screen, «المنصة», show the story settings: seven section rows, all closed, and the save button; open «المشاهد»: the stories are rows with scene counts; open one: its scenes show and can be moved; open another section: the first closes |
 | **FR-ADM-12** | On phone widths the administration screen shall show each user as one line (sign-in name, state and name) that opens on a press to show the group, platforms, design, last seen and the actions, with one user open at a time, a user being edited kept open, and the line operable by keyboard and stating whether it is open. The desktop table is unchanged. The display layer alone is changed (CR-2026-296). | On a phone open the administration screen, then «الناس»: each user is one line; press one: its details and actions show; press another: the first closes; press «تعديل»: the form opens and the user stays open |
+| **FR-ADM-13** | The administration screen shall show the permission matrix as one grid that scrolls inside itself with its header row and the user names pinned, shall filter the matrix with the search box by name, group and sign-in name, and shall show each user's sign-in name under the name in the matrix. No permission logic is changed. The display layer alone is changed (CR-2026-297). | Open the administration screen, «الناس», «مصفوفة الصلاحيات»: scroll down and sideways, the header and the names stay; type a sign-in name in the search: only that user stays; each name has its sign-in name under it |
 
 ## Notifications
 

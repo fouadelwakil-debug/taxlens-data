@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-297 · Administration screen, slice 7: the permission matrix as one grid, searchable, with sign-in names (202612110200)
+- Minor · FR-ADM-13. The search box did not filter the permission matrix at all (the layer looked for tbody rows and the matrix has none; live since the first layer); it now filters by name, group and sign-in name. The matrix scrolls inside itself with the header row and the names pinned, and each name carries its sign-in name. Display layer only (web/tl_admin2.js). Verified on a local build with 33 synthetic test users at 1366x768 and 390x844, including that a tick still registers as a pending change. Publishing a tick and a real phone were not exercised.
+
 ## CR-2026-296 · Administration screen, slice 6: on a phone a user is one line that opens on a press (202612110134)
 - Minor · FR-ADM-12. Measured on a local build with 33 synthetic test users: the phone users list is 3,040 px where it was 8,287 px (80 px a user closed, 223 px before). One user open at a time; a user being edited stays open. In English the three inline labels of a user read Group, Platforms and Last seen (Arabic since CR-2026-292). Display layer only (web/tl_admin2.js), phone widths only; the desktop table is unchanged. Verified at 390x844, 360x740, 1366x768 and English at 390x844. A real phone, applying an edit and publishing it were not exercised.
 
