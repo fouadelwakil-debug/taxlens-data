@@ -3465,8 +3465,9 @@ dash.calc('quality', {
       let L = 0; try { L = p.getTotalLength(); } catch (e) { /* hidden */ }
       if (!L) return;
       p.style.strokeDasharray = L;
-      TA(p, [{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 1200, delay: 300 + i * 150, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'backwards' })
-        .finished.then(() => { p.style.strokeDasharray = ''; }).catch(() => {});
+      // CR-2026-343: under Intelligence in Motion TA() draws nothing and returns null; the line must not keep its dash and the loop must not stop
+      const a = TA(p, [{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 1200, delay: 300 + i * 150, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'backwards' });
+      if (a) a.finished.then(() => { p.style.strokeDasharray = ''; }).catch(() => {}); else p.style.strokeDasharray = '';
     });
     svg.querySelectorAll('circle').forEach((c, i) => {
       c.style.transformBox = 'fill-box'; c.style.transformOrigin = 'center';
@@ -10716,7 +10717,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612111923',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612111930',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -20188,11 +20189,14 @@ function ico(d,c){return'<svg class="'+(c||'')+'" viewBox="0 0 24 24" fill="none
 var SYS={tsrf:['التصرفات العقارية','Real Estate Transactions','#4F8BFF','ت','T'],simp:['التسهيلات الضريبية','Tax Facilitation','#19B37A','س','F'],reta:['الضرائب العقارية','Real Estate Tax','#B78AF7','ض','R'],pay:['منظومة المرتبات','Payroll','#F2B705','م','P'],mon:['الرصد الإعلامي','Media Monitoring','#E5484F','ر','M']};
 var P='html[data-im="1"] body nav.v2-side.ims',X=':not(#_):not(#__)',EO='cubic-bezier(.16,1,.3,1)';
 var css=[
-'@media (min-width:901px){body.ims-on{--v2-side:320px}body.ims-on.v2-mini{--v2-side:80px}}',
-/* the page keeps clear of the whole slot (the panel and its 12px gap), not only of the panel's own width */
-'html[data-im="1"] body.ims-on.v2-has-side{margin-right:var(--v2-side)!important}',
+'@media (min-width:901px){body.ims-on{--v2-side:320px;--ims-gap:20px}body.ims-on.v2-mini{--v2-side:80px}}',
+/* the page keeps clear of the whole slot (the panel and its 12px gap), not only of the panel's own width,
+   and CR-2026-343 adds --ims-gap of air inside the page, so its text never sits against the panel
+   (in Arabic the page's scroll bar stays beside the panel and the air is between the text and the scroll bar) */
+'html[data-im="1"] body.ims-on.v2-has-side{margin-right:var(--v2-side)!important;padding-right:var(--ims-gap,0px)!important}',
 '@media screen and (min-width:1000px){html[data-im="1"][lang="en"] body.ims-on.v2-has-side{margin-right:0!important;margin-left:var(--v2-side)!important}}',
-'@media (min-width:901px) and (max-width:999px){html[data-im="1"][lang="en"] body.ims-on.v2-has-side{margin-right:0!important}}',
+'html[data-im="1"][lang="en"] body.ims-on.v2-has-side:not(#_){padding-left:var(--ims-gap,0px)!important}',
+'@media (min-width:901px) and (max-width:999px){html[data-im="1"][lang="en"] body.ims-on.v2-has-side:not(#_){margin-right:0!important;padding-left:calc(var(--v2-side) + var(--ims-gap,0px))!important}}',
 '%P.v2-side.v2-side{top:calc(var(--v2-top) + 12px)!important;bottom:12px!important;width:calc(var(--v2-side) - 12px)!important;padding:0!important;display:block!important;overflow:hidden!important;border:0!important;border-radius:26px;background:linear-gradient(165deg,#15306A 0%,#0B1E46 46%,#071430 100%)!important;box-shadow:0 18px 50px rgba(7,20,48,.35),inset 0 1px 0 rgba(255,255,255,.14)!important;color:#E6ECF8;transition:width .5s '+EO+',border-radius .5s '+EO+'}',
 '%P:not(.ims-ltr).v2-side{direction:rtl!important;right:12px!important;left:auto!important}%P.ims-ltr.v2-side{direction:ltr!important;left:12px!important;right:auto!important}',
 '%P::before{content:"";position:absolute;inset:0;background:radial-gradient(260px 190px at 85% -4%,color-mix(in srgb,var(--ims-acc,#4F8BFF) 42%,transparent),transparent 70%),radial-gradient(220px 220px at 10% 104%,rgba(229,72,79,.2),transparent 70%);pointer-events:none}',
@@ -20372,6 +20376,120 @@ function start(){var s=D.querySelector('nav.v2-side');if(!s){setTimeout(start,30
  sync();setInterval(sync,500);window.addEventListener('resize',function(){flyOff(true);setTimeout(function(){sync();follow(true)},130)});window.addEventListener('tl-im',function(){setTimeout(sync,80)})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
 window.TL_IM_SIDE={sync:sync,on:function(){return was}};
+})();
+</script><script>/* TAX Lens · Intelligence in Motion · how a page arrives (CR-2026-343, FR-UX-47).
+   Two moments, both drawn through TL_IM (tl_im_motion.js stays the owner of script-driven motion):
+   1) moving between views inside a system: the blocks in view rise one after the other, large figures count and charts wipe in;
+   2) opening a system by a click: a navy disc covers the page from the click, then leaves while the title arrives word by word
+      and the blocks in view show a placeholder first.
+   Nothing here presses, delays or blocks a click: the platform opens exactly as before and this layer only draws over it.
+   The side menu is never animated here. A view left less than 30 seconds ago comes back still. Reduced motion: nothing runs. */
+(function(){'use strict';
+var H=document.documentElement,IM=window.TL_IM;if(!IM||!IM.animate||!window.MutationObserver)return;
+var EIO=IM.E.inout,BACK=30000,RECENT=900;
+var lastPlat=null,lastPane=null,left=window.WeakMap?new WeakMap():null,ptr=null,run=null,cnt=window.WeakMap?new WeakMap():null;
+function on(){return H.getAttribute('data-im')==='1'&&!IM.reduced()}
+function now(){return Date.now()}
+var css=[
+ /* this layer owns the arrival of a platform and of a view, so the single fades of the shell stand down while it is on */
+ 'html[data-im="1"].imp body #dash-root>section[id^="plat-"]:not([hidden]),html[data-im="1"].imp body #dash-root>section[id^="plat-"]:not([hidden])>.tlx-hero,html[data-im="1"].imp body #plat-simp .spane.on,html[data-im="1"].imp body #plat-tsrf .ex-page:not([hidden]){animation:none}',
+ '.imp-cur{position:fixed;top:var(--v2-top,64px);left:0;right:0;bottom:0;z-index:59;pointer-events:none;background:radial-gradient(circle at 30% 30%,#14306A,#071430 70%);clip-path:circle(0 at 50% 50%);will-change:clip-path}',
+ '.imp-sk{position:fixed;inset:0;z-index:58;pointer-events:none}',
+ '.imp-sk i{position:absolute;border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 70%),linear-gradient(#E9EEF6,#E9EEF6);background-size:220% 100%,100% 100%;animation:imp-shim 1.1s linear infinite}',
+ '@keyframes imp-shim{from{background-position:120% 0,0 0}to{background-position:-120% 0,0 0}}',
+ '.imp-ttl{position:absolute!important;margin:0!important;pointer-events:none;animation:none!important}.imp-ttl span{display:inline-block;white-space:pre}',
+ '@media (prefers-reduced-motion:reduce){.imp-cur,.imp-sk,.imp-ttl{display:none!important}}'
+].join('\n');
+function style(){if(document.getElementById('imp-css'))return;var s=document.createElement('style');s.id='imp-css';s.textContent=css;document.head.appendChild(s)}
+function flag(){var w=on();if(H.classList.contains('imp')!==w)H.classList.toggle('imp',w)}
+function plat(){return document.querySelector('#dash-root>section[id^="plat-"]:not([hidden])')}
+function pane(p){if(!p)return null;return p.id==='plat-tsrf'?p.querySelector('.ex-page:not([hidden])'):p.id==='plat-simp'?p.querySelector('.spane.on'):null}
+function kids(el){return [].filter.call(el.children,function(c){return !c.hidden&&c.offsetWidth&&c.offsetHeight&&getComputedStyle(c).position!=='fixed'})}
+/* the blocks a reader sees as separate things: a wrapper taller than the screen, or the platform header, is opened into its parts */
+function blocks(root){var out=kids(root),vh=window.innerHeight,d=0,k;
+ while(out.length===1&&d++<3){k=kids(out[0]);if(k.length<2)break;out=k}
+ for(var pass=0;pass<3;pass++){var nx=[],ch=false;out.forEach(function(b){var kk;if((b.offsetHeight>vh*1.1||b.classList.contains('tlx-hero')||b.classList.contains('tlx-k'))&&(kk=kids(b)).length>1){nx=nx.concat(kk);ch=true}else nx.push(b)});out=nx;if(!ch)break}
+ return out}
+function inView(el){var r=el.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<window.innerHeight?r:null}
+/* large plain figures in view count up to the value on the page. Stops the moment anything else rewrites the figure, and always ends on the page's own text */
+var NUM=/^([+\-−]?)(\d[\d,]*)(\.\d+)?(\s*[%٪])?$/;
+function count(root,ms,delay){if(!cnt)return;if(delay){setTimeout(function(){if(root.isConnected&&!root.hidden&&on())count(root,ms,0)},delay);return}var n=0;[].some.call(root.querySelectorAll('b,span,strong,div'),function(el){
+  if(el.children.length||cnt.has(el))return false;var tx=el.textContent,t=tx.trim(),m=NUM.exec(t);if(!m||t.length>14)return false;
+  var raw=m[2].replace(/,/g,''),v=parseFloat(raw+(m[3]||''));if(!(v>=10)||(!m[3]&&m[2].indexOf(',')<0&&v>=1900&&v<=2100))return false;
+  if(el.closest('table,.ex-counter,svg,[contenteditable]')||!inView(el)||parseFloat(getComputedStyle(el).fontSize)<24)return false;
+  var dec=m[3]?m[3].length-1:0,comma=m[2].indexOf(',')>=0,last=null;cnt.set(el,1);
+  function fmt(x){var s=x.toFixed(dec);if(comma){var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');s=p.join('.')}return m[1]+s+(m[4]||'')}
+  function end(){cnt.delete(el);if(el.isConnected&&(last===null||el.textContent===last))el.textContent=tx}
+  var dead=false;
+  IM.tween(ms,function(k){if(dead)return;if(el.textContent!==(last===null?tx:last)){dead=true;cnt.delete(el);return}last=k>=1?tx:fmt(v*k);el.textContent=last},function(){if(!dead)end()},function(x){return 1-Math.pow(1-x,4)});
+  return ++n>=10})}
+function draw(root,ms,delay){if(delay){setTimeout(function(){if(root.isConnected&&!root.hidden&&on())draw(root,ms,0)},delay);return}var n=0;[].some.call(root.querySelectorAll('canvas'),function(c){if(c.offsetWidth<200||!inView(c))return false;
+  IM.animate(c,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:ms,delay:n*90,easing:EIO});return ++n>=6})}
+/* 1) between views */
+/* a view often builds part of itself just after it is shown; blocks that arrive in the first 0.6 s join the same entrance
+   instead of popping in, and a block is never animated inside a block that already is */
+var sess=null;
+function calm(root){if(sess){sess.mo.disconnect();sess=null}if(!window.WeakSet)return;var S={done:new WeakSet(),t0:now()};sess=S;
+ function within(el){for(var x=el.parentElement;x&&x!==root;x=x.parentElement)if(S.done.has(x))return true;return false}
+ function pass(){var n=0;blocks(root).forEach(function(el){if(S.done.has(el)||within(el)||!inView(el))return;S.done.add(el);
+   IM.animate(el,[{opacity:0,transform:'translate3d(0,14px,0)'},{opacity:1,transform:'none'}],{duration:380,delay:Math.min(n++,9)*50})})}
+ function end(){S.mo.disconnect();if(sess===S)sess=null}
+ S.mo=new MutationObserver(function(m){if(now()-S.t0>600){end();return}for(var i=0;i<m.length;i++){var a=m[i].addedNodes;for(var k=0;k<a.length;k++)if(a[k].nodeType===1){try{pass()}catch(e){end()}return}}});
+ pass();S.mo.observe(root,{childList:true,subtree:true});setTimeout(end,650);
+ count(root,520,140);draw(root,560,160)}
+/* 2) opening a system */
+function words(h1,delay){if(!h1||h1.children.length||!h1.offsetWidth||!h1.parentElement)return null;var ws=h1.textContent.trim().split(/\s+/);if(ws.length<2||ws.length>9)return null;
+ var c=h1.cloneNode(false);c.removeAttribute('id');c.classList.add('imp-ttl');c.setAttribute('aria-hidden','true');c.setAttribute('translate','no');
+ c.style.top=h1.offsetTop+'px';c.style.left=h1.offsetLeft+'px';c.style.width=h1.offsetWidth+'px';
+ ws.forEach(function(w,i){var s=document.createElement('span');s.textContent=w+(i<ws.length-1?' ':'');c.appendChild(s)});
+ h1.parentElement.appendChild(c);var total=delay+(ws.length-1)*90+520;
+ IM.animate(h1,[{opacity:0},{opacity:0}],{duration:total});
+ [].forEach.call(c.children,function(s,i){IM.animate(s,[{opacity:0,filter:'blur(10px)',transform:'translateY(10px)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:520,delay:delay+i*90})});
+ var t=setTimeout(function(){c.remove()},total);return function(){clearTimeout(t);c.remove()}}
+function stop(){if(!run)return;var r=run;run=null;r.t.forEach(clearTimeout);r.off.forEach(function(f){try{f()}catch(e){}})}
+function cover(){stop();style();var c=document.createElement('div');c.className='imp-cur';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+ var b=c.getBoundingClientRect(),x=ptr?Math.max(0,Math.min(b.width,ptr.x-b.left)):b.width/2,y=ptr?Math.max(0,Math.min(b.height,ptr.y-b.top)):b.height/2;
+ run={t:[],off:[function(){c.remove()}],cur:c,sk:null};
+ c.animate([{clipPath:'circle(0 at '+x+'px '+y+'px)'},{clipPath:'circle(150% at '+x+'px '+y+'px)'}],{duration:260,easing:IM.E.out,fill:'forwards'});
+ return c}
+function reveal(p){var mine=run;if(!mine)return;var c=mine.cur,pn=pane(p),list=blocks(p),sk=document.createElement('div'),n=0,later=function(f,ms){mine.t.push(setTimeout(function(){if(run===mine)f()},ms))};
+ sk.className='imp-sk';sk.setAttribute('aria-hidden','true');
+ var ttl=p.querySelector('.tlx-hero h1'),offT=words(ttl,180);if(offT)mine.off.push(offT);
+ list.forEach(function(el){var r=inView(el);if(!r)return;var i=Math.min(n++,6),big=r.height>=56&&!el.contains(ttl)&&!/^(NAV|HEADER)$/.test(el.tagName)&&!el.classList.contains('im-nav'),ph=null;
+  if(big&&sk.children.length<8){ph=document.createElement('i');ph.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+Math.min(r.height,window.innerHeight-r.top)+'px';sk.appendChild(ph);
+   IM.animate(ph,[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:420,delay:120+i*60});
+   later(function(){var a=ph.animate([{opacity:1},{opacity:0}],{duration:360,fill:'forwards'});a.onfinish=function(){ph.remove()}},600+i*90)}
+  if(el.contains(ttl)&&offT)return;
+  IM.animate(el,ph?[{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0)'}]:[{opacity:0,transform:'translate3d(0,14px,0)'},{opacity:1,transform:'none'}],{duration:420,delay:ph?600+i*90:160+i*60})});
+ if(sk.children.length){document.body.appendChild(sk);mine.sk=sk;mine.off.push(function(){sk.remove()})}
+ var a=c.animate([{clipPath:'circle(150% at 50% 40%)'},{clipPath:'circle(0 at 0 100%)'}],{duration:760,easing:EIO,fill:'forwards'});
+ a.onfinish=function(){c.remove()};
+ count(p,900,700);draw(p,700,760);later(stop,2400)}
+function open(p){var mine;if(ptr&&now()-ptr.t<RECENT){try{cover();mine=run;
+   /* the page is held unseen while the disc closes over it, then the disc leaves */
+   IM.animate(p,[{opacity:0},{opacity:0}],{duration:250});
+   var t0=now(),tm=t0,mo=new MutationObserver(function(m){for(var i=0;i<m.length;i++){var a=m[i].addedNodes;for(var k=0;k<a.length;k++)if(a[k].nodeType===1){tm=now();return}}});
+   mo.observe(p,{childList:true,subtree:true});mine.off.push(function(){mo.disconnect()});
+   (function wait(){mine.t.push(setTimeout(function(){if(run!==mine)return;var n=now();if(n-t0<260||(n-tm<120&&n-t0<700)){wait();return}
+     mo.disconnect();var q=plat();if(q)try{reveal(q)}catch(e){stop()}else stop()},40))})();return}catch(e){stop()}}
+ calm(p)}
+function check(){flag();var p=plat(),pn=pane(p);
+ if(p!==lastPlat){if(lastPane&&left)left.set(lastPane,now());lastPlat=p;lastPane=pn;if(!p)stop();else if(on())open(p);return}
+ if(pn===lastPane)return;if(lastPane&&left)left.set(lastPane,now());lastPane=pn;if(!pn||!on())return;
+ if(run){/* another view was picked while the disc is still on screen: the placeholders no longer match, the disc finishes */if(run.sk){run.sk.remove();run.sk=null}return}
+ var t=left&&left.get(pn);if(t&&now()-t<BACK)return;calm(pn)}
+function safe(){try{check()}catch(e){try{stop()}catch(x){}}}
+function note(e){if(!e.isTrusted)return;if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;ptr={x:window.innerWidth/2,y:window.innerHeight/2,t:now()}}else ptr={x:e.clientX,y:e.clientY,t:now()}}
+document.addEventListener('pointerdown',note,true);document.addEventListener('keydown',note,true);
+/* a scroll while the placeholders are up would leave them behind the page: take them away */
+function unsk(e){if(e&&e.type==='scroll'&&e.target!==document&&e.target!==document.body&&e.target!==H)return;if(run&&run.sk){run.sk.remove();run.sk=null}}
+window.addEventListener('scroll',unsk,true);window.addEventListener('resize',unsk);
+function start(){style();lastPlat=plat();lastPane=pane(lastPlat);flag();
+ new MutationObserver(safe).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','class']});
+ new MutationObserver(flag).observe(H,{attributes:true,attributeFilter:['data-im']});
+ if(window.matchMedia)try{matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',flag)}catch(e){}}
+if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+window.TL_IM_PAGE={state:function(){var p=plat(),pn=pane(p),b=p?blocks(pn||p):[];return{on:on(),plat:lastPlat&&lastPlat.id,pane:lastPane&&lastPane.id,busy:!!run,blocks:b.length,inView:b.filter(inView).length}}};
 })();
 </script><script>/* NAV-2: Back and Forward stay inside TAX Lens in every design. One history entry per committed place (platform + tab, with
    the Maps | Foreigners sub-view), written after navigation settles and read back by clicking the platform's own controls, so
