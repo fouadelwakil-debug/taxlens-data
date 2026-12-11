@@ -10909,7 +10909,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612112344',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612120030',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -20382,10 +20382,12 @@ window.TL_IM_NAV={map:MAP,sections:SEC,tree:function(){try{return tree()}catch(e
    open system and switches to the others. Nothing is added to or removed from the menu: every entry presses the platform's own tab through
    TL_IM_NAV, so permissions, links and stories behave as before. Wide screens only; phones keep the bottom bar. No motion under reduced motion. */
 (function(){'use strict';
+/* CR-2026-347: a phone held sideways is wider than 900px but only about 400px tall; the panel does not fit there, so the phone shell's dock keeps the job */
+var PH=window.matchMedia?matchMedia('(orientation: landscape) and (max-height: 520px)'):{matches:false};
 var D=document,H=D.documentElement,MQ=window.matchMedia?matchMedia('(min-width:901px)'):{matches:true},RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
 function en(){return H.lang==='en'}
 function T(a,e){return en()?e:a}
-function on(){return H.getAttribute('data-im')==='1'&&MQ.matches&&!!(window.TL_IM_NAV&&TL_IM_NAV.tree)}
+function on(){return H.getAttribute('data-im')==='1'&&MQ.matches&&!PH.matches&&!!(window.TL_IM_NAV&&TL_IM_NAV.tree)}
 function h(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ico(d,c){return'<svg class="'+(c||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d.split(/(?=M)/).map(function(p){return'<path d="'+p+'"/>'}).join('')+'</svg>'}
@@ -20892,6 +20894,108 @@ function scr(){if(!on())return;var y=top(),bar=document.querySelector('nav.mg-ba
 window.addEventListener('scroll',function(e){var t=e.target;if(t===document||t===H||t===document.body)setTimeout(scr,0)},{passive:true,capture:true});
 window.addEventListener('hashchange',function(){H.classList.remove('im-fabs-away')});
 window.addEventListener('resize',lay);setInterval(lay,700);
+})();
+</script><script>/* TAX Lens · Intelligence in Motion · the phone dock and one way in to search, ask and tools (CR-2026-347, FR-UX-48).
+   A layer over the phone shell (tl_mglass.js, <html class="mg">), for <html data-im="1"> only. It changes no logic there:
+   1) the bottom dock takes the look of the glass side menu: navy glass, the open section on a white tab that slides;
+   2) the floating buttons (ask your data, advanced analyses, tools, chats) no longer sit over the content. One button in the top
+      bar opens a sheet with search and every one of those actions, plus the top-bar actions that do not fit a phone
+      (my view, meeting mode, story studio). Each tile presses the platform's own button, so behaviour and permissions are unchanged.
+   Nothing is hidden unless this layer is running (<html class="imd">): if it fails, the old buttons stay where they were.
+   Wider screens are untouched. */
+(function(){'use strict';
+var H=document.documentElement,D=document,P='html.imd[data-im="1"]',X=':not(#_):not(#_):not(#_)';
+function on(){return H.getAttribute('data-im')==='1'&&H.classList.contains('mg')}
+function en(){return H.lang==='en'}
+function cl(e,c,v){if(e&&e.classList.contains(c)!==v)e.classList.toggle(c,v)}
+var CSS=[
+P+' nav.mg-bar:not(#_){background:linear-gradient(165deg,rgba(21,48,106,.94),rgba(7,20,48,.96))!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 14px 40px rgba(7,20,48,.38)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}',
+/* the navy is nearly opaque, so the blur behind the dock is switched off: it bought nothing and cost the GPU of a phone */
+P+' nav.mg-bar>.mg-keep:not(#_){position:relative;z-index:1;color:#DCE5F7!important;font-weight:700;transition:color .25s!important}',
+P+' nav.mg-bar>.mg-keep.on:not(#_),'+P+' nav.mg-bar>.mg-more.act:not(#_){background:#fff!important;color:#0B1E46!important;font-weight:800}',
+/* with the sliding tab in place the open item carries no fill of its own */
+P+' nav.mg-bar.imd-has>.mg-keep.on:not(#_),'+P+' nav.mg-bar.imd-has>.mg-more.act:not(#_){background:transparent!important}',
+P+' nav.mg-bar>.mg-keep:focus-visible{outline:2px solid #F2B705!important;outline-offset:-2px}',
+/* sideways the dock stands on the edge; it starts under the top bar instead of over the platform's name */
+'@media (orientation:landscape) and (max-height:520px){'+P+' nav.mg-bar:not(#_){top:calc(var(--v2-top,64px) + 8px)!important}'+P+':not(.mg-nobar) #dash-root:not(#_){margin-right:calc(108px + env(safe-area-inset-right,0px))!important;max-width:calc(100vw - 108px - env(safe-area-inset-right,0px))!important}}',
+/* the older glass bubble (tl_global.js) floats over the open item and blurs it; here the white tab sits under the icon and label instead */
+P+' #tlp-bub'+X+'{display:none!important}',
+'.imd-pill{display:none}',
+P+' nav.mg-bar>.imd-pill{display:block;position:absolute;left:0;top:0;border-radius:20px;background:#fff;pointer-events:none;opacity:0;transition:transform .45s cubic-bezier(.16,1,.3,1),width .3s ease,height .3s ease,opacity .2s;will-change:transform}',
+P+' nav.mg-bar>.imd-pill.in{opacity:1}',
+/* the floating buttons leave the page; their actions are in the sheet */
+P+' body #tla-fab'+X+','+P+' body #tlm-fab'+X+','+P+' body #tlx2-tools'+X+','+P+' body #tlc-btn.fab'+X+'{display:none!important}',
+/* top-bar actions that do not fit a phone move into the sheet too */
+P+' .v2-top #tld-mybtn'+X+','+P+' .v2-top #tld-meetbtn'+X+','+P+' .v2-top #tls2-btn'+X+','+P+' .v2-top #v2-ask'+X+'{display:none!important}',
+/* with the phone shell on there is no side menu and no floating-button lane to keep clear, so the page takes the full width */
+'@media (min-width:701px){'+P+' body.v2.v2-has-side:not(#_):not(#_){padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}}',
+'#imd-go{display:none!important}',
+P+' .v2-top #imd-go'+X+'{display:flex!important}','#imd-go svg{width:18px!important;height:18px!important}',
+'.imd-sh .sr{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;height:50px;border-radius:16px;border:1px solid rgba(20,48,106,.16);background:rgba(255,255,255,.9);padding:0 14px;font:600 14.5px Cairo,Tahoma,sans-serif;color:#5B6B86;cursor:pointer}',
+'.imd-sh .sr svg{width:20px;height:20px;flex:none;color:#14306A}.imd-sh .sr:focus-visible{outline:2px solid #14306A;outline-offset:2px}',
+'.imd-sh h5{margin:14px 4px 8px;font:700 12.5px Cairo,Tahoma,sans-serif;color:#5B6B86}',
+'.imd-sh .gd button b{font:800 17px Cairo,Tahoma,sans-serif;line-height:22px;height:22px;color:#14306A}',
+'@media (prefers-reduced-motion:reduce){'+P+' nav.mg-bar>.imd-pill{transition:none}}'
+].join('\n');
+function style(){if(D.getElementById('imd-css'))return;var s=D.createElement('style');s.id='imd-css';s.textContent=CSS;D.head.appendChild(s)}
+var SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+ I_S=SVG+'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+ I_ASK=SVG+'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 16.5h.01"/></svg>',
+ I_AN=SVG+'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ I_CH=SVG+'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>';
+/* what the sheet offers: [group, selector of the platform's own control, name, English name, icon] */
+var ACT=[
+ ['a','#tla-fab','اسأل البيانات','Ask your data',I_ASK],
+ ['a','#tlm-fab','التحليلات المتقدمة','Advanced analyses',I_AN],
+ ['a','#tlc-btn.fab','المحادثات','Chats',I_CH],
+ ['p','#tld-mybtn','منصتي','My view',null],
+ ['p','#tld-meetbtn','وضع الاجتماع','Meeting mode',null],
+ ['p','#tls2-btn','استديو الحكايات','Story studio',null]];
+var GRP={a:['اسأل وحلّل','Ask and analyse'],t:['أدوات','Tools'],p:['المنصة','Platform']};
+function avail(e){return !!e&&!e.hidden&&e.style.display!=='none'&&!e.disabled}
+function label(e,ar,eng){if(ar)return en()?eng:ar;return(e.getAttribute('aria-label')||e.title||e.textContent||'').trim()}
+var sheet=null,goBtn=null;
+function closeSheet(focus){if(!sheet||!sheet.classList.contains('open'))return;sheet.classList.remove('open');if(focus!==false&&goBtn)try{goBtn.focus({preventScroll:true})}catch(e){}}
+function tile(e,name,icon){var b=D.createElement('button');b.type='button';var sv=!icon&&e.querySelector('svg');
+ if(icon)b.insertAdjacentHTML('beforeend',icon);else if(sv)b.appendChild(sv.cloneNode(true));else{var g=D.createElement('b');g.setAttribute('aria-hidden','true');g.textContent=(e.textContent||'').trim().slice(0,2);b.appendChild(g)}
+ var t=D.createElement('span');t.textContent=name;b.appendChild(t);
+ /* the tile presses the platform's own control, after the sheet has left */
+ b.onclick=function(){closeSheet(false);setTimeout(function(){try{e.click()}catch(x){}},80)};return b}
+function openSheet(){
+ if(!sheet){sheet=D.createElement('div');sheet.className='mg-sh imd-sh';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');
+  sheet.innerHTML='<div class="bk"></div><div class="pn"><div class="gr"></div><button type="button" class="sr">'+I_S+'<span></span></button><div class="bd"></div></div>';D.body.appendChild(sheet);
+  sheet.querySelector('.bk').onclick=function(){closeSheet()};
+  sheet.querySelector('.sr').onclick=function(){closeSheet(false);setTimeout(function(){try{window.TL_CMDK&&window.TL_CMDK()}catch(x){}},80)};
+  var y0=null,pn=sheet.querySelector('.pn');pn.addEventListener('touchstart',function(e){y0=e.touches[0].clientY},{passive:true});
+  pn.addEventListener('touchend',function(e){if(y0!=null&&e.changedTouches[0].clientY-y0>70&&pn.scrollTop<=0)closeSheet();y0=null},{passive:true});
+  D.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()})}
+ sheet.setAttribute('aria-label',en()?'Search, ask and tools':'البحث والسؤال والأدوات');
+ var sr=sheet.querySelector('.sr');sr.hidden=typeof window.TL_CMDK!=='function';sr.querySelector('span').textContent=en()?'Search the platform…':'ابحث في المنصة…';
+ var bd=sheet.querySelector('.bd'),G={a:[],t:[],p:[]};bd.innerHTML='';
+ ACT.forEach(function(a){var e=D.querySelector(a[1]);if(avail(e))G[a[0]].push(tile(e,label(e,a[2],a[3]),a[4]))});
+ [].forEach.call(D.querySelectorAll('#tlx2-tools button:not(.tg)'),function(e){if(avail(e))G.t.push(tile(e,label(e)))});
+ ['a','t','p'].forEach(function(k){if(!G[k].length)return;var h=D.createElement('h5');h.textContent=GRP[k][en()?1:0];bd.appendChild(h);var g=D.createElement('div');g.className='gd';G[k].forEach(function(b){g.appendChild(b)});bd.appendChild(g)});
+ sheet.classList.add('open');var f=sr.hidden?bd.querySelector('button'):sr;if(f)try{f.focus({preventScroll:true})}catch(e){}}
+/* the one way in, in the top bar */
+function go(){var top=D.querySelector('.v2-top');if(!top)return;
+ if(!goBtn){goBtn=D.createElement('button');goBtn.type='button';goBtn.id='imd-go';goBtn.className='v2-btn icon';goBtn.innerHTML=I_S;goBtn.setAttribute('aria-haspopup','dialog');goBtn.onclick=openSheet}
+ var lb=en()?'Search, ask and tools':'ابحث أو اسأل البيانات';if(goBtn.getAttribute('aria-label')!==lb){goBtn.setAttribute('aria-label',lb);goBtn.title=lb}
+ if(goBtn.parentNode!==top){var before=D.getElementById('v2-bell')||D.getElementById('v2-user');if(before&&before.parentNode===top)top.insertBefore(goBtn,before);else top.appendChild(goBtn)}}
+/* the white tab under the open section */
+var bar=null,pill=null,mo=null,raf=0;
+function place(){raf=0;if(!bar||!bar.isConnected)return;
+ if(!pill||pill.parentNode!==bar){if(!pill){pill=D.createElement('i');pill.className='imd-pill';pill.setAttribute('aria-hidden','true')}bar.appendChild(pill)}
+ cl(bar,'imd-has',true);var a=bar.querySelector('.mg-keep.on,.mg-more.act');
+ if(!a||!a.offsetWidth){cl(pill,'in',false);return}
+ var w=a.offsetWidth+'px',h=a.offsetHeight+'px',t='translate3d('+a.offsetLeft+'px,'+a.offsetTop+'px,0)';
+ if(pill.style.width!==w)pill.style.width=w;if(pill.style.height!==h)pill.style.height=h;if(pill.style.transform!==t)pill.style.transform=t;cl(pill,'in',true)}
+function later(){if(!raf)raf=requestAnimationFrame(place)}
+function watch(){var b=D.querySelector('nav.mg-bar');if(b===bar)return;if(mo)mo.disconnect();bar=b;if(!bar)return;
+ mo=new MutationObserver(later);mo.observe(bar,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})}
+function tick(){try{var w=on();cl(H,'imd',w);if(!w){if(sheet)closeSheet(false);return}style();go();watch();later()}catch(e){cl(H,'imd',false)}}
+window.addEventListener('resize',later);
+setInterval(tick,600);if(D.readyState!=='loading')tick();else D.addEventListener('DOMContentLoaded',tick);
+window.TL_IM_DOCK={open:openSheet,close:closeSheet,state:function(){return{on:on(),imd:H.classList.contains('imd'),pill:!!(pill&&pill.classList.contains('in'))}}};
 })();
 </script><script>/* TAX Lens · Intelligence in Motion · sign-in «الحروف بس» (CR-2026-333, FR-UX-42).
    The product name is drawn large, letter by letter; the red rule under it carries a running light while the password is checked;
