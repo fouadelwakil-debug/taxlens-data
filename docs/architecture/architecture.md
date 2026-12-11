@@ -201,6 +201,7 @@ sequenceDiagram
 - Access re-check every **2 minutes** and on tab focus. If the user's `rev` changed (edited, kicked, disabled), the session signs out.
 - Auto sign-out after **30 idle minutes**.
 - *Remember me:* the password is stored encrypted under a **non-extractable** key in IndexedDB. It is cleared on sign-out, on a wrong or changed password, and on admin changes.
+- *Biometric sign-in (ADR-0022):* the remember-me record plus the id of a WebAuthn credential on the device's own authenticator. It is offered after a password sign-in and from the account menu; the sign-in screen then asks for the biometric by itself. It is a check on the device, not a cryptographic lock (RISK-32).
 - *Change my password:* the request is encrypted with the admin RSA-OAEP-256 public key (`pwPub`). It is applied the next time an admin opens user management.
 
 ---

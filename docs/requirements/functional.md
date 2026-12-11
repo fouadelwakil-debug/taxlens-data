@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612111805`.
+Priority: all listed requirements are **implemented** in build `202612111806`.
 
 
 ## Portal
@@ -32,6 +32,7 @@ Priority: all listed requirements are **implemented** in build `202612111805`.
 | **FR-AUTH-13** | Notice texts in vault.json shall be encrypted with the key of the platform they belong to, and the admin update metadata (upd) with the admin key; readers decrypt with the keys they hold and still read the older plain form. | Publish a data update; vault.json notices carry tx and no text; signed-in users see the text in the bell |
 | **FR-AUTH-14** | The chat shall sign in with the chat secret from the user's bundle; the password shall never be sent to the chat server (ADR-0021). | Sign in after the users are published; the request to provision carries cs and no p |
 | **FR-AUTH-15** | Session secrets shall not be stored in browser storage in plain form: the chat token stays in memory, and the bundle kept for the reload after an update is encrypted with a one-time non-extractable key. | Update the app while signed in; sessionStorage tl_resume has iv and ct only and is gone after the reload |
+| **FR-AUTH-16** | On a device whose own authenticator can verify the user (Face ID, Touch ID, Windows Hello, Android fingerprint) the app shall offer biometric sign-in once after a sign-in with a typed password, with or without «تذكرني», and from the account menu at any time. When it is on, the sign-in screen shall show the biometric button first and ask for the biometric by itself once, keeping the password fields usable; a check the screen asked for that is refused shows no error, one the user asked for shows a message. Turning it on writes the remember-me record (FR-AUTH-05) with the credential id and nothing else; the typed password is held in memory for at most three minutes for the offer, and the account menu asks for the password again and checks it. Turning it off from the account menu, sign-out, a wrong or changed password and an admin change remove the record (ADR-0022, RISK-32). | On a laptop or phone with a fingerprint or face reader sign in with the password: the question appears; turn it on and reopen the portal: the device asks for the biometric and opens without typing; refuse it: the screen stays with the button and the password still works; turn it off from the account menu and reopen: the password is asked; on a device without a reader no question and no menu entry appear |
 
 ## Story
 

@@ -14,6 +14,7 @@
 | 8 | Publish data through a restricted endpoint, not a raw token | RISK-02 | 3 days |
 | 9 | WhatsApp notifications via Kapso (template, opt-in numbers) | Feature | 2 days |
 | 10 | Migrate the bundle to modular sources with a bundler | RISK-06 | 2–3 weeks |
+| 11 | Bind biometric sign-in to the authenticator (WebAuthn PRF) on devices that support it; try it on iPhone, Android, Windows Hello and Mac | RISK-32 | 2 days |
 
 ## Open questions for the owner (`<!-- VERIFY -->` items)
 

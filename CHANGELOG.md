@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-338 · Biometric sign-in offered plainly and asked for by the sign-in screen (202612111806)
+- Architectural · FR-AUTH-16 (new), ADR-0022 (new), RISK-32 (new), FR-AUTH-05. `build/unlock.js`, `web/tl_v2.js` (account-menu entry), `web/tl_im_type.js` (button on the sign-in screen), `web/tl_en5.js`. The feature existed undocumented behind «تذكرني» and a button the current interface hides. Now: one question after a password sign-in on a device with a user-verifying authenticator (with or without «تذكرني», postponed 30 days by «مش دلوقتي»), an account-menu entry that turns it on (password asked and checked) or off, and a sign-in screen that asks for the biometric by itself and stays quiet when refused. Storage is the remember-me record unchanged; the typed password stays in memory three minutes at most for the question. Sign-out still removes the record. Checked on the local build with a Chrome virtual authenticator (`design/biometric/tests/bio_flow.py` in the source repo, flows A to E); not yet tried on a real phone or laptop. Release 202612111806 also carried CR-2026-337 of the English track, whose own push had an older version number.
+
 ## CR-2026-336 · Retired designs «أبيض نضيف» and «الاحترافي» removed from the app (202612111805)
 - Minor · ADR-0009. `tl_clean.js`, `tl_clean2.js`, `tl_pro.js` deleted (about 110 KB that loaded for everyone and applied to no one); the no-dark-mode rule moved to `web/tl_theme.js`. Checked that no other file needs their globals (`TL_PRO` calls are guarded).
 
