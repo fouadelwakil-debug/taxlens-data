@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-332 · Chat password path removed; admins seal notices of every platform (202612111745)
+- Architectural (owner approval 11 Dec 2026) · ADR-0021, RISK-22, RISK-26, RISK-21. Users re-published: 7 of 7 bundles carry a chat secret and a chat profile, bundles are 2 KB, 54 of 60 notices sealed and `upd` sealed. Live check: the owner's chat signed in with the secret (request held `cs,u`, no password). `provision` version 7 answers 410 to a password and 401 to a wrong secret. The admin now seals notices with the key of any platform it can derive, so the last plain ones (property tax report dates) are sealed at the next publish.
+
 ## CR-2026-331 · SheetJS 0.20.3 (202612111725)
 - Minor · RISK-31. `web/vendor/xlsx.full.min.js` from cdn.sheetjs.com (the npm registry stops at 0.18.5), identical to the official tarball. Read/write checked in the app and in a worker.
 

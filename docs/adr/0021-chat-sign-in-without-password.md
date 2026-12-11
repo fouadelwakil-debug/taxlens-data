@@ -11,7 +11,7 @@ The security test of 11 Dec 2026 found that the chat sent the user's TAX Lens pa
 1. Every user bundle carries a chat secret `cs`: 256 random bits, made by the admin when users are published and kept in the admin directory, so it stays the same across publishes.
 2. Next to the bundle, `access.users[h].cx` holds the chat server's view of the user: `{ cv: SHA-256(cs), k: [platforms], a, x, name }`, encrypted with the box key. The box key is `HMAC(service-role key, "chatbox:v1")`: the server derives it, and an admin signed in to the chat fetches it (in memory only) when publishing users.
 3. After sign-in the browser sends `{u, cs}`. The server opens `cx`, compares the hash of `cs` with `cv` in constant time, and issues the chat session. It never sees the password and never opens a bundle.
-4. The password path stays only until all users have been published with `cs` and `cx`, then `ALLOW_PASSWORD` is set to false and redeployed.
+4. The password path stayed only until all users were published with `cs` and `cx` (done 2026-12-11), then it was removed from the function (CR-2026-332).
 5. The chat refresh token is kept in memory only (CR-2026-327).
 
 ## Consequences
