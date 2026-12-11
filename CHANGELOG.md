@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-298 · Administration screen, slice 8: English throughout, the phone hint and the add-user form (202612110222)
+- Minor · FR-ADM-14. A sweep of the screen in English found 46 Arabic strings, 37 of them drop-down entries; 39 dictionary entries and a rule for lists of known names joined by a comma leave 5 (three Arabic examples inside English text, two hover tips with a group code). Every list option carries its own value, so a translated label does not change what the admin code receives. On a phone the hint says a user is pressed first and the add-user form is one column. Display layer and dictionary only (web/tl_admin2.js, web/tl_en.js). Verified on local builds with throwaway accounts; the new entries apply wherever the same words appear, and the rest of the platform in English was not gone through page by page.
+
 ## CR-2026-297 · Administration screen, slice 7: the permission matrix as one grid, searchable, with sign-in names (202612110200)
 - Minor · FR-ADM-13. The search box did not filter the permission matrix at all (the layer looked for tbody rows and the matrix has none; live since the first layer); it now filters by name, group and sign-in name. The matrix scrolls inside itself with the header row and the names pinned, and each name carries its sign-in name. Display layer only (web/tl_admin2.js). Verified on a local build with 33 synthetic test users at 1366x768 and 390x844, including that a tick still registers as a pending change. Publishing a tick and a real phone were not exercised.
 
