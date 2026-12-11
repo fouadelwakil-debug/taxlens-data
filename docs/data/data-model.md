@@ -69,7 +69,7 @@ vault.json
 | `r` | Can generate reports | Per user |
 | `cs` | Chat secret, 256 random bits (base64url). The chat signs in with it instead of the password (CR-2026-326, ADR-0021) | All, from the first user publish after CR-2026-326 |
 | `pd` | Padding so every bundle is at least 2 KB and a multiple of 1 KB; the admin bundle no longer stands out by size (CR-2026-328) | All |
-| `ui` | Design for this user. Since CR-2026-044 everyone gets `lux` (2027 design, ADR-0009); `legacy` keeps the old look as a fallback (also `?legacy` in the URL or `localStorage.tl_legacy=1`). Older values `clean`/`pro` now map to `lux`. Since CR-2026-200 `lens` gives the user the Lens design («الموقف الحالي», FR-UX-12…15) on top of `lux`; admins set it per user or for a whole group at once | Per user |
+| `ui` | Design for this user. Since CR-2026-335 everyone gets Intelligence in Motion on top of `lux` (ADR-0009, FR-UX-43). The only other value read is `current`: the `lux` design without Motion, a temporary fallback the admin can set per user or per group until 25 Dec 2026. Older values (`lens`, `motion`, `legacy`, `clean`, `pro`, `lux`) all give Motion; `?legacy` in the URL remains an emergency switch, `localStorage.tl_legacy` is removed | Per user |
 
 ### 2.2 PlatformData (decrypted)
 

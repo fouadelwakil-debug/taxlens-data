@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-336 · Retired designs «أبيض نضيف» and «الاحترافي» removed from the app (202612111805)
+- Minor · ADR-0009. `tl_clean.js`, `tl_clean2.js`, `tl_pro.js` deleted (about 110 KB that loaded for everyone and applied to no one); the no-dark-mode rule moved to `web/tl_theme.js`. Checked that no other file needs their globals (`TL_PRO` calls are guarded).
+
+## CR-2026-335 · Intelligence in Motion is the design for everyone (202612111805)
+- Major (owner's decision 11 Dec 2026) · FR-UX-43 (new), ADR-0009. `web/tl_im_motion.js` (on for every user and on the sign-in screen), `web/tl_lens.js` (no longer assigned), `build/unlock.js` (per-user `legacy` retired), `build/remote_admin.js` (the design choice is Motion or the temporary fallback «الحالي», per user and per group). Tested on a local build: a normal user gets Motion, a fallback user gets the current design, the 67 pages open without page errors. Fallback and Lens code to be removed on 25 Dec 2026.
+
 ## CR-2026-334 · Chats: automatic notices fold across days (202612111746)
 - Minor · FR-CHAT-02. `web/tl_chat.js`: a run of three or more automatic notices is one line even when it crosses midnight; the line names the first and last day, and the day separators inside it show only when it is opened. Checked on the chat mock (6 notices over 3 days: one line; opened: 3 days, 6 notices).
 

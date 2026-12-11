@@ -39,3 +39,11 @@ The presentation layer gains a UX and motion module (`web/tl_lens_ux.js`, FR-UX-
 
 ## Update 2026-12-08 (CR-2026-200, preview)
 Lens is assigned per user through the existing `ui` field of the user bundle (`ui='lens'`) instead of a URL flag, so administrators decide who sees it; no new vault key and no change to encryption. Users who have it can return to the current design for the session; others do not see the switch.
+
+## Update 2026-12-11 (CR-2026-335, CR-2026-336): one design, Intelligence in Motion
+The owner chose Intelligence in Motion (`tl_im_*`, on top of `lux`) as the single design. Reason (architect's review): four selectable designs plus two retired ones loaded 16 design files for every user (about 640 KB), 57 files carried design-specific branches, and tests covered only the default look.
+- Motion is on for every user and on the sign-in screen; a device remembers only an opt-out (`?nomotion` for one page).
+- `ui='current'` (the `lux` design without Motion) is the only fallback, set per user or per group in user management, until 25 Dec 2026.
+- Lens is no longer assigned to users (admins can still preview with `?lens`); per-user `legacy` is retired, `?legacy` stays for emergencies.
+- `tl_clean.js`, `tl_clean2.js` and `tl_pro.js` are removed; the one rule they applied to everyone (no dark mode) moved to `tl_theme.js`.
+- Next step (25 Dec 2026): remove the `current` fallback, the Lens files (`tl_lens*.js`) and the v1 shell, after checking that no other file depends on them.
