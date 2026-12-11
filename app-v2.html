@@ -648,7 +648,7 @@ body.v2.tl-fit .tl-home .tl-card.soon{display:none!important}
 body.v2.tl-fit .tl-home .tlx-strip:has(.tlx-pl:nth-child(5)){grid-template-columns:repeat(4,minmax(0,1fr))!important}
 </style>
 <style>.v2-brand{display:inline-flex;align-items:center;gap:8px;direction:ltr}.v2-brand .tl-mk{flex:none}html:not(.tlc) .v2-brand .tl-mk path[fill="#14306A"]{fill:#fff}.tl-hero .tl-mkL{display:block;margin:6px auto 12px}</style>
-<script>/* CR-2026-345: the design flag before the first paint (same rule as tl_im_motion.js), so the sign-in screen never shows in an older design while the rest of the app loads */try{if(!/[?&]nomotion\b/.test(location.search)&&localStorage.getItem('tl_im')!=='0')document.documentElement.setAttribute('data-im','1')}catch(e){document.documentElement.setAttribute('data-im','1')}</script>
+<script>/* CR-2026-345: the design flag before the first paint (same rule as tl_im_motion.js), so the sign-in screen never shows in an older design while the rest of the app loads */try{if(!/[?&]nomotion\b/.test(location.search)&&localStorage.getItem('tl_im')!=='0')document.documentElement.setAttribute('data-im','1')}catch(e){document.documentElement.setAttribute('data-im','1')}/* CR-2026-346: set once the browser has drawn a frame of the half-loaded page, i.e. the sign-in screen has already been seen */try{requestAnimationFrame(function(){window.TL_SEEN=1})}catch(e){}</script>
 <style>/* TAX Lens · Intelligence in Motion · design tokens (CR-2026-203). One source for colour, type, space, depth and motion. Brand colours unchanged. */
 :root{
 --im-navy-950:#071430;--im-navy-900:#0B1E46;--im-navy-800:#0E2147;--im-navy-700:#14306A;--im-blue-600:#1F4C9A;--im-blue-500:#2F6FD0;--im-blue-200:#C9D6EA;
@@ -10909,7 +10909,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612112304',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612112344',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -19990,7 +19990,9 @@ html[data-im="1"] body #tl-home.im-b-on .pt-home .et:not(#_){height:auto!importa
 html[data-im="1"] body #tl-home.im-b-on .pt-home .et img:not(#_){height:21px!important;width:auto!important;mix-blend-mode:multiply}
 html[data-im="1"] body #tl-home.im-b-on .pt-home .pt-cr:not(#_){padding:0!important}
 @media (min-width:901px){
-html[data-im="1"] body #tl-home.im-b-on:not(#_){display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto auto;min-height:calc(100vh - 64px)!important}
+/* CR-2026-346: the actions column was `auto`, so on a screen just over 900px (a phone held sideways) it took its full width and left the
+   weekly news a sliver, one word per line. It now takes at most 55% and its buttons wrap; wider screens are unchanged. */
+html[data-im="1"] body #tl-home.im-b-on:not(#_){display:grid!important;grid-template-columns:minmax(0,1fr) fit-content(55%);grid-template-rows:minmax(0,1fr) auto auto;min-height:calc(100vh - 64px)!important}
 html[data-im="1"] body #tl-home.im-b-on .tl-top:not(#_){display:none!important}
 html[data-im="1"] body #tl-home.im-b-on .im-b{grid-column:1/-1;grid-row:1;padding:clamp(14px,3vh,40px) clamp(20px,5vw,72px) clamp(8px,1.6vh,20px)}
 html[data-im="1"] body #tl-home.im-b-on .tl-hero.tl-hero.tl-hero:not(#_){grid-column:2;grid-row:2;align-self:center;display:block!important;padding:0!important;padding-inline-end:clamp(20px,5vw,72px)!important}
@@ -20155,6 +20157,14 @@ html[data-im="1"] body #plat-mon:not(#_):not(#_){--neg:#C8202C}
 /* CR-2026-243: heat cells keep their hue and order but carry dark figures on a lighter tint, so every figure meets AA (Appointments on Transactions, heat labels in Media Monitoring analysis) */
 html[data-im="1"] body #plat-tsrf #appts td i[style*="background"]:not(#_){background-image:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.45))!important;color:#0B1E46!important;font-weight:700!important}
 html[data-im="1"] body #plat-mon td>.heat:not(#_){background-image:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5))!important;color:#0B1E46!important;font-weight:700!important}
+/* CR-2026-346: a phone held sideways. The page is drawn edge to edge (viewport-fit=cover), so the camera cut-out sits over the left or
+   right edge; the floating buttons step in by the safe-area inset (0 on every other device) */
+@media (min-width:701px){
+html[data-im="1"]:not([lang="en"]) body #tla-fab:not(#_),html[data-im="1"]:not([lang="en"]) body #tlm-fab:not(#_){left:calc(22px + env(safe-area-inset-left,0px))!important}
+html[data-im="1"]:not([lang="en"]) body #tlx2-tools:not(#_){left:calc(29px + env(safe-area-inset-left,0px))!important}
+html[data-im="1"][lang="en"] body #tla-fab:not(#_),html[data-im="1"][lang="en"] body #tlm-fab:not(#_){left:auto!important;right:calc(22px + env(safe-area-inset-right,0px))!important}
+html[data-im="1"][lang="en"] body #tlx2-tools:not(#_){left:auto!important;right:calc(29px + env(safe-area-inset-right,0px))!important}
+}
 </style><script>/* TAX Lens · Intelligence in Motion · Cinematic Motion Orchestrator (CR-2026-203).
    The single owner of script-driven motion (Web Animations API + View Transition API). CSS owns hover/focus through the --im-d-* tokens.
    Honours prefers-reduced-motion: nothing moves, content is simply there. */
@@ -20221,7 +20231,8 @@ var iv=setInterval(function(){if(typeof window.TL_UIRAW!=='string'){if(++tries>7
 if(Q==='0')document.documentElement.removeAttribute('data-im');
 (function(){var L=document.getElementById('tl-login');if(!L||!isOn()||L.hidden)return;once('auth',function(){
  enter(L.querySelectorAll('.tl-hero .tl-mkL,.tl-hero h1'),{y:22,stagger:90,delay:80,duration:D.data});
- enter(L.querySelectorAll('#tl-lbox > *'),{y:10,stagger:40,delay:300})})})();
+ /* CR-2026-346: on a slow load the card is already on screen (CR-2026-345); hiding it to bring it in again was a blink */
+ if(!window.TL_SEEN)enter(L.querySelectorAll('#tl-lbox > *'),{y:10,stagger:40,delay:300})})})();
 /* English reads left to right (CR-2026-215). The platform keeps the page right-to-left in English; this design mirrors it.
    Direction and the page frame are in tl_im_shell.css. Here: every stylesheet rule that pins text to the right (the Arabic start side)
    gets a left-aligned twin scoped to this design in English, so labels, table columns and menus follow the reading direction. */
@@ -20385,12 +20396,13 @@ var css=[
 /* the page keeps clear of the whole slot (the panel and its 12px gap), not only of the panel's own width,
    and CR-2026-343 adds --ims-gap of air inside the page, so its text never sits against the panel
    (in Arabic the page's scroll bar stays beside the panel and the air is between the text and the scroll bar) */
-'html[data-im="1"] body.ims-on.v2-has-side{margin-right:var(--v2-side)!important;padding-right:var(--ims-gap,0px)!important}',
-'@media screen and (min-width:1000px){html[data-im="1"][lang="en"] body.ims-on.v2-has-side{margin-right:0!important;margin-left:var(--v2-side)!important}}',
+'html[data-im="1"] body.ims-on.v2-has-side{margin-right:calc(var(--v2-side) + env(safe-area-inset-right,0px))!important;padding-right:var(--ims-gap,0px)!important}',
+'@media screen and (min-width:1000px){html[data-im="1"][lang="en"] body.ims-on.v2-has-side{margin-right:0!important;margin-left:calc(var(--v2-side) + env(safe-area-inset-left,0px))!important}}',
 'html[data-im="1"][lang="en"] body.ims-on.v2-has-side:not(#_){padding-left:var(--ims-gap,0px)!important}',
 '@media (min-width:901px) and (max-width:999px){html[data-im="1"][lang="en"] body.ims-on.v2-has-side:not(#_){margin-right:0!important;padding-left:calc(var(--v2-side) + var(--ims-gap,0px))!important}}',
 '%P.v2-side.v2-side{top:calc(var(--v2-top) + 12px)!important;bottom:12px!important;width:calc(var(--v2-side) - 12px)!important;padding:0!important;display:block!important;overflow:hidden!important;border:0!important;border-radius:26px;background:linear-gradient(165deg,#15306A 0%,#0B1E46 46%,#071430 100%)!important;box-shadow:0 18px 50px rgba(7,20,48,.35),inset 0 1px 0 rgba(255,255,255,.14)!important;color:#E6ECF8;transition:width .5s '+EO+',border-radius .5s '+EO+'}',
-'%P:not(.ims-ltr).v2-side{direction:rtl!important;right:12px!important;left:auto!important}%P.ims-ltr.v2-side{direction:ltr!important;left:12px!important;right:auto!important}',
+/* CR-2026-346: on a phone held sideways the camera cut-out sits over one edge; the panel steps in by the safe-area inset (0 elsewhere) */
+'%P:not(.ims-ltr).v2-side{direction:rtl!important;right:calc(12px + env(safe-area-inset-right,0px))!important;left:auto!important}%P.ims-ltr.v2-side{direction:ltr!important;left:calc(12px + env(safe-area-inset-left,0px))!important;right:auto!important}',
 '%P::before{content:"";position:absolute;inset:0;background:radial-gradient(260px 190px at 85% -4%,color-mix(in srgb,var(--ims-acc,#4F8BFF) 42%,transparent),transparent 70%),radial-gradient(220px 220px at 10% 104%,rgba(229,72,79,.2),transparent 70%);pointer-events:none}',
 '%P>h6,%P>button.nv,%P>.im-ind,%P>.tlp-ind,%P>.tlm-ind{display:none!important}',
 '%P .ims-rail{position:absolute;inset-block:8px;inset-inline-end:8px;width:44px;border-radius:20px;background:#fff;display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:8px;transition:opacity .3s,transform .5s '+EO+'}',
