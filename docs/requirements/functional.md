@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612111806`.
+Priority: all listed requirements are **implemented** in build `202612111843`.
 
 
 ## Portal
@@ -86,6 +86,7 @@ Priority: all listed requirements are **implemented** in build `202612111806`.
 | **FR-UX-43** | Every user shall see Intelligence in Motion; the admin can give a user or a group the temporary fallback (current design without Motion) until the fallback is retired. | Sign in as a normal user: html has data-im=1; set a user to the fallback: no data-im |
 | **FR-UX-44** | When English is chosen, the texts that carry a name or a reason inside them shall also read in English: the system switcher's label, the notifications bell's label, the load-failure line and the "problem showing this screen" line of Facilitation, and the ask panel's greeting and suggestions on Facilitation. | Choose English and go through home, Transactions, Facilitation and Monitoring page by page: no Arabic text remains except the language switch and names that come from the data |
 | **FR-UX-45** | Moving between pages or platforms in Intelligence in Motion shall not replay entrances already played: the side menu stays steady when it is rebuilt, the older motion layers stay still under Motion, and a tab switch fades from half-visible rather than from blank. | Open Transactions and Facilitation and click every side-menu item: the six side items never drop out of sight, and only one short pane fade plays per click |
+| **FR-UX-46** | On wide screens the unified menu of the Intelligence in Motion design (FR-UX-28) shall be a floating glass panel: every section with more than one view opens its own list of views with their count, one list open at a time, and the view in use is marked; the section in use is a white tab that slides to it and joins a rail of quick actions that work (copy the link to this page, ask the data, full screen); the head names the open system with its data date and switches to the other systems the user holds a key for; search opens the existing palette and the weekly-story card shows only where the system has that tab. Collapsed, the panel is a capsule of icons and a section shows its name and views in a list beside it; the browser's own tooltip is not shown over the labels. Every entry presses the platform's own tab, so a tab hidden by permissions stays out. In English the panel sits on the left with the rail toward the page; phones keep the bottom bar; no motion under reduced motion (CR-2026-340). | Open Transactions on a wide screen: the panel shows six sections; press «الاتجاه الزمني»: its three views are listed and pressing one opens that tab; press the open section again: the list folds; switch system from the head; collapse the menu and hover an icon: the views are listed beside it; in English the panel is on the left; at 820px wide the bottom bar is back |
 
 ## Notifications
 

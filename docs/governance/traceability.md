@@ -51,6 +51,7 @@
 | FR-UX-43 | UX | `window.TL_UIRAW!=='current'` | Sign in as a normal user: html has data-im=1; set a user to the fallback: no data-im |  |
 | FR-UX-44 | UX | `EN-S9: two texts that carry a name` | Choose English and go through home, Transactions, Facilitation and Monitoring page by page: no Arabic text remains except the language switch and names that come from the data |  |
 | FR-UX-45 | UX | `if(!fresh)b.classList.remove('im-in')` | Open Transactions and Facilitation and click every side-menu item: the six side items never drop out of sight, and only one short pane fade plays per click |  |
+| FR-UX-46 | UX | `ims-css` | Open Transactions on a wide screen: the panel shows six sections; press «الاتجاه الزمني»: its three views are listed and pressing one opens that tab; press the open section again: the list folds; switch system from the head; collapse the menu and hover an icon: the views are listed beside it; in English the panel is on the left; at 820px wide the bottom bar is back |  |
 | FR-NOT-01 | Notifications | `dismissed notifications are kept in localStorage and IndexedDB` | Publish notice; dismiss; sign in again |  |
 | FR-DATA-01 | Data update | `مركز تحديث البيانات` | Run update; inspect network: only encrypted payloads | NFR-PRIV-01, ADR-0005 |
 | FR-DATA-02 | Data update | `disposals data upload (tasrofat.xlsx)` | Upload sheet; weekly totals match source | NFR-PRIV-01, ADR-0005 |
