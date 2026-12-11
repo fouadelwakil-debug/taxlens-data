@@ -85,6 +85,7 @@
 | FR-MON-05 | Monitoring | `مواضيع الرصد` | Add topic; tab appears; run counter lists the topic; pause hides tab | ADR-0008 |
 | FR-MON-06 | Monitoring | `حكاية الرصد` | Open monitoring; click «حكاية الرصد»; scenes play with figures matching the monitoring tabs; no names shown. | ADR-0008 |
 | FR-CHAT-01 | Collaboration | `المحادثات (Supabase)` | Send message between two users | ADR-0008, NFR-PRIV-02 |
+| FR-CHAT-02 | Collaboration | `محادثات فاضية أو مش متاحة` | Open 💬: the count matches the people's unread messages; open a channel with data-update notices: they are one line; on a 1920 screen the page moves beside the panel | ADR-0008, NFR-PRIV-02 |
 | FR-REP-01 | Reporting | `deck engine` | Generate; compare with original deck layout |  |
 | FR-REP-02 | Reporting | `Excel export for every table` | Export a table |  |
 | FR-AN-01 | Analytics | `اسأل عن بياناتك` | Ask a supported question |  |

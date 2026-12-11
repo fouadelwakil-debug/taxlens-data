@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612111534`.
+Priority: all listed requirements are **implemented** in build `202612111600`.
 
 
 ## Portal
@@ -165,6 +165,7 @@ Priority: all listed requirements are **implemented** in build `202612111534`.
 | ID | Requirement | Acceptance check |
 |---|---|---|
 | **FR-CHAT-01** | Signed-in users shall use channels, direct messages, announcements, requests and tasks, share a figure or chart from the current page and get a weekly summary. | Send message between two users |
+| **FR-CHAT-02** | In the chats panel the unread counts (button, list, page title) shall count people's messages only, never automatic notices, and never a platform channel whose key the user does not hold; three or more automatic notices in a row on one day shall show as one line that opens on a press. A conversation shall show its header only above the messages (back with the count of news elsewhere, title, search, mute, close). The list shall fold empty direct chats, chats with a user who is no longer available and channels without a key under one line at its end, and offer «رسالة جديدة» as a button and the weekly summary and the alert sound in a labelled menu. Every message shall carry a visible options button; controls shall be at least 44px on touch screens; Esc inside the panel goes back, then closes. From 1600px wide the panel shall stand beside the page and the top bar and not over them (CR-2026-318). | Open 💬: the count matches the people's unread messages; open a channel with data-update notices: they are one line; on a 1920 screen the page moves beside the panel |
 
 ## Reporting
 
