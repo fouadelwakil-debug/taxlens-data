@@ -42,7 +42,7 @@
   window.TL_VAULT_SEAL=function(V){if(!V)return Promise.resolve(V);
     var a=Promise.all((V.notices||[]).map(sealNotice)).then(function(L){if(V.notices)V.notices=L});
     var b=(V.upd&&!(V.upd.v===2&&V.upd.ct)&&window.TL_ADMINKEY)?seal(window.TL_ADMINKEY,JSON.stringify(V.upd)).then(function(o){V.upd={v:2,iv:o.iv,ct:o.ct}}):Promise.resolve();
-    return Promise.all([a,b]).then(function(){return V})};
+    return Promise.all([a,b]).then(function(){return window.TL_VAULT_SIGNV(V)})};
   /* بعد القراية: بيفك اللي معاه مفتاحه في V (في مكانه) */
   window.TL_VAULT_OPEN=function(V){if(!V)return Promise.resolve(V);
     var a=Promise.all((V.notices||[]).map(openNotice)).then(function(L){if(V.notices)V.notices=L});
@@ -51,6 +51,40 @@
   /* الإشعارات اللي بتتعرض: بتتفك باللي معاك من مفاتيح، واللي مقدرتش تتفك مبتظهرش */
   window.TL_NOTICES_SET=function(L){window.TL_NOTICES_RAW=L||[];
     return Promise.all(window.TL_NOTICES_RAW.map(openNotice)).then(function(O){window.TL_NOTICES=O.filter(function(n){return n&&typeof n.text==='string'});window.TL_BELL&&window.TL_BELL();return window.TL_NOTICES})};
+
+  /* CR-2026-342 (ADR-0023): توقيع الخزنة ومنع الرجوع لنسخة قديمة.
+     اللي بينشر (أدمن أو رافع بيانات) معاه في شنطته المفتاح السري (vs)، وكل مستخدم معاه المفتاح العام (vp).
+     كل نشر بيزوّد seq ويوقّع الخزنة كلها ما عدا sig وbuilt. الجهاز بيحفظ المفتاح العام وآخر seq شافه
+     (مش أسرار)، وبيرفض أي خزنة توقيعها غلط أو رقمها أقدم. STRICT: الخزنة من غير توقيع مرفوضة حتى لو الجهاز
+     لسه ما شافش مفتاح (بيتفعّل في إصدار تاني بعد ما كل الشنط تاخد المفتاح). */
+  var STRICT=false,EC={name:'ECDSA',namedCurve:'P-256'},SG={name:'ECDSA',hash:'SHA-256'};
+  function canon(V){var c={};Object.keys(V).forEach(function(k){if(k!=='sig'&&k!=='built')c[k]=V[k]});return TE.encode(JSON.stringify(c))}
+  var VK={};function vkey(j){var s=JSON.stringify(j);if(!VK[s])VK[s]=S.importKey('jwk',{kty:j.kty,crv:j.crv,x:j.x,y:j.y,ext:true},EC,false,['verify']);return VK[s]}
+  function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  window.TL_VAULT_STRICT=function(){return STRICT};
+  window.TL_VAULT_VERIFY=function(V,j){if(!V||typeof V.sig!=='string'||!j)return Promise.resolve(false);
+    return vkey(j).then(function(k){return S.verify(SG,k,ub(V.sig),canon(V))}).catch(function(){return false})};
+  window.TL_VAULT_PIN=function(){try{var j=JSON.parse(lsGet('tl_vpk')||'null');return j&&j.x?j:null}catch(e){return null}};
+  window.TL_VAULT_SEQ=function(){return +(lsGet('tl_vseq')||0)||0};
+  /* على جهاز المستخدم: 'ok' سليمة · 'legacy' لسه مفيش مفتاح معروف (فترة الانتقال) · 'bad' توقيع غلط أو ناقص · 'old' أقدم من اللي اتشاف */
+  window.TL_VAULT_TRUST=function(V,j){var k=j||window.TL_VAULT_PIN();if(!k)return Promise.resolve(STRICT?'bad':'legacy');
+    return window.TL_VAULT_VERIFY(V,k).then(function(ok){if(!ok)return 'bad';var q=+V.seq||0;if(q<window.TL_VAULT_SEQ())return 'old';
+      if(j)lsSet('tl_vpk',JSON.stringify({kty:j.kty,crv:j.crv,x:j.x,y:j.y}));lsSet('tl_vseq',String(q));return 'ok'})};
+  /* اللي بينشر: قبل ما يعدّل على الخزنة اللي جابها من GitHub يتأكد إنها سليمة، علشان ما يوقّعش على حاجة اتلعب فيها.
+     لو مش سليمة بيسأل (مثلاً بعد رجوع يدوي من تاريخ Git أو منصة اتضافت من الجهاز)، ولو وافق النشر بيوقّعها برقم أحدث */
+  window.TL_VAULT_CHECKPUB=function(V){var k=window.__TL_VPK||window.TL_VAULT_PIN();if(!V||!k)return Promise.resolve(V);
+    return (V.sig?window.TL_VAULT_VERIFY(V,k):Promise.resolve(!(+V.seq))).then(function(ok){if(ok)return V;
+      if(window.confirm('تنبيه أمان: الخزنة الحالية على GitHub توقيعها مش سليم. ده بيحصل لو حد رجّعها يدوي من تاريخ GitHub أو عدّلها من برّه المنصة.\n\nلو انت عارف السبب دوس OK علشان تنشر فوقها وتوقّعها من جديد. لو مش عارف دوس إلغاء وراجع آخر تغييرات vault.json على GitHub.'))return V;
+      throw new Error('النشر اتلغى: توقيع الخزنة الحالية مش سليم')})};
+  /* التوقيع نفسه، آخر خطوة قبل النشر (جوه TL_VAULT_SEAL) */
+  window.TL_VAULT_SIGNV=function(V){if(!V)return Promise.resolve(V);var k=window.__TL_VSK;
+    if(!k){if(+V.seq||V.sig)return Promise.reject(new Error('الخزنة بقت موقّعة ومفتاح التوقيع مش في جلستك. اخرج وادخل تاني، أو اطلب من الأدمن ينشر المستخدمين'));return Promise.resolve(V)}
+    V.seq=Math.max(+V.seq||0,window.TL_VAULT_SEQ())+1;delete V.sig;
+    return k.then(function(key){return S.sign(SG,key,canon(V))}).then(function(s){V.sig=b64(s);lsSet('tl_vseq',String(V.seq));return V})};
+  window.TL_VAULT_SETKEYS=function(vs,vp){if(vs)window.__TL_VSK=S.importKey('jwk',{kty:vs.kty,crv:vs.crv,x:vs.x,y:vs.y,d:vs.d,ext:true},EC,false,['sign']);if(vp)window.__TL_VPK={kty:vp.kty,crv:vp.crv,x:vp.x,y:vp.y}};
+  window.TL_VAULT_NEWKEYS=function(){return S.generateKey(EC,true,['sign','verify']).then(function(p){return Promise.all([S.exportKey('jwk',p.privateKey),S.exportKey('jwk',p.publicKey)])}).then(function(x){
+    return{vs:{kty:x[0].kty,crv:x[0].crv,x:x[0].x,y:x[0].y,d:x[0].d},vp:{kty:x[1].kty,crv:x[1].crv,x:x[1].x,y:x[1].y}}})};
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -137,13 +171,19 @@ window.TL_GZ=function(bytes){if(!window.CompressionStream)return Promise.resolve
   function fetchVault(){var a=apiUrl(),raw=function(){return fetch(window.TL_REMOTE+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})};
     if(!a)return raw();return fetch(a,{cache:'no-cache',headers:{Accept:'application/vnd.github.raw+json'}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(raw)}
   // offline: keep the last vault in the browser cache and use it when there is no connection
-  var fv0=fetchVault;fetchVault=function(){return fv0().then(function(v){try{caches.open('tl-v1').then(function(c){return c.put('vault',new Response(JSON.stringify(v)))}).catch(function(){})}catch(e){}window.TL_OFFLINE=false;return v},function(err){
-      try{return caches.open('tl-v1').then(function(c){return c.match('vault')}).then(function(r){if(!r)throw err;window.TL_OFFLINE=true;return r.json()})}catch(e){throw err}})};
+  var fv0=fetchVault;function cached(err){try{return caches.open('tl-v1').then(function(c){return c.match('vault')}).then(function(r){if(!r)throw err;return r.json()})}catch(e){return Promise.reject(err)}}
+  function keep(v){try{caches.open('tl-v1').then(function(c){return c.put('vault',new Response(JSON.stringify(v)))}).catch(function(){})}catch(e){}window.TL_OFFLINE=false;return v}
+  /* CR-2026-342 (ADR-0023): لو الجهاز يعرف مفتاح توقيع الخزنة، الخزنة اللي نزلت لازم تكون موقّعة صح ومش أقدم من آخر واحدة اتشافت.
+     لو لأ: منكتبهاش في الكاش، ونشتغل على آخر نسخة سليمة في الكاش، ونسجّل الحدث */
+  function trusted(v){if(!window.TL_VAULT_TRUST||!window.TL_VAULT_PIN||!window.TL_VAULT_PIN())return Promise.resolve(keep(v));
+    return window.TL_VAULT_TRUST(v).then(function(t){if(t==='ok')return keep(v);window.TL_VAULT_WARN=t;setTimeout(function(){window.TL_LOG&&window.TL_LOG('vault_rejected',t)},4000);
+      return cached(new Error(t)).then(function(c){return window.TL_VAULT_TRUST(c).then(function(t2){if(t2!=='ok')throw new Error(t2);window.TL_VAULT_FALLBACK=true;return c})}).catch(function(){return v})})}
+  fetchVault=function(){return fv0().then(trusted,function(err){return cached(err).then(function(v){window.TL_OFFLINE=true;return v})})};
   window.TL_FETCH_VAULT=fetchVault;
   var ready=Promise.resolve();
   if(window.TL_REMOTE){
     ready=fetchVault()
-      .then(function(v){window.TL_ACCESS=v.access;window.TL_VAULT=v.vault;window.TL_ADMIN_BOX=v.admin||null;window.TL_BUILT=v.built;window.TL_LOG_URL=v.logUrl||'';window.TL_NOTICES=[];window.TL_NOTICES_RAW=v.notices||[];window.TL_NOTICES_SET&&window.TL_NOTICES_SET(v.notices||[]);window.TL_UIALL=v.uiAll||'v1';window.TL_STORY=v.story||null;window.TL_GOALS_BOX=v.goals||null;window.TL_LAYOUT=v.layout||null;window.TL_PK_BOX=v.pk||null;window.TL_PWPUB=v.pwPub||null;window.TL_PWPRIV_BOX=v.pwPriv||null;window.dispatchEvent(new Event('tl-vault'))});
+      .then(function(v){window.__TL_VRAW=v;window.TL_ACCESS=v.access;window.TL_VAULT=v.vault;window.TL_ADMIN_BOX=v.admin||null;window.TL_BUILT=v.built;window.TL_LOG_URL=v.logUrl||'';window.TL_NOTICES=[];window.TL_NOTICES_RAW=v.notices||[];window.TL_NOTICES_SET&&window.TL_NOTICES_SET(v.notices||[]);window.TL_UIALL=v.uiAll||'v1';window.TL_STORY=v.story||null;window.TL_GOALS_BOX=v.goals||null;window.TL_LAYOUT=v.layout||null;window.TL_PK_BOX=v.pk||null;window.TL_PWPUB=v.pwPub||null;window.TL_PWPRIV_BOX=v.pwPriv||null;window.dispatchEvent(new Event('tl-vault'))});
     ready.catch(function(){var e=document.querySelector('#tl-err');if(e)e.textContent='تعذر تحميل البيانات. تأكد من الاتصال بالإنترنت ثم أعد فتح الملف.'});
   }
   window.TL_READY=ready;
@@ -164,7 +204,10 @@ window.TL_GZ=function(bytes){if(!window.CompressionStream)return Promise.resolve
          .catch(function(){return body})})
      .then(function(body){try{window.__TL_CHATCRED=body.cs?{u:u,cs:body.cs}:{u:u,p:p}/* CR-2026-326: الشات بيتعرّف بسر الشات اللي في الشنطة؛ كلمة السر بتتبعت بس للشنط القديمة لحد ما المستخدمين يتنشروا */}catch(e){}return FIN(body)})
      .catch(function(){return null});
-    function FIN(body){try{window.__TL_LASTBODY=JSON.parse(JSON.stringify(body))}catch(e){}try{if(body&&body.cs&&!(window.__TL_CHATCRED&&window.__TL_CHATCRED.cs))window.__TL_CHATCRED={u:u,cs:body.cs}}catch(e){}return Promise.resolve(body).then(function(body){/* سوبر أدمن: fouad بيشوف كل حاجة ومعاه كل الصلاحيات */var SUPER=!!body.a&&(body.sa===1||String(u).toLowerCase()==='fouad')/* CR-2026-313: علامة sa في الشنطة، والاسم احتياطي للشنط القديمة */;window.TL_SUPER=SUPER;if(SUPER){body.s=null;body.r=true;body.x=(Array.isArray(body.x)?body.x:[]).filter(function(g){return /^grant_/.test(g)}).concat(['grant_force','grant_announce','grant_mon_reta','grant_mon_tsrf','grant_mon_simp']).filter(function(g,i,a){return a.indexOf(g)===i})}/* منصات مخفية للكل لحد إشعار تاني (ما عدا السوبر أدمن) */if(!SUPER)['pay'].forEach(function(h){if(body.k)delete body.k[h]});/* CR-2026-061: الضرائب العقارية مقفولة للكل (حتى السوبر أدمن) لحد ما المالك يفتحها. للفتح: فضّي OFF */var OFF=['reta'];OFF.forEach(function(h){if(body.k)delete body.k[h]});window.TL_OFF=OFF;var MPL=['reta','tsrf','simp'].filter(function(q){return OFF.indexOf(q)<0}),xs=Array.isArray(body.x)?body.x:[],mp=body.a?MPL.slice():MPL.filter(function(q){return (body.k&&body.k[q])||xs.indexOf('grant_mon_'+q)>=0});window.TL_MONPLATS=mp;window.TL_ACCESS.users[u]={name:body.name,group:body.group,platforms:Object.keys(body.k).concat(mp.length?['mon']:[])};window.TL_KEYS=body.k;window.TL_ADMINKEY=body.a||null;window.TL_UPLOAD=!!body.t;/* CR-2026-044: تصميم واحد للكل (ADR-0009): الكل بيشتغل بـ lux. الاحتياطي: ui='legacy' للمستخدم من الإدارة، أو ?legacy في الرابط، أو localStorage tl_legacy=1 */window.TL_UIPREF=(function(u){var L=false;try{L=/[?&]legacy\b/.test(location.search);localStorage.removeItem('tl_legacy')}catch(e){}if(L)return '';return 'lux'})(body.ui||'')/* CR-2026-335: Motion فوق lux للكل؛ ?legacy في الرابط بس للطوارئ */;window.TL_UIRAW=body.ui||'';/* CR-2026-200: 'lens' = تصميم Lens (الموقف الحالي) بتحدده الإدارة للمستخدم */window.TL_SCREENS=body.s||null;window.TL_NOFEAT=body.x||[];window.TL_REPORTS=!!body.r;window.TL_GH_TOKEN=body.t||'';window.TL_LOGKEY=body.lk||'';window.TL_EL_KEY=body.el||'';window.TL_USER=u;/* CR-2026-309: المفاتيح مبتتحفظش على الجهاز. نسخة قديمة في localStorage تتستخدم للأدمن في الجلسة دي بس وتتمسح */try{[['tl_gh_token','TL_GH_TOKEN'],['tl_el_key','TL_EL_KEY'],['tl_log_key','TL_LOGKEY']].forEach(function(p){var v=localStorage.getItem(p[0]);if(v!==null){if(!window[p[1]]&&body.a)window[p[1]]=v;localStorage.removeItem(p[0])}})}catch(e){}
+    function FIN(body){var vt=(window.TL_VAULT_TRUST&&window.__TL_VRAW)?window.TL_VAULT_TRUST(window.__TL_VRAW,body&&body.vp||null):Promise.resolve('legacy');
+      return vt.then(function(t){/* CR-2026-342 (ADR-0023) */if(t==='bad'||t==='old'){window.TL_UNLOCK_ERR=t==='old'?'البيانات اللي نزلت أقدم من آخر نسخة شافها الجهاز ده، فاترفضت. بلّغ الأدمن.':'البيانات اللي نزلت مش موقّعة من المنصة، فاترفضت علشان أمانك. بلّغ الأدمن.';window.TL_LOG&&setTimeout(function(){window.TL_LOG('vault_rejected',t)},0);throw new Error('vault '+t)}
+        window.TL_UNLOCK_ERR='';if(body&&(body.vs||body.vp)&&window.TL_VAULT_SETKEYS)window.TL_VAULT_SETKEYS(body.vs,body.vp);return FIN2(body)})}
+    function FIN2(body){try{window.__TL_LASTBODY=JSON.parse(JSON.stringify(body))}catch(e){}try{if(body&&body.cs&&!(window.__TL_CHATCRED&&window.__TL_CHATCRED.cs))window.__TL_CHATCRED={u:u,cs:body.cs}}catch(e){}return Promise.resolve(body).then(function(body){/* سوبر أدمن: fouad بيشوف كل حاجة ومعاه كل الصلاحيات */var SUPER=!!body.a&&(body.sa===1||String(u).toLowerCase()==='fouad')/* CR-2026-313: علامة sa في الشنطة، والاسم احتياطي للشنط القديمة */;window.TL_SUPER=SUPER;if(SUPER){body.s=null;body.r=true;body.x=(Array.isArray(body.x)?body.x:[]).filter(function(g){return /^grant_/.test(g)}).concat(['grant_force','grant_announce','grant_mon_reta','grant_mon_tsrf','grant_mon_simp']).filter(function(g,i,a){return a.indexOf(g)===i})}/* منصات مخفية للكل لحد إشعار تاني (ما عدا السوبر أدمن) */if(!SUPER)['pay'].forEach(function(h){if(body.k)delete body.k[h]});/* CR-2026-061: الضرائب العقارية مقفولة للكل (حتى السوبر أدمن) لحد ما المالك يفتحها. للفتح: فضّي OFF */var OFF=['reta'];OFF.forEach(function(h){if(body.k)delete body.k[h]});window.TL_OFF=OFF;var MPL=['reta','tsrf','simp'].filter(function(q){return OFF.indexOf(q)<0}),xs=Array.isArray(body.x)?body.x:[],mp=body.a?MPL.slice():MPL.filter(function(q){return (body.k&&body.k[q])||xs.indexOf('grant_mon_'+q)>=0});window.TL_MONPLATS=mp;window.TL_ACCESS.users[u]={name:body.name,group:body.group,platforms:Object.keys(body.k).concat(mp.length?['mon']:[])};window.TL_KEYS=body.k;window.TL_ADMINKEY=body.a||null;window.TL_UPLOAD=!!body.t;/* CR-2026-044: تصميم واحد للكل (ADR-0009): الكل بيشتغل بـ lux. الاحتياطي: ui='legacy' للمستخدم من الإدارة، أو ?legacy في الرابط، أو localStorage tl_legacy=1 */window.TL_UIPREF=(function(u){var L=false;try{L=/[?&]legacy\b/.test(location.search);localStorage.removeItem('tl_legacy')}catch(e){}if(L)return '';return 'lux'})(body.ui||'')/* CR-2026-335: Motion فوق lux للكل؛ ?legacy في الرابط بس للطوارئ */;window.TL_UIRAW=body.ui||'';/* CR-2026-200: 'lens' = تصميم Lens (الموقف الحالي) بتحدده الإدارة للمستخدم */window.TL_SCREENS=body.s||null;window.TL_NOFEAT=body.x||[];window.TL_REPORTS=!!body.r;window.TL_GH_TOKEN=body.t||'';window.TL_LOGKEY=body.lk||'';window.TL_EL_KEY=body.el||'';window.TL_USER=u;/* CR-2026-309: المفاتيح مبتتحفظش على الجهاز. نسخة قديمة في localStorage تتستخدم للأدمن في الجلسة دي بس وتتمسح */try{[['tl_gh_token','TL_GH_TOKEN'],['tl_el_key','TL_EL_KEY'],['tl_log_key','TL_LOGKEY']].forEach(function(p){var v=localStorage.getItem(p[0]);if(v!==null){if(!window[p[1]]&&body.a)window[p[1]]=v;localStorage.removeItem(p[0])}})}catch(e){}
         return Promise.all(Object.keys(body.k).map(function(pl){var v=window.TL_VAULT[pl];
           return S.importKey('raw',ub(body.k[pl]),'AES-GCM',false,['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(v.iv)},k,ub(v.ct))}).then(function(b){return TL_UNZ(b,v)})
            .then(function(b){var d=JSON.parse(new TextDecoder().decode(b));(window.TL_PLATKEYS=window.TL_PLATKEYS||{})[pl]=Object.keys(d);Object.keys(d).forEach(function(id){window.TL_DATA[id]=d[id]})})}))
@@ -172,7 +215,10 @@ window.TL_GZ=function(bytes){if(!window.CompressionStream)return Promise.resolve
   };
   // while signed in, re-check every 2 minutes (and when the tab comes back): if this user's access changed, sign out so the new settings apply
   var myEntry=null;function revOf(a){var e=((a||{}).users||{})[window.TL_UHASH];return e?'r'+(e.rev||0):'none'}window.addEventListener('tl-unlocked',function(){myEntry=revOf(window.TL_ACCESS)});
-  function recheck(){if(!myEntry||!window.TL_REMOTE)return;fetch(window.TL_REMOTE+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(v){window.TL_LOG_URL=v.logUrl||window.TL_LOG_URL;var e=revOf(v.access);
+  function recheck(){if(!myEntry||!window.TL_REMOTE)return;fetch(window.TL_REMOTE+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(v){/* CR-2026-342: خزنة مش موقّعة صح ما بتتطبقش على الجلسة المفتوحة */var k=window.__TL_VPK||(window.TL_VAULT_PIN&&window.TL_VAULT_PIN());if(!k||!window.TL_VAULT_TRUST)return v;
+      return window.TL_VAULT_TRUST(v,window.__TL_VPK||null).then(function(t){if(t==='ok')return v;if(!window.__tlVwarn){window.__tlVwarn=1;window.TL_LOG&&window.TL_LOG('vault_rejected',t)}throw 0})})
+    .then(function(v){window.TL_LOG_URL=v.logUrl||window.TL_LOG_URL;var e=revOf(v.access);
     if(e!==myEntry){myEntry=null;window.TL_LOG&&window.TL_LOG('forced_logout');alert('تم تحديث بيانات حسابك أو صلاحياتك من الإدارة. سجّل الدخول تاني.');window.TL_LOCK();return}
     liveApply(v)}).catch(function(){})}
   // live data refresh: new data published while the file is open is decrypted and redrawn in place
@@ -6084,7 +6130,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     btn.disabled=true;err.textContent='';
     check(u,p).then(function(ok){
       btn.disabled=false;
-      if(!ok){err.textContent='اسم المستخدم أو كلمة السر غير صحيحة';return}
+      if(!ok){err.textContent=window.TL_UNLOCK_ERR||'اسم المستخدم أو كلمة السر غير صحيحة';return}
       var rec=A().users[u],g=A().groups[rec.group]||{};
       session={user:u,name:rec.name,group:rec.group,platforms:rec.platforms||null};$('#tl-p').value='';
       var hi=$('#tl-hello');if(hi)hi.textContent='أهلاً '+rec.name+' · '+(g.name||'');
@@ -6428,7 +6474,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
     var ng=R('ng');var keep=ng.value;ng.replaceChildren();Object.keys(GROUPS).forEach(function(g){ng.appendChild(new Option(GROUPS[g].name,g))});if(keep)ng.value=keep;
     var gl=R('groups');gl.replaceChildren();Object.keys(GROUPS).forEach(function(g){var G=GROUPS[g];var p=el('div');p.style.padding='6px 0';p.style.borderBottom='1px solid var(--l)';p.appendChild(el('b',null,G.name));p.appendChild(document.createTextNode(' · '+platLabel(groupPlats(g))+(G.admin?' · إدارة':'')));/* CR-2026-200: تصميم المجموعة مرة واحدة: بيغيّر خانة «التصميم» لكل أعضاء المجموعة، وبعدها النشر العادي */var mem=Object.keys(WORK).filter(function(u){return WORK[u].group===g&&!WORK[u].disabled});var nL=mem.filter(function(u){return WORK[u].ui==='current'}).length;var gw=el('div','gui');gw.style.cssText='display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px';gw.appendChild(el('span','sub',mem.length+' عضو · '+nL+' على التصميم الاحتياطي'));var gs=el('select');gs.dataset.gui=g;gs.setAttribute('aria-label','تصميم أعضاء '+G.name);[['','Intelligence in Motion (الأساسي)'],['current','التصميم الحالي (احتياطي مؤقت)']].forEach(function(x){gs.appendChild(new Option(x[1],x[0]))});var gb=el('button','btn','طبّق على الأعضاء');gb.type='button';gb.dataset.a='gui';gb.dataset.g=g;gb.disabled=!mem.length;gw.append(gs,gb);p.appendChild(gw);gl.appendChild(p)});
     var gp=R('gp');if(!gp.childNodes.length)PLATS.forEach(function(P){var l=el('label','chk');var c=el('input');c.type='checkbox';c.value=P.id;l.append(c,document.createTextNode(P.name));gp.appendChild(l)});
-    var n=diffCount()+(state.groupsChanged?1:0);R('pending').textContent=n?('فيه '+n+' تعديل بانتظار النشر'):'مفيش تعديلات';
+    var n=diffCount()+(state.groupsChanged?1:0);R('pending').textContent=n?('فيه '+n+' تعديل بانتظار النشر'):(needVk()?'تحديث أمان بانتظار النشر: كل الشنط تاخد مفتاح توقيع الخزنة (مرة واحدة)':'مفيش تعديلات');
   }
   sec.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,tr=b.closest('tr[data-u]'),u=tr&&tr.dataset.u;
     if(a==='back'){sec.hidden=true;var h=$('#tl-home');if(h)h.hidden=false;return}
@@ -6473,8 +6519,15 @@ var box=el('div','tlst-grid');c.appendChild(box);
     if(a==='pub')publish();
   });
 
-  var PUB_TOKEN='',ALLK=null;
-  function loadAllKeys(){if(!window.TL_PK_BOX||!window.TL_ADMINKEY)return;S.importKey('raw',ub(window.TL_ADMINKEY),'AES-GCM',false,['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(window.TL_PK_BOX.iv)},k,ub(window.TL_PK_BOX.ct))}).then(function(b){ALLK=JSON.parse(new TextDecoder().decode(b));window.TL_SEALKEYS=ALLK/* CR-2026-325: الأدمن بيشفّر إشعارات كل المنصات حتى اللي مش في صلاحياته */}).catch(function(){})}
+  var PUB_TOKEN='',ALLK=null,OPS=null;
+  /* CR-2026-342 (ADR-0023): صندوق التشغيل ops متشفر بمفتاح الإدارة: مفتاح توقيع الخزنة (vs/vp)، وتواريخ تدوير المفاتيح لاحقاً */
+  function aKey(u){return S.importKey('raw',ub(window.TL_ADMINKEY),'AES-GCM',false,u)}
+  function readOps(V){var b=V&&V.ops;if(!b||!window.TL_ADMINKEY)return Promise.resolve(null);return aKey(['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(b.iv)},k,ub(b.ct))}).then(function(d){return JSON.parse(new TextDecoder().decode(d))})}
+  function writeOps(V,o){var iv=crypto.getRandomValues(new Uint8Array(12));return aKey(['encrypt']).then(function(k){return S.encrypt({name:'AES-GCM',iv:iv},k,enc(JSON.stringify(o)))}).then(function(ct){V.ops={iv:b64(iv),ct:b64(ct)};return V})}
+  function ensureOps(V){return readOps(V).then(function(o){o=o||{};if(o.vs&&o.vp)return o;return window.TL_VAULT_NEWKEYS().then(function(k){o.vs=k.vs;o.vp=k.vp;o.vAt=new Date().toISOString();return writeOps(V,o).then(function(){return o})})})
+    .then(function(o){OPS=o;window.TL_VAULT_SETKEYS&&window.TL_VAULT_SETKEYS(o.vs,o.vp);return o})}
+  function needVk(){var U=((window.TL_ACCESS||{}).users)||{};return Object.keys(U).some(function(h){return !U[h].vk})}
+  function loadAllKeys(){if(!window.TL_PK_BOX||!window.TL_ADMINKEY)return;S.importKey('raw',ub(window.TL_ADMINKEY),'AES-GCM',false,['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(window.TL_PK_BOX.iv)},k,ub(window.TL_PK_BOX.ct))}).then(function(b){ALLK=JSON.parse(new TextDecoder().decode(b));window.TL_SEALKEYS=ALLK/* CR-2026-325: الأدمن بيشفّر إشعارات كل المنصات حتى اللي مش في صلاحياته */}).catch(function(){});if(window.__TL_VRAW)readOps(window.__TL_VRAW).then(function(o){if(o&&o.vs){OPS=o;window.TL_VAULT_SETKEYS&&window.TL_VAULT_SETKEYS(o.vs,o.vp)}}).catch(function(){})}
   function decDir(V){var b=V&&V.admin;if(!b||!window.TL_ADMINKEY)return Promise.resolve(null);return S.importKey('raw',ub(window.TL_ADMINKEY),'AES-GCM',false,['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(b.iv)},k,ub(b.ct))}).then(function(d){return JSON.parse(new TextDecoder().decode(d))})}
   function normDir(D){Object.keys(D||{}).forEach(function(u){var r=D[u];if(!r.platforms)r.platforms=[];if(r.admin==null)r.admin=false;if(r.pw==null)r.pw=''});return D||{}}
   /* أول ما تفتح الشاشة: نجيب آخر نسخة منشورة عشان متشتغلش على بيانات قديمة */
@@ -6491,10 +6544,12 @@ var box=el('div','tlst-grid');c.appendChild(box);
     if(info.scr)body.s=info.scr;if(info.ui)body.ui=info.ui;if(info.nof&&info.nof.length)body.x=info.nof;
     /* CR-2026-326: سر الشات (٢٥٦ بت) جوه الشنطة. السيرفر بيعرف المستخدم من بصمته (cv) في ملف متشفر بمفتاح السيرفر (cx)، فمش محتاج كلمة السر ولا يفك الشنطة */
     if(info.cs)body.cs=info.cs;
+    /* CR-2026-342 (ADR-0023): المفتاح العام لتوقيع الخزنة لكل مستخدم، والسري لكل اللي بينشر (نفس قاعدة مفتاح GitHub) */
+    if(OPS&&OPS.vp){body.vp=OPS.vp;if(info.upload||info.admin)body.vs=OPS.vs}
     /* CR-2026-328: كل الشنط بنفس الحجم تقريباً علشان شنطة الأدمن متبانش من حجمها */
     var bj=JSON.stringify(body),tgt=Math.max(2048,Math.ceil((bj.length+16)/1024)*1024);body.pd=Array(Math.max(0,tgt-bj.length-8)+1).join('.');
     return S.importKey('raw',enc(pw),'PBKDF2',false,['deriveKey']).then(function(base){return S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:salt,iterations:600000/* CR-2026-312 */},base,{name:'AES-GCM',length:256},false,['encrypt'])})
-     .then(function(k){return S.encrypt({name:'AES-GCM',iv:iv},k,enc(JSON.stringify(body)))}).then(function(ct){var e={salt:b64(salt),iv:b64(iv),ct:b64(ct),it:600000};
+     .then(function(k){return S.encrypt({name:'AES-GCM',iv:iv},k,enc(JSON.stringify(body)))}).then(function(ct){var e={salt:b64(salt),iv:b64(iv),ct:b64(ct),it:600000};if(body.vp)e.vk=1;
        if(!info.cs||!info.kbox)return e;
        return S.digest('SHA-256',enc(info.cs)).then(function(d){var prof={cv:hx(d),k:Object.keys(body.k),a:!!body.a,x:body.x||[],name:body.name||''},iv2=crypto.getRandomValues(new Uint8Array(12));
          return S.importKey('raw',ub(info.kbox),'AES-GCM',false,['encrypt']).then(function(kb){return S.encrypt({name:'AES-GCM',iv:iv2},kb,enc(JSON.stringify(prof)))}).then(function(c2){e.cx={iv:b64(iv2),ct:b64(c2)};return e})})});
@@ -6505,7 +6560,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
   function gh(method,body,tok){return fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+FILE,{method:method,headers:{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json'},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||r.status);return j})})}
   function publish(){
     if(EDIT)return say('كمّل التعديل المفتوح الأول (تطبيق أو إلغاء)');
-    if(!diffCount()&&!state.groupsChanged)return say('مفيش تعديلات للنشر');
+    if(!diffCount()&&!state.groupsChanged&&!needVk())return say('مفيش تعديلات للنشر');
     var tok=R('tok').value.trim()||window.TL_GH_TOKEN||'';if(!tok)return say('اكتب مفتاح GitHub الأول');window.TL_GH_TOKEN=tok;PUB_TOKEN=tok;
     var missing=Object.keys(WORK).filter(function(u){return!WORK[u].disabled&&!WORK[u].pw});if(missing.length)return say('المستخدمين دول محتاجين كلمة سر: '+missing.join('، '));
     var btn=sec.querySelector('[data-a="pub"]');btn.disabled=true;PUBBING=true;setTimeout(function(){PUBBING=false},60000);say('جارٍ النشر…',true);
@@ -6514,7 +6569,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
     Object.keys(DIR).forEach(function(u){if(!Object.keys(WORK).some(function(k){return(WORK[k]._orig||k)===u}))deleted[u]=1});
     /* CR-2026-326: مفتاح السيرفر اللي بيتشفر بيه ملف الشات لكل مستخدم، بيجي من حساب الأدمن في الشات (في الذاكرة بس) */
     var KBOX=null;(window.TL_CHAT_BOXKEY?window.TL_CHAT_BOXKEY().catch(function(){return null}):Promise.resolve(null)).then(function(kb){KBOX=kb||null;return gh('GET',null,tok)}).then(function(j){fileSha=j.sha;return ghRaw(tok,j.sha)})
-    .then(function(v){V=v;V.logUrl=(R('logu').value||'').trim()||V.logUrl||'';V.uiAll='v2';return decDir(V)})
+    .then(function(v){return window.TL_VAULT_CHECKPUB?window.TL_VAULT_CHECKPUB(v):v}).then(function(v){V=v;return ensureOps(V)}).then(function(){V.logUrl=(R('logu').value||'').trim()||V.logUrl||'';V.uiAll='v2';return decDir(V)})
     .then(function(theirs){theirs=normDir(theirs||clone(DIR));var oldUsers=(V.access&&V.access.users)||{};
       /* دمج: اللي غيّرته انت بيتطبق، والباقي بيفضل زي آخر نسخة منشورة (حتى لو أدمن تاني غيّرها) */
       Object.keys(theirs).forEach(function(u){if(!deleted[u])dir[u]=theirs[u]});
@@ -6522,7 +6577,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
         if(base&&th&&cmp(th)!==cmp(base))conflicts.push(u);w.rev=Math.max((th&&th.rev)||0,(base&&base.rev)||0)+1;dir[u]=w});
       var missing=Object.keys(dir).filter(function(u){return!dir[u].disabled&&!dir[u].pw});if(missing.length)throw new Error('المستخدمين دول محتاجين كلمة سر: '+missing.join('، '));
       return Promise.all(Object.keys(dir).map(function(u){var w=dir[u];if(w.disabled)return null;return uhash(u).then(function(h){
-        if(!touched[u]&&oldUsers[h]&&(oldUsers[h].rev||0)===(w.rev||0)&&(oldUsers[h].it||0)>=600000/* CR-2026-312/288: الشنط القديمة (200 ألف دورة) بتتعمل من جديد مرة واحدة */&&(oldUsers[h].cx||!KBOX)/* CR-2026-326: والشنط اللي مفيهاش سر الشات كمان */&&w.cs){users[h]=oldUsers[h];return}
+        if(!touched[u]&&oldUsers[h]&&(oldUsers[h].rev||0)===(w.rev||0)&&(oldUsers[h].it||0)>=600000/* CR-2026-312/288: الشنط القديمة (200 ألف دورة) بتتعمل من جديد مرة واحدة */&&(oldUsers[h].cx||!KBOX)/* CR-2026-326: والشنط اللي مفيهاش سر الشات كمان */&&w.cs&&oldUsers[h].vk/* CR-2026-342: والشنط اللي مفيهاش مفتاح التوقيع */){users[h]=oldUsers[h];return}
         if(!w.cs)w.cs=newCs();return entryFor(w.pw,Object.assign({__u:u,kbox:KBOX},w)).then(function(e){e.rev=w.rev||0;users[h]=e})})}))})
     .then(function(){V.access={groups:state.groupsChanged?GROUPS:((V.access&&V.access.groups)||GROUPS),users:users};var iv=crypto.getRandomValues(new Uint8Array(12));
       return S.importKey('raw',ub(window.TL_ADMINKEY),'AES-GCM',false,['encrypt']).then(function(k){return S.encrypt({name:'AES-GCM',iv:iv},k,enc(JSON.stringify(dir)))})
@@ -6530,7 +6585,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
          return gh('PUT',{message:'Update users from TAX Lens ('+window.TL_USER+')',content:b64(enc(JSON.stringify(V))),sha:fileSha},tok).then(function(r){window.TL_SET_MY_ENTRY&&window.TL_SET_MY_ENTRY(V);return r})})})
     /* تأكيد: نقرا اللي اتنشر ونقارنه باللي غيّرته */
     .then(function(){return gh('GET',null,tok).then(function(j){return ghRaw(tok,j.sha)}).then(decDir).then(function(chk){var bad=Object.keys(touched).filter(function(u){return!chk||!chk[u]||cmp(chk[u])!==cmp(dir[u])});if(bad.length)throw new Error('النشر اتعمل بس التعديل ما اتحفظش صح لـ: '+bad.join('، ')+'. جرّب تاني');})})
-    .then(function(){var n=diffCount()+(state.groupsChanged?1:0);if(state.groupsChanged)window.TL_ACCESS.groups=clone(GROUPS);else{GROUPS=clone(V.access.groups||GROUPS)}DIR=clone(dir);WORK=clone(dir);window.TL_ACCESS.groups=clone(GROUPS);window.TL_LOG_URL=V.logUrl;window.TL_UIALL=V.uiAll;window.TL_LOG&&window.TL_LOG('users_published',n+' تعديل');syncRecipients();pwDone();state.groupsChanged=false;render();say('اتنشر واتأكدنا إنه اتحفظ ('+n+' تعديل)'+(KBOX?'':'. الشات مكانش متاح وقت النشر، فالمستخدمين اللي اتعدلوا مش هيدخلوا الشات لحد ما تنشر تاني والشات شغال')+(conflicts.length?'. خلي بالك: '+conflicts.join('، ')+' كان اتعدّل من أدمن تاني قبلك، واتطبق تعديلك انت':'')+'. التعديلات بتوصل على طول؛ اللي فاتح الملف دلوقتي هيتطلب منه يسجل دخول تاني خلال دقيقتين.',true)})
+    .then(function(){var n=diffCount()+(state.groupsChanged?1:0);if(state.groupsChanged)window.TL_ACCESS.groups=clone(GROUPS);else{GROUPS=clone(V.access.groups||GROUPS)}DIR=clone(dir);WORK=clone(dir);window.TL_ACCESS.groups=clone(GROUPS);window.TL_ACCESS.users=V.access.users;window.__TL_VRAW=V;window.TL_LOG_URL=V.logUrl;window.TL_UIALL=V.uiAll;window.TL_LOG&&window.TL_LOG('users_published',n+' تعديل');syncRecipients();pwDone();state.groupsChanged=false;render();say('اتنشر واتأكدنا إنه اتحفظ ('+n+' تعديل)'+(KBOX?'':'. الشات مكانش متاح وقت النشر، فالمستخدمين اللي اتعدلوا مش هيدخلوا الشات لحد ما تنشر تاني والشات شغال')+(conflicts.length?'. خلي بالك: '+conflicts.join('، ')+' كان اتعدّل من أدمن تاني قبلك، واتطبق تعديلك انت':'')+'. التعديلات بتوصل على طول؛ اللي فاتح الملف دلوقتي هيتطلب منه يسجل دخول تاني خلال دقيقتين.',true)})
     .catch(function(e){say('تعذر النشر: '+e.message+'. اتأكد من مفتاح GitHub وصلاحياته.')})
     .then(function(){btn.disabled=false;PUBBING=false});
   }
@@ -6541,7 +6596,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
     var raw=enc(text);return Promise.all([S.importKey('raw',ub(window.TL_KEYS[p]),'AES-GCM',false,['encrypt']),window.TL_GZ?TL_GZ(raw):null]).then(function(x){var z=x[1];return S.encrypt({name:'AES-GCM',iv:iv},x[0],z||raw).then(function(ct){var o={iv:b64(iv),ct:b64(ct)};if(z)o.z=1;return o})})};
   window.TL_PUBLISH_VAULT=function(mutate){var tok=window.TL_GH_TOKEN;if(!tok)return Promise.reject(new Error('أضف مفتاح GitHub من شاشة إدارة المستخدمين الأول'));var sha;
     return gh('GET',null,tok).then(function(j){sha=j.sha;return ghRaw(tok,j.sha)})
-     .then(function(V){return mutate(V)}).then(function(V){return window.TL_VAULT_SEAL?window.TL_VAULT_SEAL(V):V/* CR-2026-325 */}).then(function(V){V.built=new Date().toISOString();return gh('PUT',{message:'Update data from TAX Lens ('+window.TL_USER+')',content:b64(enc(JSON.stringify(V))),sha:sha},tok)})
+     .then(function(V){return window.TL_VAULT_CHECKPUB?window.TL_VAULT_CHECKPUB(V):V}).then(function(V){return mutate(V)}).then(function(V){return window.TL_VAULT_SEAL?window.TL_VAULT_SEAL(V):V/* CR-2026-325 */}).then(function(V){V.built=new Date().toISOString();return gh('PUT',{message:'Update data from TAX Lens ('+window.TL_USER+')',content:b64(enc(JSON.stringify(V))),sha:sha},tok)})
      .catch(function(e){throw new Error(/Bad credentials|401/.test(e.message)?'مفتاح GitHub غير صالح':e.message)})};
   function open(){var h=$('#tl-home');if(h)h.hidden=true;sec.hidden=false;refreshDir();var lc=R('logcard'),uc=R('users').closest('.card');if(lc&&uc&&lc.nextSibling!==uc)uc.parentNode.insertBefore(lc,uc);window.TLA_LOADLOG&&window.TLA_LOADLOG();window.TLA_NT&&window.TLA_NT();window.TLA_PW&&window.TLA_PW();var nc=R('ntcard'),lc2=R('logcard');if(nc&&lc2&&nc.nextSibling!==lc2)lc2.parentNode.insertBefore(nc,lc2);window.scrollTo&&window.scrollTo(0,0)}
   window.addEventListener('tl-unlocked',function(){
@@ -10422,7 +10477,7 @@ function askNums(d,tot){return new Promise(function(ok){var b=M&&M.querySelector
  okb.onclick=function(){var v={};R5.forEach(function(r,i){v[r]=+ins[i].value});tot.insp=+ins[5].value;tot.sales=+ins[6].value;box.remove();ok(v)};box.querySelector('.tlu-skip').onclick=function(){box.remove();ok(null)}})}
 /* الخزنة */
 function getVault(){var t=tok();var H={'Accept':'application/vnd.github.raw+json'};if(t)H.Authorization='Bearer '+t;
- return fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+VF+'?t='+Date.now(),{headers:H,cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('مقدرتش أقرا البيانات الحالية من GitHub ('+r.status+')');return r.json()}).then(function(V){return window.TL_VAULT_OPEN?window.TL_VAULT_OPEN(V):V/* CR-2026-325: upd والإشعارات بتتفك هنا وبتتشفر تاني قبل النشر */})}
+ return fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+VF+'?t='+Date.now(),{headers:H,cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('مقدرتش أقرا البيانات الحالية من GitHub ('+r.status+')');return r.json()}).then(function(V){return window.TL_VAULT_CHECKPUB?window.TL_VAULT_CHECKPUB(V):V/* CR-2026-342 */}).then(function(V){return window.TL_VAULT_OPEN?window.TL_VAULT_OPEN(V):V/* CR-2026-325: upd والإشعارات بتتفك هنا وبتتشفر تاني قبل النشر */})}
 function dec(V,pl){var kb=(window.TL_KEYS||{})[pl];if(!kb)throw new Error('مفيش صلاحية على منصة '+(PN[pl]||pl));var S=crypto.subtle;
  return S.importKey('raw',ub(kb),'AES-GCM',false,['decrypt','encrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(V.vault[pl].iv)},k,ub(V.vault[pl].ct)).then(function(b){return window.TL_UNZ?TL_UNZ(b,V.vault[pl]):b}).then(function(b){return{k:k,d:JSON.parse(new TextDecoder().decode(b))}})})}
 function enc(k,obj){var iv=crypto.getRandomValues(new Uint8Array(12)),raw=new TextEncoder().encode(JSON.stringify(obj));return(window.TL_GZ?TL_GZ(raw):Promise.resolve(null)).then(function(z){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,z||raw).then(function(ct){var o={iv:b64(iv),ct:b64(ct)};if(z)o.z=1;return o})})}
@@ -10661,7 +10716,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612111907',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612111923',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
