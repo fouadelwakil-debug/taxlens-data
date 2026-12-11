@@ -49,6 +49,7 @@
 | FR-UX-41 | UX | `crumbCover` | Press the system part of the path: the other systems are listed and choosing one opens it; open a header menu with the keyboard and move with the arrows; open the offices map in full screen: Tab does not reach the path |  |
 | FR-UX-42 | UX | `tly-ov` | On a device that remembers an Intelligence in Motion user open the portal: the name is drawn; enter a wrong password: the name and the card shake; enter the right one: the screen zooms into T and the home opens; with reduced motion the name is simply there; a device on the current design shows the current sign-in screen |  |
 | FR-UX-43 | UX | `window.TL_UIRAW!=='current'` | Sign in as a normal user: html has data-im=1; set a user to the fallback: no data-im |  |
+| FR-UX-44 | UX | `EN-S9: two texts that carry a name` | Choose English and go through home, Transactions, Facilitation and Monitoring page by page: no Arabic text remains except the language switch and names that come from the data |  |
 | FR-NOT-01 | Notifications | `dismissed notifications are kept in localStorage and IndexedDB` | Publish notice; dismiss; sign in again |  |
 | FR-DATA-01 | Data update | `مركز تحديث البيانات` | Run update; inspect network: only encrypted payloads | NFR-PRIV-01, ADR-0005 |
 | FR-DATA-02 | Data update | `disposals data upload (tasrofat.xlsx)` | Upload sheet; weekly totals match source | NFR-PRIV-01, ADR-0005 |
@@ -151,6 +152,7 @@
 | FR-GEO-35 | Geography | `GIM-24:` | On a phone open the interactive map, «العرض», the presentation: the key and its line are at the bottom of the screen with no empty band under them |  |
 | FR-GEO-36 | Geography | `GIM-25: in the full view the top bar` | Choose English, open the interactive map in the full view and go through the shapes: no Arabic text remains; open «خريطة الحرارة» in Arabic and in English: every governorate name and date is readable and nothing of the grid sits under a control |  |
 | FR-GEO-37 | Geography | `GIM-26: the wall mode is gone` | Open a link ending #imap=<platform>|wall and sign in: the interactive map opens on the columns shape; no list of shapes offers a wall mode; «العرض» starts and Escape ends it |  |
+| FR-GEO-38 | Geography | `GIM-27: zoom has no effect on the heat map` | Open the interactive map in the full view and choose «خريطة الحرارة»: no zoom buttons and nothing over the grid, also at phone width; choose another shape: the zoom buttons are back |  |
 | FR-TSRF-14 | Transactions | `ids:['geo','imap','ofcmap','frn']` | Open the Map section: the switch lists the four views; Foreigners opens its page with Foreigners selected; Interactive shows no Foreigners switch in its top bar |  |
 | FR-GEO-10 | Geography | `غرفة العمليات الموحّدة` | Home → 🖥 غرفة العمليات; first sign-in of the day |  |
 | FR-GEO-11 | Geography | `من غير إحداثيات منشورة` | Egypt tax map: 📍 المأموريات |  |
