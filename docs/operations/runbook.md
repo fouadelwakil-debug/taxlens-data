@@ -44,11 +44,14 @@ Automatic since 2026-12-11 (ADR-0020). Works the same from a phone or a computer
 
 **When:** after removing anyone who held a platform key, after any suspected leak, and at least once a year for every platform.
 
-1. On the owner's computer, generate a new key for the platform; re-encrypt `vault[platform]` and its sidecar files.
-2. Re-wrap the new key into every remaining user's bundle and into `pk`.
-3. Publish; old copies of the key no longer decrypt new data. Data already published under the old key stays readable in Git history to anyone who kept that key (accepted, RISK-10).
-4. Record the date below.
-<!-- VERIFY: whether the admin screen supports this today; if not, raise a CR -->
+From CR-2026-344 (ADR-0024) this is one click: **Admin → «تدوير مفاتيح المنصات» → «دوّر المفتاح»** next to the platform. It works from any device; keep the page open for the few minutes it takes.
+
+1. The tool saves the new key first, then moves the platform's side files (story audio; for Facilitation also `simpr/`, `simpr20/`, `simpx/`, `simpp/`) to the new key and checks each one, then publishes the vault with the new key, new bundles and the date.
+2. Users of that platform and the other admins sign in again within two minutes.
+3. If the message says some story scenes need narration again, regenerate them from «ضبط الحكاية».
+4. If it stops halfway, the button turns into «كمّل التدوير»; press it and it continues with the same key.
+
+Data already published under the old key stays readable in Git history to anyone who kept that key (accepted, RISK-10). The old key is kept only in the admins' box so «رجوع» to an older version still works. The table in the card shows the last rotation and when the next is due; the record below is kept for reference.
 
 ### 5.1 Rotation record
 

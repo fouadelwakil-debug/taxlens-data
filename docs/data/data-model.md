@@ -50,9 +50,10 @@ vault.json
 ├── upd          update metadata (source file names and times): { v: 2, iv, ct } = AES-GCM(adminKey, …) since CR-2026-325; the plain form is still read
 ├── layout       (optional) layout settings
 │   (each vault.<plat> box may carry z:1 = JSON gzipped before AES-GCM; readers accept both, CR-2026-035)
+│   (the decrypted simp box may hold `_ik`: the HMAC key of the blind index, kept from before the first rotation so lookup ids stay the same; the app reads it into memory as `TL_IKEYS.simp` and does not show it as data, ADR-0024)
 ├── goals        (optional) national goal per system, each {iv, ct} encrypted with that platform's key (ADR-0010)
 ├── logUrl       Apps Script endpoint for the activity log ('' = off)
-├── ops          { iv, ct }   AES-GCM(adminKey, { vs: ECDSA P-256 private JWK, vp: public JWK, vAt }) — vault signing key (CR-2026-342, ADR-0023); later also key-rotation dates
+├── ops          { iv, ct }   AES-GCM(adminKey, { vs: ECDSA P-256 private JWK, vp: public JWK, vAt, rot: { <platform>: ISO date of last rotation }, retired: { <platform>: [ { k: old key, until } ] }, pending?: { p, k, at } }) — vault signing key (CR-2026-342, ADR-0023) and platform key rotation (CR-2026-344, ADR-0024): `pending` holds the new key while a rotation is under way; `retired` lets «رجوع» re-encrypt an older box with the current key
 ├── seq          integer      raises by one on every publish; devices refuse a vault with a lower number than they have accepted (ADR-0023)
 └── sig          base64       ECDSA-SHA-256 with `vs` over JSON.stringify(vault without `sig` and `built`) (ADR-0023)
 ```

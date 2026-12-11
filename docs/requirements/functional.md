@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612111930`.
+Priority: all listed requirements are **implemented** in build `202612111942`.
 
 
 ## Portal
@@ -67,6 +67,7 @@ Priority: all listed requirements are **implemented** in build `202612111930`.
 | **FR-ADM-12** | On phone widths the administration screen shall show each user as one line (sign-in name, state and name) that opens on a press to show the group, platforms, design, last seen and the actions, with one user open at a time, a user being edited kept open, and the line operable by keyboard and stating whether it is open. The desktop table is unchanged. The display layer alone is changed (CR-2026-296). | On a phone open the administration screen, then «الناس»: each user is one line; press one: its details and actions show; press another: the first closes; press «تعديل»: the form opens and the user stays open |
 | **FR-ADM-13** | The administration screen shall show the permission matrix as one grid that scrolls inside itself with its header row and the user names pinned, shall filter the matrix with the search box by name, group and sign-in name, and shall show each user's sign-in name under the name in the matrix. No permission logic is changed. The display layer alone is changed (CR-2026-297). | Open the administration screen, «الناس», «مصفوفة الصلاحيات»: scroll down and sideways, the header and the names stay; type a sign-in name in the search: only that user stays; each name has its sign-in name under it |
 | **FR-ADM-14** | When English is chosen the administration screen shall show its drop-down lists, its add-user texts and each user's list of platforms in English, without changing the value any list option sends. On phone widths the hint under the title shall say that a user is pressed to open it, and the add-user form shall be one column. The display layer and the dictionary alone are changed (CR-2026-298). | Choose English and open the administration screen: the lists under Activity and Contact, the design lists and a user's platforms read in English; on a phone open «الناس»: the hint starts with «اضغط على المستخدم عشان يفتح» and the add-user form is one column |
+| **FR-ADM-15** | The administration screen shall rotate a platform key in one action: a new key for the platform box, goal, notices and side files (checked by reading them back), new bundles for the users who keep the platform with their sessions closed, the date recorded and the next due date shown, and a second press shall finish a rotation that stopped halfway. | Admin → «تدوير مفاتيح المنصات» → rotate Facilitation: side files open only with the new key; users of the platform sign in again and see their data; the lookup still finds a known number; the table shows today and a date one year later |
 
 ## Notifications
 
