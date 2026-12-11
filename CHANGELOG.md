@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-323 · Chat messages are kept for one year
+- Major (owner's decision 11 Dec 2026) · RISK-12 resolved, NFR-PRIV-02. Supabase function `tl_chat_purge` (service role only) runs daily at 03:17 UTC as `tlchat_retention`: deletes messages older than 365 days, keeps any message that carries a task not yet closed, and clears replies that point to a deleted message. It replaces an undocumented 90-day job that would have deleted open tasks and stopped at the first reply to an old message. Dry run in a rolled-back transaction: 96 of 103 messages would go at age zero, 7 kept for open tasks; nothing deleted. Migration `backend/supabase/migrations/20261211_chat_retention_one_year.sql` in taxlens-src.
+
 ## CR-2026-322 · Users re-published under the stronger password protection; 2FA on the owner's accounts (operations, docs only)
 - Data-only · RISK-09, RISK-03, RISK-02, RISK-20. Owner signed in and the admin screen published users: `vault.json` now has 7 of 7 bundles at 600,000 iterations, pay key only in the super-admin bundle; open sessions asked to sign in again. Two-step verification turned on for the owner's GitHub account (Google already had it; ElevenLabs and Supabase sign in through Google and GitHub).
 

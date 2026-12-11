@@ -27,7 +27,7 @@ Organised by ISO/IEC 25010 quality characteristics. **Status** gives today's mea
 | ID | Requirement | Target | Status |
 |---|---|---|---|
 | **NFR-PRIV-01** | Only aggregated figures are published | No taxpayer names, IDs, registration, booking or transaction numbers in published payloads (except the HMAC blind index, ADR-0007) | Met by design <!-- VERIFY with sample decrypt --> |
-| **NFR-PRIV-02** | Data shared into chat is controlled | Shared figures/charts are aggregates only; chat retention defined | Unmeasured |
+| **NFR-PRIV-02** | Data shared into chat is controlled | Shared figures/charts are aggregates only; chat retention defined | Retention one year, daily job in Supabase (CR-2026-323) |
 | **NFR-PRIV-03** | Compliance with Egypt Personal Data Protection Law 151/2020 | Data-processing record and retention policy exist | Gap (no document) |
 
 ## Performance efficiency
