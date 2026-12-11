@@ -20,7 +20,7 @@ from requirements import FR  # noqa: E402
 PORTAL = os.environ.get("TL_PORTAL_INDEX", os.path.join(ROOT, "..", "etax-taxlens.github.io", "index.html"))
 DOCS = os.path.join(ROOT, "docs")
 # Documented schema: keep in sync with docs/data/data-model.md
-VAULT_KEYS = {"built", "access", "vault", "admin", "logUrl", "pwPub", "pwPriv", "notices", "uiAll", "story", "pk", "upd", "layout", "goals"}
+VAULT_KEYS = {"built", "access", "vault", "admin", "logUrl", "pwPub", "pwPriv", "notices", "uiAll", "story", "pk", "upd", "layout", "goals", "ops", "seq", "sig"}
 PLATFORMS = {"tsrf", "reta", "simp", "pay"}
 
 

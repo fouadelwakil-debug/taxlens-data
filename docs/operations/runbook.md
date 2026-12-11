@@ -25,6 +25,7 @@ Automatic since 2026-12-11 (ADR-0020). Works the same from a phone or a computer
 
 | Task | Steps |
 |---|---|
+| Vault signing key (once, after CR-2026-342) | Admin → users: the bar says «تحديث أمان بانتظار النشر» → press **نشر التغييرات**. Every bundle gets the public key, publishers get the private key |
 | Add user | Admin → users → add; set group, platforms, screens, features; publish; give the password through a separate channel |
 | Disable user | Toggle disabled → publish. Their session ends ≤ 2 min. If they held platform keys that must stay secret, rotate keys (§5) |
 | Reset password | Set a new password → publish. Or approve the user's encrypted change request in the users screen |
@@ -36,7 +37,7 @@ Automatic since 2026-12-11 (ADR-0020). Works the same from a phone or a computer
 | What | How |
 |---|---|
 | App | `git checkout <prev> -- app.html app-v2.html`, bump `version.json` with `force:true`. Emergency: copy `backup/app-v1-stable.html` to `app.html` |
-| Data | `git checkout <prev> -- vault.json` (and affected sidecar folders), commit, push |
+| Data | Prefer **Admin → history → رجوع** (it re-signs). By hand: `git checkout <prev> -- vault.json` (and affected sidecar folders), commit, push, **then publish once from the admin screen** (any change, e.g. a notice) and confirm the security prompt: devices refuse an older or unsigned vault until it is re-signed with a newer `seq` (ADR-0023) |
 | Portal | Revert commit in `etax-taxlens.github.io`; bump `CACHE` name in `sw.js` |
 
 ## 5. Platform key rotation

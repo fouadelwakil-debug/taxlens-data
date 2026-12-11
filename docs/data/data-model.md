@@ -34,9 +34,10 @@ vault.json
 ├── access
 │   ├── groups   { <groupId>: { name, platforms: [id|'*'], admin?: bool } }
 │   │            current: admin, ret_team (tsrf), reta_team (reta)
-│   └── users    { <SHA-256("tl:"+username) hex>: { salt, iv, ct, rev, it, cx } }
+│   └── users    { <SHA-256("tl:"+username) hex>: { salt, iv, ct, rev, it, cx, vk } }
 │                ct = AES-GCM(KEK, UserBundle); KEK = PBKDF2-SHA256(password, salt, it); it = 600 000 for bundles written since CR-2026-312, missing = 200 000
 │                rev increments on every admin change → triggers sign-out of open sessions
+│                vk = 1 when the bundle carries the vault signing key `vp` (CR-2026-342); a user publish rebuilds bundles without it
 │                cx = AES-GCM(boxKey, { cv: SHA-256(chat secret) hex, k: [platforms], a, x, name }) — the chat server's view of the user (CR-2026-326, ADR-0021); boxKey = HMAC(service-role key, "chatbox:v1") is known to the chat server and fetched by an admin when publishing users
 ├── vault        { tsrf|reta|simp|pay: { iv, ct } }   AES-GCM(platformKey, PlatformData)
 ├── admin        { iv, ct }   AES-GCM(adminKey, directory of users: name, group, platforms, …)
@@ -50,7 +51,10 @@ vault.json
 ├── layout       (optional) layout settings
 │   (each vault.<plat> box may carry z:1 = JSON gzipped before AES-GCM; readers accept both, CR-2026-035)
 ├── goals        (optional) national goal per system, each {iv, ct} encrypted with that platform's key (ADR-0010)
-└── logUrl       Apps Script endpoint for the activity log ('' = off)
+├── logUrl       Apps Script endpoint for the activity log ('' = off)
+├── ops          { iv, ct }   AES-GCM(adminKey, { vs: ECDSA P-256 private JWK, vp: public JWK, vAt }) — vault signing key (CR-2026-342, ADR-0023); later also key-rotation dates
+├── seq          integer      raises by one on every publish; devices refuse a vault with a lower number than they have accepted (ADR-0023)
+└── sig          base64       ECDSA-SHA-256 with `vs` over JSON.stringify(vault without `sig` and `built`) (ADR-0023)
 ```
 
 ### 2.1 UserBundle (decrypted, in memory only)
@@ -69,6 +73,8 @@ vault.json
 | `r` | Can generate reports | Per user |
 | `cs` | Chat secret, 256 random bits (base64url). The chat signs in with it instead of the password (CR-2026-326, ADR-0021) | All, from the first user publish after CR-2026-326 |
 | `pd` | Padding so every bundle is at least 2 KB and a multiple of 1 KB; the admin bundle no longer stands out by size (CR-2026-328) | All |
+| `vp` | Public key that signs the vault (ECDSA P-256 JWK). Sign-in verifies the vault with it, then the device remembers it (ADR-0023, CR-2026-342) | All, from the first user publish after CR-2026-342 |
+| `vs` | Private key that signs the vault. Kept in memory only after sign-in **(sensitive)** | Admins and uploaders (same rule as `t`) |
 | `ui` | Design for this user. Since CR-2026-335 everyone gets Intelligence in Motion on top of `lux` (ADR-0009, FR-UX-43). The only other value read is `current`: the `lux` design without Motion, a temporary fallback the admin can set per user or per group until 25 Dec 2026. Older values (`lens`, `motion`, `legacy`, `clean`, `pro`, `lux`) all give Motion; `?legacy` in the URL remains an emergency switch, `localStorage.tl_legacy` is removed | Per user |
 
 ### 2.2 PlatformData (decrypted)
@@ -91,7 +97,7 @@ Every platform blob decrypts to `{ <dataId>: dataset }`. Each dataset is registe
 |---|---|---|
 | Cache Storage `tl-v1` | `app-v1`, `app-v2`, `vault` | Cached app and last vault (offline) |
 | Cache Storage `tl-shell-v3` | portal shell files | Service worker |
-| localStorage | `tl_ui`, `tl_sz`, `tl_cv_<ui>`, `tl_sig_<ui>` (signature of the cached app, ADR-0017), dismissed notices | Preferences, cached version. Never tokens or service keys: `tl_gh_token`, `tl_el_key` and `tl_log_key` are removed at sign-in (CR-2026-309); the chat refresh token lives in memory only and old `tlchat_rt_*` entries are removed (CR-2026-327) |
+| localStorage | `tl_vpk` (public key that signs the vault) and `tl_vseq` (highest vault `seq` this device accepted), not secret (ADR-0023); `tl_ui`, `tl_sz`, `tl_cv_<ui>`, `tl_sig_<ui>` (signature of the cached app, ADR-0017), dismissed notices | Preferences, cached version. Never tokens or service keys: `tl_gh_token`, `tl_el_key` and `tl_log_key` are removed at sign-in (CR-2026-309); the chat refresh token lives in memory only and old `tlchat_rt_*` entries are removed (CR-2026-327) |
 | sessionStorage | `tl_resume` (only for the reload after an app update) | `{u, iv, ct, plat, tab, y, ts}`: the session bundle encrypted with a one-time non-extractable key from IndexedDB `tl_resume`; both are deleted on the next load (CR-2026-327). A plain copy is never written or accepted |
 | IndexedDB | remember-me key + encrypted password; one-time resume key `tl_resume` (CR-2026-327); folder handle for data update centre; dismissed notices | Non-extractable keys |
 

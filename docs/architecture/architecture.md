@@ -227,6 +227,7 @@ sequenceDiagram
 | **Encryption** | WebCrypto only. AES-256-GCM with random 96-bit IVs. PBKDF2-SHA256 for password keys: 600k for bundles written since CR-2026-312 (count stored per bundle as `it`), 200k for older ones. RSA-OAEP-256 for password-change requests. HMAC-SHA256 for blind indexes |
 | **Authorisation** | Groups (`admin`, `ret_team`, `reta_team`) + per-user platform list + per-user screens (`s`) and disabled features (`x`) + grants (`grant_force`, `grant_announce`, `grant_studio`, `grant_mon_<platform>`) |
 | **App integrity** | Releases built, signed and published by the `release` workflow of `taxlens-src` (ADR-0020), with the owner's key as backup; the portal runs only a verified app (ADR-0017). Libraries load from `lib/` with SRI; workers run from verified text |
+| **Vault integrity** | Every publish signs `vault.json` (ECDSA P-256, key in publishers' bundles, public key in every bundle) and raises `seq`; devices refuse a vault that does not verify or is older than one they accepted, and use the last good copy (ADR-0023) |
 | **Content Security Policy** | Allow-list for where the app may send data and load scripts; blocked requests logged (ADR-0019) |
 | **Secrets on devices** | Tokens and service keys only in the encrypted bundle and in memory, never in browser storage (CR-2026-309) |
 | **Data minimisation** | Only aggregates are published. Registration numbers are used only to de-duplicate and are never written to output (`simp`) |
@@ -259,6 +260,8 @@ See [`/adr`](../adr/). Index:
 | 0019 | Content Security Policy for the app | Accepted |
 | 0020 | Automatic build, signing and publishing on GitHub | Accepted |
 | 0021 | Chat sign-in without the password | Accepted |
+| 0022 | Biometric sign-in on the device | Accepted |
+| 0023 | Signed vault and protection against rollback | Accepted (transition, then strict) |
 
 ---
 
