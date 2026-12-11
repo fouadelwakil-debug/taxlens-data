@@ -38,12 +38,32 @@
 | Data | `git checkout <prev> -- vault.json` (and affected sidecar folders), commit, push |
 | Portal | Revert commit in `etax-taxlens.github.io`; bump `CACHE` name in `sw.js` |
 
-## 5. Platform key rotation (after removing a user with access)
+## 5. Platform key rotation
 
-1. Generate a new key for the platform; re-encrypt `vault[platform]` and its sidecar files.
+**When:** after removing anyone who held a platform key, after any suspected leak, and at least once a year for every platform.
+
+1. On the owner's computer, generate a new key for the platform; re-encrypt `vault[platform]` and its sidecar files.
 2. Re-wrap the new key into every remaining user's bundle and into `pk`.
-3. Publish; old copies of the key no longer decrypt new data.
+3. Publish; old copies of the key no longer decrypt new data. Data already published under the old key stays readable in Git history to anyone who kept that key (accepted, RISK-10).
+4. Record the date below.
 <!-- VERIFY: whether the admin screen supports this today; if not, raise a CR -->
+
+### 5.1 Rotation record
+
+| Platform | Last rotation | Next due |
+|---|---|---|
+| tsrf | not recorded | by 2027-12-10 |
+| simp | not recorded | by 2027-12-10 |
+| reta | not recorded | by 2027-12-10 |
+| pay | not recorded | by 2027-12-10 |
+| admin key | not recorded | by 2027-12-10 |
+
+## 5a. Signing key (ADR-0017)
+
+- **Create once** on the owner's computer, inside `taxlens-src`: `node tools/sign_app.js keygen <path outside any repository>/taxlens-signing.jwk`. Keep a copy in the password manager. Copy the printed public key into `PUBKEY` in the portal's `index.html` and publish the portal.
+- **Every release:** after committing `app.html` and `app-v2.html`, run `node tools/sign_app.js sign <key file> app.html app-v2.html` in `taxlens-data`, check with `node <taxlens-src>/tools/sign_app.js verify '<public key>' app.html app-v2.html`, commit the two `.sig` files, then commit `version.json`.
+- **Key lost:** generate a new key, update `PUBKEY` in the portal, sign the current release.
+- **Key leaked:** the same, then review every release signed since the leak.
 
 ## 6. Incident: suspected token or password leak
 
@@ -51,7 +71,8 @@
 2. Check recent commits on `taxlens-data` and `etax-taxlens.github.io` for unknown changes; revert.
 3. Reset affected passwords; rotate platform keys (§5); issue a new token to admins.
 4. Rotate ElevenLabs, Supabase service and Maps keys if their bundles were exposed.
-5. Record the incident and a postmortem in `docs/incidents/`.
+5. If the signing key may be exposed, follow §5a (key leaked).
+6. Record the incident and a postmortem in `docs/incidents/`.
 
 ## 7. Monitoring the system
 

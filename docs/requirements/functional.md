@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612111518`.
+Priority: all listed requirements are **implemented** in build `202612111534`.
 
 
 ## Portal
@@ -23,6 +23,17 @@ Priority: all listed requirements are **implemented** in build `202612111518`.
 | **FR-AUTH-04** | The session shall end after 30 idle minutes and sign-out shall ask for confirmation. | Leave idle 30 min |
 | **FR-AUTH-05** | Remember-me shall keep the password encrypted with a non-extractable browser key and clear it on sign-out, wrong/changed password or admin change. | Inspect IndexedDB; change password |
 | **FR-AUTH-06** | A user shall be able to request a password change; the request is encrypted with the admin public key and applied when an admin opens user management. | Request change; admin opens users; new password works |
+| **FR-AUTH-07** | Publishing and service keys (GitHub token, ElevenLabs key, log key) shall be kept only inside the user's encrypted bundle and in memory for the session; they are never written to device storage, and copies left by earlier versions are removed at sign-in (used for that session by admins only). | Sign in as admin; localStorage holds no tl_gh_token, tl_el_key or tl_log_key |
+| **FR-AUTH-08** | Every third-party library shall load from the platform's own lib/ folder with a pinned version and an SRI hash, and worker code shall be built only from library text whose hash was verified (tesseract.js runs its worker and core from verified text too; its language data is fetched from lib/tessdata). | Change one byte of a lib file; it refuses to load |
+| **FR-AUTH-09** | Each user bundle shall record its PBKDF2 iteration count; new and re-published bundles use 600,000 iterations, older bundles (200,000) still open and are re-wrapped at the next publish from user management; new passwords shall be at least 12 characters and generated passwords about 16. | Sign in with an old and a new bundle; publish users; vault records it:600000 |
+| **FR-AUTH-10** | The payroll (pay) key shall be written only into the super-admin's bundle; the super-admin is marked in the bundle (sa), with the original username as fallback for older bundles. | Publish users; a non-super bundle holds no pay key |
+| **FR-AUTH-11** | The app shall carry a Content-Security-Policy that limits where it may send data (connect-src) and load scripts from, forbids plugins and foreign form targets, and logs any blocked request to the activity log once per session. | fetch to an unlisted host is refused and csp_block is logged |
+
+## Portal
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-PORT-04** | Once the owner's public signing key is set in the portal, the portal shall run only an app whose ECDSA P-256 signature (app.html.sig, app-v2.html.sig) verifies, re-check the cached copy each time, and otherwise keep running the last verified copy. | Change one byte of app.html: the portal keeps the cached copy and shows the unsigned notice |
 
 ## Admin
 

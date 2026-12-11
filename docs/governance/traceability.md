@@ -13,6 +13,12 @@
 | FR-AUTH-04 | Access | `automatic sign-out after 30 idle minutes` | Leave idle 30 min | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-AUTH-05 | Access | `Remember me: the password is kept encrypted` | Inspect IndexedDB; change password | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-AUTH-06 | Access | `Change my password: the request is encrypted` | Request change; admin opens users; new password works | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-07 | Access | `['tl_gh_token','TL_GH_TOKEN']` | Sign in as admin; localStorage holds no tl_gh_token, tl_el_key or tl_log_key | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-08 | Access | `window.TL_LIBTEXT=function` | Change one byte of a lib file; it refuses to load | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-09 | Access | `iterations:r.it\|\|200000` | Sign in with an old and a new bundle; publish users; vault records it:600000 | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-10 | Access | `if(p==='pay'&&!sup)return` | Publish users; a non-super bundle holds no pay key | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-11 | Access | `Content-Security-Policy` | fetch to an unlisted host is refused and csp_block is logged | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-PORT-04 | Portal | `index.html:function vfy(h,sig)` | Change one byte of app.html: the portal keeps the cached copy and shows the unsigned notice | NFR-PERF-01, NFR-AVL-02, ADR-0004 |
 | FR-ADM-01 | Admin | `user management inside the shared file` | Create user; sign in as them | NFR-SEC-06, RISK-02, RISK-03 |
 | FR-ADM-02 | Admin | `دمج: اللي غيّرته انت بيتطبق` | Two admins edit different users; both changes kept | NFR-SEC-06, RISK-02, RISK-03 |
 | FR-ADM-03 | Admin | `admin force-update` | Set force; clients reload | NFR-SEC-06, RISK-02, RISK-03 |

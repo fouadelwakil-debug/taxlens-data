@@ -12,11 +12,14 @@ Organised by ISO/IEC 25010 quality characteristics. **Status** gives today's mea
 |---|---|---|---|
 | **NFR-SEC-01** | All published tax data shall be encrypted at rest | 100% of files under `vault.json`, `simpr/`, `simpr20/`, `simpx/`, `story/` are AES-256-GCM ciphertext | Met |
 | **NFR-SEC-02** | Decryption only on the user's device with their password | No plaintext data or password leaves the browser | Met |
-| **NFR-SEC-03** | Password-derived keys resist offline guessing | PBKDF2-SHA256 ≥ 200,000 iterations (OWASP 2023 recommends ≥ 600,000); minimum password length ≥ 12 | Partial (iterations below current guidance; password policy not enforced <!-- VERIFY -->) |
+| **NFR-SEC-03** | Password-derived keys resist offline guessing | PBKDF2-SHA256 ≥ 600,000 iterations (OWASP); minimum password length ≥ 12 for new passwords | Met for new and re-published bundles (CR-2026-312); remaining 200,000 bundles are re-wrapped at the next user publish |
 | **NFR-SEC-04** | Per-platform isolation | A user without platform key K cannot read platform K | Met |
 | **NFR-SEC-05** | Revocation | Revoked user signed out ≤ 2 min; platform key rotated after revoking anyone who had it | Partial (sign-out met; key rotation not a documented step) |
-| **NFR-SEC-06** | Integrity of the app delivered to users | App release is verifiable (signed hash or protected branch + 2-person review) | Gap (RISK-05) |
+| **NFR-SEC-06** | Integrity of the app delivered to users | App release is verifiable (signed hash or protected branch + 2-person review) | Ready (ADR-0017, CR-2026-314): met once the owner's public key is set in the portal |
 | **NFR-SEC-07** | Secrets not exposed in public files | No API keys or tokens in plaintext in the repo | Gap (Google Maps key, RISK-04) |
+| **NFR-SEC-09** | Secrets not kept on the device | Tokens and service keys only in the encrypted bundle and in memory; none in localStorage | Met (CR-2026-309) |
+| **NFR-SEC-10** | Third-party code integrity | Every library pinned and loaded with SRI from the platform's lib/ folder; workers built from verified text | Met (CR-2026-310, CR-2026-311) |
+| **NFR-SEC-11** | Limits on where the app may send data | Content-Security-Policy with a connect-src allow-list; blocked requests logged | Met (CR-2026-311, ADR-0019); images, media and frames still allowed from any https host |
 | **NFR-SEC-08** | Accountability | Sign-in, publish and admin actions logged with user and time | Met (activity log restored 2026-11-30; log kept 180 days in the Apps Script sheet) |
 
 ## Privacy

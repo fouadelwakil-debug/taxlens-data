@@ -34,8 +34,8 @@ vault.json
 ├── access
 │   ├── groups   { <groupId>: { name, platforms: [id|'*'], admin?: bool } }
 │   │            current: admin, ret_team (tsrf), reta_team (reta)
-│   └── users    { <SHA-256("tl:"+username) hex>: { salt, iv, ct, rev } }
-│                ct = AES-GCM(KEK, UserBundle); KEK = PBKDF2-SHA256(password, salt, 200 000)
+│   └── users    { <SHA-256("tl:"+username) hex>: { salt, iv, ct, rev, it } }
+│                ct = AES-GCM(KEK, UserBundle); KEK = PBKDF2-SHA256(password, salt, it); it = 600 000 for bundles written since CR-2026-312, missing = 200 000
 │                rev increments on every admin change → triggers sign-out of open sessions
 ├── vault        { tsrf|reta|simp|pay: { iv, ct } }   AES-GCM(platformKey, PlatformData)
 ├── admin        { iv, ct }   AES-GCM(adminKey, directory of users: name, group, platforms, …)
@@ -57,11 +57,12 @@ vault.json
 | Field | Meaning | Present for |
 |---|---|---|
 | `name`, `group` | Display name, group id | All |
-| `k` | `{ platform: base64 AES key }` | All (only permitted platforms) |
+| `k` | `{ platform: base64 AES key }` | All (only permitted platforms; `pay` only for the super-admin since CR-2026-313) |
+| `sa` | `1` marks the super-admin (since CR-2026-313; older bundles fall back to the username) | Super-admin only |
 | `a` | Admin key | Admins |
-| `t` | GitHub token used to publish | Admins and uploaders **(sensitive, RISK-02)** |
+| `t` | GitHub token used to publish. Kept in memory only after sign-in, never in browser storage (CR-2026-309) | Admins and uploaders **(sensitive, RISK-02)** |
 | `lk` | Apps Script `ADMIN_KEY`: reads the activity log, presence and password requests; sets e-mail recipients | Admins |
-| `el` | ElevenLabs API key | Story admins **(sensitive)** |
+| `el` | ElevenLabs API key. Kept in memory only (CR-2026-309) | Story admins **(sensitive)** |
 | `s` | Allowed screens per platform `{tsrf:[tabIds], …}`; `null` = all | Per user |
 | `x` | Disabled features / grants (`grant_force`, `grant_announce`, `grant_studio`, `grant_mon_<plat>`) | Per user |
 | `r` | Can generate reports | Per user |
@@ -83,7 +84,7 @@ Every platform blob decrypts to `{ <dataId>: dataset }`. Each dataset is registe
 |---|---|---|
 | Cache Storage `tl-v1` | `app-v1`, `app-v2`, `vault` | Cached app and last vault (offline) |
 | Cache Storage `tl-shell-v3` | portal shell files | Service worker |
-| localStorage | `tl_ui`, `tl_sz`, `tl_cv_<ui>`, `tlchat_rt_<uhash>`, dismissed notices | Preferences, cached version, chat refresh token |
+| localStorage | `tl_ui`, `tl_sz`, `tl_cv_<ui>`, `tl_sig_<ui>` (signature of the cached app, ADR-0017), `tlchat_rt_<uhash>`, dismissed notices | Preferences, cached version, chat refresh token. Never tokens or service keys: `tl_gh_token`, `tl_el_key` and `tl_log_key` are removed at sign-in (CR-2026-309) |
 | IndexedDB | remember-me key + encrypted password; folder handle for data update centre; dismissed notices | Non-extractable keys |
 
 ## 4. External data (Supabase)

@@ -2,6 +2,27 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-315 · ADR-0018 proposed: move the app to its own repository so the admin publishing token can touch data only (docs only)
+- Architectural, proposed · RISK-02 · `docs/adr/0018-separate-app-repository.md`. Waits for the owner to create the repository.
+
+## CR-2026-314 · Signed app releases: signing tool, portal check and release rule (ADR-0017) (202612111600)
+- Architectural (owner approval 10 Dec 2026) · FR-PORT-04, NFR-SEC-06, RISK-05, RISK-02. `tools/sign_app.js` in the source repository (ECDSA P-256, key created and kept on the owner's computer); the portal runs only an app whose signature verifies once its public key is set, re-checks the cached copy and otherwise keeps the last verified copy. Release rule in CLAUDE.md and runbook §5a. Tested locally: valid signature runs, a changed byte is refused and the cached verified copy keeps running, no cached copy shows the load error, no key behaves as before.
+
+## CR-2026-313 · The payroll key is written only into the super-admin's bundle, marked by a bundle flag (202612111600)
+- Architectural (owner approval 10 Dec 2026) · FR-AUTH-10, RISK-03. `remote_admin.js`, `build_single.js`, `unlock.js`. Admins can still derive every key from the admin key box by design.
+
+## CR-2026-312 · Password keys use 600,000 PBKDF2 iterations; older bundles still open and are re-wrapped at the next user publish; 12-character minimum for new passwords (202612111600)
+- Architectural (owner approval 10 Dec 2026) · FR-AUTH-09, NFR-SEC-03, RISK-09. The iteration count is stored per bundle (`it`). Sign-in measured at about 0.3 s on a desktop. Publish users only after this version has reached every device (older versions cannot open the new bundles).
+
+## CR-2026-311 · Content Security Policy for the app, logging blocked requests; OCR (tesseract.js) served from lib/ with verified worker and core (202612111600)
+- Architectural (owner approval 10 Dec 2026) · FR-AUTH-11, NFR-SEC-11, ADR-0019, RISK-07, RISK-19. A request to an unlisted host is refused and logged once as `csp_block`. Verified with a local build: the 67 platform pages and the admin screen behave as the published app with no blocked request; OCR reads a test image.
+
+## CR-2026-310 · Every outside library loads from the platform's lib/ folder with SRI; workers built from verified text (202612111600)
+- Architectural (owner approval 10 Dec 2026) · FR-AUTH-08, NFR-SEC-10, RISK-07. SheetJS, JSZip for workers, pdf.js and its worker, qrcodejs, Leaflet and its CSS, markercluster, GoogleMutant at the same versions from npm. Also fixes a race in the jurisdiction map when the Google key fails before the Google layer is ready.
+
+## CR-2026-309 · Publishing token, ElevenLabs key and log key are no longer saved in the browser; they stay in the encrypted bundle and in memory (202612111600)
+- Architectural (owner approval 10 Dec 2026) · FR-AUTH-07, NFR-SEC-09, RISK-18. Old copies are removed at sign-in; an admin keeps them for that session only and publishes users once to store a missing key in the bundle.
+
 ## CR-2026-308 · Operations room: Facilitation gets its weekly series (202612111534)
 - Minor · FR-GEO-10, FR-GEO-33. Found on the owner's signed-in session while checking CR-2026-305 on the real figures: only Transactions had a weekly series, so the status wall showed Facilitation as a bare total and the trend scene drew a single line. `web/tl_leadmap.js`: when the map figures of Facilitation carry no history, its 12 weekly values come from its daily requests (each week is 7 days ending on the last day of data), so its status row, wall card and trend line show last week against its own average like Transactions. Payroll stays a total: its headline figure is a level read at uneven dates, not a weekly flow. Aggregated figures already in the page; no change to keys, vault, build or external services. Verified on the local synthetic build (two lines in the trend scene, no panel on the map, no page errors) and, before the change, read on the real session: 12 full weeks of daily requests are present. Real-session checks of CR-2026-305 at 1600×900: no panel or title on the map, the three status rows, the camera moved in on the top three governorates, the four scenes opened with nothing clipped, no errors.
 

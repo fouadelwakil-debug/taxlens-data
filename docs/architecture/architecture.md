@@ -223,8 +223,11 @@ sequenceDiagram
 
 | Concept | Implementation |
 |---|---|
-| **Encryption** | WebCrypto only. AES-256-GCM with random 96-bit IVs. PBKDF2-SHA256 200k for password keys. RSA-OAEP-256 for password-change requests. HMAC-SHA256 for blind indexes |
+| **Encryption** | WebCrypto only. AES-256-GCM with random 96-bit IVs. PBKDF2-SHA256 for password keys: 600k for bundles written since CR-2026-312 (count stored per bundle as `it`), 200k for older ones. RSA-OAEP-256 for password-change requests. HMAC-SHA256 for blind indexes |
 | **Authorisation** | Groups (`admin`, `ret_team`, `reta_team`) + per-user platform list + per-user screens (`s`) and disabled features (`x`) + grants (`grant_force`, `grant_announce`, `grant_studio`, `grant_mon_<platform>`) |
+| **App integrity** | Releases signed with the owner's ECDSA P-256 key; the portal runs only a verified app (ADR-0017). Libraries load from `lib/` with SRI; workers run from verified text |
+| **Content Security Policy** | Allow-list for where the app may send data and load scripts; blocked requests logged (ADR-0019) |
+| **Secrets on devices** | Tokens and service keys only in the encrypted bundle and in memory, never in browser storage (CR-2026-309) |
 | **Data minimisation** | Only aggregates are published. Registration numbers are used only to de-duplicate and are never written to output (`simp`) |
 | **Data-driven UI** | `dash.data(id)` registry + `dash.onData`. Modules draw when their data is present |
 | **Chart guard** | Prevents any empty chart rendering on any platform |
@@ -250,6 +253,9 @@ See [`/adr`](../adr/). Index:
 | 0006 | Platform registry and per-platform key isolation | Accepted |
 | 0007 | Blind-index sharded record lookup | Accepted |
 | 0008 | Supabase for real-time features only | Accepted |
+| 0017 | Signed app releases, checked by the portal | Accepted (in force once the public key is set) |
+| 0018 | Move the app to its own repository | Proposed |
+| 0019 | Content Security Policy for the app | Accepted |
 
 ---
 
