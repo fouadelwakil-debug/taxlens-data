@@ -46,6 +46,7 @@
 | FR-UX-39 | UX | `TL_NAV_HIST` | Open Transactions, two pages, then Facilitations: Back walks the same places in reverse down to the home page; Forward returns |  |
 | FR-UX-40 | UX | `TL_IMAP_LINK` | Paste #p=simp&t=<page> before sign-in: that page opens and Back goes to the home page; a link to a system the user does not hold opens nothing; reload on a page returns to it |  |
 | FR-UX-41 | UX | `crumbCover` | Press the system part of the path: the other systems are listed and choosing one opens it; open a header menu with the keyboard and move with the arrows; open the offices map in full screen: Tab does not reach the path |  |
+| FR-UX-42 | UX | `tly-ov` | On a device that remembers an Intelligence in Motion user open the portal: the name is drawn; enter a wrong password: the name and the card shake; enter the right one: the screen zooms into T and the home opens; with reduced motion the name is simply there; a device on the current design shows the current sign-in screen |  |
 | FR-NOT-01 | Notifications | `dismissed notifications are kept in localStorage and IndexedDB` | Publish notice; dismiss; sign in again |  |
 | FR-DATA-01 | Data update | `مركز تحديث البيانات` | Run update; inspect network: only encrypted payloads | NFR-PRIV-01, ADR-0005 |
 | FR-DATA-02 | Data update | `disposals data upload (tasrofat.xlsx)` | Upload sheet; weekly totals match source | NFR-PRIV-01, ADR-0005 |

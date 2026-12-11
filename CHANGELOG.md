@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-334 · Chats: automatic notices fold across days (202612111746)
+- Minor · FR-CHAT-02. `web/tl_chat.js`: a run of three or more automatic notices is one line even when it crosses midnight; the line names the first and last day, and the day separators inside it show only when it is opened. Checked on the chat mock (6 notices over 3 days: one line; opened: 3 days, 6 notices).
+
+## CR-2026-333 · Intelligence in Motion sign-in «الحروف بس»: the product name drawn large (202612111746)
+- Minor · FR-UX-42 (new), FR-UX-17. `web/tl_im_type.js` (new), `web/index.html`. The owner chose it from a preview of seven ideas (`design/login-type/` in the source repo). Visual layer for `<html data-im="1">` only: the name is drawn letter by letter over a red rule, the rule runs while the password is checked, a wrong password shakes the name and the card, a correct one zooms into T and leaves. No change to fields, ids, sign-in logic, keys or the Content-Security-Policy; no new external host. The current design and Lens keep their sign-in screens. Checked on the local build at 1440×900 and 390×800: draw, wrong password, right password, English, reduced motion, current design untouched.
+
 ## CR-2026-332 · Chat password path removed; admins seal notices of every platform (202612111745)
 - Architectural (owner approval 11 Dec 2026) · ADR-0021, RISK-22, RISK-26, RISK-21. Users re-published: 7 of 7 bundles carry a chat secret and a chat profile, bundles are 2 KB, 54 of 60 notices sealed and `upd` sealed. Live check: the owner's chat signed in with the secret (request held `cs,u`, no password). `provision` version 7 answers 410 to a password and 401 to a wrong secret. The admin now seals notices with the key of any platform it can derive, so the last plain ones (property tax report dates) are sealed at the next publish.
 
