@@ -129,6 +129,7 @@
 | FR-GEO-30 | Geography | `GIM-20:` | Open the interactive map, «التحليل», «الفجوة عن الإيقاع»: the governorates carry the gap colours on the same map as the columns, the six largest gaps are labelled, and the enlarged Delta sits above the key |  |
 | FR-GEO-31 | Geography | `GIM-21:` | Open «الشكل», «الأقواس»: arcs and nodes over the same map, names readable above them; open «المأموريات»: a circle per office, hovering names it, pressing opens its governorate |  |
 | FR-GEO-32 | Geography | `GIM-22:` | Open «الشكل», «أعمدة مقسومة»: two-coloured columns on the same map as the plain columns; play the timeline: the parts grow on one scale |  |
+| FR-GEO-33 | Geography | `GIM-24:` | On a phone open the interactive map, «العرض», the presentation: the key and its line are at the bottom of the screen with no empty band under them |  |
 | FR-GEO-33 | Geography | `مشاهد الغرفة` | Home → 🖥 غرفة العمليات: wait through one round (map, الحالة, الاتجاه, المحافظات) or press the buttons; in the map scene the view moves in on three governorates after about 3 seconds and returns |  |
 | FR-GEO-34 | Geography | `تحديث تلقائي` | Leave the room open on a wall screen: the pointer hides, the screen stays on; after a data publish the figures change and the top bar shows the time of the refresh |  |
 | FR-TSRF-14 | Transactions | `ids:['geo','imap','ofcmap','frn']` | Open the Map section: the switch lists the four views; Foreigners opens its page with Foreigners selected; Interactive shows no Foreigners switch in its top bar |  |
