@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612111648`.
+Priority: all listed requirements are **implemented** in build `202612111725`.
 
 
 ## Portal
@@ -29,6 +29,15 @@ Priority: all listed requirements are **implemented** in build `202612111648`.
 | **FR-AUTH-10** | The payroll (pay) key shall be written only into the super-admin's bundle; the super-admin is marked in the bundle (sa), with the original username as fallback for older bundles. | Publish users; a non-super bundle holds no pay key |
 | **FR-AUTH-11** | The app shall carry a Content-Security-Policy that limits where it may send data (connect-src) and load scripts from, forbids plugins and foreign form targets, and logs any blocked request to the activity log once per session. | fetch to an unlisted host is refused and csp_block is logged |
 | **FR-AUTH-12** | The simp platform index files (simpr/index.json, simpr20/index.json, simpx/meta.json) shall be encrypted with the simp platform key when published; the app reads both the encrypted and the older plain form. | Publish a weekly report; the index on GitHub is {v:2,iv,ct} and the report list still opens |
+| **FR-AUTH-13** | Notice texts in vault.json shall be encrypted with the key of the platform they belong to, and the admin update metadata (upd) with the admin key; readers decrypt with the keys they hold and still read the older plain form. | Publish a data update; vault.json notices carry tx and no text; signed-in users see the text in the bell |
+| **FR-AUTH-14** | The chat shall sign in with the chat secret from the user's bundle; the password shall never be sent to the chat server (ADR-0021). | Sign in after the users are published; the request to provision carries cs and no p |
+| **FR-AUTH-15** | Session secrets shall not be stored in browser storage in plain form: the chat token stays in memory, and the bundle kept for the reload after an update is encrypted with a one-time non-extractable key. | Update the app while signed in; sessionStorage tl_resume has iv and ct only and is gone after the reload |
+
+## Story
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-STORY-14** | Story scene fingerprints shall be keyed (HMAC with a platform key) so a narration cannot be confirmed from the public file; older fingerprints are accepted until the next voice run replaces them. | Run the voice for a story; every scene h starts with k and the audio still plays |
 
 ## Portal
 
@@ -36,6 +45,7 @@ Priority: all listed requirements are **implemented** in build `202612111648`.
 |---|---|---|
 | **FR-PORT-04** | Once the owner's public signing key is set in the portal, the portal shall run only an app whose ECDSA P-256 signature (app.html.sig, app-v2.html.sig) verifies, re-check the cached copy each time, and otherwise keep running the last verified copy. | Change one byte of app.html: the portal keeps the cached copy and shows the unsigned notice |
 | **FR-PORT-05** | The portal shall accept a signature made with any key in its PUBKEYS list (the owner's key and the key of the automatic release workflow), and reject the app when no key verifies. | Tamper with app.html: the portal keeps the last verified copy; a release signed by either key runs |
+| **FR-PORT-06** | The portal shall not run inside a frame from another origin; frames from its own origin (studio, preview) are allowed. | Open the portal in an iframe on another site: the top page goes to the portal |
 
 ## Admin
 

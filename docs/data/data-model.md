@@ -34,18 +34,19 @@ vault.json
 ├── access
 │   ├── groups   { <groupId>: { name, platforms: [id|'*'], admin?: bool } }
 │   │            current: admin, ret_team (tsrf), reta_team (reta)
-│   └── users    { <SHA-256("tl:"+username) hex>: { salt, iv, ct, rev, it } }
+│   └── users    { <SHA-256("tl:"+username) hex>: { salt, iv, ct, rev, it, cx } }
 │                ct = AES-GCM(KEK, UserBundle); KEK = PBKDF2-SHA256(password, salt, it); it = 600 000 for bundles written since CR-2026-312, missing = 200 000
 │                rev increments on every admin change → triggers sign-out of open sessions
+│                cx = AES-GCM(boxKey, { cv: SHA-256(chat secret) hex, k: [platforms], a, x, name }) — the chat server's view of the user (CR-2026-326, ADR-0021); boxKey = HMAC(service-role key, "chatbox:v1") is known to the chat server and fetched by an admin when publishing users
 ├── vault        { tsrf|reta|simp|pay: { iv, ct } }   AES-GCM(platformKey, PlatformData)
 ├── admin        { iv, ct }   AES-GCM(adminKey, directory of users: name, group, platforms, …)
 ├── pk           { iv, ct }   AES-GCM(adminKey, { <platform>: platformKey })  lets admins gain keys of new platforms
 ├── pwPub        JWK RSA-OAEP-256 public key   for password-change requests
 ├── pwPriv       { iv, ct }   private key wrapped with adminKey
-├── notices      [ { id, plat: <id>|'all', type: 'data'|'msg', at, text } ]   kept 30 days
+├── notices      [ { id, plat: <id>|'all', type: 'data'|'msg', at, tx: { iv, ct } } ]   kept 30 days; tx = AES-GCM(platformKey of plat, text) since CR-2026-325; plat 'all' keeps a plain `text` (admin messages to everyone, no figures). Older entries with a plain `text` are still read and are sealed at the next publish
 ├── uiAll        'v1'|'v2'    default UI for everyone
 ├── story        story settings (voices, enabled platforms, scenes on/off, scene order per story: order.<plat>=[scene ids])
-├── upd          update metadata
+├── upd          update metadata (source file names and times): { v: 2, iv, ct } = AES-GCM(adminKey, …) since CR-2026-325; the plain form is still read
 ├── layout       (optional) layout settings
 │   (each vault.<plat> box may carry z:1 = JSON gzipped before AES-GCM; readers accept both, CR-2026-035)
 ├── goals        (optional) national goal per system, each {iv, ct} encrypted with that platform's key (ADR-0010)
@@ -66,6 +67,8 @@ vault.json
 | `s` | Allowed screens per platform `{tsrf:[tabIds], …}`; `null` = all | Per user |
 | `x` | Disabled features / grants (`grant_force`, `grant_announce`, `grant_studio`, `grant_mon_<plat>`) | Per user |
 | `r` | Can generate reports | Per user |
+| `cs` | Chat secret, 256 random bits (base64url). The chat signs in with it instead of the password (CR-2026-326, ADR-0021) | All, from the first user publish after CR-2026-326 |
+| `pd` | Padding so every bundle is at least 2 KB and a multiple of 1 KB; the admin bundle no longer stands out by size (CR-2026-328) | All |
 | `ui` | Design for this user. Since CR-2026-044 everyone gets `lux` (2027 design, ADR-0009); `legacy` keeps the old look as a fallback (also `?legacy` in the URL or `localStorage.tl_legacy=1`). Older values `clean`/`pro` now map to `lux`. Since CR-2026-200 `lens` gives the user the Lens design («الموقف الحالي», FR-UX-12…15) on top of `lux`; admins set it per user or for a whole group at once | Per user |
 
 ### 2.2 PlatformData (decrypted)
@@ -88,8 +91,9 @@ Every platform blob decrypts to `{ <dataId>: dataset }`. Each dataset is registe
 |---|---|---|
 | Cache Storage `tl-v1` | `app-v1`, `app-v2`, `vault` | Cached app and last vault (offline) |
 | Cache Storage `tl-shell-v3` | portal shell files | Service worker |
-| localStorage | `tl_ui`, `tl_sz`, `tl_cv_<ui>`, `tl_sig_<ui>` (signature of the cached app, ADR-0017), `tlchat_rt_<uhash>`, dismissed notices | Preferences, cached version, chat refresh token. Never tokens or service keys: `tl_gh_token`, `tl_el_key` and `tl_log_key` are removed at sign-in (CR-2026-309) |
-| IndexedDB | remember-me key + encrypted password; folder handle for data update centre; dismissed notices | Non-extractable keys |
+| localStorage | `tl_ui`, `tl_sz`, `tl_cv_<ui>`, `tl_sig_<ui>` (signature of the cached app, ADR-0017), dismissed notices | Preferences, cached version. Never tokens or service keys: `tl_gh_token`, `tl_el_key` and `tl_log_key` are removed at sign-in (CR-2026-309); the chat refresh token lives in memory only and old `tlchat_rt_*` entries are removed (CR-2026-327) |
+| sessionStorage | `tl_resume` (only for the reload after an app update) | `{u, iv, ct, plat, tab, y, ts}`: the session bundle encrypted with a one-time non-extractable key from IndexedDB `tl_resume`; both are deleted on the next load (CR-2026-327). A plain copy is never written or accepted |
+| IndexedDB | remember-me key + encrypted password; one-time resume key `tl_resume` (CR-2026-327); folder handle for data update centre; dismissed notices | Non-extractable keys |
 
 ## 4. External data (Supabase)
 

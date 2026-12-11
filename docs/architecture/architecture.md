@@ -257,6 +257,7 @@ See [`/adr`](../adr/). Index:
 | 0018 | Move the app to its own repository | Deferred |
 | 0019 | Content Security Policy for the app | Accepted |
 | 0020 | Automatic build, signing and publishing on GitHub | Accepted |
+| 0021 | Chat sign-in without the password | Accepted |
 
 ---
 

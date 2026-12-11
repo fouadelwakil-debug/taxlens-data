@@ -2,6 +2,27 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-331 · SheetJS 0.20.3 (202612111725)
+- Minor · RISK-31. `web/vendor/xlsx.full.min.js` from cdn.sheetjs.com (the npm registry stops at 0.18.5), identical to the official tarball. Read/write checked in the app and in a worker.
+
+## CR-2026-330 · Video-room links accept https only; the portal refuses to run inside another site's frame (202612111725)
+- Minor · RISK-28, RISK-29, FR-PORT-06 (new). `web/mon_video.js`; portal `index.html`.
+
+## CR-2026-329 · Story scene fingerprints keyed with a platform key (202612111725)
+- Major · RISK-23, FR-STORY-14 (new). `web/tl_story.js` (`TL_STORY_HASH(text, key)`, `TL_STORY_HMATCH`), `build/remote_admin.js`, `web/tl_studio.js`, `web/tl_hellomgr.js`. Recorded audio is recognised by the old or the new fingerprint, so the next voice run only rewrites fingerprints and records nothing again.
+
+## CR-2026-328 · User bundles padded to the same size bands (202612111725)
+- Minor · RISK-25. `build/remote_admin.js`: field `pd` makes each bundle at least 2 KB and a multiple of 1 KB. Takes effect at the next user publish.
+
+## CR-2026-327 · No session secrets in browser storage: chat token in memory, update-reload copy encrypted (202612111725)
+- Major · RISK-24, FR-AUTH-15 (new). `web/tl_chat.js` (old `tlchat_rt_*` removed), `web/tl_version.js` (one-time non-extractable key in IndexedDB `tl_resume`). Tested: the stored copy holds only iv and ct, the user is signed back in, and both copies are gone after the reload.
+
+## CR-2026-326 · Chat signs in with a chat secret, never the password (ADR-0021) (202612111725)
+- Architectural (owner approval 11 Dec 2026) · RISK-22, RISK-26, FR-AUTH-14 (new), ADR-0021. `build/remote_admin.js` (chat secret `cs` in each bundle, chat profile `cx` encrypted with the box key), `build/unlock.js`, `web/tl_chat.js`, `backend/supabase/provision.ts` (deployed as version 6; wrong or malformed secrets refused, tested). The password path stays until the users are re-published, then it is switched off.
+
+## CR-2026-325 · Notice texts and update metadata encrypted in vault.json (202612111725)
+- Architectural (owner approval 11 Dec 2026) · RISK-21, RISK-27, FR-AUTH-13 (new). New `web/tl_seal.js`; `build/unlock.js`, `build/remote_admin.js`, `web/tl_update_center.js`. Tested on a local build: sealed notices carry no figures, open with the platform key after sign-in, and show in the bell; general notices stay readable. Copies published since 22 Nov remain in Git history. Security test report: 11 Dec 2026.
+
 ## CR-2026-324 · Interactive map: the wall mode is removed; an old link that names it opens the columns shape (202612111648)
 - Minor (owner's decision 11 Dec 2026) · FR-GEO-37 (new). `web/tl_imap.js` only: the interactive map's wall mode (a full-screen turn between shapes every 12 seconds with a data re-read every 5 minutes) had no button and no entry in the shape lists; the owner chose to remove it. Removed: its two functions and timers, its name, help and menu texts, the ask-box word, and its branches in sizing, the full view, Escape, the engine's keep rule and the redraw rate. A link `#imap=<platform>|wall` could still set the mode and left the map in a half state; it now opens the columns shape. The operations room's wall-screen behaviour (`web/tl_leadmap.js`, FR-GEO-34) is not touched. No change to data, calculations, keys or the build. Released through the release workflow (ADR-0020): built and signed by CI, signature valid against the portal's CI key. Tested locally on synthetic data: the old link lands in the same state as a columns link (the same test fails on the build before the removal), no list offers the mode, the presentation starts and Escape ends it, the story starts; earlier map tests pass. Not tested: the property-tax platform's map, a real device.
 

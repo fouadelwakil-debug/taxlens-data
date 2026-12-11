@@ -19,8 +19,13 @@
 | FR-AUTH-10 | Access | `if(p==='pay'&&!sup)return` | Publish users; a non-super bundle holds no pay key | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-AUTH-11 | Access | `Content-Security-Policy` | fetch to an unlisted host is refused and csp_block is logged | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-AUTH-12 | Access | `window.TL_IDX_OPEN=function` | Publish a weekly report; the index on GitHub is {v:2,iv,ct} and the report list still opens | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-13 | Access | `window.TL_VAULT_SEAL=function` | Publish a data update; vault.json notices carry tx and no text; signed-in users see the text in the bell | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-14 | Access | `window.__TL_CHATCRED=body.cs?` | Sign in after the users are published; the request to provision carries cs and no p | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-15 | Access | `indexedDB.open('tl_resume'` | Update the app while signed in; sessionStorage tl_resume has iv and ct only and is gone after the reload | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-STORY-14 | Story | `window.TL_STORY_HMATCH=function` | Run the voice for a story; every scene h starts with k and the audio still plays | RISK-02 |
 | FR-PORT-04 | Portal | `index.html:function vfy(h,sig)` | Change one byte of app.html: the portal keeps the cached copy and shows the unsigned notice | NFR-PERF-01, NFR-AVL-02, ADR-0004 |
 | FR-PORT-05 | Portal | `index.html:var PUBKEYS=[` | Tamper with app.html: the portal keeps the last verified copy; a release signed by either key runs | NFR-PERF-01, NFR-AVL-02, ADR-0004 |
+| FR-PORT-06 | Portal | `index.html:window.top===window.self` | Open the portal in an iframe on another site: the top page goes to the portal | NFR-PERF-01, NFR-AVL-02, ADR-0004 |
 | FR-ADM-01 | Admin | `user management inside the shared file` | Create user; sign in as them | NFR-SEC-06, RISK-02, RISK-03 |
 | FR-ADM-02 | Admin | `دمج: اللي غيّرته انت بيتطبق` | Two admins edit different users; both changes kept | NFR-SEC-06, RISK-02, RISK-03 |
 | FR-ADM-03 | Admin | `admin force-update` | Set force; clients reload | NFR-SEC-06, RISK-02, RISK-03 |
