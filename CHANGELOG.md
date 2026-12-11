@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-317 · App signing switched on: the portal holds the owner's public key; release 202612111600 signed
+- Architectural (owner approval 10 Dec 2026) · ADR-0017, FR-PORT-04, NFR-SEC-06, RISK-05 resolved. Key created on the owner's computer; `app.html.sig` and `app-v2.html.sig` verified against the published files before the portal key was set. From now on every release is signed before `version.json` (CLAUDE.md rule 4).
+
+## CR-2026-316 · Supabase: the provision function reads each bundle's iteration count; RLS helper functions no longer callable by anon
+- Architectural (owner approval 10 Dec 2026) · RISK-12, FR-AUTH-09. `backend/supabase/provision.ts` (now kept in the source repository) used a fixed 200,000 iterations, so chat and monitoring sign-in would have failed after users are re-published at 600,000. Migration `security_definer_helpers_not_for_anon`. Checked: provision answers, a signed-in member still reads channels, messages and monitoring items.
+
 ## CR-2026-315 · ADR-0018 proposed: move the app to its own repository so the admin publishing token can touch data only (docs only)
 - Architectural, proposed · RISK-02 · `docs/adr/0018-separate-app-repository.md`. Waits for the owner to create the repository.
 

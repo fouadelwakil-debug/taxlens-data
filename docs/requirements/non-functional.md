@@ -15,7 +15,7 @@ Organised by ISO/IEC 25010 quality characteristics. **Status** gives today's mea
 | **NFR-SEC-03** | Password-derived keys resist offline guessing | PBKDF2-SHA256 ≥ 600,000 iterations (OWASP); minimum password length ≥ 12 for new passwords | Met for new and re-published bundles (CR-2026-312); remaining 200,000 bundles are re-wrapped at the next user publish |
 | **NFR-SEC-04** | Per-platform isolation | A user without platform key K cannot read platform K | Met |
 | **NFR-SEC-05** | Revocation | Revoked user signed out ≤ 2 min; platform key rotated after revoking anyone who had it | Partial (sign-out met; key rotation not a documented step) |
-| **NFR-SEC-06** | Integrity of the app delivered to users | App release is verifiable (signed hash or protected branch + 2-person review) | Ready (ADR-0017, CR-2026-314): met once the owner's public key is set in the portal |
+| **NFR-SEC-06** | Integrity of the app delivered to users | App release is verifiable (signed hash or protected branch + 2-person review) | Met (CR-2026-317): releases signed with the owner's key, checked by the portal |
 | **NFR-SEC-07** | Secrets not exposed in public files | No API keys or tokens in plaintext in the repo | Gap (Google Maps key, RISK-04) |
 | **NFR-SEC-09** | Secrets not kept on the device | Tokens and service keys only in the encrypted bundle and in memory; none in localStorage | Met (CR-2026-309) |
 | **NFR-SEC-10** | Third-party code integrity | Every library pinned and loaded with SRI from the platform's lib/ folder; workers built from verified text | Met (CR-2026-310, CR-2026-311) |

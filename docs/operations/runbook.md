@@ -60,6 +60,8 @@
 
 ## 5a. Signing key (ADR-0017)
 
+- **In place since 2026-12-11.** The private key is in `%USERPROFILE%\TaxLens-Key` on the owner's Windows computer; the signing kit is `Documents\TaxLens-Signing` (`sign_app.js`, `1-make-key.cmd`, `2-sign-app.cmd`). To sign a release: put the new `app.html` and `app-v2.html` in that folder, double-click `2-sign-app.cmd`, then commit the two `.sig` files it writes.
+
 - **Create once** on the owner's computer, inside `taxlens-src`: `node tools/sign_app.js keygen <path outside any repository>/taxlens-signing.jwk`. Keep a copy in the password manager. Copy the printed public key into `PUBKEY` in the portal's `index.html` and publish the portal.
 - **Every release:** after committing `app.html` and `app-v2.html`, run `node tools/sign_app.js sign <key file> app.html app-v2.html` in `taxlens-data`, check with `node <taxlens-src>/tools/sign_app.js verify '<public key>' app.html app-v2.html`, commit the two `.sig` files, then commit `version.json`.
 - **Key lost:** generate a new key, update `PUBKEY` in the portal, sign the current release.
