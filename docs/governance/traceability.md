@@ -50,6 +50,7 @@
 | FR-UX-42 | UX | `tly-ov` | On a device that remembers an Intelligence in Motion user open the portal: the name is drawn; enter a wrong password: the name and the card shake; enter the right one: the screen zooms into T and the home opens; with reduced motion the name is simply there; a device on the current design shows the current sign-in screen |  |
 | FR-UX-43 | UX | `window.TL_UIRAW!=='current'` | Sign in as a normal user: html has data-im=1; set a user to the fallback: no data-im |  |
 | FR-UX-44 | UX | `EN-S9: two texts that carry a name` | Choose English and go through home, Transactions, Facilitation and Monitoring page by page: no Arabic text remains except the language switch and names that come from the data |  |
+| FR-UX-45 | UX | `if(!fresh)b.classList.remove('im-in')` | Open Transactions and Facilitation and click every side-menu item: the six side items never drop out of sight, and only one short pane fade plays per click |  |
 | FR-NOT-01 | Notifications | `dismissed notifications are kept in localStorage and IndexedDB` | Publish notice; dismiss; sign in again |  |
 | FR-DATA-01 | Data update | `مركز تحديث البيانات` | Run update; inspect network: only encrypted payloads | NFR-PRIV-01, ADR-0005 |
 | FR-DATA-02 | Data update | `disposals data upload (tasrofat.xlsx)` | Upload sheet; weekly totals match source | NFR-PRIV-01, ADR-0005 |
