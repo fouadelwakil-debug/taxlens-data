@@ -10909,7 +10909,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612120030',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612120107',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -20165,6 +20165,76 @@ html[data-im="1"]:not([lang="en"]) body #tlx2-tools:not(#_){left:calc(29px + env
 html[data-im="1"][lang="en"] body #tla-fab:not(#_),html[data-im="1"][lang="en"] body #tlm-fab:not(#_){left:auto!important;right:calc(22px + env(safe-area-inset-right,0px))!important}
 html[data-im="1"][lang="en"] body #tlx2-tools:not(#_){left:auto!important;right:calc(29px + env(safe-area-inset-right,0px))!important}
 }
+</style><style>/* TAX Lens · Intelligence in Motion · compact page header and one row of view chips (CR-2026-348, FR-UX-49).
+   Stage 2 of the page layout the owner approved from an interactive preview (design/phone-layout/ in the source repo),
+   for Transactions and Facilitation only; the other systems keep their headers.
+   - The system's figures share one card (red rule on top), on one line, instead of loose columns.
+   - Wide screens: the title and the card sit side by side, so the header is one band instead of three.
+   - Phones: the title, the data date and the launch line take two short lines; the breadcrumb is not shown there
+     (the dock gives the section and the chips give the view); wide screens keep it.
+   - The views of the open section are one row of chips in a floating pill that stays under the top bar while the page scrolls.
+   Styles only: no markup, control or behaviour of the platform is changed. */
+
+/* the figures: one card, one line */
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-k:not(#_){display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;gap:0!important;margin:0!important;padding:0!important;background:#fff!important;border:1px solid var(--im-line,#E4E8F0)!important;border-top:3px solid var(--im-red-600,#D6202E)!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 8px 26px rgba(15,27,51,.05)!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-k>div:not(#_){display:flex!important;flex-direction:column!important;justify-content:flex-end!important;min-width:0!important;margin:0!important;padding:10px 16px 11px!important;border:0!important;border-inline-start:1px solid #EEF1F5!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-k>div:first-child:not(#_){border-inline-start:0!important;padding-inline-start:16px!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-k .l:not(#_){font-size:12.5px!important;font-weight:700!important;line-height:1.35!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-k .v:not(#_){font-size:24px!important;line-height:1.5!important;font-weight:800!important;white-space:nowrap!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-k .n:not(#_){font-size:12px!important;line-height:1.35!important;min-height:16px;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+/* the red rule moves from under the title to the top of the card */
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .row:not(#_){padding-bottom:0!important;margin-bottom:0!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .row:not(#_)::after{content:none!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero>*:not(#_){min-width:0}
+
+/* the views of the open section: chips that stay in reach */
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp)>.im-nav:not(#_){position:sticky;top:calc(var(--v2-top,64px) + 2px);z-index:6;margin:0!important;padding-block:6px 12px!important;background:none!important;pointer-events:none}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp)>.im-nav .im-nav-v:not(#_){pointer-events:auto;border:1px solid var(--im-line,#E4E8F0)!important;background:rgba(255,255,255,.96)!important;padding:4px!important;gap:2px!important;border-radius:999px!important;box-shadow:0 6px 18px rgba(15,27,51,.08);scrollbar-width:none}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp)>.im-nav .im-nav-v:not(#_)::-webkit-scrollbar{display:none}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp)>.im-nav .im-nav-v button:not(#_){min-height:36px;padding:0 16px;border-radius:999px;font-size:13.5px}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp)>.im-nav .im-nav-v .im-th:not(#_){border-radius:999px}
+
+/* from 1000px the page scrolls inside <body>, which already starts under the top bar */
+@media (min-width:1000px){html[data-im="1"] body :is(#plat-tsrf,#plat-simp)>.im-nav:not(#_){top:6px}}
+/* on phones sideways overflow is hidden on <body> and on the system's section, which makes each a scroll container that never
+   scrolls and stops anything from sticking; clipping does the same job without that side effect (browsers that do not know `clip` keep `hidden`) */
+html.mg[data-im="1"] body{overflow-x:clip!important}
+html.mg[data-im="1"] body :is(#plat-tsrf,#plat-simp).mg-p:not(#_){overflow-x:clip!important}
+
+/* wide screens: title and figures side by side */
+@media (min-width:1181px){
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero:not(#_){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"row k" "bar bar";column-gap:28px;row-gap:14px;align-items:center}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero>*:not(#_){grid-column:1/-1}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero>.row:not(#_){grid-area:row}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero>.tlx-k:not(#_){grid-area:k}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero>.tlx-bar:not(#_){grid-area:bar}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .row:not(#_){flex-wrap:wrap;align-items:flex-end;justify-content:flex-start!important;gap:6px 16px}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .row h1:not(#_){font-size:clamp(30px,2.6vw,38px)!important;line-height:1.35!important}
+}
+@media (min-width:901px) and (max-width:1180px){
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-k:not(#_){margin-top:14px!important}
+}
+
+/* phones */
+@media (max-width:900px){
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .row:not(#_){display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:2px 10px!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .row>div:first-child:not(#_){display:contents!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .row h1:not(#_){flex:1 1 auto;min-width:0;margin:0!important;font-size:22px!important;line-height:1.5!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .row .tlx-fresh:not(#_){order:2;flex:none;margin:0!important;font-size:11px!important;padding:2px 8px!important;min-height:0!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .row .sub:not(#_){order:3;flex:1 1 100%;margin:0!important;font-size:12.5px!important;line-height:1.5!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-k:not(#_){margin-top:12px!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-k>div:not(#_),html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-k>div:first-child:not(#_){padding:9px 10px 10px!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-k .l:not(#_){font-size:11px!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-k .v:not(#_){font-size:19px!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-k:has(>div:nth-child(4)) .v:not(#_){font-size:16.5px!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-k .n:not(#_){font-size:10.5px!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-k .tlx-i:not(#_){display:none!important}
+html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-bar:not(#_){margin-top:10px!important}
+}
+/* wherever the phone shell runs (a phone, upright or sideways) the dock gives the section and the chips give the view */
+html.mg[data-im="1"] body :is(#plat-tsrf,#plat-simp)>#tlp-crumb:not(#_){display:none!important}
+/* a phone held sideways or a small tablet: with the phone shell on, the page has no side lanes of its own, so the header keeps a margin */
+@media (min-width:701px){html.mg[data-im="1"] body :is(#plat-tsrf,#plat-simp)>:is(.tlx-hero,.im-nav):not(#_){padding-inline:16px!important}}
 </style><script>/* TAX Lens · Intelligence in Motion · Cinematic Motion Orchestrator (CR-2026-203).
    The single owner of script-driven motion (Web Animations API + View Transition API). CSS owns hover/focus through the --im-d-* tokens.
    Honours prefers-reduced-motion: nothing moves, content is simply there. */
