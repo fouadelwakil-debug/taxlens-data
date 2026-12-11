@@ -141,7 +141,7 @@ The bundle has **95 inline scripts** and 21 style blocks. Grouped by responsibil
 | **Collaboration** | Chat, DMs, announcements, tasks, weekly summary (Supabase) | `المحادثات (Supabase)` |
 | **Monitoring** | Media monitoring tabs, analysis, video room, report, run trigger | `تبويب «رصد»` |
 | **Geo** | Egypt geometry, offices directory, interactive maps, full-screen maps | `TL_EG_PATHS` · `TL_OFFICES` |
-| **Cross-cutting** | Version check & force update, chart guard, i18n AR/EN, motion, responsive net, a11y | `App version check` · `TL_CHARTGUARD` · `TL_EN` |
+| **Cross-cutting** | Version check & force update, chart guard, i18n AR/EN, motion (script-driven motion goes through `TL_IM`; how a page arrives is `tl_im_page.js`, FR-UX-47), responsive net, a11y | `App version check` · `TL_CHARTGUARD` · `TL_EN` · `TL_IM_PAGE` |
 
 **Third-party libraries** bundled: d3 7.9.0, Chart.js 4.4.1, JSZip 3.10.1, jsPDF 2.5.1, PptxGenJS 3.12.0.
 **Loaded on demand from CDN:** SheetJS xlsx 0.18.5, pdf.js 3.11.174, PDFObject 2.1.1, qrcodejs 1.0.0, tesseract.js.
