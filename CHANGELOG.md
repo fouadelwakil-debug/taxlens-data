@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-300 · Interactive map: the presentation inside the full view (202612110345)
+- Minor · FR-GEO-29. The presentation's look predates the full view, so its night stage kept the rail, the zoom buttons, the governorate list and the shape switch on top of it, and the line being presented was faint; they are hidden while it runs and the line is readable. Leaving the presentation closed the full view as well (it gave up the full screen that the full view was using); it now returns to the full view, by the way-out button and by Escape where the key reaches the page. In the browser's own full screen Escape is taken by the browser and ends both, as before. web/tl_imap.js only; no calculation or data changed. Verified on a local build at 1440x900 and 390x844 (gim19) with reruns of gim17, gim18, gim16 and gim12. The spoken tour and a real device were not exercised.
+
 ## CR-2026-299 · Interactive map: story and presentation column scenes on the engine; keyboard in the menus (202612110317)
 - Major · FR-GEO-27, FR-GEO-28 · ADR-0016 (same engine and pinned library; no new external service). The column scenes of the map story and of the presentation were drawn by the old canvas, so the same figures showed on two different maps; they now use the engine, which is set aside between scenes and mounted once per visit. A mount that finishes after the engine was switched off is discarded. Rail menus and the side panel are operable from the keyboard with the focus going in and coming back; Escape closes the side panel before it leaves the full view. Verified on a local build with synthetic data (gim17, gim18 and the earlier map tests). The wall mode (no control starts it in the current screen), the spoken tour, a device without WebGL and a screen reader were not exercised. Every shape other than the columns is still drawn by the canvas.
 

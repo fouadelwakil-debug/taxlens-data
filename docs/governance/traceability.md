@@ -125,6 +125,7 @@
 | FR-GEO-26 | Geography | `__stClose` | Open each rail menu and close it with its ×, with Escape and by pressing the map; choose a shape: the menu closes; choose a governorate: only its card shows; open the drawer from its rail button and close it with its ×; on a phone open a menu over a chosen governorate: one sheet above the rail, the governorate visible above it |  |
 | FR-GEO-27 | Geography | `GIM-17:` | Open the interactive map, «العرض», «قصة الخريطة»: the column scenes show the same map as the interactive map and the other scenes show their own shapes; open «العرض»: the columns play on the night look |  |
 | FR-GEO-28 | Geography | `GIM-18:` | With the keyboard, press Enter on «الشكل»: the focus is on the current shape; arrows move; Escape closes and the focus is back on «الشكل»; press Enter on «اللوحة» then Escape: the panel closes and the map stays in the full view |  |
+| FR-GEO-29 | Geography | `GIM-19:` | Open the interactive map, «العرض», the presentation: no rail, zoom buttons or governorate list, the spoken line is readable; press «اقفل العرض»: the full-screen map and its tools are back |  |
 | FR-TSRF-14 | Transactions | `ids:['geo','imap','ofcmap','frn']` | Open the Map section: the switch lists the four views; Foreigners opens its page with Foreigners selected; Interactive shows no Foreigners switch in its top bar |  |
 | FR-GEO-10 | Geography | `غرفة العمليات الموحّدة` | Home → 🖥 غرفة العمليات; first sign-in of the day |  |
 | FR-GEO-11 | Geography | `من غير إحداثيات منشورة` | Egypt tax map: 📍 المأموريات |  |
