@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612111608`.
+Priority: all listed requirements are **implemented** in build `202612111648`.
 
 
 ## Portal
@@ -247,6 +247,7 @@ Priority: all listed requirements are **implemented** in build `202612111608`.
 | **FR-GEO-34** | While the operations room is open the screen shall be kept awake where the browser allows it, the pointer shall hide after 3 seconds without movement, its panels shall be drawn larger on screens 2200px wide and more, and the room shall rebuild its figures within 30 seconds after the app has pulled newly published data, without a reload (CR-2026-305). The room shall have a visible exit button in its top bar, shall cover the whole window when real full screen is not available, shall reopen by itself after the app reloads itself with the room open, and a new app version published while the room is open shall be applied by itself after the 30-second countdown, at most once every 10 minutes for the same version (CR-2026-307). | Leave the room open on a wall screen: the pointer hides, the screen stays on; after a data publish the figures change and the top bar shows the time of the refresh |
 | **FR-GEO-35** | On phone widths, while the presentation of the interactive map runs, the key and the line under it shall sit at the bottom edge of the screen and the map shall take the height freed by the hidden rail and time bar. | On a phone open the interactive map, «العرض», the presentation: the key and its line are at the bottom of the screen with no empty band under them |
 | **FR-GEO-36** | When English is chosen the interactive map shall show in English its explanatory lines and key lines, the labels written on the map (names with a rank, a figure or a percentage, and the arc labels), and the names the canvas draws on the circles shape, the heat map and every shape in a browser without WebGL. In the full view the heat map shall keep its grid, its dates and its governorate names clear of the top bar, the tools rail, the bottom bar and, from 700px wide, the zoom buttons. | Choose English, open the interactive map in the full view and go through the shapes: no Arabic text remains; open «خريطة الحرارة» in Arabic and in English: every governorate name and date is readable and nothing of the grid sits under a control |
+| **FR-GEO-37** | The interactive map shall offer no wall mode (removed by the owner's decision, 11 Dec 2026); a link that names it shall open the columns shape in the same state as a link that names the columns shape. The operations room's wall-screen behaviour (FR-GEO-34) is separate and unchanged. | Open a link ending #imap=<platform>|wall and sign in: the interactive map opens on the columns shape; no list of shapes offers a wall mode; «العرض» starts and Escape ends it |
 
 ## Transactions
 
