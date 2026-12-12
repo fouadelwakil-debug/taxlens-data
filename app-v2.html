@@ -3700,7 +3700,11 @@ var mq=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
 function off(){if(document.documentElement.getAttribute('data-im')==='1')return true;try{return (mq&&mq.matches)||localStorage.getItem('tl_motion')==='0'}catch(e){return mq&&mq.matches}}
 /* CR-2026-045: قاعدة واحدة لكل المنصات: لو الجهاز طالب تقليل الحركة أو المستخدم قفلها، كل الحركات بتقف (مش بس اللي في الملف ده) */
 (function(){var st=document.createElement('style');st.textContent='html.tl-still *,html.tl-still *::before,html.tl-still *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}';document.head.appendChild(st);
- var ap=function(){document.documentElement.classList.toggle('tl-still',off())};ap();try{mq&&mq.addEventListener&&mq.addEventListener('change',ap)}catch(e){}window.__tlStill=ap})();
+ /* CR-2026-352: the class follows only the device's reduce-motion setting and the user's own switch. With the design flag in <head> (CR-2026-345)
+    off() was already true when this ran, so the rule above cut every transition of Intelligence in Motion (the sign-in letters popped in one by one,
+    the zoom after sign-in ended at once and showed the older home pages). This layer's own effects still stand down for the design through off(). */
+ var still=function(){try{return (mq&&mq.matches)||localStorage.getItem('tl_motion')==='0'}catch(e){return !!(mq&&mq.matches)}};
+ var ap=function(){document.documentElement.classList.toggle('tl-still',!!still())};ap();try{mq&&mq.addEventListener&&mq.addEventListener('change',ap)}catch(e){}window.__tlStill=ap})();
 window.TL_MOTION={set:function(on){try{localStorage.setItem('tl_motion',on?'1':'0')}catch(e){}window.__tlStill&&__tlStill()},on:function(){return!off()}};
 /* 10) المقاسات */
 var D={xs:150,s:300,m:600,l:900},EO='cubic-bezier(.22,1,.36,1)',EIO='cubic-bezier(.65,0,.35,1)';
@@ -10929,7 +10933,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612120312',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612120326',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -18462,7 +18466,7 @@ window.addEventListener('tl-unlocked',function(){var v=want();on(v);ls('tl_desig
 /* كروت الرئيسية */
 function platOfTile(t){var h=t.querySelector('h3');var s=h?h.textContent:'';for(var k in NM)if(s.indexOf(NM[k])>=0)return k;return null}
 function count(b){if(b.__tlx||RM())return;b.__tlx=1;var txt=b.textContent,m=/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/.exec(txt);if(!m)return;var dec=(m[2].split('.')[1]||'').length,end=parseFloat(m[2].replace(/,/g,''));if(!isFinite(end))return;var t0=performance.now();
-  (function f(t){var p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,4);b.textContent=m[1]+(end*e).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+m[3];if(p<1)requestAnimationFrame(f);else b.textContent=txt})(t0)}
+  (function f(t){/* CR-2026-352: clamp at 0: a frame's time can come before t0 on a busy machine (the card read −0.68 billion) */var p=Math.max(0,Math.min(1,(t-t0)/1100)),e=1-Math.pow(1-p,4);b.textContent=m[1]+(end*e).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+m[3];if(p<1)requestAnimationFrame(f);else b.textContent=txt})(t0)}
 var SEEN={},COUNTED={};
 function tiles(){if(!H.classList.contains('tlx'))return;var L=document.querySelectorAll('#tlh2 .tile');L.forEach(function(t,i){var p=platOfTile(t);if(!p||t.__tlx===p)return;t.__tlx=p;t.style.setProperty('--c',PC[p][0]);
   if(!SEEN[p]){SEEN[p]=1;t.style.setProperty('--dl',(i*70)+'ms');t.classList.add('tlx-new')}
@@ -20198,7 +20202,8 @@ function enter(els,o){o=o||{};var y=o.y==null?14:o.y,st=o.stagger==null?45:o.sta
  return [].slice.call(els||[]).map(function(el,i){return animate(el,[{opacity:0,transform:'translate3d(0,'+y+'px,0)'},{opacity:1,transform:'none'}],{duration:o.duration||D.page,delay:d0+i*st,easing:o.easing})})}
 function tween(ms,step,done,ease){if(reduced()||!ms){step(1);done&&done();return}
  var t0=performance.now();ease=ease||function(x){return 1-Math.pow(1-x,3)};
- (function f(now){var x=Math.min(1,(now-t0)/ms);step(ease(x));if(x<1)requestAnimationFrame(f);else done&&done()})(t0)}
+ /* CR-2026-352: a frame's time can be a little earlier than t0, which gave a negative step for one frame (a count read −0.68 billion) */
+ (function f(now){var x=Math.max(0,Math.min(1,(now-t0)/ms));step(ease(x));if(x<1)requestAnimationFrame(f);else done&&done()})(t0)}
 function count(el,to,o){o=o||{};var from=o.from||0,fmt=o.format||function(v){return Math.round(v).toLocaleString('en-US')};
  tween(o.duration||D.data,function(k){el.textContent=fmt(from+(to-from)*k)})}
 function flip(els,mutate,o){o=o||{};els=[].slice.call(els||[]);var first=els.map(function(e){return e.getBoundingClientRect()});mutate();
