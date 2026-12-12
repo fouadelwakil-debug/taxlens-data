@@ -74,7 +74,7 @@
 | 64 | 11 KB |  TAX Lens · الرصد الإعلامي — الطبقة البصرية (Newsroom): رأس داكن، خط Noto Kufi A | **missing** |
 | 65 | 2 KB |  TAX Lens · responsive safety net — يتحط آخر حاجة علشان يغلب أي تنسيق تاني */ (f | **missing** |
 | 66 | 88 KB |  مقار مصلحة الضرائب المصرية بالإحداثيات المنشورة (Egypt_Tax_Offices.xlsx) */ win | **missing** |
-| 67 | 0 KB | window.TL_GMAPS_KEY='AIzaSyAY7hB3JOJfMqELYQW3I3daWVTe0mUkzag';  | (inline config) |
+| 67 | 0 KB | window.TL_GMAPS_KEY='<Maps key, not shown>';  | (inline config) |
 | 68 | 62 KB |  التصرفات · تبويب «خريطة المأموريات» - المأمورية المختصة بالمحافظة ← القسم/المرك | **missing** |
 | 69 | 58 KB | (function(){/* شعار وزارة المالية + وضع حفل الإطلاق */ var LOGO='data:image/webp | `web/tl_launch.js` |
 | 70 | 27 KB |  TAX Lens v2 shell: builds the unified top bar and side navigation over the exis | `web/tl_v2.js` |

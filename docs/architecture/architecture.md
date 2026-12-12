@@ -109,7 +109,6 @@ flowchart TB
     VA[vault.json<br/>access + platform blobs]
     SC[Sidecar encrypted data<br/>simpr/ simpr20/ simpx/ story/]
     GEO[geo/ geo2/<br/>public map geometry]
-    BK[backup/]
   end
   Browser[[User browser<br/>Cache Storage · localStorage · IndexedDB]]
   P -->|1. version check| V

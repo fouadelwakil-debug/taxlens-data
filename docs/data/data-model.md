@@ -22,7 +22,6 @@ All tax data is published as **encrypted JSON files** in `fouadelwakil-debug/tax
 | IndexedDB `tl_studio` (admin device only, never published) | No (local browser storage) | Story studio recorder | «استديو الحكايات» tab | `{id, at, p, lang, ed, ratio, dur, size, name, blob}`; last 12 videos; download or share by hand (ADR-0013) |
 | `geo/`, `geo2/` | No | Asset | Maps | Public geometry (HDX COD-AB Egypt 2017) + office jurisdictions |
 | `launch_*.mp3` | No | Asset | Launch mode | — |
-| `backup/` | Vault yes | Manual | Recovery | `app-v1-stable.html`, `vault-2026-11-09.json` |
 
 > **Note for the owner:** metadata files that are not encrypted (`simpr/index.json`, `simpr20/index.json`, `simpx/meta.json`) do publish **aggregate counts in plaintext**, for example weekly registrations by status. Confirm that this is acceptable. <!-- VERIFY -->
 
