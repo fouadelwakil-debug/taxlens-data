@@ -19,7 +19,8 @@ Automatic since 2026-12-11 (ADR-0020). Works the same from a phone or a computer
 2. Push to `main` of `taxlens-src` (put `[urgent]` in the commit message to publish with `force:true`). The `release` workflow builds `app.html` with the same inputs as `verify_build.sh`, syntax-checks it, walks every platform of a test build in Chromium (`tools/ci_test.sh`; any page error or CSP block stops the release, CR-2026-341), runs `check_docs.py` against it, signs `app.html` and `app-v2.html` with the CI key, verifies the signatures against the portal's `PUBKEYS`, commits app + `.sig` + `lib/` to `taxlens-data`, then commits `version.json` pinned to that commit.
 3. Check that the two commits by "TAX Lens release" appeared in `taxlens-data`. If they did not, open the Actions tab of `taxlens-src` (`release` run) for the reason.
 4. Then commit the docs (requirements, `check_docs.py --generate`, CHANGELOG with the CR) to `taxlens-data` and confirm the docs-check passed.
-5. Never commit `app.html`, `app-v2.html`, their `.sig` files or `version.json` by hand while the workflow works; the manual path in §5a is for emergencies only.
+5. When a change adds or changes a library (a new file name under `lib/`), copy the file from the build (or from `taxlens-data/lib/` after the release) to `lib/` of `etax-taxlens/etax-taxlens.github.io` in the same change; the release stops with «is not on the portal» until it is there (CR-2026-367, ADR-0026).
+6. Never commit `app.html`, `app-v2.html`, their `.sig` files or `version.json` by hand while the workflow works; the manual path in §5a is for emergencies only.
 
 ## 3. User administration
 
