@@ -1,6 +1,6 @@
 # ADR-0023: Signed vault and protection against rollback
 
-- **Status:** Accepted (2026-12-11, owner's approval «اعملهم انا موافق»). Transition mode first; strict mode follows in a later release once every bundle carries the key
+- **Status:** Accepted (2026-12-11, owner's approval «اعملهم انا موافق»). Transition mode from 2026-12-11; **strict mode from 2026-12-12 (CR-2026-362)**: the owner's user publish gave every bundle the key, an unsigned vault is refused everywhere, and the floor is `seq` 13. Only the local test build (127.0.0.1/localhost) accepts an unsigned vault; a local test can switch strict mode on with `localStorage.tl_vstrict_test = '1'`, and nothing can switch it off
 - **Deciders:** Platform owner
 - **Related:** ADR-0002, ADR-0006, ADR-0017, ADR-0020, FR-AUTH-17, RISK-33, CR-2026-342
 

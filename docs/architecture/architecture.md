@@ -262,7 +262,7 @@ See [`/adr`](../adr/). Index:
 | 0020 | Automatic build, signing and publishing on GitHub | Accepted |
 | 0021 | Chat sign-in without the password | Accepted |
 | 0022 | Biometric sign-in on the device | Accepted |
-| 0023 | Signed vault and protection against rollback | Accepted (transition, then strict) |
+| 0023 | Signed vault and protection against rollback | Accepted (strict since 2026-12-12) |
 | 0024 | Platform key rotation from the admin screen | Accepted |
 
 ---
