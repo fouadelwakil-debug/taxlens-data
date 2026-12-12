@@ -197,6 +197,9 @@
 | FR-UX-59 | UX | `imt-ov` | Local probe at 1440x900: the weekly page starts about 134px higher; tidy1 and qa4 pass |  |
 | FR-UX-61 | UX | `b.dataset.tab==='reports'` | Local test with a stand-in whose Transactions screen list leaves out reports: the tab and the side-menu entry show and the page lists the Transactions report. |  |
 | FR-ADM-19 | Admin | `#plat-simp .sr-btn,#plat-simp .sr20-btn` | Local tests tidy1_admin.py (both switches listed, ticked) and tidy2_reports.py (stand-in with export off: no Excel reports and no export control in Facilitation; the comparison account keeps them). | NFR-SEC-06, RISK-02, RISK-03 |
+| FR-ADM-20 | Admin | `EDIT='#g:'+b.dataset.g` | Local test perm_admin.py: the group panel lists 164 items in three sections and four kinds; unticking marks only the group's members pending; the member's editor follows the group and a ticked-back item shows «استثناء» after saving. | NFR-SEC-06, RISK-02, RISK-03 |
+| FR-UX-62 | UX | `window.TL_PERM_CAT=` | Local test perm_user.py at 1280×800, 480×760 and 800×1280: the stand-in loses the switched-off tabs (also from the menu), maps, story, weekly report and home buttons; the comparison account keeps all. |  |
+| FR-UX-63 | UX | `window.TL_PERM_CARD_OFF=` | Local test perm_user.py: three Transactions analyses, the nationalities map and two Facilitation analyses are gone for the stand-in, the reports table list follows, and every page keeps its other cards. |  |
 | FR-UX-60 | UX | `scrolls sideways` | Local test design/interface-tidy/tests/a11y.py at 1440x900 and 800x1280: 0 findings on 35 pages |  |
 | FR-UX-58 | UX | `imt-board` | Local check at 1440x900 and 1280x800: the number and the chart share the first row; qa4 finds no fault |  |
 | FR-UX-57 | UX | `TL_STAGE_SHOW` | Local test design/interface-tidy/tests/tidy3_stage.py at 1440x900, 1280x800, 800x1280 and 390x800: fails [] |  |

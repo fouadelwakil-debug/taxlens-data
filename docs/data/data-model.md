@@ -32,7 +32,7 @@ All tax data is published as **encrypted JSON files** in `fouadelwakil-debug/tax
 vault.json
 ├── built        string ISO-8601  time of last publish
 ├── access
-│   ├── groups   { <groupId>: { name, platforms: [id|'*'], admin?: bool } }
+│   ├── groups   { <groupId>: { name, platforms: [id|'*'], admin?: bool, off?: [item ids] } }   off = items of Transactions, Facilitation and the home screen switched off for the group's members (CR-2026-364; ids from TL_PERM_CAT, no figures)
 │   │            current: admin, ret_team (tsrf), reta_team (reta)
 │   └── users    { <SHA-256("tl:"+username) hex>: { salt, iv, ct, rev, it, cx, vk } }
 │                ct = AES-GCM(KEK, UserBundle); KEK = PBKDF2-SHA256(password, salt, it); it = 600 000 for bundles written since CR-2026-312, missing = 200 000
@@ -40,7 +40,7 @@ vault.json
 │                vk = 1 when the bundle carries the vault signing key `vp` (CR-2026-342); a user publish rebuilds bundles without it
 │                cx = AES-GCM(boxKey, { cv: SHA-256(chat secret) hex, k: [platforms], a, x, name }) — the chat server's view of the user (CR-2026-326, ADR-0021); boxKey = HMAC(service-role key, "chatbox:v1") is known to the chat server and fetched by an admin when publishing users
 ├── vault        { tsrf|reta|simp|pay: { iv, ct } }   AES-GCM(platformKey, PlatformData)
-├── admin        { iv, ct }   AES-GCM(adminKey, directory of users: name, group, platforms, …)
+├── admin        { iv, ct }   AES-GCM(adminKey, directory of users: name, group, platforms, …)   a user record may hold xo = { on: [ids], off: [ids] }, its differences from its group (CR-2026-364)
 ├── pk           { iv, ct }   AES-GCM(adminKey, { <platform>: platformKey })  lets admins gain keys of new platforms
 ├── pwPub        JWK RSA-OAEP-256 public key   for password-change requests
 ├── pwPriv       { iv, ct }   private key wrapped with adminKey
@@ -70,7 +70,7 @@ vault.json
 | `lk` | Apps Script `ADMIN_KEY`: reads the activity log, presence and password requests; sets e-mail recipients | Admins |
 | `el` | ElevenLabs API key. Kept in memory only (CR-2026-309) | Story admins **(sensitive)** |
 | `s` | Allowed screens per platform `{tsrf:[tabIds], …}`; `null` = all | Per user |
-| `x` | Disabled features / grants (`grant_force`, `grant_announce`, `grant_studio`, `grant_mon_<plat>`) | Per user |
+| `x` | Disabled features / grants (`grant_force`, `grant_announce`, `grant_studio`, `grant_mon_<plat>`); since CR-2026-364 also the switched-off items of TL_PERM_CAT (`tab:<plat>:<page>`, `ana:<plat>:<page>:<id>`, `map:…`, button ids) from the group and the user's exceptions | Per user |
 | `r` | Can generate reports | Per user |
 | `cs` | Chat secret, 256 random bits (base64url). The chat signs in with it instead of the password (CR-2026-326, ADR-0021) | All, from the first user publish after CR-2026-326 |
 | `pd` | Padding so every bundle is at least 2 KB and a multiple of 1 KB; the admin bundle no longer stands out by size (CR-2026-328) | All |
