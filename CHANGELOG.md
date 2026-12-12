@@ -2,6 +2,11 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-369 · Payroll joins the unified design (202612130049)
+- Minor · FR-PAY-03 (new), FR-UX-28, FR-UX-62. `web/tl_im_nav.js`, `web/tl_im_head.css`, `web/tl_im_tidy.js`, `web/tl_im_page.js`, `web/tl_mglass.js`, `web/tl_perm.js`, `web/tl_en3.js`, `build/remote_admin.js`; test bed: `design/cinematic-form/tests/mk_fixture_pay.js` and a super test administrator option in `build_local.sh`. Display only: no key, vault or service change. Owner's request («بنفس المنهجية»), released on his instruction to finish and publish.
+- Payroll's 12 views now sit in the six-section menu (five sections, no reports page), with the compact header, the views as buttons, the phone dock and the shared page motion, laid out like Facilitation (it shares its page structure). The admin can switch off any of its 12 views, 29 analyses and 2 buttons per user. Ten missing English strings and five sentence rules were added. Payroll stays visible only to the super administrator.
+- Checks (local synthetic build with invented payroll figures): 24 screenshots of the 12 views on desktop and phone with no page error; the permission test on desktop and phone; English left no Arabic on the 12 views. Not checked: real figures, a real device.
+
 ## CR-2026-368 · Real-estate tax joins the unified design of Transactions and Facilitation (202612130024)
 - Minor · FR-RETA-03 (new), FR-UX-28, FR-UX-62. `web/tl_im_nav.js`, `web/tl_im_head.css`, `web/tl_im_tidy.js`, `web/tl_im_page.js`, `web/tl_perm.js`, `web/tl_en3.js`, `web/tl_more.js`, `build/remote_admin.js`. Display only: no key, vault or service change. Owner's request («بنفس المنهجية»), released on his instruction to finish and publish.
 - Real-estate tax now has the six-section menu over its 16 views, the compact header, the views as buttons, the phone dock and the shared page motion (its own card entrance is stilled so motion does not double). The admin can switch off any of its 16 views, 87 analyses and 6 buttons per user, as in the other two. English goes through the portal's switch: 35 missing strings and four sentence rules were added (governorates inside sentences use the portal's names), and the guided tour now reads in English too. A falling figure in the header showed as «+-»; it now shows its sign.
