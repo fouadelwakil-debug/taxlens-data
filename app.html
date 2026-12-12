@@ -6670,7 +6670,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
     PLATS.forEach(function(P){if(!SCR[P.id]||P.id==='tsrf'||P.id==='simp')return;var g=el('div');g.dataset.plat=P.id;g.style.margin='6px 0';g.hidden=(r.platforms||[]).indexOf(P.id)<0;var h=el('div');h.style.cssText='font-weight:700;font-size:13px;margin-bottom:4px;color:#14306A';h.textContent=P.name;g.appendChild(h);
       var al=r.scr&&r.scr[P.id];SCR[P.id].forEach(function(s){var l=el('label','chk');var x=el('input');x.type='checkbox';x.dataset.e='scr';x.dataset.p=P.id;x.value=s[0];x.checked=!al||al.indexOf(s[0])>=0;l.append(x,document.createTextNode(s[1]));g.appendChild(l)});
       var fl=el('div');fl.style.marginTop='4px';(FEAT[P.id]||[]).forEach(function(f){var l=el('label','chk');var x=el('input');x.type='checkbox';x.dataset.e='feat';x.value=f[0];x.checked=(r.nof||[]).indexOf(f[0])<0;l.append(x,document.createTextNode('⚙ '+f[1]));fl.appendChild(l)});g.appendChild(fl);w.appendChild(g)});
-    var ga=el('div');FEAT.all.forEach(function(f){if(catIds()[f[0]]||f[0]==='readings')return;var l=el('label','chk');var x=el('input');x.type='checkbox';x.dataset.e='feat';x.value=f[0];x.checked=GRANT[f[0]]?(r.nof||[]).indexOf(f[0])>=0:(r.nof||[]).indexOf(f[0])<0;l.append(x,document.createTextNode('⚙ '+f[1]));ga.appendChild(l)});w.appendChild(ga);var G=GROUPS[r.group]||{};w.appendChild(permBox(effOff(r),grpOff(r.group),r.platforms||[],'التبويبات والخرايط والزراير (التصرفات والتسهيلات والعقارية والمرتبات والشاشة الرئيسية)','المعلَّم بيظهر للمستخدم. المستخدم بياخد إعدادات مجموعته «'+(G.name||r.group||'')+'»، وأي اختلاف عنها مكتوب جنبه «استثناء». الإخفاء هنا للعرض بس: الأرقام بيحميها مفتاح المنصة.'));return w}
+    var ga=el('div');FEAT.all.forEach(function(f){if(catIds()[f[0]]||f[0]==='readings')return;var l=el('label','chk');var x=el('input');x.type='checkbox';x.dataset.e='feat';x.value=f[0];x.checked=GRANT[f[0]]?(r.nof||[]).indexOf(f[0])>=0:(r.nof||[]).indexOf(f[0])<0;l.append(x,document.createTextNode('⚙ '+f[1]));ga.appendChild(l)});w.appendChild(ga);var G=GROUPS[r.group]||{};w.appendChild(permBox(effOff(r),grpOff(r.group),r.platforms||[],'التبويبات والخرايط والزراير (التصرفات والتسهيلات والعقارية والمرتبات والرصد والشاشة الرئيسية)','المعلَّم بيظهر للمستخدم. المستخدم بياخد إعدادات مجموعته «'+(G.name||r.group||'')+'»، وأي اختلاف عنها مكتوب جنبه «استثناء». الإخفاء هنا للعرض بس: الأرقام بيحميها مفتاح المنصة.'));return w}
   function td(l,cls){var t=el('td',cls);t.dataset.l=l;return t}
   function drawMatrix(){var host=R('users');if(!host)return;var card=host.closest('.card');if(!card)return;var m=document.getElementById('tla-matrix');
     if(!m){m=el('div','card');m.id='tla-matrix';card.parentNode.insertBefore(m,card.nextSibling)}m.replaceChildren();
@@ -6708,7 +6708,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
         c.append(f,acts);tr.appendChild(c);tb.appendChild(tr);
         sG.addEventListener('change',function(){var ps=groupPlats(sG.value);pl.querySelectorAll('[data-e="plat"]').forEach(function(x){x.checked=ps.indexOf(x.value)>=0});ad.checked=!!(GROUPS[sG.value]||{}).admin;redrawPerm()});
         /* PERM-1: the checklist follows the group and the platforms picked in the editor */var redrawPerm=function(){var old=tr.querySelector('[data-e="permbox"]');if(!old)return;var gg2=sG.value,cur=readPerm(old,effOff(r)),ex=(function(){var G0=grpOff(r.group);return{on:G0.filter(function(x){return cur.indexOf(x)<0}),off:cur.filter(function(x){return G0.indexOf(x)<0})}})(),now=effOff({xo:ex},gg2),ps2=[].filter.call(pl.querySelectorAll('[data-e="plat"]'),function(x){return x.checked}).map(function(x){return x.value}),G2=GROUPS[gg2]||{};
-          old.replaceWith(permBox(now,grpOff(gg2),ps2,'التبويبات والخرايط والزراير (التصرفات والتسهيلات والعقارية والمرتبات والشاشة الرئيسية)','المعلَّم بيظهر للمستخدم. المستخدم بياخد إعدادات مجموعته «'+(G2.name||gg2)+'»، وأي اختلاف عنها مكتوب جنبه «استثناء». الإخفاء هنا للعرض بس: الأرقام بيحميها مفتاح المنصة.'))};pl.querySelectorAll('[data-e="plat"]').forEach(function(x){x.addEventListener('change',redrawPerm)});
+          old.replaceWith(permBox(now,grpOff(gg2),ps2,'التبويبات والخرايط والزراير (التصرفات والتسهيلات والعقارية والمرتبات والرصد والشاشة الرئيسية)','المعلَّم بيظهر للمستخدم. المستخدم بياخد إعدادات مجموعته «'+(G2.name||gg2)+'»، وأي اختلاف عنها مكتوب جنبه «استثناء». الإخفاء هنا للعرض بس: الأرقام بيحميها مفتاح المنصة.'))};pl.querySelectorAll('[data-e="plat"]').forEach(function(x){x.addEventListener('change',redrawPerm)});
         return}
       var t;t=td('اسم الدخول','ltr');t.textContent=u;tr.appendChild(t);
       t=td('الاسم');t.textContent=r.name;tr.appendChild(t);
@@ -9703,7 +9703,7 @@ setInterval(function(){try{card()}catch(e){}},1200);
 (function(){
 'use strict';
 function CL(e,c,v){if(e&&e.classList.contains(c)!==v)e.classList.toggle(c,v)}
-var PLATS=['tsrf','reta','simp','pay','home'],PID={home:'tl-home'},PNAME={tsrf:'التصرفات العقارية',reta:'الضرائب العقارية',simp:'التسهيلات الضريبية',pay:'منظومة المرتبات',home:'TAX Lens'};/* CR-2026-369 */
+var PLATS=['tsrf','reta','simp','pay','mon','home'],PID={home:'tl-home'},PNAME={tsrf:'التصرفات العقارية',reta:'الضرائب العقارية',simp:'التسهيلات الضريبية',pay:'منظومة المرتبات',mon:'الرصد الإعلامي',home:'TAX Lens'};/* CR-2026-369, CR-2026-370 */
 var CSS=`
 nav.mg-bar{display:none}html.mg nav.mg-bar.mg-none{display:none!important}html.mg.mg-nobar #dash-root{padding-bottom:20px!important}html.mg nav.v2-side{display:none!important}html.mg,html.mg body{overflow-x:hidden!important}
 html.mg body{background:linear-gradient(180deg,#E7EEFA 0%,#F3F6FC 38%,#F5F7FB 100%) fixed!important}
@@ -9997,7 +9997,7 @@ function curPlat(){var r=null;Object.keys(PN).forEach(function(k){var p=document
 function curTab(){var sd=document.querySelector('.v2-side:not([hidden])');var on=sd&&sd.querySelector('button.on,a.on');return on?on.textContent.replace(/\s+/g,' ').trim():''}
 window.TL_CRUMB=function(){try{crumb()}catch(e){}};
 function crumb(){var p=navPlat(),old=document.getElementById('tlp-crumb');if(!p||(p==='mon'&&!imOn())){if(old)old.remove();return}var pane=document.getElementById('plat-'+p);
- var t=curTab(),w=null;try{w=window.TL_IM_NAV&&TL_IM_NAV.path&&TL_IM_NAV.path()}catch(e){}var mp=p==='mon'?monPath():null,mv=mp?cOn(mp.views):null,mt=mp?cOn(mp.topics):null,SY=(w||mp)&&imOn()?cSystems():[],key=p+'|'+t+'|'+(mp?(mv?mv.n:'')+'/'+(mt?mt.n:'')+'/'+mp.views.length+'/'+mp.topics.length+'/'+SY.length:'')+(w?w.section+'/'+w.view+'/'+w.sections.length+'/'+w.views.length+'/'+SY.length+'/'+document.documentElement.lang:'');if(old&&old.$k===key&&pane.contains(old))return;if(old)old.remove();
+ var t=curTab(),w=null;try{w=p!=='mon'&&window.TL_IM_NAV&&TL_IM_NAV.path&&TL_IM_NAV.path()||null}catch(e){}/* CR-2026-370: monitoring keeps its own path (view and topic) */var mp=p==='mon'?monPath():null,mv=mp?cOn(mp.views):null,mt=mp?cOn(mp.topics):null,SY=(w||mp)&&imOn()?cSystems():[],key=p+'|'+t+'|'+(mp?(mv?mv.n:'')+'/'+(mt?mt.n:'')+'/'+mp.views.length+'/'+mp.topics.length+'/'+SY.length:'')+(w?w.section+'/'+w.view+'/'+w.sections.length+'/'+w.views.length+'/'+SY.length+'/'+document.documentElement.lang:'');if(old&&old.$k===key&&pane.contains(old))return;if(old)old.remove();
  var c=el('nav','tlp-crumb');c.id='tlp-crumb';c.$k=key;c.setAttribute('aria-label','مكانك في المنصة');var hb=el('button');hb.type='button';hb.textContent='الرئيسية';hb.onclick=goHome;c.appendChild(hb);c.appendChild(el('i',null,'‹'));
  /* NAV-4: the path uses the menu's names: system, section, view. NAV-6: each part that has siblings is a button that lists them */
  if(w){var hasV=!!(w.view&&w.view!==w.section);cPart(c,0,PN[p],SY.length>1,false);c.appendChild(el('i',null,'‹'));cPart(c,1,w.section,w.sections.length>1,!hasV);if(hasV){c.appendChild(el('i',null,'‹'));cPart(c,2,w.view,w.views.length>1,true)}}
@@ -11090,7 +11090,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612130049',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612130101',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -13119,7 +13119,7 @@ window.TL_MOF_BRAND=function(on){try{localStorage.setItem('tl_mof_brand',on?'1':
     document.getElementById('v2-ask').onclick=function(){/* CR-2026-101: كل المنصات بتفتح مساعد «اسأل البيانات» الموحد (زرار التصرفات القديم كان بيعتمد على خدمة مش موجودة) */var f=document.getElementById('tla-fab');if(f)f.click()};
   }
   // side navigation mirrors the platform's own tabs (hidden tabs stay hidden: permissions)
-  function tabsOf(p){if(p==='mon')return[];if(p==='pay')return[].slice.call(document.querySelectorAll('#plat-pay #pay-tabs button[data-p]')).map(function(b){return{id:b.dataset.p,b:b,on:b.classList.contains('on')}});if(p==='simp')return[].slice.call(document.querySelectorAll('#plat-simp #simp-tabs button[data-p]')).map(function(b){return{id:b.dataset.p,b:b,on:b.classList.contains('on')}});return p==='tsrf'?[].slice.call(document.querySelectorAll('#plat-tsrf .ex-tab[data-tab]')).map(function(b){return{id:b.dataset.tab,b:b,on:b.getAttribute('aria-selected')==='true'}}):
+  function tabsOf(p){if(p==='mon')return[].slice.call(document.querySelectorAll('#plat-mon .mp-sv button[data-v]')).map(function(b){return{id:b.dataset.v,b:b,on:b.classList.contains('on')}});/* CR-2026-370: monitoring's five views in the side menu like the other platforms */if(p==='pay')return[].slice.call(document.querySelectorAll('#plat-pay #pay-tabs button[data-p]')).map(function(b){return{id:b.dataset.p,b:b,on:b.classList.contains('on')}});if(p==='simp')return[].slice.call(document.querySelectorAll('#plat-simp #simp-tabs button[data-p]')).map(function(b){return{id:b.dataset.p,b:b,on:b.classList.contains('on')}});return p==='tsrf'?[].slice.call(document.querySelectorAll('#plat-tsrf .ex-tab[data-tab]')).map(function(b){return{id:b.dataset.tab,b:b,on:b.getAttribute('aria-selected')==='true'}}):
     [].slice.call(document.querySelectorAll('#plat-reta #tabs button[data-p]')).map(function(b){return{id:b.dataset.p,b:b,on:b.classList.contains('on')}})}
   var lastSig='';window.TLV2_REDRAW=function(){lastSig='';drawSide()};
   function drawSide(){var p=cur();document.body.classList.toggle('v2-has-side',!!p);side.hidden=!p;if(!p){lastSig='';return}
@@ -20130,6 +20130,8 @@ html[data-im="1"] body #plat-simp .spane.on{animation:im-fade var(--im-d-compone
 /* One menu shape for every platform (CR-2026-217): six sections in the side menu, the section's analyses and the cut switch in the page */
 html[data-im="1"] body nav.v2-side.im-nav-side>h6,html[data-im="1"] body nav.v2-side.im-nav-side>button.nv:not(.col):not(.im-sec){display:none!important}
 html[data-im="1"] body section.im-nav-on>.tlx-gw{display:none!important}
+/* CR-2026-370: monitoring's own view row gives way to the unified menu, as the other platforms' rows do */
+html[data-im="1"] body #plat-mon.im-nav-on .mp-sv{display:none!important}
 html[data-im="1"] body .im-nav{margin:2px 0 16px;font-family:var(--im-font)}
 html[data-im="1"] body .im-nav[hidden]{display:none!important}
 html[data-im="1"] body .im-nav .im-i{display:contents}
@@ -20606,7 +20608,11 @@ var MAP={
   time:[{ids:['y2']}],
   map:[{ids:['y3','y4'],ar:['المناطق','المأموريات'],en:['Regions','Tax offices']}],
   an:[{ids:['y1']},{ids:['y5']},{ids:['y6','y10'],name:['الموظفين','Employees'],ar:['العدد','التأمينات'],en:['Headcount','Insurance']},{ids:['y11']},{ids:['y9']}],
-  fc:[{ids:['y7','y8'],ar:['التوقع','ماذا لو؟'],en:['Forecast','What if']}]}};
+  fc:[{ids:['y7','y8'],ar:['التوقع','ماذا لو؟'],en:['Forecast','What if']}]},
+ /* CR-2026-370: Media monitoring's five views (its topic switch stays in the page) */
+ mon:{sel:'#plat-mon .mp-sv button[data-v]',key:'v',
+  ov:[{ids:['mon']}],
+  an:[{ids:['ax']},{ids:['kw']},{ids:['fb']},{ids:['vd']}]}};
 var LAST={},sig='',H=document.documentElement,IND={},TH={},lastP=null,RM=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false},EASE='cubic-bezier(.22,.8,.24,1)';
 /* CR-2026-239. The platform redraws its side menu from scratch whenever the open tab changes; the six sections used to come back only on the
    next timer turn, so the menu went blank for a moment after every click. The menu is now watched: the sections are put back in the same
@@ -20944,7 +20950,7 @@ var css=[
 function style(){if(document.getElementById('imp-css'))return;var s=document.createElement('style');s.id='imp-css';s.textContent=css;document.head.appendChild(s)}
 function flag(){var w=on();if(H.classList.contains('imp')!==w)H.classList.toggle('imp',w)}
 function plat(){return document.querySelector('#dash-root>section[id^="plat-"]:not([hidden])')}
-function pane(p){if(!p)return null;return p.id==='plat-tsrf'?p.querySelector('.ex-page:not([hidden])'):p.id==='plat-simp'?p.querySelector('.spane.on'):p.id==='plat-reta'?p.querySelector('.reta-root section.pane.on')/* CR-2026-368 */:p.id==='plat-pay'?p.querySelector('.spane.on')/* CR-2026-369 */:null}
+function pane(p){if(!p)return null;return p.id==='plat-tsrf'?p.querySelector('.ex-page:not([hidden])'):p.id==='plat-simp'?p.querySelector('.spane.on'):p.id==='plat-reta'?p.querySelector('.reta-root section.pane.on')/* CR-2026-368 */:p.id==='plat-pay'?p.querySelector('.spane.on')/* CR-2026-369 */:p.id==='plat-mon'?[].filter.call(p.querySelectorAll('.mp>section'),function(x){return x.offsetParent!==null})[0]||null/* CR-2026-370 */:null}
 function kids(el){return [].filter.call(el.children,function(c){return !c.hidden&&c.offsetWidth&&c.offsetHeight&&getComputedStyle(c).position!=='fixed'})}
 /* the blocks a reader sees as separate things: a wrapper taller than the screen, or the platform header, is opened into its parts */
 function blocks(root){var out=kids(root),vh=window.innerHeight,d=0,k;
@@ -21493,7 +21499,7 @@ window.TL_REPORTS_RENDER=render;window.TL_REPORTS_LIST=function(p){return report
 /* Transactions: the page is a plain section; draw it when it is shown */
 setInterval(function(){var s=D.querySelector('#plat-tsrf #reports');if(!s||s.hidden||!s.offsetWidth)return;var sig=reports('tsrf').map(function(r){return r[0]}).join('|')+'#'+(nf('excel')?0:TABLES.tsrf.filter(function(t){return hasTab('tsrf',t[0])}).length);if(s.__tlr!==sig)render('tsrf',s)},500);
 })();
-</script><script>/* PERM-1: one list of everything the admin can switch off for a user in Transactions, Facilitation, Real-estate tax (CR-2026-368), Payroll (CR-2026-369) and the home screen,
+</script><script>/* PERM-1: one list of everything the admin can switch off for a user in Transactions, Facilitation, Real-estate tax (CR-2026-368), Payroll (CR-2026-369), Media monitoring views (CR-2026-370) and the home screen,
    and the layer that applies it. The admin screen reads TL_PERM_CAT; the user's bundle carries the ids that are off (body.x → TL_NOFEAT).
    Everything is on by default: an id is off only when the admin unticks it. Display only: the data stay sealed by the platform key. */
 (function(){
@@ -21779,6 +21785,9 @@ var CAT=[
   ["ana:pay:y8:2", "ana", "ماذا لو؟ الضريبة والسداد", "y8", "^ماذا لو؟ الضريبة والسداد"],
   ["pay_story", "btn", "الحكاية"],
   ["pay_ask", "btn", "اسأل البيانات"]]},
+ {p:'mon',name:'الرصد الإعلامي',items:[/* CR-2026-370: views and buttons; its cards depend on live data and are not listed */
+  ["tab:mon:mon","tab","الرصد"],["tab:mon:ax","tab","التحليل"],["tab:mon:kw","tab","مركز الكلمات"],["tab:mon:fb","tab","تفاعل فيسبوك"],["tab:mon:vd","tab","غرفة الفيديو"],
+  ["mon_story","btn","حكاية الرصد"],["mon_ask","btn","اسأل البيانات"]]},
  {p:'home',name:'الشاشة الرئيسية والأدوات العامة',items:[
   ['home_story','btn','حكاية القيادة'],['home_gmap','btn','خريطة مصر الضريبية'],['home_ops','btn','غرفة العمليات'],['datastatus','btn','حالة البيانات'],
   ['my','btn','منصتي'],['refresh','btn','تحديث البيانات'],['tools','btn','أدوات المنصة'],['excel','btn','تحميل الجداول Excel (كل المنصات)']]}];
@@ -21793,15 +21802,15 @@ function hide(e){if(!e||e.dataset.tlperm)return;e.hidden=true;e.style.setPropert
 var SIG='';
 function css(){var L=[],o=off();
  o.forEach(function(id){L.push('[data-perm="'+id+'"]')});
- [['tsrf','tsrf_story','story'],['tsrf','tsrf_ask','ask'],['tsrf','tsrf_report','report'],['tsrf','tsrf_print','print'],['simp','simp_story','story'],['simp','simp_ask','ask'],['simp','simp_print','print'],['reta','reta_story','story'],['reta','reta_ask','ask'],['reta','reta_report','report'],['reta','reta_print','print'],['pay','pay_story','story'],['pay','pay_ask','ask']].forEach(function(r){
+ [['tsrf','tsrf_story','story'],['tsrf','tsrf_ask','ask'],['tsrf','tsrf_report','report'],['tsrf','tsrf_print','print'],['simp','simp_story','story'],['simp','simp_ask','ask'],['simp','simp_print','print'],['reta','reta_story','story'],['reta','reta_ask','ask'],['reta','reta_report','report'],['reta','reta_print','print'],['pay','pay_story','story'],['pay','pay_ask','ask'],['mon','mon_ask','ask']].forEach(function(r){
   if(nf(r[1]))L.push('#plat-'+r[0]+' .tlx-bar [data-slot="'+r[2]+'"]')});
- if(nf('tsrf_story')||nf('simp_story')||nf('reta_story')||nf('pay_story'))L.push('html.tlp-nostory .ims-story');
+ if(nf('tsrf_story')||nf('simp_story')||nf('reta_story')||nf('pay_story')||nf('mon_story'))L.push('html.tlp-nostory .ims-story');
  var s=L.length?L.join(',')+'{display:none!important}':'';if(s===SIG)return;SIG=s;
  var st=D.getElementById('tl-perm-css');if(!st){st=D.createElement('style');st.id='tl-perm-css';(D.head||D.documentElement).appendChild(st)}st.textContent=s}
 /* buttons drawn by the systems themselves carry no hook: find them by their words, inside their own system only */
-var WORDS=[['tsrf','tsrf_story',/^▶?\s*الحكاية$/],['tsrf','tsrf_report',/التقرير الأسبوعي/],['simp','simp_story',/^▶?\s*الحكاية$/],['simp','simp_ask',/اسأل البيانات/],['reta','reta_story',/^▶?\s*الحكاية$/],['reta','reta_report',/^التقرير اليومي$/],['reta','reta_ops',/^غرفة العمليات$/],['pay','pay_story',/^▶?\s*الحكاية$/]];
+var WORDS=[['tsrf','tsrf_story',/^▶?\s*الحكاية$/],['tsrf','tsrf_report',/التقرير الأسبوعي/],['simp','simp_story',/^▶?\s*الحكاية$/],['simp','simp_ask',/اسأل البيانات/],['reta','reta_story',/^▶?\s*الحكاية$/],['reta','reta_report',/^التقرير اليومي$/],['reta','reta_ops',/^غرفة العمليات$/],['pay','pay_story',/^▶?\s*الحكاية$/],['mon','mon_story',/^▶?\s*حكاية الرصد$/]];
 function tabs(){
- [['tsrf','#plat-tsrf .ex-tab[data-tab]','tab'],['simp','#plat-simp #simp-tabs button[data-p]','p'],['reta','#plat-reta .reta-root nav.tabs button[data-p]','p'],['pay','#plat-pay #pay-tabs button[data-p]','p']].forEach(function(q){
+ [['tsrf','#plat-tsrf .ex-tab[data-tab]','tab'],['simp','#plat-simp #simp-tabs button[data-p]','p'],['reta','#plat-reta .reta-root nav.tabs button[data-p]','p'],['pay','#plat-pay #pay-tabs button[data-p]','p'],['mon','#plat-mon .mp-sv button[data-v]','v']].forEach(function(q){
   var all=[].slice.call(D.querySelectorAll(q[1]));if(!all.length)return;var gone=false;
   all.forEach(function(b){if(tabOff(q[0],b.dataset[q[2]])){if(!b.dataset.tlperm)gone=true;hide(b)}});
   /* the open page was switched off: move to the first page still offered */
@@ -21810,7 +21819,7 @@ function tabs(){
 function words(){WORDS.forEach(function(w){if(!nf(w[1]))return;var sec=D.getElementById('plat-'+w[0]);if(!sec)return;
  [].forEach.call(sec.querySelectorAll('button,[role=button]'),function(b){if(b.closest('.tlx-bar'))return;if(w[2].test((b.textContent||'').trim()))hide(b)})})}
 /* the side column's story button belongs to the system on screen */
-function cur(){var r=null;['tsrf','simp','reta','pay'].forEach(function(p){var e=D.getElementById('plat-'+p);if(e&&!e.hidden&&e.offsetParent!==null)r=p});return r}
+function cur(){var r=null;['tsrf','simp','reta','pay','mon'].forEach(function(p){var e=D.getElementById('plat-'+p);if(e&&!e.hidden&&e.offsetParent!==null)r=p});return r}
 function story(){var p=cur();D.documentElement.classList.toggle('tlp-nostory',!!p&&nf(p+'_story'))}
 /* PERM-2: a card is found on its own page by its title (or, for an untitled map, by what it holds) */
 var CS='.ex-card,.sp-card,.reta-root .card';var CARDS={};CAT.forEach(function(P){P.items.forEach(function(i){if(i[3])(CARDS[P.p]=CARDS[P.p]||[]).push(i)})});
