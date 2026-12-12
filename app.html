@@ -10948,7 +10948,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612121520',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612121559',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -15094,7 +15094,16 @@ function renderLib(){LIB.innerHTML='';V.list().then(function(L){if(!L.length){LI
 var NPF={tsrf:'التصرفات العقارية',simp:'التسهيلات الضريبية',lead:'القيادة العليا',film:'فيلم العروض'},NLF={ar:'عربي',en:'English',fr:'Français'};
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 /* اسم الملف: المنصة - اللغة - التاريخ (ولو النسخة خارجية أو المقاس طولي بيتكتب كمان علشان الملفات ما تتلخبطش) */
-function fname(j,ext){var a=[NPF[j.p]||j.p,NLF[j.lang]||j.lang,today()];if(j.ed==='ext')a.push('خارجية');if(j.form==='cx')a.push('سينمائي');if(j.ratio==='9x16')a.push('طولي');if(j.q==='hi')a.push('جودة عالية');/* the light and the high-quality file of one story had the same name */if(j.skip&&j.skip.length)a.push('مختصرة');return a.join(' - ')+'.'+ext}
+/* CR-2026-363 · the file name is the stamp of every download: platform - language - data date, the platform named in the video's
+   language; the internal edition of a story with money figures (Transactions, leadership) adds «داخلية» / Internal / Interne so it
+   cannot be taken for the external one. The data date is the platform's last data day (TLX_INFO), the latest one for the leadership
+   story and the film; the day of the download only when no data date is known. The same stamp is written inside the MP4 (TL_RENDER.tag). */
+var NPFL={tsrf:['التصرفات العقارية','Real Estate Transactions','Transactions immobilières'],simp:['التسهيلات الضريبية','Tax Facilitation','Facilitations fiscales'],lead:['القيادة العليا','Senior Leadership','Haute direction'],film:['فيلم العروض','Presentation Film','Film de présentation']};
+function lix(l){return l==='en'?1:l==='fr'?2:0}
+function dataDate(p){try{var I=(window.TLX_INFO&&TLX_INFO())||{},ks=p==='tsrf'||p==='simp'?[p]:Object.keys(I),ds=ks.map(function(k){return I[k]&&String(I[k].last||'').slice(0,10)}).filter(function(x){return/^\d{4}-\d{2}-\d{2}$/.test(x)}).sort();if(ds.length)return ds[ds.length-1]}catch(e){}return today()}
+function fbase(j){var L=lix(j.lang),a=[(NPFL[j.p]||[])[L]||NPF[j.p]||j.p,NLF[j.lang]||j.lang,dataDate(j.p)];if(j.ed!=='ext'&&(j.p==='tsrf'||j.p==='lead'))a.push(['داخلية','Internal','Interne'][L]);return a.join(' - ')}
+function fname(j,ext){return fbase(j)+'.'+ext}
+function ftag(j){var L=lix(j.lang),d=dataDate(j.p),t=today();return{title:fbase(j),date:d,comment:['TAX Lens · بيانات لحد '+d+' · اتعمل '+t,'TAX Lens · data to '+d+' · made '+t,'TAX Lens · données au '+d+' · créé le '+t][L],tool:'TAX Lens '+String(window.TL_APP_V||'')}}
 window.TL_STUDIO_FNAME=fname;
 window.addEventListener('beforeunload',function(e){if(RUNNING){e.preventDefault();e.returnValue=''}});
 var JOBS=[],JL=null,RUNNING=null,RUN=[],PAR=1;
@@ -15107,6 +15116,7 @@ function startJob(){var j=job();if(JOBS.some(function(x){return jkey(x)===jkey(j
 function pump(){while(RUN.length<PAR){var j=JOBS.filter(function(x){return x.st==='queue'})[0];if(!j)return;runJob(j)}}
 function runJob(j){RUN.push(j);RUNNING=j;j.st='prep';renderJobs();
   window.TL_RENDER.run(j,{vb:function(T){return vbr(j,T)},cancelled:function(){return j.cancel},onProg:function(st,f,eta){var ch=j.st!==st;j.st=st;j.f=f;j.eta=eta;if(ch)renderJobs();else updJ(j)}})
+   .then(function(r){return window.TL_RENDER.tag?TL_RENDER.tag(r.blob,ftag(j)).then(function(b){r.blob=b;return r}):r})
    .then(function(r){var nm=fname(j,'mp4'),rec={id:'v'+Date.now()+Math.random().toString(36).slice(2,5),at:new Date().toISOString(),p:j.p,lang:j.lang,ed:j.ed,ratio:j.ratio,q:j.q,dur:r.dur,size:r.blob.size,name:nm,type:'mp4',blob:r.blob,stamp:j.stamp,sk:(j.skip||[]).join(',')};
      j.rec=rec;j.name=nm;j.size=r.blob.size;j.st='done';j.f=1;down(rec);V.save(rec).catch(function(){}).then(function(){if(LIB)renderLib()});
      try{var Lg=JSON.parse(localStorage.getItem('tl_studio_log')||'[]');Lg.unshift({at:rec.at,p:j.p,lang:j.lang,ed:j.ed,ratio:j.ratio,q:j.q,dur:rec.dur,size:rec.size,file:nm,type:'mp4'});localStorage.setItem('tl_studio_log',JSON.stringify(Lg.slice(0,40)));localStorage.setItem('tl_studio_last',rec.at)}catch(x){}
@@ -15282,7 +15292,28 @@ function run(job,opt){/* CR-2026-174: الحكاية بتترسم بمقاس 128
         var ad=new AudioData({format:'f32-planar',sampleRate:sr,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(a*1e6/sr),data:d});aenc.encode(ad);ad.close();if(aenc.encodeQueueSize>30)await yieldNow()}
       await aenc.flush();if(aerr)throw aerr}
     prog('pack',.99,1);mux.finalize();var blob=new Blob([mux.target.buffer],{type:'video/mp4'});cleanup();return{blob:blob,dur:dur,audio:!!acfg}})().catch(function(e){cleanup();throw e})}
-window.TL_RENDER={run:run};
+/* CR-2026-363 · the file's stamp inside the video: title, date, comment and tool in the MP4's own metadata, so it stays when the file is
+   renamed. Any surprise in the file structure leaves the video as it was. */
+function tagBuf(u,m){var dv=new DataView(u.buffer,u.byteOffset,u.byteLength),top=[],p=0,te=new TextEncoder();
+  var ty=function(v,q){return String.fromCharCode(v[q+4],v[q+5],v[q+6],v[q+7])};
+  while(p+8<=u.length){var sz=dv.getUint32(p);if(sz===1||sz<8&&sz!==0)throw new Error('box');if(sz===0)sz=u.length-p;top.push({t:ty(u,p),p:p,s:sz});p+=sz}
+  var mv=top.filter(function(b){return b.t==='moov'})[0],md=top.filter(function(b){return b.t==='mdat'})[0];if(!mv||!md)throw new Error('moov');
+  for(p=mv.p+8;p+8<=mv.p+mv.s;){var s2=dv.getUint32(p);if(s2<8)throw new Error('child');if(ty(u,p)==='udta')return u;p+=s2}
+  var cat=function(a){var n=a.reduce(function(x,y){return x+y.length},0),o=new Uint8Array(n),q=0;a.forEach(function(y){o.set(y,q);q+=y.length});return o};
+  var u32=function(v){var o=new Uint8Array(4);new DataView(o.buffer).setUint32(0,v);return o};
+  var bx=function(t,parts){var b=cat(parts),o=new Uint8Array(8+b.length);new DataView(o.buffer).setUint32(0,o.length);for(var i=0;i<4;i++)o[4+i]=t.charCodeAt(i)&255;o.set(b,8);return o};
+  var it=function(t,v){return bx(t,[bx('data',[u32(1),u32(0),te.encode(String(v))])])};
+  var ilst=bx('ilst',[it('©nam',m.title),it('©day',m.date),it('©cmt',m.comment),it('©too',m.tool)].filter(function(x,i){return[m.title,m.date,m.comment,m.tool][i]}));
+  var U=bx('udta',[bx('meta',[u32(0),bx('hdlr',[u32(0),u32(0),te.encode('mdirappl'),u32(0),u32(0),new Uint8Array(1)]),ilst])]),d=U.length,end=mv.p+mv.s;
+  var out=new Uint8Array(u.length+d);out.set(u.subarray(0,end),0);out.set(U,end);out.set(u.subarray(end),end+d);var ov=new DataView(out.buffer);ov.setUint32(mv.p,mv.s+d);
+  if(mv.p<md.p){var walk=function(a,b){for(var q=a;q+8<=b;){var s3=ov.getUint32(q),t3=ty(out,q);if(s3<8)throw new Error('walk');
+      if(/^(trak|mdia|minf|stbl|edts|dinf)$/.test(t3))walk(q+8,q+s3);
+      else if(t3==='stco'){var n=ov.getUint32(q+12),i;for(i=0;i<n;i++)ov.setUint32(q+16+4*i,ov.getUint32(q+16+4*i)+d)}
+      else if(t3==='co64'){var n2=ov.getUint32(q+12),k;for(k=0;k<n2;k++)ov.setBigUint64(q+16+8*k,ov.getBigUint64(q+16+8*k)+BigInt(d))}
+      q+=s3}};walk(mv.p+8,mv.p+mv.s+d)}
+  return out}
+function tag(blob,m){return blob.arrayBuffer().then(function(ab){try{return new Blob([tagBuf(new Uint8Array(ab),m||{})],{type:'video/mp4'})}catch(e){console.warn('mp4 tag',e);return blob}})}
+window.TL_RENDER={run:run,tag:tag,tagBuf:tagBuf};
 })();
 </script>
 <script>;(function(){/* «مصر بتنوّر»: آخر مشهد في حكاية كل منصة — طبقات نور على خريطة مصر، كل طبقة رقم بيزيد، والأرقام والتواريخ من آخر بيانات البوابة */
