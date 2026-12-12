@@ -2,6 +2,13 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-355 · Interface tidy for tablet and desktop, stage 3: «قايمة ومسرح» on the analysis pages (202612120520)
+- **Date:** 2026-12-12 · **Class:** Major · **Owner's approval:** «انشر» (05:13), on the page-density mix he approved at 02:10.
+- **What changed (Transactions and Facilitation, 700px and wider):** a new `web/tl_stage.js`. On a page with three or more titled cards, a list of the cards sits at the top and one card is on the stage, full width; «الكل» brings back the long page (kept for the session) and the chosen card is kept per page. Untitled cards (indicator tiles, lead strips) always stay, so the executive summary reads as a board with one card large. Print shows every card; phones are unchanged. Staged: Transactions summary, weekly, monthly, channels, foreigners, reasons; Facilitation s2, s3, s4, s6, s8, s10, s14. «افتح الجدول» on the reports page brings a staged card onto the stage.
+- **Height at 1440x900, in screens (before → after):** summary 4.1 → 1.9, weekly 4.8 → 1.4, Facilitation s14 3.6 → 1.6, s4 3.1 → 1.4, s10 3.0 → 1.4.
+- **IDs:** FR-UX-57 (new).
+- **Verified:** local, synthetic data, stand-in and comparison accounts: `tidy3_stage.py` at 1440x900, 1280x800, 800x1280 (every card picked and its charts drawn, «الكل» and back, print) and 390x800 (no list): `fails []`; `tidy1.py`, `tidy2_reports.py` and the English sweep `fails []` after merging CR-2026-353. Release by the workflow: `verify_build.sh` IDENTICAL, signatures valid against the release key.
+
 ## CR-2026-354 · Interface tidy for tablet and desktop, stage 2: «التقارير والبيانات» page and «عرض كامل» (202612120410)
 - **Date:** 2026-12-12 · **Class:** Major · **Owner's approval:** «مش هنقفله خالص وانشر» (04:10).
 - **What changed (Transactions and Facilitation):** a new `web/tl_reports.js` draws a «التقارير والبيانات» page in each system (a tab and page in Transactions, pane s20 in Facilitation, the menu's reports section). Each report has its name, a short description, its period and one action calling the system's own handler (`TSRF_REPORT`, `TL_SIMPR_OPEN`, `TL_SIMPR20_OPEN`): files, formats and permission checks are unchanged. Card Excel downloads stay on their card; the page lists them and opens the card. On tablet and desktop the toolbar's «التقرير» and Facilitation's two weekly report buttons leave the pages; «تصدير» stays. Charts: «عرض كبير» is now «عرض كامل» and follows a tablet rotation while open.
