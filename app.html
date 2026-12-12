@@ -767,6 +767,14 @@ html[data-im="1"] body #tl-login.tl-login.tl-ty .tl-lbox.tly-shc{animation:tlySh
 /* CR-2026-345: until tl_im_type.js has drawn the name, its place is kept (same box as .tly, Cairo's proportions), so the card does not jump */
 html[data-im="1"] body #tl-login.tl-login.tl-ty .tl-hero:not(:has(.tly))::before{content:"";display:block;flex:none;width:min(70%,58vh);aspect-ratio:205/210}
 @media (max-width:899px){html[data-im="1"] body #tl-login.tl-login.tl-ty .tl-hero:not(:has(.tly))::before{width:min(54vw,230px)}}
+
+/* CR-2026-353: the home page waits for its own design. Under Intelligence in Motion the home is drawn by tl_im_home.js over the
+   older home (tl_home2.js), which is built first; for a moment after sign-in, after a remembered sign-in, after the update reload and on
+   coming back from a system, the older home pages showed. The page is kept out of sight until the design's home is on (#tl-home.im-b-on),
+   for 2.5 s at most so it can never stay hidden (a user with no system cards gets the older home after that). The top bar is outside
+   #tl-home and stays. Not motion: it holds under reduced motion too, so it overrides the reduced-motion rule of tl_motion.js. */
+@keyframes tlHomeHold{from,to{visibility:hidden}}
+html[data-im="1"] body #tl-home:not([hidden]):not(.im-b-on){animation:tlHomeHold 2.5s linear!important;animation-duration:2.5s!important;animation-iteration-count:1!important;animation-delay:0s!important}
 </style></head>
 <body>
 <div id="dash-root" lang="ar">
@@ -10933,7 +10941,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612120326',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612120403',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -18465,7 +18473,7 @@ window.addEventListener('tl-unlocked',function(){var v=want();on(v);ls('tl_desig
 
 /* كروت الرئيسية */
 function platOfTile(t){var h=t.querySelector('h3');var s=h?h.textContent:'';for(var k in NM)if(s.indexOf(NM[k])>=0)return k;return null}
-function count(b){if(b.__tlx||RM())return;b.__tlx=1;var txt=b.textContent,m=/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/.exec(txt);if(!m)return;var dec=(m[2].split('.')[1]||'').length,end=parseFloat(m[2].replace(/,/g,''));if(!isFinite(end))return;var t0=performance.now();
+function count(b){/* CR-2026-353: not under Intelligence in Motion: these cards are hidden there and tl_im_home.js reads its figures from them, so it read numbers half-way through the count and drew the home again with them */if(b.__tlx||RM()||document.documentElement.getAttribute('data-im')==='1')return;b.__tlx=1;var txt=b.textContent,m=/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/.exec(txt);if(!m)return;var dec=(m[2].split('.')[1]||'').length,end=parseFloat(m[2].replace(/,/g,''));if(!isFinite(end))return;var t0=performance.now();
   (function f(t){/* CR-2026-352: clamp at 0: a frame's time can come before t0 on a busy machine (the card read −0.68 billion) */var p=Math.max(0,Math.min(1,(t-t0)/1100)),e=1-Math.pow(1-p,4);b.textContent=m[1]+(end*e).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+m[3];if(p<1)requestAnimationFrame(f);else b.textContent=txt})(t0)}
 var SEEN={},COUNTED={};
 function tiles(){if(!H.classList.contains('tlx'))return;var L=document.querySelectorAll('#tlh2 .tile');L.forEach(function(t,i){var p=platOfTile(t);if(!p||t.__tlx===p)return;t.__tlx=p;t.style.setProperty('--c',PC[p][0]);
@@ -20860,6 +20868,11 @@ function tick(){try{var h=document.getElementById('tl-home');if(!on()||!h||h.hid
  if(window.TL_IM&&TL_IM.once)TL_IM.once('home-b',function(){TL_IM.enter(st.querySelectorAll('.im-b-foc,.im-b-stk .sy'),{y:14,stagger:80,duration:TL_IM.D?TL_IM.D.page:420})});
  }catch(e){}}
 setInterval(tick,600);window.addEventListener('tl-im',function(){sig='';setTimeout(tick,80)});
+/* CR-2026-353: the older home showed for up to 600 ms (after sign-in, after a remembered sign-in, after the update reload, and on coming back
+   from a system, as clear() removes this home when the page is hidden). Now the home is drawn in the same turn the page is shown, before it is
+   painted, and while the page is shown without it a quick turn keeps trying; tl_im_type.css keeps the page out of sight until then. */
+(function(){var h=document.getElementById('tl-home');if(!h)return;var q=0;function fast(){if(q)return;q=1;(function f(){tick();var w=on()&&!h.hidden&&!h.classList.contains('im-b-on');if(w)setTimeout(f,60);else q=0})()}
+ try{new MutationObserver(function(){if(!h.hidden)fast()}).observe(h,{attributes:true,attributeFilter:['hidden']})}catch(e){}if(!h.hidden)fast()})();
 })();
 </script><script>/* TAX Lens · Intelligence in Motion · the item in focus (CR-2026-224).
    Facilitation weekly trend: the latest week stands as the figure in focus, with focus brackets and a measuring scale that shows
