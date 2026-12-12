@@ -6,7 +6,7 @@ Format: `version` · date · CR · summary · IDs affected.
 - **Date:** 2026-12-12 · **Class:** Major · **Owner's approval:** «مش هنقفله خالص وانشر» (04:10).
 - **What changed (Transactions and Facilitation):** a new `web/tl_reports.js` draws a «التقارير والبيانات» page in each system (a tab and page in Transactions, pane s20 in Facilitation, the menu's reports section). Each report has its name, a short description, its period and one action calling the system's own handler (`TSRF_REPORT`, `TL_SIMPR_OPEN`, `TL_SIMPR20_OPEN`): files, formats and permission checks are unchanged. Card Excel downloads stay on their card; the page lists them and opens the card. On tablet and desktop the toolbar's «التقرير» and Facilitation's two weekly report buttons leave the pages; «تصدير» stays. Charts: «عرض كبير» is now «عرض كامل» and follows a tablet rotation while open.
 - **Also recorded:** the owner decided not to lock Media Monitoring on the server (ADR-0025 §4, RISK-12 accepted). The prepared server files stay in the source, not deployed.
-- **IDs:** FR-UX-53, FR-UX-54 (new); ADR-0025, RISK-12 (updated).
+- **IDs:** FR-UX-55, FR-UX-56 (new; first written as FR-UX-53/54, which CR-2026-353 had taken); ADR-0025, RISK-12 (updated).
 - **Verified:** local, synthetic data, stand-in and comparison accounts: `tidy2_reports.py` and `tidy1.py` at 800x1280, 1280x800, 1440x900 `fails []`; English sweep `fails []`; charts test cht11: only its timing check fails, the same as before the change. Release by the workflow: `verify_build.sh` IDENTICAL, signatures valid against the release key.
 
 ## CR-2026-353 · The home page waits for its own design: no older home after a remembered sign-in, the update reload or coming back from a system (202612120403)
