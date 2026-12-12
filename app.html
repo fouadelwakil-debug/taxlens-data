@@ -920,7 +920,79 @@ body{background:#FFFFFF}.reta-root .card{box-shadow:0 1px 3px rgba(20,48,106,.06
       <button type="button" class="tl-lbtn" id="tl-go">دخول</button><div class="tl-lerr" id="tl-err"></div></div></div><script>/* CR-2026-200: على النت البطيء شاشة الدخول بتظهر قبل ما المنظومة تخلص تحميل، فالدخول كان بيتجاهل الضغطة من غير ما يقول. دلوقتي بنقول إنها بتتحمّل وندخّله أول ما تخلص */(function(){var Q=0,b=document.getElementById('tl-go'),pw=document.getElementById('tl-p'),er=document.getElementById('tl-err');if(!b||!pw)return;
 function early(e){if(window.TL_LOGIN_READY)return;if(e.type==='keydown'&&e.key!=='Enter')return;e.preventDefault();e.stopImmediatePropagation();Q=1;if(er)er.textContent='المنظومة لسه بتتحمّل… هندخّلك أول ما تخلص.';b.disabled=true;b.setAttribute('aria-busy','true')}
 b.addEventListener('click',early,true);pw.addEventListener('keydown',early,true);
-window.addEventListener('load',function(){setTimeout(function(){window.TL_LOGIN_READY=1;b.disabled=false;b.removeAttribute('aria-busy');if(Q){Q=0;if(er)er.textContent='';(window.TL_READY||Promise.resolve()).then(function(){if(pw.value)b.click()})}},0)})})();</script>
+window.addEventListener('load',function(){setTimeout(function(){window.TL_LOGIN_READY=1;b.disabled=false;b.removeAttribute('aria-busy');if(Q){Q=0;if(er)er.textContent='';(window.TL_READY||Promise.resolve()).then(function(){if(pw.value)b.click()})}},0)})})();</script><script>/* CR-2026-365: زرار إظهار/إخفاء كلمة السر (علامة العين) في كل خانات كلمة السر.
+   على المعايير المعروفة: NIST SP 800-63B (يُعرض خيار لإظهار السر بدل إخفائه)، WCAG 2.2 (زرار حقيقي بالكيبورد،
+   اسم ثابت وحالته aria-pressed، مساحة ضغط 40px، حلقة تركيز ظاهرة، إعلان مهذب لقارئ الشاشة)، ونمط GOV.UK
+   (الكلمة بترجع مخفية عند الإرسال أو مغادرة الصفحة، والتدقيق الإملائي مقفول علشان النص الظاهر ما يتبعتش لأي خدمة).
+   الزرار type=button فمش بيرسل أي فورم، ومش بيغيّر قيمة الخانة ولا مكان المؤشر. */
+(function(){
+  if(window.TL_PWEYE)return;
+  var HIDE_MS=60000,live=null,seq=0;
+  var EYE='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  var EYE_OFF='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M10.6 5.1A10.4 10.4 0 0 1 12 4.5c6.5 0 10.5 7.5 10.5 7.5a18 18 0 0 1-3.1 4M6.3 6.3C3.3 8.2 1.5 12 1.5 12S5.5 19.5 12 19.5c1.9 0 3.6-.6 5-1.5M9.9 9.9a3.2 3.2 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var css=document.createElement('style');css.id='tl-pweye-css';
+  css.textContent='.tl-pw{position:relative;display:block}'+
+    /* !important على المقاس والحواف بس، علشان أزرار الشاشات (زي حوار تغيير كلمة السر) ما تكبّسش الأيقونة */
+    '.tl-pweye{position:absolute!important;width:40px!important;height:40px!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;color:inherit;opacity:.72;cursor:pointer;display:flex!important;align-items:center;justify-content:center;line-height:0;z-index:2;-webkit-tap-highlight-color:transparent}'+
+    '.tl-pweye svg{flex:none;width:20px;height:20px}'+
+    '.tl-pweye:hover{opacity:1;background:rgba(127,127,127,.14)!important}'+
+    '.tl-xm .tl-pweye{color:#14306A}'+
+    '.tl-pweye:focus-visible{opacity:1;outline:2px solid currentColor;outline-offset:1px}'+
+    '.tl-pweye[aria-pressed="true"]{opacity:1}'+
+    '#tl-login .tl-pweye{color:#14306A}html[data-im="1"] body #tl-login.tl-ty .tl-pweye{color:#DCE6FF}'+
+    '.tl-pw-live{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'+
+    '@media (forced-colors:active){.tl-pweye{color:ButtonText;forced-color-adjust:auto}}'+
+    '@media (prefers-reduced-motion:no-preference){.tl-pweye{transition:opacity .15s,background-color .15s}}';
+  (document.head||document.documentElement).appendChild(css);
+
+  function say(t){if(!live){live=document.createElement('div');live.className='tl-pw-live';live.setAttribute('aria-live','polite');live.setAttribute('role','status');document.body.appendChild(live)}
+    live.textContent='';setTimeout(function(){if(live)live.textContent=t},60)}
+  function place(w){var i=w.__in,b=w.__btn;if(!i||!b)return;var h=i.offsetHeight||40;b.style.top=(i.offsetTop+Math.max(0,(h-40)/2))+'px';
+    if(w.classList.contains('tl-pw-ltr')){b.style.right='4px';b.style.left='auto'}else{b.style.left='4px';b.style.right='auto'}}
+  function setShown(w,on,quiet){var i=w.__in,b=w.__btn;if(!i||!b)return;if((i.type==='text')===on)return;
+    var s=null,e=null;try{s=i.selectionStart;e=i.selectionEnd}catch(x){}
+    i.type=on?'text':'password';b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=on?EYE_OFF:EYE;
+    b.title=on?'إخفاء كلمة السر':'إظهار كلمة السر';
+    if(s!=null&&document.activeElement===i){try{i.setSelectionRange(s,e)}catch(x){}}
+    clearTimeout(w.__t);if(on)w.__t=setTimeout(function(){setShown(w,false)},HIDE_MS);
+    if(!quiet)say(on?'كلمة السر ظاهرة':'كلمة السر مخفية')}
+  function hideAll(except){var L=document.querySelectorAll('.tl-pw');for(var k=0;k<L.length;k++)if(L[k]!==except)setShown(L[k],false,true)}
+  function wire(i){if(!i||i.__pweye||i.type!=='password'||i.hasAttribute('data-noeye'))return;
+    var p=i.parentNode;if(!p)return;i.__pweye=1;
+    if(!i.id)i.id='tl-pw-'+(++seq);
+    i.setAttribute('spellcheck','false');i.setAttribute('autocapitalize','off');i.setAttribute('autocorrect','off');
+    var w=document.createElement('span');w.className='tl-pw';
+    var dir='ltr';try{dir=getComputedStyle(i).direction||'ltr'}catch(x){}
+    w.classList.add(dir==='rtl'?'tl-pw-rtl':'tl-pw-ltr');
+    var cs=null;try{cs=getComputedStyle(i)}catch(x){}
+    if(cs&&cs.display!=='block'&&cs.width&&!/%/.test(i.style.width||'')){w.style.display='inline-block';w.style.maxWidth='100%'}
+    p.insertBefore(w,i);w.appendChild(i);
+    /* مكان للزرار جوه الخانة: inline !important علشان يغلب قواعد الشاشة اللي عليها !important */
+    i.style.setProperty(dir==='rtl'?'padding-left':'padding-right','46px','important');
+    var b=document.createElement('button');b.type='button';b.className='tl-pweye';
+    b.setAttribute('aria-label','إظهار كلمة السر');b.setAttribute('aria-pressed','false');b.setAttribute('aria-controls',i.id);
+    b.title='إظهار كلمة السر';b.innerHTML=EYE;w.appendChild(b);w.__in=i;w.__btn=b;
+    /* الضغط بالماوس ما يسحبش التركيز من الخانة، فالكتابة بتكمل من نفس المكان */
+    b.addEventListener('mousedown',function(e){e.preventDefault()});
+    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();setShown(w,i.type==='password');place(w)});
+    i.addEventListener('input',function(){if(i.type==='text'){clearTimeout(w.__t);w.__t=setTimeout(function(){setShown(w,false)},HIDE_MS)}});
+    i.addEventListener('keydown',function(e){if(e.key==='Enter')setShown(w,false,true)},true);
+    place(w);if(window.ResizeObserver){try{new ResizeObserver(function(){place(w)}).observe(i)}catch(x){}}
+    i.addEventListener('focus',function(){place(w)})}
+  function scan(root){if(!root||!root.querySelectorAll)return;if(root.tagName==='INPUT')return wire(root);
+    var L=root.querySelectorAll('input[type=password]');for(var k=0;k<L.length;k++)wire(L[k])}
+  /* أي زرار تاني (دخول، حفظ، تأكيد) بيرجّع كل الكلمات مخفية قبل ما يتنفّذ */
+  document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('button,[type=submit]');if(t&&!t.classList.contains('tl-pweye'))hideAll()},true);
+  document.addEventListener('submit',function(){hideAll()},true);
+  window.addEventListener('pagehide',function(){hideAll()});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)hideAll()});
+  window.addEventListener('resize',function(){var L=document.querySelectorAll('.tl-pw');for(var k=0;k<L.length;k++)place(L[k])});
+  function start(){scan(document);if(window.MutationObserver)new MutationObserver(function(M){for(var a=0;a<M.length;a++){var n=M[a].addedNodes;for(var k=0;k<n.length;k++)if(n[k].nodeType===1)scan(n[k]);
+      if(M[a].type==='attributes'&&M[a].target.tagName==='INPUT')wire(M[a].target)}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['type']})}
+  window.TL_PWEYE={scan:scan,hideAll:hideAll};
+  if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+})();
+</script>
     <div class="tl-foot"><span>TAX Lens · منصة متابعة تشغيل المنظومات الضريبية</span><span>eTax</span></div>
   </section>
   <section id="tl-home" class="tl-home" hidden>
@@ -6318,7 +6390,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   sec.innerHTML='<div class="w"><div class="top"><div><h1>إدارة المستخدمين</h1><p class="sub">دوس "تعديل" جنب أي مستخدم، غيّر اللي محتاجه ودوس "تطبيق". التعديلات بتتجمع لحد ما تدوس "نشر التغييرات"، وساعتها بتوصل لكل اللي معاهم الملف على طول.</p></div><button class="btn" data-a="back">رجوع</button></div>'+
    '<div data-r="msg"></div>'+
    '<div class="card"><h2>المستخدمين</h2><table><thead><tr><th>اسم الدخول</th><th>الاسم</th><th>المجموعة</th><th>المنصات</th><th>التقارير</th><th>كلمة السر الحالية</th><th>التصميم</th><th>آخر ظهور</th><th>الحالة</th><th></th></tr></thead><tbody data-r="users"></tbody></table></div>'+
-   '<div class="card"><h2>إضافة مستخدم</h2><div class="g"><label>اسم الدخول<input data-r="nu" class="ltr" placeholder="ahmed.ali"></label><label>الاسم<input data-r="nn" placeholder="أحمد علي"></label><label>المجموعة<select data-r="ng"></select></label><label>كلمة السر<div style="display:flex;gap:4px"><input data-r="np" class="ltr" placeholder="8 حروف على الأقل"><button class="btn" data-a="npgen" title="توليد">🎲</button></div></label><button class="btn" data-a="add">إضافة ونشر</button></div></div>'+
+   '<div class="card"><h2>إضافة مستخدم</h2><div class="g"><label>اسم الدخول<input data-r="nu" class="ltr" placeholder="ahmed.ali"></label><label>الاسم<input data-r="nn" placeholder="أحمد علي"></label><label>المجموعة<select data-r="ng"></select></label><label>كلمة السر<div style="display:flex;gap:4px"><input data-r="np" class="ltr" placeholder="12 حرف على الأقل"><button class="btn" data-a="npgen" title="توليد">🎲</button></div></label><button class="btn" data-a="add">إضافة ونشر</button></div></div>'+
    '<div class="card"><h2>المجموعات</h2><p class="sub">المجموعة بتحدد المنصات الافتراضية للمستخدم الجديد، وتقدر تغيّر منصات أي مستخدم لوحده من "تعديل".</p><div data-r="groups"></div><div class="g" style="margin-top:10px"><label>اسم المجموعة<input data-r="gn"></label><label>الكود (إنجليزي)<input data-r="gc" class="ltr"></label><div data-r="gp"></div><button class="btn" data-a="gadd">إضافة مجموعة ونشر</button></div></div>'+
    '<div class="card" data-r="ntcard"><h2>إشعار المستخدمين بالتحديث</h2><p class="sub">اختار المنصة واكتب الرسالة، وابعتها واتساب لكل واحد بضغطة، أو إيميل للكل مرة واحدة. بتوصل بس للي عندهم صلاحية المنصة.</p><div class="g"><label>المنصة<select data-r="nt_p"></select></label></div><label style="display:block;margin-top:10px">الرسالة<textarea data-r="nt_t" rows="4" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;padding:10px;border:1px solid var(--l);border-radius:10px;resize:vertical"></textarea></label><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button class="btn p" type="button" data-a="nt_bell">📢 انشر كإشعار جوه الداشبورد</button><button class="btn p" type="button" data-a="nt_mail">✉ ابعت إيميل للكل</button><span class="sub" data-r="nt_msg" style="margin:0"></span></div><div style="overflow:auto"><table><thead><tr><th>المستخدم</th><th>الموبايل</th><th>الإيميل</th><th>واتساب</th></tr></thead><tbody data-r="nt_rows"></tbody></table></div></div>'+
    '<div class="card" data-r="logcard"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0;flex:1">متابعة نشاط المستخدمين</h2><span class="sub" data-r="logupd" style="margin:0"></span><button class="btn" data-a="logref" type="button">تحديث ↻</button></div><div data-r="tiles" class="tl-tiles"></div><h3 class="tl-h3">حالة المستخدمين</h3><div style="overflow:auto"><table><thead><tr><th>المستخدم</th><th>الحالة</th><th>آخر ظهور</th><th>آخر مكان</th><th>الجهاز</th><th>حركات النهارده</th><th></th></tr></thead><tbody data-r="presrows"></tbody></table></div><h3 class="tl-h3">سجل الحركات</h3><div class="g"><label>المستخدم<select data-r="lf_u"><option value="">الكل</option></select></label><label>الفترة<select data-r="lf_d"><option value="1">آخر 24 ساعة</option><option value="7" selected>آخر 7 أيام</option><option value="30">آخر 30 يوم</option></select></label><label>نوع الحركة<select data-r="lf_e"><option value="">الكل</option></select></label><label>&nbsp;<button class="btn p" data-a="logq" type="button">عرض</button></label></div><div data-r="logmsg" class="sub"></div><div style="overflow:auto;max-height:420px"><table><thead><tr><th>الوقت</th><th>المستخدم</th><th>الحركة</th><th>التفاصيل</th><th>المكان</th><th>الجهاز</th></tr></thead><tbody data-r="logrows"></tbody></table></div><details style="margin-top:12px"><summary class="sub" style="cursor:pointer">إعدادات السجل</summary><div class="g" style="margin-top:8px"><label>رابط السجل (Google Apps Script)<input data-r="logu" class="ltr" placeholder="https://script.google.com/macros/s/.../exec"></label><label>مفتاح القراءة<input data-r="logk" type="password" class="ltr"></label></div><p class="sub">الرابط بيتنشر لكل المستخدمين مع "نشر التغييرات". مفتاح القراءة بيتحفظ متشفر مع حسابات الأدمن بعد النشر، فمش هتحتاج تكتبه على أجهزة تانية.</p></div></div>'+
@@ -6383,8 +6455,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       return S.importKey('raw',ub(window.TL_ADMINKEY),'AES-GCM',false,['decrypt']).then(function(ak){return S.decrypt({name:'AES-GCM',iv:ub(box.iv)},ak,ub(box.ct))})
         .then(function(b){return S.importKey('jwk',JSON.parse(new TextDecoder().decode(b)),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt'])})
         .then(function(pk){return Promise.all(L.map(function(r){return S.decrypt({name:'RSA-OAEP'},pk,ub(r.blob)).then(function(b){var o=JSON.parse(new TextDecoder().decode(b));o.id=r.id;return o},function(){return{id:r.id,bad:1}})}))})
-        .then(function(D){var n=0;PWREQ=D.map(function(o){return o.id});D.forEach(function(o){if(o.bad)return;var w=WORK[o.u];if(w&&!w.disabled&&w.pw===o.old&&o.nw&&o.nw.length>=8){w.pw=o.nw;n++}});
-          if(n){render();say('فيه '+n+' طلب تغيير كلمة سر من المستخدمين اتطبق. دوس "نشر التغييرات" علشان يتفعل.',true)}})}).catch(function(){})}
+        .then(function(D){var n=0,short=0;PWREQ=D.map(function(o){return o.id});D.forEach(function(o){if(o.bad)return;var w=WORK[o.u];if(w&&!w.disabled&&w.pw===o.old&&o.nw&&o.nw.length>=12){w.pw=o.nw;n++}else if(w&&o.nw&&o.nw.length<12)short++});
+          if(n){render();say('فيه '+n+' طلب تغيير كلمة سر من المستخدمين اتطبق. دوس "نشر التغييرات" علشان يتفعل.',true)}if(short)say((n?'فيه '+n+' طلب اتطبق، و':'')+short+' طلب تغيير كلمة سر اترفض لأن الكلمة أقل من 12 حرف (CR-2026-365). صاحب الطلب يبعت كلمة أطول.',n>0)})}).catch(function(){})}
   function pwDone(){if(!PWREQ.length)return;var url=window.TL_LOG_URL,k=(window.TL_LOGKEY||'');fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'pwdone',key:k,ids:PWREQ})}).catch(function(){});PWREQ=[]}
   window.TLA_PW=loadPw;
   function ghList(tok){return fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/commits?path='+FILE+'&per_page=25&t='+Date.now(),{cache:'no-store',headers:{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw new Error('GitHub '+r.status);return r.json()})}
@@ -6672,7 +6744,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
       var ps=[].slice.call(tr.querySelectorAll('[data-e="plat"]:checked')).map(function(x){return x.value});
       if(!/^[a-z0-9][a-z0-9._-]{2,40}$/.test(nu))return say('اسم الدخول لازم يكون إنجليزي (حروف صغيرة وأرقام و . _ -)');
       if(nu!==u&&WORK[nu])return say('اسم الدخول ده موجود');if(!nm)return say('اكتب الاسم');
-      if(np&&np.length<8)return say('كلمة السر لازم 8 حروف على الأقل');
+      if(np&&np.length<12)return say('كلمة السر لازم 12 حرف على الأقل (CR-2026-365)');
       if(!ps.length&&!q('admin').checked&&!tr.querySelector('[data-e="feat"][value^="grant_mon_"]:checked'))return say('اختار منصة واحدة على الأقل، أو موضوع رصد إعلامي');
       if(u===window.TL_USER&&(!q('admin').checked||q('dis').checked))return say('ما ينفعش تشيل الإدارة أو توقف حسابك إنت');
       var w=WORK[u];if(q('upload').checked&&!ps.length)return say('تحديث البيانات محتاج منصة واحدة على الأقل');
@@ -6689,7 +6761,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
       Object.keys(WORK).forEach(function(u){var r=WORK[u];if(r.group===g9)writeNof(r,effOff(r))});state.groupsChanged=true;EDIT=null;render();say('اتطبقت صلاحيات المجموعة على أعضاءها وجاري النشر',true);return}
     if(a==='add'){var nu2=R('nu').value.trim().toLowerCase(),nn=R('nn').value.trim(),g2=R('ng').value,pw=R('np').value.trim();
       if(!/^[a-z0-9][a-z0-9._-]{2,40}$/.test(nu2))return say('اسم الدخول لازم يكون إنجليزي (حروف صغيرة وأرقام و . _ -)');
-      if(WORK[nu2])return say('اسم الدخول ده موجود');if(!nn)return say('اكتب الاسم');if(pw.length<8)return say('كلمة السر لازم 8 حروف على الأقل');
+      if(WORK[nu2])return say('اسم الدخول ده موجود');if(!nn)return say('اكتب الاسم');if(pw.length<12)return say('كلمة السر لازم 12 حرف على الأقل (CR-2026-365)');
       WORK[nu2]={_new:true,name:nn,group:g2,platforms:groupPlats(g2),admin:!!(GROUPS[g2]||{}).admin,reports:!!(GROUPS[g2]||{}).reports,disabled:false,pw:pw};/* PERM-1 */setEff(WORK[nu2],grpOff(g2));R('nu').value=R('nn').value=R('np').value='';render();say('اتضاف '+nu2+'. دوس "نشر التغييرات" علشان يتفعل',true);return}
     if(a==='gadd'){var gn=R('gn').value.trim(),gc=R('gc').value.trim().toLowerCase();var ps2=[].slice.call(R('gp').querySelectorAll('input:checked')).map(function(i){return i.value});
       if(!gn||!/^[a-z][a-z0-9_]{1,30}$/.test(gc))return say('اكتب اسم المجموعة وكود إنجليزي');if(GROUPS[gc])return say('الكود موجود');if(!ps2.length)return say('اختار منصة');
@@ -6731,7 +6803,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
   /* أول ما تفتح الشاشة: نجيب آخر نسخة منشورة عشان متشتغلش على بيانات قديمة */
   function refreshDir(){if(diffCount()||EDIT||state.groupsChanged)return Promise.resolve(false);var tok=window.TL_GH_TOKEN||'';
     var get=tok?gh('GET',null,tok).then(function(j){return ghRaw(tok,j.sha)}):fetch((window.TL_REMOTE||'https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/'+FILE)+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()});
-    return get.then(function(V){return decDir(V).then(function(d){if(!d||diffCount()||EDIT)return false;DIR=normDir(d);WORK=clone(DIR);if(V.access&&V.access.groups){GROUPS=clone(V.access.groups);window.TL_ACCESS.groups=clone(V.access.groups)}if(V.access)window.TL_ACCESS.mk=V.access.mk?1:0;if(V.pk)window.TL_PK_BOX=V.pk;loadAllKeys();render();return true})}).catch(function(){return false})}
+    return get.then(function(V){return decDir(V).then(function(d){if(!d||diffCount()||EDIT)return false;DIR=normDir(d);WORK=clone(DIR);if(V.access&&V.access.groups){GROUPS=clone(V.access.groups);window.TL_ACCESS.groups=clone(V.access.groups)}if(V.access)window.TL_ACCESS.mk=V.access.mk?1:0;/* CR-2026-365: الشنط من آخر نسخة منشورة، علشان بانر «تحديث أمان» ما يظهرش من نسخة قديمة اتحمّلت وقت الدخول */if(V.access&&V.access.users)window.TL_ACCESS.users=V.access.users;if(V.pk)window.TL_PK_BOX=V.pk;loadAllKeys();render();return true})}).catch(function(){return false})}
 
   function entryFor(pw,info){
     var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
@@ -10984,7 +11056,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612121636',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612122154',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -12911,7 +12983,7 @@ function ambStart(){if(!USE_MP3)return padStart();aA=aA||new Audio(AMB);aA.loop=
 function ambStop(ms){if(!USE_MP3)return padStop();fadeTo(aA,0,ms||800)}
 function cueStart(){aC=aC||new Audio(CUE);aC.volume=1;aC.currentTime=1.4;aC.play().catch(function(){})}
 /* ---------- محرك ثلاثي الأبعاد (بيتحمّل في وضع الحفل بس) ---------- */
-var L3=null,G3=null;function load3d(){if(window.TL3D||L3)return;L3=document.createElement('script');L3.src=BASE+'launch3d.js';L3.async=true;document.head.appendChild(L3)}
+var G3=null;/* CR-2026-365: launch3d.js مش موجود، وكان بيتطلب من GitHub من غير توقيع؛ التحميل اتشال والمشهد بيكمل بالشكل العادي. لو رجع محرك 3D يتحط جوه التطبيق الموقّع */function load3d(){}
 /* ---------- المشهد ---------- */
 var R=null,raf=0;
 function fmt(v){return Math.round(v).toLocaleString('en-US')}
