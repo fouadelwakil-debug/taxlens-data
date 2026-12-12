@@ -6397,6 +6397,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    '<div class="card" hidden><h2>الواجهة الافتراضية لكل المستخدمين</h2><p class="sub">المستخدم اللي اخترتله واجهة معينة من "تعديل" بيفضل عليها. الاتنين بيقروا نفس البيانات، والتغيير بيتطبق خلال دقايق.</p><div class="g"><label>الواجهة<select data-r="uiall"><option value="v1">الواجهة الحالية</option><option value="v2">الواجهة الجديدة</option></select></label></div></div>'+
    '<div class="card" data-r="histcard"><h2>سجل تحديثات البيانات والرجوع</h2><p class="sub">لو اتنشر ملف بيانات غلط، تقدر ترجّع أي منصة لنسخة سابقة.</p><button class="btn p" type="button" data-a="hist">عرض النسخ السابقة</button><div class="sub" data-r="histmsg" style="margin-top:8px"></div><div style="overflow:auto"><table><thead><tr><th>التاريخ</th><th>التحديث</th><th>رجوع</th></tr></thead><tbody data-r="hist"></tbody></table></div></div>'+
    '<div class="card" data-r="rotcard"><h2>تدوير مفاتيح المنصات</h2><p class="sub">مفتاح جديد لكل بيانات المنصة وملفاتها، وبيوصل للي لسه مسموح لهم بس. اعمله لما تشيل حد كان معاه المنصة، ولو حصل شك في تسريب، ومرة كل سنة على الأقل.</p><div data-r="rotlist"></div><div data-r="rotmsg"></div></div>'+
+   /* CR-2026-366: نسخة احتياطية مجانية لقاعدة المحادثات والرصد، متشفّرة بمفتاح الأدمن وبتتحفظ على جهاز الأدمن بس */
+   '<div class="card" data-r="bkcard"><h2>نسخة احتياطية للمحادثات</h2><p class="sub">الخطة المجانية لقاعدة المحادثات مفيهاش نسخ احتياطي، فنزّل نسخة كل أسبوع. الملف فيه الرسايل والمهام والقنوات والأعضاء والرصد الإعلامي، ومتشفّر بمفتاح الأدمن، وبيتحفظ على جهازك بس. الاسترجاع بيضيف الناقص بس، وما بيغيّرش ولا بيمسح أي حاجة موجودة.</p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn pri" type="button" data-r="bkdl">نزّل نسخة دلوقتي</button><button class="btn" type="button" data-r="bkup">استرجع من نسخة</button><input type="file" data-r="bkfile" accept=".tlbak,application/json" hidden></div><div data-r="bkmsg" class="msg" role="status" aria-live="polite"></div></div>'+
    '<div class="card"><h2>مفتاح GitHub</h2><p class="sub">مطلوب للنشر. Fine-grained token بصلاحية Contents: Read and write على taxlens-data. بيتحفظ متشفر مع حسابات الأدمن، فبعد أول نشر مش هتحتاج تكتبه على أي جهاز تاني.</p><input data-r="tok" type="password" class="ltr" placeholder="github_pat_..."></div>'+
    '<div class="bar"><span data-r="pending" class="sub" style="margin:0">مفيش تعديلات</span><div class="acts"><button class="btn" data-a="undo">إلغاء كل التعديلات</button><button class="btn p" data-a="pub">إعادة محاولة النشر</button></div></div></div>';
   document.querySelector('#dash-root').appendChild(sec);
@@ -6927,6 +6929,38 @@ var box=el('div','tlst-grid');c.appendChild(box);
     host.innerHTML='<table><thead><tr><th>المنصة</th><th>آخر تدوير</th><th>الجاي قبل</th><th></th></tr></thead><tbody>'+ids.map(function(id){var d=rot[id]?new Date(rot[id]):null,due=d?new Date(d.getTime()+365*864e5):new Date('2027-12-10'),late=due<new Date(),pend=o.pending&&o.pending.p===id;
       return '<tr><td>'+(PN[id]||id)+'</td><td>'+(d?d.toLocaleDateString('ar-EG'):'مش متسجل')+'</td><td'+(late?' style="color:#D6202E;font-weight:700"':'')+'>'+due.toLocaleDateString('ar-EG')+'</td><td><button class="btn'+(pend?' p':'')+'" type="button" data-rot="'+id+'">'+(pend?'كمّل التدوير':'دوّر المفتاح')+'</button></td></tr>'}).join('')+'</tbody></table>'}
   sec.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-rot]');if(b)rotate(b.dataset.rot)});
+  /* CR-2026-366: النسخة الاحتياطية. التصدير والاسترجاع دوال في Supabase للأدمن الفعّال بس (tl_backup_export / tl_backup_restore).
+     الملف: {app,v,at,iv,ct,z} والمحتوى كله متشفّر AES-GCM بمفتاح الأدمن (TL_ADMINKEY)، فمفيش حاجة مقروءة برا جهاز الأدمن. */
+  var BK={busy:false,K:'tl_bk_last',DAYS:7};
+  function bkLast(){try{return +localStorage.getItem(BK.K)||0}catch(e){return 0}}
+  function bkSay(t,ok){var m=R('bkmsg');if(!m)return;m.className='msg '+(ok===false?'er':'ok');m.textContent=t}
+  function bkState(){var t=bkLast(),d=t?Math.floor((Date.now()-t)/864e5):-1;
+    if(!t)bkSay('مفيش نسخة احتياطية اتنزّلت من الجهاز ده لسه. نزّل أول نسخة دلوقتي.',false);
+    else if(d>=BK.DAYS)bkSay('آخر نسخة من الجهاز ده من '+d+' يوم ('+new Date(t).toLocaleDateString('ar-EG')+'). نزّل نسخة جديدة.',false);
+    else bkSay('آخر نسخة من الجهاز ده: '+new Date(t).toLocaleString('ar-EG')+'.',true)}
+  function bkRest(path,body){if(!window.TL_MON||!TL_MON.rest)return Promise.reject(new Error('الشات مش متاح دلوقتي'));return TL_MON.rest(path,{method:'POST',body:body||{}}).catch(function(e){var t=String(e&&e.message||e);if(/nochat/.test(t))throw new Error('ادخل المحادثات الأول (الشات لسه ما اتصلش)');if(/admin only/.test(t))throw new Error('الحساب ده مش أدمن في المحادثات');throw e})}
+  function bkDownload(){if(BK.busy)return;if(!window.TL_ADMINKEY)return bkSay('مفتاح الأدمن مش محمّل. اقفل الشاشة وافتحها تاني',false);BK.busy=true;bkSay('بيجهّز النسخة…');var j;
+    bkRest('rpc/tl_backup_export').then(function(x){j=x;if(!j||j.app!=='taxlens-chat')throw new Error('رد غير متوقع من قاعدة المحادثات');var raw=new TextEncoder().encode(JSON.stringify(j));
+      return Promise.all([aKey(['encrypt']),window.TL_GZ?TL_GZ(raw):null,raw])}).then(function(x){var iv=crypto.getRandomValues(new Uint8Array(12)),z=x[1];
+      return S.encrypt({name:'AES-GCM',iv:iv},x[0],z||x[2]).then(function(ct){var o={app:'taxlens-chat-backup',v:1,at:j.at,iv:b64(iv),ct:b64(ct)};if(z)o.z=1;return o})})
+    .then(function(o){var d=new Date(),nm='TAX Lens - نسخة المحادثات - '+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+'.tlbak';
+      var a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.href=u;a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},2000);
+      try{localStorage.setItem(BK.K,String(Date.now()))}catch(e){}var c=j.counts||{};
+      bkSay('اتنزّلت ✓ '+nm+' — '+(c.messages||0)+' رسالة، '+(c.requests||0)+' مهمة، '+(c.channels||0)+' قناة، '+(c.monitor_items||0)+' بند رصد. احتفظ بيها في مكان آمن.',true);window.TL_LOG&&window.TL_LOG('chat_backup',String(c.messages||0))})
+    .catch(function(e){bkSay('النسخة ما اتعملتش: '+(e&&e.message||e),false)}).then(function(){BK.busy=false})}
+  function bkRestore(f){if(BK.busy||!f)return;BK.busy=true;bkSay('بيقرا الملف…');var obj;
+    f.text().then(function(t){var o=JSON.parse(t);if(!o||o.app!=='taxlens-chat-backup'||o.v!==1||!o.iv||!o.ct)throw new Error('الملف ده مش نسخة احتياطية للمحادثات');
+      return aKey(['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(o.iv)},k,ub(o.ct))}).catch(function(){throw new Error('الملف مش بيتفك بمفتاح الأدمن ده')}).then(function(b){return TL_UNZ(b,o)})})
+    .then(function(b){obj=JSON.parse(new TextDecoder().decode(b));var c=obj.counts||{};
+      if(!confirm('استرجاع نسخة '+new Date(obj.at).toLocaleString('ar-EG')+':\n'+(c.messages||0)+' رسالة، '+(c.requests||0)+' مهمة، '+(c.channels||0)+' قناة، '+(c.monitor_items||0)+' بند رصد.\n\nالاسترجاع بيضيف اللي ناقص بس، وما بيغيّرش ولا بيمسح أي حاجة موجودة. أكمّل؟'))throw new Error('cancel');
+      bkSay('بيسترجع…');return bkRest('rpc/tl_backup_restore',{b:obj})})
+    .then(function(r){var a=(r&&r.added)||{},er=(r&&r.errors)||{},n=0;Object.keys(a).forEach(function(k){n+=a[k]||0});var ek=Object.keys(er);
+      bkSay(n?('اترجع '+n+' سطر ناقص ('+(a.messages||0)+' رسالة، '+(a.requests||0)+' مهمة).'):'مفيش حاجة ناقصة: كل اللي في النسخة موجود.',!ek.length);
+      if(ek.length)bkSay((n?'اترجع '+n+' سطر، و':'')+'فيه جداول ما رجعتش: '+ek.join('، '),false);window.TL_LOG&&window.TL_LOG('chat_restore',String(n))})
+    .catch(function(e){if(e&&e.message==='cancel')return bkState();bkSay('الاسترجاع ما تمّش: '+(e&&e.message||e),false)}).then(function(){BK.busy=false;var i=R('bkfile');if(i)i.value=''})}
+  sec.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-r]');if(!t)return;if(t.dataset.r==='bkdl')bkDownload();else if(t.dataset.r==='bkup'){var i=R('bkfile');if(i)i.click()}});
+  sec.addEventListener('change',function(e){if(e.target&&e.target.dataset&&e.target.dataset.r==='bkfile')bkRestore(e.target.files&&e.target.files[0])});
+  bkState();window.TL_BK={state:bkState,download:bkDownload};
 
   // shared publish helpers (used by the RETA update tab)
   window.TL_PUBLISH_READY=function(){return !!(window.TL_GH_TOKEN)};
@@ -11056,7 +11090,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612122154',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612122229',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
