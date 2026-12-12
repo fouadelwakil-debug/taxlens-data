@@ -10909,7 +10909,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612120107',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612120156',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -20235,6 +20235,13 @@ html[data-im="1"] body :is(#plat-tsrf,#plat-simp) .tlx-hero .tlx-bar:not(#_){mar
 html.mg[data-im="1"] body :is(#plat-tsrf,#plat-simp)>#tlp-crumb:not(#_){display:none!important}
 /* a phone held sideways or a small tablet: with the phone shell on, the page has no side lanes of its own, so the header keeps a margin */
 @media (min-width:701px){html.mg[data-im="1"] body :is(#plat-tsrf,#plat-simp)>:is(.tlx-hero,.im-nav):not(#_){padding-inline:16px!important}}
+
+/* CR-2026-349: the story button is no longer shown on the system pages. A system's story is played from the
+   card in the glass menu, from the phone sheet, and from the system's card on the home page.
+   The leadership story button (#tlv2-lead) is a different one and stays. Hidden, not removed: the header
+   toolbar is built around the button's place. */
+html[data-im="1"] body section[id^="plat-"] .tlx-bar button[data-slot="story"],
+html[data-im="1"] body section[id^="plat-"] .tls-b:not(#tlv2-lead .tls-b){display:none!important}
 </style><script>/* TAX Lens · Intelligence in Motion · Cinematic Motion Orchestrator (CR-2026-203).
    The single owner of script-driven motion (Web Animations API + View Transition API). CSS owns hover/focus through the --im-d-* tokens.
    Honours prefers-reduced-motion: nothing moves, content is simply there. */
@@ -20571,12 +20578,15 @@ function follow(jump){cancelAnimationFrame(raf);var b=nav.querySelector('.im-sec
  (function f(){var y=b.offsetTop;if(jump||RM.matches)cur=y;else cur+=(y-cur)*.22;act.style.transform='translateY('+cur.toFixed(2)+'px)';if(performance.now()-t0<800||Math.abs(y-cur)>.4)raf=requestAnimationFrame(f);else{cur=y;act.style.transform='translateY('+y+'px)'}})()}
 function more(){cls(nav,'more',nav.scrollHeight-nav.clientHeight-nav.scrollTop>6)}
 function head(){var s=SYS[tr.p]||[tr.p,tr.p,'#4F8BFF','•','•'],a=D.getElementById('v2-asof'),fresh=a&&!a.hidden?a.textContent.replace(/\s+/g,' ').trim():'';
- var has=tr.sections.some(function(S){return S.views.some(function(v){return v.id==='story'})}),hs=[H.lang,tr.p,fresh,has?1:0,window.TL_CMDK?1:0,D.getElementById('tla-fab')?1:0].join('|');if(hd.__s===hs)return;hd.__s=hs;
+ /* CR-2026-349: the card plays the open system's story (the animated one), where the user may play it; it used to open the «قصة الأسبوع» view,
+    which stays in the list of views. The story button itself left the page headers (tl_im_head.css). */
+ var has=false;try{has=!!(window.TL_STORY_PLAY&&window.TL_STORY_ALLOWED&&TL_STORY_ALLOWED(tr.p))}catch(e){}
+ var hs=[H.lang,tr.p,fresh,has?1:0,window.TL_CMDK?1:0,D.getElementById('tla-fab')?1:0].join('|');if(hd.__s===hs)return;hd.__s=hs;
  side.style.setProperty('--ims-acc',s[2]);hd.querySelector('.ims-av').textContent=s[en()?4:3];hd.querySelector('.ims-nm b').textContent=s[en()?1:0];hd.querySelector('.ims-nm small').textContent=fresh;
  hdb.setAttribute('aria-label',T('المنظومة: ','System: ')+s[en()?1:0]);cl.setAttribute('aria-label',T('تصغير القائمة','Collapse the menu'));
  srch.innerHTML=ico('M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-3.5-3.5')+'<span>'+T('ابحث في المنصة','Search the platform')+'</span><kbd>Ctrl K</kbd>';srch.hidden=!window.TL_CMDK;srch.setAttribute('aria-label',T('ابحث في المنصة','Search the platform'));
  story.hidden=!has;
- story.innerHTML='<i class="pl">'+ico('M7 4l13 8-13 8z')+'</i><span><b>'+T('قصة الأسبوع','Story of the week')+'</b><small>'+T('افتحها','Open it')+'</small></span>';story.setAttribute('aria-label',T('قصة الأسبوع','Story of the week'));
+ story.innerHTML='<i class="pl">'+ico('M7 4l13 8-13 8z')+'</i><span><b>'+T('الحكاية','The story')+'</b><small>'+T('شغّل حكاية المنظومة','Play the story of this system')+'</small></span>';story.setAttribute('aria-label',T('شغّل حكاية المنظومة','Play the story of this system'));
  var R=[['link',T('نسخ رابط الصفحة','Copy the link to this page'),'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1'],
   ['ask',T('اسأل البيانات','Ask the data'),'M21 12a8 8 0 01-11.5 7.2L4 20l1-4.6A8 8 0 1121 12zM9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.5 1-1.5 2M12 16.5h.01'],
   ['full',T('ملء الشاشة','Full screen'),'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5']].filter(function(x){return x[0]==='ask'?!!D.getElementById('tla-fab'):x[0]==='full'?!!D.documentElement.requestFullscreen:true});
@@ -20625,7 +20635,7 @@ D.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
  if(t.closest('.ims-cl')){colBtn();return}
  var sy=t.closest('.ims-sy');if(sy&&dd.contains(sy)){hd.classList.remove('open');var p=sy.dataset.p;if(tr&&p!==tr.p){var bk=D.querySelector('.tl-back');if(bk)bk.click();setTimeout(function(){var c=D.getElementById('card-'+p);if(c)c.click()},60)}return}
  if(t.closest('.ims-srch')&&col.contains(t)){if(mini()){colBtn();return}if(window.TL_CMDK)TL_CMDK();return}
- if(t.closest('.ims-story')&&col.contains(t)){TL_IM_NAV.goView('story');return}
+ if(t.closest('.ims-story')&&col.contains(t)){try{window.TL_STORY_PLAY(tr.p)}catch(x){}return}
 },true);
 function colBtn(){var c=side&&side.querySelector(':scope>button.nv.col');if(c)c.click();setTimeout(function(){sync();var t0=performance.now();(function f(){follow(true);if(performance.now()-t0<600)requestAnimationFrame(f)})()},30)}
 function systems(){var out='';Object.keys(SYS).forEach(function(p){if(!D.getElementById('card-'+p))return;if(p==='mon'){if(!(window.TL_MONPLATS||[]).length)return}else if(window.TL_KEYS&&!window.TL_KEYS[p])return;
@@ -21012,7 +21022,10 @@ var SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
  I_S=SVG+'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
  I_ASK=SVG+'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 16.5h.01"/></svg>',
  I_AN=SVG+'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
- I_CH=SVG+'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>';
+ I_CH=SVG+'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>',
+ I_PL=SVG+'<path d="M7 4l13 8-13 8z"/></svg>';
+/* CR-2026-349: the open system, when the user may play its story: the sheet offers it, as the page headers no longer do */
+function storyOf(){try{var s=D.querySelector('#dash-root>section[id^="plat-"]:not([hidden])'),p=s&&s.id.slice(5);return p&&window.TL_STORY_PLAY&&window.TL_STORY_ALLOWED&&TL_STORY_ALLOWED(p)?p:''}catch(e){return''}}
 /* what the sheet offers: [group, selector of the platform's own control, name, English name, icon] */
 var ACT=[
  ['a','#tla-fab','اسأل البيانات','Ask your data',I_ASK],
@@ -21042,6 +21055,7 @@ function openSheet(){
  sheet.setAttribute('aria-label',en()?'Search, ask and tools':'البحث والسؤال والأدوات');
  var sr=sheet.querySelector('.sr');sr.hidden=typeof window.TL_CMDK!=='function';sr.querySelector('span').textContent=en()?'Search the platform…':'ابحث في المنصة…';
  var bd=sheet.querySelector('.bd'),G={a:[],t:[],p:[]};bd.innerHTML='';
+ var sp=storyOf();if(sp)G.p.push(tile({click:function(){window.TL_STORY_PLAY(sp)}},en()?'The story':'الحكاية',I_PL));
  ACT.forEach(function(a){var e=D.querySelector(a[1]);if(avail(e))G[a[0]].push(tile(e,label(e,a[2],a[3]),a[4]))});
  [].forEach.call(D.querySelectorAll('#tlx2-tools button:not(.tg)'),function(e){if(avail(e))G.t.push(tile(e,label(e)))});
  ['a','t','p'].forEach(function(k){if(!G[k].length)return;var h=D.createElement('h5');h.textContent=GRP[k][en()?1:0];bd.appendChild(h);var g=D.createElement('div');g.className='gd';G[k].forEach(function(b){g.appendChild(b)});bd.appendChild(g)});
