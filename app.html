@@ -6563,12 +6563,40 @@ var box=el('div','tlst-grid');c.appendChild(box);
     pay:[['y0','عرض القيادة'],['y1','مسار الإلزام'],['y2','التطور'],['y3','المناطق'],['y4','المأموريات'],['y5','النماذج والتكامل'],['y6','الموظفين'],['y10','الموظفين والتأمينات'],['y11','الضريبة'],['y7','التوقع'],['y8','ماذا لو؟'],['y9','قصة الأسبوع']],
     simp:[['s14','المنظومتين'],['s0','عرض القيادة'],['s1','مسار المستخدم'],['s2','التحليل الأسبوعي'],['s3','التحليل الشهري'],['s4','سرعة الإجراء'],['s5','الأنشطة'],['s6','شكل الممولين'],['s9','الأنشطة بالعمق'],['s12','أساس الإيراد'],['s7','حد الـ20 مليون'],['s8','مؤشرات المخاطر'],['s10','حمل المراجعة والتوقع'],['s11','مقارنة الفترات'],['s13','ماذا لو؟']]};
   var FEAT={tsrf:[['tsrf_show','وضع العرض'],['tsrf_ask','اسأل عن بياناتك'],['tsrf_mods','التحليلات المتقدمة (10 موديلات)'],['tsrf_print','طباعة / PDF']],reta:[['reta_mods','التحليلات المتقدمة (10 موديلات)'],['reta_ask','اسأل عن بياناتك'],['reta_ops','غرفة العمليات'],['reta_print','طباعة / PDF']],simp:[['simp_print','تصدير / طباعة'],['simp_ask','اسأل عن بياناتك']],pay:[['pay_ask','اسأل عن بياناتك']],all:[['excel','تحميل الجداول Excel'],['my','منصتي'],['readings','القراءة التحليلية'],['refresh','تحديث البيانات'],['tools','أدوات المنصة'],['datastatus','حالة البيانات']]/* TIDY-1: four more switches (TIDY-7 adds «حالة البيانات», and «تصدير / طباعة» for Facilitation); unticked = not shown to that user. They tidy the interface; they are not keys */};var GRANT={grant_force:1,grant_announce:1,grant_studio:1,grant_mon_reta:1,grant_mon_tsrf:1,grant_mon_simp:1};
+  /* PERM-1: Transactions, Facilitation and the home screen are switched item by item from one list (web/tl_perm.js).
+     A group holds the items that are off for its members (GROUPS[g].off); a member may differ from the group (r.xo = {on,off}).
+     The user's bundle gets the result in nof, as before. Older users keep what they had until their first save: their screen list
+     and the older switches are read as the items that are off. */
+  function PCAT(){return window.TL_PERM_CAT||{plats:[],kinds:[],ids:function(){return[]}}}
+  function catIds(){var o={};PCAT().ids().forEach(function(i){o[i]=1});return o}
+  function grpOff(g){return((GROUPS[g]||{}).off||[]).slice()}
+  function uniq(a){var o={},r=[];a.forEach(function(x){if(!o[x]){o[x]=1;r.push(x)}});return r}
+  function legacyOff(r){var C=catIds(),o=(r.nof||[]).filter(function(x){return C[x]});if((r.nof||[]).indexOf('readings')>=0)o.push('tab:tsrf:readings','tab:simp:s19');
+    var sc=r.scr||{};PCAT().plats.forEach(function(P){var al=sc[P.p];if(!al)return;P.items.forEach(function(i){if(i[1]!=='tab'&&i[1]!=='map')return;var t=i[0].split(':')[2];if(t==='reports'||t==='s20')return;if(al.indexOf(t)<0)o.push(i[0])})});return uniq(o)}
+  function effOff(r,g){g=g==null?r.group:g;var G=grpOff(g);if(r.xo){var on=r.xo.on||[],of=r.xo.off||[];return uniq(G.filter(function(x){return on.indexOf(x)<0}).concat(of))}return uniq(G.concat(legacyOff(r)))}
+  function writeNof(r,offs){var C=catIds(),keep=(r.nof||[]).filter(function(x){return!C[x]&&x!=='readings'}),n=uniq(keep.concat(offs));if(n.length)r.nof=n;else delete r.nof;
+    if(r.scr){delete r.scr.tsrf;delete r.scr.simp;if(!Object.keys(r.scr).length)delete r.scr}}
+  function setEff(r,offs){var G=grpOff(r.group);r.xo={on:G.filter(function(x){return offs.indexOf(x)<0}),off:offs.filter(function(x){return G.indexOf(x)<0})};writeNof(r,offs)}
+  function permBox(offs,base,plats,title,note){var w=el('div','tlpm');w.dataset.e='permbox';w.style.cssText='grid-column:1/-1;border:1px solid #C9D6EA;border-radius:12px;padding:10px 12px;margin-top:6px;background:#FAFCFF';
+    w.appendChild(el('b',null,title));var n=el('div','sub',note);n.style.margin='2px 0 8px';w.appendChild(n);var KN={};PCAT().kinds.forEach(function(k){KN[k[0]]=k[1]});
+    PCAT().plats.forEach(function(P){if(plats&&P.p!=='home'&&plats.indexOf(P.p)<0)return;var g=el('details');g.open=true;g.dataset.plat=P.p;g.style.margin='6px 0';var sm=el('summary');sm.style.cssText='font-weight:800;color:#14306A;cursor:pointer';sm.textContent=P.name;g.appendChild(sm);
+      var ab=el('div');ab.style.cssText='display:flex;gap:6px;margin:4px 0';[['علّم الكل',1],['شيل الكل',0]].forEach(function(x){var b=el('button','btn',x[0]);b.type='button';b.onclick=function(ev){ev.preventDefault();g.querySelectorAll('input[data-e="perm"]').forEach(function(i){i.checked=!!x[1];i.dispatchEvent(new Event('change'))})};ab.appendChild(b)});g.appendChild(ab);
+      var PG={};P.items.forEach(function(i){var m=/^tab:[a-z]+:(.+)$/.exec(i[0]);if(m)PG[m[1]]=i[2]});
+      var chk=function(i,row,lbl){var l=el('label','chk');var x=el('input');x.type='checkbox';x.dataset.e='perm';x.value=i[0];x.checked=offs.indexOf(i[0])<0;var tx=el('span',null,lbl||i[2]);var ex=el('small');ex.style.cssText='color:#B4232C;font-weight:700;margin-inline-start:4px';
+          var mark=function(){ex.textContent=base&&((base.indexOf(i[0])<0)!==x.checked)?'استثناء':''};mark();x.addEventListener('change',mark);l.append(x,tx,ex);row.appendChild(l)};
+      var rowEl=function(){var r=el('div');r.style.cssText='display:flex;flex-wrap:wrap;gap:4px 10px';return r};
+      PCAT().kinds.forEach(function(k){var its=P.items.filter(function(i){return i[1]===k[0]});if(!its.length)return;var h=el('div');h.style.cssText='font-size:12px;font-weight:700;color:#4A5875;margin:6px 0 2px';h.textContent=k[1];g.appendChild(h);
+        /* PERM-2: analyses come page by page, folded, with how many are off */
+        if(k[0]==='ana'){var pages=[];its.forEach(function(i){if(pages.indexOf(i[3])<0)pages.push(i[3])});pages.forEach(function(pg){var d=el('details');d.style.cssText='margin:2px 0 2px;padding-inline-start:8px';var sm=el('summary');sm.style.cssText='cursor:pointer;font-size:13px;font-weight:700;color:#14306A';var mine=its.filter(function(i){return i[3]===pg});
+          var cnt=function(){var n=[].filter.call(d.querySelectorAll('input[data-e="perm"]'),function(x){return!x.checked}).length;sm.textContent=(PG[pg]||pg)+' · '+mine.length+' تحليل'+(n?' · '+n+' مقفول':'')};var r=rowEl();r.style.margin='4px 0 6px';mine.forEach(function(i){chk(i,r)});d.append(sm,r);d.addEventListener('change',cnt);cnt();g.appendChild(d)});return}
+        var row=rowEl();its.forEach(function(i){chk(i,row,i[3]?i[2]+' (في «'+(PG[i[3]]||i[3])+'»)':null)});g.appendChild(row)});w.appendChild(g)});return w}
+  function readPerm(box,prev){var o=(prev||[]).slice();if(!box)return o;box.querySelectorAll('input[data-e="perm"]').forEach(function(x){var i=o.indexOf(x.value);if(!x.checked&&i<0)o.push(x.value);if(x.checked&&i>=0)o.splice(i,1)});return o}
   function scrBox(r){var w=el('div');w.style.cssText='grid-column:1/-1;border:1px dashed var(--l);border-radius:12px;padding:10px 12px;margin-top:6px';w.dataset.e='scrbox';
     w.appendChild(el('b',null,'الشاشات والإمكانيات جوه كل منصة'));var n=el('div','sub','شيل العلامة عن أي شاشة أو إمكانية مش عاوز المستخدم يشوفها.');n.style.margin='2px 0 8px';w.appendChild(n);
-    PLATS.forEach(function(P){if(!SCR[P.id])return;var g=el('div');g.dataset.plat=P.id;g.style.margin='6px 0';g.hidden=(r.platforms||[]).indexOf(P.id)<0;var h=el('div');h.style.cssText='font-weight:700;font-size:13px;margin-bottom:4px;color:#14306A';h.textContent=P.name;g.appendChild(h);
+    PLATS.forEach(function(P){if(!SCR[P.id]||P.id==='tsrf'||P.id==='simp')return;var g=el('div');g.dataset.plat=P.id;g.style.margin='6px 0';g.hidden=(r.platforms||[]).indexOf(P.id)<0;var h=el('div');h.style.cssText='font-weight:700;font-size:13px;margin-bottom:4px;color:#14306A';h.textContent=P.name;g.appendChild(h);
       var al=r.scr&&r.scr[P.id];SCR[P.id].forEach(function(s){var l=el('label','chk');var x=el('input');x.type='checkbox';x.dataset.e='scr';x.dataset.p=P.id;x.value=s[0];x.checked=!al||al.indexOf(s[0])>=0;l.append(x,document.createTextNode(s[1]));g.appendChild(l)});
       var fl=el('div');fl.style.marginTop='4px';(FEAT[P.id]||[]).forEach(function(f){var l=el('label','chk');var x=el('input');x.type='checkbox';x.dataset.e='feat';x.value=f[0];x.checked=(r.nof||[]).indexOf(f[0])<0;l.append(x,document.createTextNode('⚙ '+f[1]));fl.appendChild(l)});g.appendChild(fl);w.appendChild(g)});
-    var ga=el('div');FEAT.all.forEach(function(f){var l=el('label','chk');var x=el('input');x.type='checkbox';x.dataset.e='feat';x.value=f[0];x.checked=GRANT[f[0]]?(r.nof||[]).indexOf(f[0])>=0:(r.nof||[]).indexOf(f[0])<0;l.append(x,document.createTextNode('⚙ '+f[1]));ga.appendChild(l)});w.appendChild(ga);return w}
+    var ga=el('div');FEAT.all.forEach(function(f){if(catIds()[f[0]]||f[0]==='readings')return;var l=el('label','chk');var x=el('input');x.type='checkbox';x.dataset.e='feat';x.value=f[0];x.checked=GRANT[f[0]]?(r.nof||[]).indexOf(f[0])>=0:(r.nof||[]).indexOf(f[0])<0;l.append(x,document.createTextNode('⚙ '+f[1]));ga.appendChild(l)});w.appendChild(ga);var G=GROUPS[r.group]||{};w.appendChild(permBox(effOff(r),grpOff(r.group),r.platforms||[],'التبويبات والخرايط والزراير (التصرفات والتسهيلات والشاشة الرئيسية)','المعلَّم بيظهر للمستخدم. المستخدم بياخد إعدادات مجموعته «'+(G.name||r.group||'')+'»، وأي اختلاف عنها مكتوب جنبه «استثناء». الإخفاء هنا للعرض بس: الأرقام بيحميها مفتاح المنصة.'));return w}
   function td(l,cls){var t=el('td',cls);t.dataset.l=l;return t}
   function drawMatrix(){var host=R('users');if(!host)return;var card=host.closest('.card');if(!card)return;var m=document.getElementById('tla-matrix');
     if(!m){m=el('div','card');m.id='tla-matrix';card.parentNode.insertBefore(m,card.nextSibling)}m.replaceChildren();
@@ -6604,7 +6632,9 @@ var box=el('div','tlst-grid');c.appendChild(box);
         var acts=el('div','acts');acts.style.marginTop='10px';var ap=el('button','btn p','تطبيق ونشر');ap.dataset.a='apply';var cn=el('button','btn','إلغاء');cn.dataset.a='cancel';acts.append(ap,cn);
         if(u!==window.TL_USER){var dd=el('button','btn d','حذف المستخدم');dd.dataset.a='del';acts.appendChild(dd)}
         c.append(f,acts);tr.appendChild(c);tb.appendChild(tr);
-        sG.addEventListener('change',function(){var ps=groupPlats(sG.value);pl.querySelectorAll('[data-e="plat"]').forEach(function(x){x.checked=ps.indexOf(x.value)>=0});ad.checked=!!(GROUPS[sG.value]||{}).admin});
+        sG.addEventListener('change',function(){var ps=groupPlats(sG.value);pl.querySelectorAll('[data-e="plat"]').forEach(function(x){x.checked=ps.indexOf(x.value)>=0});ad.checked=!!(GROUPS[sG.value]||{}).admin;redrawPerm()});
+        /* PERM-1: the checklist follows the group and the platforms picked in the editor */var redrawPerm=function(){var old=tr.querySelector('[data-e="permbox"]');if(!old)return;var gg2=sG.value,cur=readPerm(old,effOff(r)),ex=(function(){var G0=grpOff(r.group);return{on:G0.filter(function(x){return cur.indexOf(x)<0}),off:cur.filter(function(x){return G0.indexOf(x)<0})}})(),now=effOff({xo:ex},gg2),ps2=[].filter.call(pl.querySelectorAll('[data-e="plat"]'),function(x){return x.checked}).map(function(x){return x.value}),G2=GROUPS[gg2]||{};
+          old.replaceWith(permBox(now,grpOff(gg2),ps2,'التبويبات والخرايط والزراير (التصرفات والتسهيلات والشاشة الرئيسية)','المعلَّم بيظهر للمستخدم. المستخدم بياخد إعدادات مجموعته «'+(G2.name||gg2)+'»، وأي اختلاف عنها مكتوب جنبه «استثناء». الإخفاء هنا للعرض بس: الأرقام بيحميها مفتاح المنصة.'))};pl.querySelectorAll('[data-e="plat"]').forEach(function(x){x.addEventListener('change',redrawPerm)});
         return}
       var t;t=td('اسم الدخول','ltr');t.textContent=u;tr.appendChild(t);
       t=td('الاسم');t.textContent=r.name;tr.appendChild(t);
@@ -6616,7 +6646,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
       tb.appendChild(tr)});
     var lf=R('lf_u'),kv=lf.value;lf.replaceChildren(new Option('الكل',''));Object.keys(WORK).sort().forEach(function(u){lf.appendChild(new Option(u+' · '+WORK[u].name,u))});lf.value=kv;
     var ng=R('ng');var keep=ng.value;ng.replaceChildren();Object.keys(GROUPS).forEach(function(g){ng.appendChild(new Option(GROUPS[g].name,g))});if(keep)ng.value=keep;
-    var gl=R('groups');gl.replaceChildren();Object.keys(GROUPS).forEach(function(g){var G=GROUPS[g];var p=el('div');p.style.padding='6px 0';p.style.borderBottom='1px solid var(--l)';p.appendChild(el('b',null,G.name));p.appendChild(document.createTextNode(' · '+platLabel(groupPlats(g))+(G.admin?' · إدارة':'')));/* CR-2026-200: تصميم المجموعة مرة واحدة: بيغيّر خانة «التصميم» لكل أعضاء المجموعة، وبعدها النشر العادي */var mem=Object.keys(WORK).filter(function(u){return WORK[u].group===g&&!WORK[u].disabled});var nL=mem.filter(function(u){return WORK[u].ui==='current'}).length;var gw=el('div','gui');gw.style.cssText='display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px';gw.appendChild(el('span','sub',mem.length+' عضو · '+nL+' على التصميم الاحتياطي'));var gs=el('select');gs.dataset.gui=g;gs.setAttribute('aria-label','تصميم أعضاء '+G.name);[['','Intelligence in Motion (الأساسي)'],['current','التصميم الحالي (احتياطي مؤقت)']].forEach(function(x){gs.appendChild(new Option(x[1],x[0]))});var gb=el('button','btn','طبّق على الأعضاء');gb.type='button';gb.dataset.a='gui';gb.dataset.g=g;gb.disabled=!mem.length;gw.append(gs,gb);p.appendChild(gw);/* CR-2026-359: تغيير اسم المجموعة (الكود ثابت) وحذف مجموعة فاضية. مجموعة الكود admin هي اللي بتدّي «إدارة المنصة» فمبتتحذفش */var gr=el('div','gren');gr.style.cssText='display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px';var gi=el('input');gi.type='text';gi.value=G.name;gi.dataset.gname=g;gi.setAttribute('aria-label','اسم المجموعة '+G.name);gi.style.maxWidth='220px';var gnb=el('button','btn','غيّر الاسم');gnb.type='button';gnb.dataset.a='gren';gnb.dataset.g=g;gr.append(el('span','sub','الكود: '+g),gi,gnb);if(g!=='admin'){var gd=el('button','btn','احذف المجموعة');gd.type='button';gd.dataset.a='gdel';gd.dataset.g=g;var anyM=Object.keys(WORK).some(function(u){return WORK[u].group===g});gd.disabled=anyM;if(anyM)gd.title='انقل أعضاءها لمجموعة تانية الأول';gr.appendChild(gd)}p.appendChild(gr);gl.appendChild(p)});
+    var gl=R('groups');gl.replaceChildren();Object.keys(GROUPS).forEach(function(g){var G=GROUPS[g];var p=el('div');p.style.padding='6px 0';p.style.borderBottom='1px solid var(--l)';p.appendChild(el('b',null,G.name));p.appendChild(document.createTextNode(' · '+platLabel(groupPlats(g))+(G.admin?' · إدارة':'')));/* CR-2026-200: تصميم المجموعة مرة واحدة: بيغيّر خانة «التصميم» لكل أعضاء المجموعة، وبعدها النشر العادي */var mem=Object.keys(WORK).filter(function(u){return WORK[u].group===g&&!WORK[u].disabled});var nL=mem.filter(function(u){return WORK[u].ui==='current'}).length;var gw=el('div','gui');gw.style.cssText='display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px';gw.appendChild(el('span','sub',mem.length+' عضو · '+nL+' على التصميم الاحتياطي'));var gs=el('select');gs.dataset.gui=g;gs.setAttribute('aria-label','تصميم أعضاء '+G.name);[['','Intelligence in Motion (الأساسي)'],['current','التصميم الحالي (احتياطي مؤقت)']].forEach(function(x){gs.appendChild(new Option(x[1],x[0]))});var gb=el('button','btn','طبّق على الأعضاء');gb.type='button';gb.dataset.a='gui';gb.dataset.g=g;gb.disabled=!mem.length;gw.append(gs,gb);p.appendChild(gw);/* CR-2026-359: تغيير اسم المجموعة (الكود ثابت) وحذف مجموعة فاضية. مجموعة الكود admin هي اللي بتدّي «إدارة المنصة» فمبتتحذفش */var gr=el('div','gren');gr.style.cssText='display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px';var gi=el('input');gi.type='text';gi.value=G.name;gi.dataset.gname=g;gi.setAttribute('aria-label','اسم المجموعة '+G.name);gi.style.maxWidth='220px';var gnb=el('button','btn','غيّر الاسم');gnb.type='button';gnb.dataset.a='gren';gnb.dataset.g=g;gr.append(el('span','sub','الكود: '+g),gi,gnb);if(g!=='admin'){var gd=el('button','btn','احذف المجموعة');gd.type='button';gd.dataset.a='gdel';gd.dataset.g=g;var anyM=Object.keys(WORK).some(function(u){return WORK[u].group===g});gd.disabled=anyM;if(anyM)gd.title='انقل أعضاءها لمجموعة تانية الأول';gr.appendChild(gd)}p.appendChild(gr);/* PERM-1 */if(g!=='admin'){var pw2=el('div');pw2.style.marginTop='6px';if(EDIT==='#g:'+g){var Gm=Object.keys(WORK).filter(function(u){return WORK[u].group===g}).map(function(u){return WORK[u].name||u});pw2.appendChild(permBox(grpOff(g),null,null,'صلاحيات مجموعة «'+G.name+'»','المعلَّم بيظهر لكل أعضاء المجموعة'+(Gm.length?' ('+Gm.join('، ')+')':'')+'. لو عضو ليه استثناء، استثناؤه بيفضل زي ما هو. الإخفاء هنا للعرض بس: الأرقام بيحميها مفتاح المنصة.'));var pa=el('div','acts');pa.style.marginTop='8px';var b1=el('button','btn p','تطبيق ونشر');b1.type='button';b1.dataset.a='gpapply';b1.dataset.g=g;var b2=el('button','btn','إلغاء');b2.type='button';b2.dataset.a='cancel';pa.append(b1,b2);pw2.appendChild(pa)}else{var gpb=el('button','btn','🔒 صلاحيات المجموعة ('+((G.off||[]).length?(G.off.length+' مقفول'):'كله مفتوح')+')');gpb.type='button';gpb.dataset.a='gperm';gpb.dataset.g=g;gpb.disabled=EDIT!=null;pw2.appendChild(gpb)}p.appendChild(pw2)}gl.appendChild(p)});
     var gp=R('gp');if(!gp.childNodes.length)PLATS.forEach(function(P){var l=el('label','chk');var c=el('input');c.type='checkbox';c.value=P.id;l.append(c,document.createTextNode(P.name));gp.appendChild(l)});
     var n=diffCount()+(state.groupsChanged?1:0);R('pending').textContent=n?('فيه '+n+' تعديل بانتظار النشر'):(needVk()?'تحديث أمان بانتظار النشر: كل الشنط تاخد مفتاح توقيع الخزنة (مرة واحدة)':'مفيش تعديلات');
   }
@@ -6647,14 +6677,20 @@ var box=el('div','tlst-grid');c.appendChild(box);
       if(u===window.TL_USER&&(!q('admin').checked||q('dis').checked))return say('ما ينفعش تشيل الإدارة أو توقف حسابك إنت');
       var w=WORK[u];if(q('upload').checked&&!ps.length)return say('تحديث البيانات محتاج منصة واحدة على الأقل');
       var o={_orig:w._orig||u,name:nm,group:gg,platforms:ps,admin:q('admin').checked,upload:q('upload').checked,reports:q('reports').checked,disabled:q('dis').checked,pw:np||w.pw,phone:q('phone').value.trim(),email:q('email').value.trim()};if((GROUPS[gg]||{}).platforms&&GROUPS[gg].platforms.indexOf('*')>=0&&!GROUPS[gg].admin){o.admin=false;o.upload=false;o.reports=true}o.ui=(q('ui')&&q('ui').value)||'';if(!o.ui)delete o.ui;if(!o.phone)delete o.phone;if(!o.email)delete o.email;
-      var scr={},anyLim=false;Object.keys(SCR).forEach(function(p){if(ps.indexOf(p)<0)return;var on=[].filter.call(tr.querySelectorAll('[data-e="scr"][data-p="'+p+'"]'),function(x){return x.checked}).map(function(x){return x.value});if(!on.length)anyLim='none:'+p;else if(on.length<SCR[p].length){scr[p]=on;anyLim=anyLim||true}});
+      var scr={},anyLim=false;Object.keys(SCR).forEach(function(p){if(ps.indexOf(p)<0||p==='tsrf'||p==='simp')return;var on=[].filter.call(tr.querySelectorAll('[data-e="scr"][data-p="'+p+'"]'),function(x){return x.checked}).map(function(x){return x.value});if(!on.length)anyLim='none:'+p;else if(on.length<SCR[p].length){scr[p]=on;anyLim=anyLim||true}});
       if(typeof anyLim==='string')return say('لازم تسيب شاشة واحدة على الأقل في كل منصة مختارة');if(anyLim)o.scr=scr;
       var nof=[].filter.call(tr.querySelectorAll('[data-e="feat"]'),function(x){return GRANT[x.value]?(x.checked&&!(x.disabled&&/^grant_mon_/.test(x.value))):!x.checked}).map(function(x){return x.value});if(nof.length)o.nof=nof;
+      /* PERM-1 */setEff(o,readPerm(tr.querySelector('[data-e="permbox"]'),effOff(w,gg)));
       if(w._new)o._new=true;delete WORK[u];WORK[nu]=o;EDIT=null;render();say('اتطبق التعديل على '+nu+'. دوس "نشر التغييرات" علشان يتفعل',true);return}
+    /* PERM-1: a group's list: members without their own record of exceptions first keep what they see today, then the group changes */
+    if(a==='gperm'){if(EDIT!=null)return;EDIT='#g:'+b.dataset.g;render();return}
+    if(a==='gpapply'){var g9=b.dataset.g,box=b.closest('div').parentNode.querySelector('[data-e="permbox"]');if(!GROUPS[g9]||!box)return;var nw=readPerm(box,grpOff(g9));
+      Object.keys(WORK).forEach(function(u){var r=WORK[u];if(r.group!==g9)return;if(!r.xo)setEff(r,effOff(r))});GROUPS[g9].off=nw;if(!nw.length)delete GROUPS[g9].off;
+      Object.keys(WORK).forEach(function(u){var r=WORK[u];if(r.group===g9)writeNof(r,effOff(r))});state.groupsChanged=true;EDIT=null;render();say('اتطبقت صلاحيات المجموعة على أعضاءها وجاري النشر',true);return}
     if(a==='add'){var nu2=R('nu').value.trim().toLowerCase(),nn=R('nn').value.trim(),g2=R('ng').value,pw=R('np').value.trim();
       if(!/^[a-z0-9][a-z0-9._-]{2,40}$/.test(nu2))return say('اسم الدخول لازم يكون إنجليزي (حروف صغيرة وأرقام و . _ -)');
       if(WORK[nu2])return say('اسم الدخول ده موجود');if(!nn)return say('اكتب الاسم');if(pw.length<8)return say('كلمة السر لازم 8 حروف على الأقل');
-      WORK[nu2]={_new:true,name:nn,group:g2,platforms:groupPlats(g2),admin:!!(GROUPS[g2]||{}).admin,reports:!!(GROUPS[g2]||{}).reports,disabled:false,pw:pw};R('nu').value=R('nn').value=R('np').value='';render();say('اتضاف '+nu2+'. دوس "نشر التغييرات" علشان يتفعل',true);return}
+      WORK[nu2]={_new:true,name:nn,group:g2,platforms:groupPlats(g2),admin:!!(GROUPS[g2]||{}).admin,reports:!!(GROUPS[g2]||{}).reports,disabled:false,pw:pw};/* PERM-1 */setEff(WORK[nu2],grpOff(g2));R('nu').value=R('nn').value=R('np').value='';render();say('اتضاف '+nu2+'. دوس "نشر التغييرات" علشان يتفعل',true);return}
     if(a==='gadd'){var gn=R('gn').value.trim(),gc=R('gc').value.trim().toLowerCase();var ps2=[].slice.call(R('gp').querySelectorAll('input:checked')).map(function(i){return i.value});
       if(!gn||!/^[a-z][a-z0-9_]{1,30}$/.test(gc))return say('اكتب اسم المجموعة وكود إنجليزي');if(GROUPS[gc])return say('الكود موجود');if(!ps2.length)return say('اختار منصة');
       GROUPS[gc]={name:gn,platforms:ps2.length===PLATS.length?['*']:ps2};state.groupsChanged=true;R('gn').value=R('gc').value='';render();say('اتضافت المجموعة. انشر علشان تتحفظ',true);return}
@@ -10948,7 +10984,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612121559',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612121636',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -16276,7 +16312,7 @@ function draw(){var home=document.getElementById('tl-home');if(!home||home.hidde
       '<div class="ft"><small'+(i.old?' class="old"':'')+'>'+'آخر تحديث '+esc(String(i.title).split(/لحد |حتى /).pop())+'</small><div class="btns"></div></div>';
     (function(){var lg=document.querySelector('#card-'+p+' .tl-clogo');if(lg&&lg.src){var im=el('img','tlg');im.src=lg.src;im.alt='';var hd=t.querySelector('.hd');(hd||t).appendChild(im)}})();
     var card=document.getElementById('card-'+p),bt=t.querySelector('.btns'),go=el('button',null,'دخول ←');go.type='button';go.onclick=function(e){e.stopPropagation();(card.querySelector('.tl-go')||card).click()};bt.appendChild(go);
-    if(card.querySelector('.tls-cb')){var st=el('button','st','▶ الحكاية');st.title='الحكاية';st.type='button';st.onclick=function(e){e.stopPropagation();window.TL_STORY_PLAY&&TL_STORY_PLAY(p)};bt.appendChild(st)}
+    if(card.querySelector('.tls-cb')&&(window.TL_NOFEAT||[]).indexOf(p+'_story')<0){var st=el('button','st','▶ الحكاية');st.title='الحكاية';st.type='button';st.onclick=function(e){e.stopPropagation();window.TL_STORY_PLAY&&TL_STORY_PLAY(p)};bt.appendChild(st)}
     t.onclick=function(){(card.querySelector('.tl-go')||card).click()};T.appendChild(t)});
   if(MC){var mt=el('div','tile t4');mt.style.setProperty('--c','#14306A');mt.innerHTML='<div class="hd"><span class="ic"></span><h3>الرصد الإعلامي</h3><i class="live" title="رصد يومي"></i></div><div class="q4"><div class="q"><span>المرصود · 7 أيام</span><b data-k="n">…</b></div><div class="q"><span>نسبة السلبي</span><b data-k="neg">…</b></div><div class="q"><span>محتاج رد</span><b data-k="todo">…</b></div><div class="q wk"><span>آخر 24 ساعة</span><b data-k="d1">…</b></div></div><div class="ft"><small data-k="tp"></small><div class="btns"></div></div>';
     var mp=(window.TL_MONPLATS||[]).map(function(q){return {reta:'العقارية',tsrf:'التصرفات',simp:'التسهيلات'}[q]}).filter(Boolean);mt.querySelector('[data-k="tp"]').textContent=mp.join(' · ');
@@ -16290,10 +16326,10 @@ function draw(){var home=document.getElementById('tl-home');if(!home||home.hidde
   if(al.length>(innerWidth<=600?2:3)){var mb=el('button','more',showAll?'عرض أقل':'عرض الكل ('+al.length+') ←');mb.type='button';mb.onclick=function(){showAll=!showAll;sig='';draw()};A.appendChild(mb)}/* CR-2026-105: كارت «محتاج انتباهك» اتشال من الرئيسية بطلب المالك؛ أخبار الأسبوع تاخد العرض كله */
   var X=el('div','acts'),pb=null,lb=leadBtn();
   if(pb){var b1=el('button',null,innerWidth<=600?'📄 تقرير القيادة':'📄 تقرير القيادة الأسبوعي (PDF)');b1.type='button';b1.onclick=function(){var o=b1.textContent;b1.textContent='بنجهّز التقرير…';pb.click();setTimeout(function(){b1.textContent=o},4000)};X.appendChild(b1)}
-  if(lb){var b2=el('button','st','▶ حكاية القيادة');b2.type='button';b2.onclick=function(){lb.click()};X.appendChild(b2)}
-  if(window.TL_LEADMAP){var b3=el('button','st tlh-gmap','🗺 خريطة مصر الضريبية');b3.type='button';b3.title='كل المنظومات على خريطة واحدة: مين متفاعل أكتر في كل محافظة';b3.onclick=function(){TL_LEADMAP.open()};X.appendChild(b3)}
+  if(lb&&(window.TL_NOFEAT||[]).indexOf('home_story')<0){var b2=el('button','st','▶ حكاية القيادة');b2.type='button';b2.onclick=function(){lb.click()};X.appendChild(b2)}
+  if(window.TL_LEADMAP&&(window.TL_NOFEAT||[]).indexOf('home_gmap')<0){var b3=el('button','st tlh-gmap','🗺 خريطة مصر الضريبية');b3.type='button';b3.title='كل المنظومات على خريطة واحدة: مين متفاعل أكتر في كل محافظة';b3.onclick=function(){TL_LEADMAP.open()};X.appendChild(b3)}
   if((window.TL_NOFEAT||[]).indexOf('datastatus')<0){var b5=el('button','st','📋 حالة البيانات');b5.type='button';b5.title='آخر تحديث لكل مصدر بيانات';b5.onclick=dataStatus;X.appendChild(b5)}
-  if(window.TL_LEADMAP&&TL_LEADMAP.ops){var b4=el('button','st','🖥 غرفة العمليات');b4.type='button';b4.title='الخريطة على الشاشة الكبيرة، بتلف على المنظومات لوحدها';b4.onclick=function(){TL_LEADMAP.ops()};X.appendChild(b4)}
+  if(window.TL_LEADMAP&&TL_LEADMAP.ops&&(window.TL_NOFEAT||[]).indexOf('home_ops')<0){var b4=el('button','st','🖥 غرفة العمليات');b4.type='button';b4.title='الخريطة على الشاشة الكبيرة، بتلف على المنظومات لوحدها';b4.onclick=function(){TL_LEADMAP.ops()};X.appendChild(b4)}
   if(window.TL_ADMINKEY&&window.TL_UPDATE){var b3=el('button',null,'🔄 تحديث البيانات');b3.type='button';b3.onclick=function(){window.TL_UPDATE.open()};X.appendChild(b3)}
   if(window.TL_FORCE_UPDATE&&window.TL_PUTFILE&&(window.TL_NOFEAT||[]).indexOf('grant_force')>=0){var b4=el('button','st','📢 تحديث المنظومة عند الكل');b4.type='button';b4.title='كل اللي فاتحين المنظومة هيتحدّثوا لآخر إصدار خلال دقايق من غير ما يخرجوا';b4.onclick=function(){if(!confirm('كل اللي فاتحين المنظومة هيتحدّثوا لآخر إصدار تلقائيًا خلال دقايق. نكمّل؟'))return;var o=b4.textContent;b4.disabled=true;b4.textContent='بيبعت…';window.TL_FORCE_UPDATE().then(function(){b4.textContent='✓ اتبعت للكل'}).catch(function(e){alert('مقدرتش أبعت: '+(e.message||e));b4.textContent=o;b4.disabled=false})};X.appendChild(b4)}
   var old=document.getElementById('tlh2-acts');if(old)old.remove();X.id='tlh2-acts';var ad=document.getElementById('tl-adm'),hero=ad&&ad.parentNode;if(X.children.length){if(hero&&innerWidth>600)hero.appendChild(X);else box.appendChild(X)}}
@@ -21244,7 +21280,7 @@ function tabBtn(p,id){var q=TABSEL[p];return[].filter.call(D.querySelectorAll(q[
 function hasTab(p,id){var b=tabBtn(p,id);return !!b&&!b.hidden&&!b.dataset.tlperm&&b.getAttribute('data-imt-off')!=='1'}
 /* the reports of each system: [name, description, period, button label, available?, run] */
 function reports(p){var L=[];
- if(p==='tsrf'){
+ if(p==='tsrf'&&(window.TL_NOFEAT||[]).indexOf('tsrf_report')<0){
   if(typeof window.TSRF_REPORT==='function')L.push(['تقرير المنظومة','تقرير مكتوب بأرقام آخر أسبوع: المتحصلات وعمليات التصرف والمسجلين والتنبيهات. بيتفتح في صفحة لوحده تقدر تطبعها أو تحفظها PDF.','آخر أسبوع مكتمل · البيانات لحد '+asof(),'افتح التقرير',function(){window.TSRF_REPORT()}]);
  }
  if(p==='simp'&&(window.TL_KEYS||{}).simp&&(window.TL_NOFEAT||[]).indexOf('simp_print')<0){
@@ -21272,7 +21308,7 @@ function css(){if(D.getElementById('tlr-css'))return;var s=D.createElement('styl
  '.tlr-it button.tlr-go{background:#EEF3FA;color:#14306A}.tlr-it button:focus-visible{outline:3px solid #D6202E;outline-offset:2px}'+
  '.tlr-empty{color:#4A5875;font-size:14px;padding:10px 0}'+
  '.tlr-flash{box-shadow:0 0 0 3px #D6202E !important;transition:box-shadow .3s}';D.head.appendChild(s)}
-function render(p,host){css();var R=reports(p),T=nf('excel')?[]:(TABLES[p]||[]).filter(function(t){return hasTab(p,t[0])});
+function render(p,host){css();var R=reports(p),T=nf('excel')?[]:(TABLES[p]||[]).filter(function(t){return hasTab(p,t[0])&&!(window.TL_PERM_CARD_OFF&&TL_PERM_CARD_OFF(p,t[0],t[1]))});
  /* Facilitation already titles its pane with the page name, so the page heading is drawn for Transactions only */var h='<div class="tlr">'+(p==='tsrf'?'<h2>التقارير والبيانات</h2>':'')+'<p class="tlr-sub">كل التقارير اللي تقدر تاخدها من '+(p==='tsrf'?'التصرفات العقارية':'التسهيلات الضريبية')+' في مكان واحد.</p>';
  h+='<h3>التقارير</h3>'+(R.length?'<div class="tlr-list">'+R.map(function(r,i){return '<div class="tlr-it" data-r="'+i+'"><b>'+esc(r[0])+'</b><p>'+esc(r[1])+'</p><span class="tlr-per">'+esc(r[2])+'</span><button type="button" data-r="'+i+'">'+esc(r[3])+'</button></div>'}).join('')+'</div>':'<p class="tlr-empty">مفيش تقارير متاحة لحسابك هنا.</p>');
  if(T.length)h+='<h3>جداول Excel في الصفحات</h3><p class="tlr-sub">الجداول دي بتتنزل من الكارت بتاعها، عشان تاخد الفترة والاختيارات اللي على الشاشة. الزرار بيفتحلك الكارت.</p><div class="tlr-list">'+T.map(function(t,i){return '<div class="tlr-it"><b>'+esc(t[1])+'</b><p>'+esc(t[2])+'</p><span class="tlr-per">في صفحة «'+esc(pageName(p,t[0]))+'»</span><button type="button" class="tlr-go" data-t="'+i+'">افتح الجدول</button></div>'}).join('')+'</div>';
@@ -21282,6 +21318,189 @@ function render(p,host){css();var R=reports(p),T=nf('excel')?[]:(TABLES[p]||[]).
 window.TL_REPORTS_RENDER=render;window.TL_REPORTS_LIST=function(p){return reports(p).map(function(r){return r[0]})};
 /* Transactions: the page is a plain section; draw it when it is shown */
 setInterval(function(){var s=D.querySelector('#plat-tsrf #reports');if(!s||s.hidden||!s.offsetWidth)return;var sig=reports('tsrf').map(function(r){return r[0]}).join('|')+'#'+(nf('excel')?0:TABLES.tsrf.filter(function(t){return hasTab('tsrf',t[0])}).length);if(s.__tlr!==sig)render('tsrf',s)},500);
+})();
+</script><script>/* PERM-1: one list of everything the admin can switch off for a user in Transactions, Facilitation and the home screen,
+   and the layer that applies it. The admin screen reads TL_PERM_CAT; the user's bundle carries the ids that are off (body.x → TL_NOFEAT).
+   Everything is on by default: an id is off only when the admin unticks it. Display only: the data stay sealed by the platform key. */
+(function(){
+var D=document;
+/* kinds: tab = تبويب · map = خريطة · ana = تحليل (next stage) · btn = زرار */
+var CAT=[
+ {p:'tsrf',name:'التصرفات العقارية',items:[
+  ['tab:tsrf:leaders','tab','عرض القيادة'],['tab:tsrf:summary','tab','الملخص التنفيذي'],['tab:tsrf:weekly','tab','التحليل الأسبوعي'],['tab:tsrf:monthly','tab','التحليل الشهري'],
+  ['tab:tsrf:chn','tab','قنوات التسجيل'],['tab:tsrf:frn','tab','الأجانب'],['tab:tsrf:compare','tab','مقارنة الفترات'],['tab:tsrf:reasons','tab','أسباب التحويل للفحص'],
+  ['tab:tsrf:appts','tab','الوظائف الجديدة'],['tab:tsrf:story','tab','قصة الأسبوع'],['tab:tsrf:sim','tab','محاكاة ماذا لو'],['tab:tsrf:readings','tab','القراءة التحليلية'],['tab:tsrf:reports','tab','التقارير والبيانات'],
+  ['tab:tsrf:geo','map','الخريطة والمأموريات'],['tab:tsrf:imap','map','الخرائط التفاعلية'],['tab:tsrf:ofcmap','map','خريطة المأموريات'],
+  /* analyses and maps inside a page: [id, kind, label, page, title pattern or has:selector] (PERM-2) */
+  ["ana:tsrf:leaders:total", "ana", "إجمالي المتحصلات من الإطلاق", "leaders", "^إجمالي المتحصلات"],
+  ["ana:tsrf:leaders:brief", "ana", "موجز القيادة", "leaders", "^موجز القيادة"],
+  ["ana:tsrf:leaders:ops", "ana", "عمليات التصرف المنفذة", "leaders", "^عمليات التصرف المنفذة"],
+  ["ana:tsrf:leaders:rate", "ana", "نسبة تحصيل الضريبة", "leaders", "^نسبة تحصيل الضريبة"],
+  ["ana:tsrf:leaders:fc", "ana", "المتوقع تحصيله في الشهر", "leaders", "^المتوقع تحصيله"],
+  ["ana:tsrf:leaders:pay", "ana", "المدفوعات أسبوعياً ونسبة التحصيل", "leaders", "^المدفوعات أسبوعياً"],
+  ["ana:tsrf:summary:reg", "ana", "إجمالي المسجلين على المنظومة", "summary", "^إجمالي المسجلين على المنظومة"],
+  ["ana:tsrf:summary:ops", "ana", "إجمالي عمليات التصرف", "summary", "^إجمالي عمليات التصرف"],
+  ["ana:tsrf:summary:insp", "ana", "إجمالي عمليات الفحص", "summary", "^إجمالي عمليات الفحص"],
+  ["ana:tsrf:summary:claims", "ana", "قيمة مطالبات الضريبة", "summary", "^قيمة مطالبات الضريبة"],
+  ["ana:tsrf:summary:paid", "ana", "مدفوعات الضريبة", "summary", "^مدفوعات الضريبة"],
+  ["ana:tsrf:summary:rate", "ana", "نسبة تحصيل الضريبة", "summary", "^نسبة تحصيل الضريبة"],
+  ["ana:tsrf:summary:funnel", "ana", "مسار المستخدم: من التسجيل إلى السداد", "summary", "^مسار المستخدم"],
+  ["ana:tsrf:summary:coll", "ana", "موقف التحصيل", "summary", "^موقف التحصيل"],
+  ["ana:tsrf:summary:trend", "ana", "عمليات التصرف أسبوعياً ونسبة التحصيل", "summary", "^عمليات التصرف أسبوعياً"],
+  ["ana:tsrf:summary:target", "ana", "الأداء مقابل المستهدف", "summary", "^الأداء مقابل المستهدف"],
+  ["ana:tsrf:summary:uninsp", "ana", "عمليات تصرف لم تُفحص بعد", "summary", "^عمليات تصرف لم"],
+  ["ana:tsrf:weekly:dev", "ana", "التطور الأسبوعي: عمليات التصرف", "weekly", "^التطور الأسبوعي"],
+  ["ana:tsrf:weekly:mix", "ana", "تركيبة المسجلين الجدد", "weekly", "^تركيبة المسجلين"],
+  ["ana:tsrf:weekly:cvp", "ana", "المطالبات مقابل المدفوعات", "weekly", "^المطالبات مقابل المدفوعات"],
+  ["ana:tsrf:weekly:bridge", "ana", "جسر التحصيل", "weekly", "^جسر التحصيل"],
+  ["ana:tsrf:weekly:gap", "ana", "فجوة التحصيل", "weekly", "^فجوة التحصيل"],
+  ["ana:tsrf:weekly:avg", "ana", "متوسط قيمة المطالبة لكل عملية تصرف", "weekly", "^متوسط قيمة المطالبة"],
+  ["ana:tsrf:weekly:eff", "ana", "مؤشرات الكفاءة الأسبوعية", "weekly", "^مؤشرات الكفاءة"],
+  ["ana:tsrf:weekly:time", "ana", "زمن رحلة المستخدم", "weekly", "^زمن رحلة المستخدم"],
+  ["ana:tsrf:monthly:cmp", "ana", "المقارنة الشهرية", "monthly", "^المقارنة الشهرية"],
+  ["ana:tsrf:monthly:fc", "ana", "توقع نهاية الشهر", "monthly", "^توقع نهاية"],
+  ["ana:tsrf:monthly:reg", "ana", "المسجلون", "monthly", "^المسجلون$"],
+  ["ana:tsrf:monthly:ops", "ana", "عمليات التصرف", "monthly", "^عمليات التصرف$"],
+  ["ana:tsrf:monthly:claims", "ana", "مطالبات الضريبة", "monthly", "^مطالبات الضريبة"],
+  ["ana:tsrf:monthly:paid", "ana", "مدفوعات الضريبة", "monthly", "^مدفوعات الضريبة"],
+  ["ana:tsrf:chn:new", "ana", "التسجيلات الجديدة أسبوع بأسبوع", "chn", "^التسجيلات الجديدة"],
+  ["ana:tsrf:chn:share", "ana", "نصيب كل قناة أسبوع بأسبوع", "chn", "^نصيب كل قناة"],
+  ["ana:tsrf:chn:hours", "ana", "ساعات التسجيل", "chn", "^ساعات التسجيل"],
+  ["ana:tsrf:chn:days", "ana", "أيام الأسبوع", "chn", "^أيام الأسبوع"],
+  ["ana:tsrf:chn:kind", "ana", "متصرف ولا مستعلم؟", "chn", "^متصرف ولا مستعلم"],
+  ["ana:tsrf:chn:nat", "ana", "المصريين والأجانب", "chn", "^المصريين والأجانب"],
+  ["ana:tsrf:chn:acted", "ana", "المتصرفين اللي عملوا تصرف فعلاً", "chn", "^المتصرفين اللي عملوا"],
+  ["ana:tsrf:chn:conv", "ana", "التحويل حسب أسبوع التسجيل", "chn", "^التحويل حسب أسبوع"],
+  ["ana:tsrf:chn:gov", "ana", "القنوات حسب المحافظة", "chn", "^القنوات حسب المحافظة"],
+  ["map:tsrf:geo:map", "map", "خريطة المحافظات", "geo", "has:.tg-map"],
+  ["ana:tsrf:geo:rank", "ana", "الترتيب", "geo", "^الترتيب$"],
+  ["ana:tsrf:geo:top10", "ana", "أكبر 10 مأموريات في الضريبة المستحقة", "geo", "^أكبر 10 مأموريات"],
+  ["ana:tsrf:geo:gov", "ana", "المسجلين والمتصرفين لكل محافظة", "geo", "^المسجلين والمتصرفين لكل محافظة"],
+  ["ana:tsrf:geo:dist", "ana", "توزيع عمليات التصرف", "geo", "^توزيع عمليات التصرف"],
+  ["ana:tsrf:geo:quick", "ana", "قراءة سريعة", "geo", "^قراءة سريعة"],
+  ["ana:tsrf:geo:all", "ana", "كل المأموريات", "geo", "^كل المأموريات"],
+  ["map:tsrf:frn:map", "map", "جنسيات المسجلين على المنظومة", "frn", "^جنسيات المسجلين"],
+  ["ana:tsrf:frn:all", "ana", "كل الجنسيات", "frn", "^كل الجنسيات"],
+  ["ana:tsrf:frn:wk", "ana", "الأجانب أسبوع بأسبوع", "frn", "^الأجانب أسبوع"],
+  ["ana:tsrf:frn:vs", "ana", "الأجانب مقارنة بالمصريين", "frn", "^الأجانب مقارنة"],
+  ["ana:tsrf:frn:where", "ana", "أماكن الوحدات اللي باعها أجانب", "frn", "^أماكن الوحدات"],
+  ["ana:tsrf:frn:why", "ana", "أسباب التحويل للفحص (الأجانب)", "frn", "^أسباب التحويل للفحص"],
+  ["ana:tsrf:frn:ofc", "ana", "أكتر المأموريات تعاملاً مع الأجانب", "frn", "^أكتر المأموريات"],
+  ["ana:tsrf:frn:band", "ana", "شرايح القيمة والتكرار", "frn", "^شرايح القيمة"],
+  ["ana:tsrf:reasons:k1", "ana", "إجمالي حالات الفحص", "reasons", "^إجمالي حالات الفحص"],
+  ["ana:tsrf:reasons:k2", "ana", "نسبة التحويل للفحص", "reasons", "^نسبة التحويل للفحص"],
+  ["ana:tsrf:reasons:k3", "ana", "إجمالي حالات البيع", "reasons", "^إجمالي حالات البيع"],
+  ["ana:tsrf:reasons:donut", "ana", "توزيع أسباب التحويل للفحص", "reasons", "^توزيع أسباب التحويل"],
+  ["ana:tsrf:reasons:trend", "ana", "تطور حصة كل سبب", "reasons", "^تطور حصة كل سبب"],
+  ["ana:tsrf:reasons:days", "ana", "رصيد الفحص بالأيام", "reasons", "^رصيد الفحص"],
+  ["ana:tsrf:sim:main", "ana", "محاكاة ماذا لو", "sim", "^محاكاة ماذا لو"],
+  ["ana:tsrf:sim:lab", "ana", "معمل السيناريوهات", "sim", "^معمل السيناريوهات"],
+  ["ana:tsrf:sim:path", "ana", "المسار الأسبوعي: فعلي ثم محاكاة", "sim", "^المسار الأسبوعي"],
+  ["ana:tsrf:sim:gov", "ana", "التوسّع لمحافظات جديدة", "sim", "التوسّع لمحافظات"],
+  ["ana:tsrf:readings:alerts", "ana", "تنبيهات الأسبوع", "readings", "^تنبيهات"],
+  ["ana:tsrf:readings:msgs", "ana", "ثلاث رسائل رئيسية", "readings", "^ثلاث رسائل"],
+  ["ana:tsrf:readings:read", "ana", "قراءة تحليلية للأرقام", "readings", "^قراءة تحليلية"],
+  ["ana:tsrf:readings:dict", "ana", "قاموس المؤشرات", "readings", "^قاموس المؤشرات"],
+  ['tsrf_story','btn','الحكاية'],['tsrf_ask','btn','اسأل البيانات'],['tsrf_report','btn','التقرير الأسبوعي'],['tsrf_print','btn','تصدير / طباعة PDF'],['tsrf_show','btn','وضع العرض'],['tsrf_mods','btn','التحليلات المتقدمة (10 موديلات)']]},
+ {p:'simp',name:'التسهيلات الضريبية',items:[
+  ['tab:simp:s14','tab','المنظومتين'],['tab:simp:s0','tab','عرض القيادة'],['tab:simp:s1','tab','مسار المستخدم'],['tab:simp:s2','tab','التحليل الأسبوعي'],['tab:simp:s3','tab','التحليل الشهري'],
+  ['tab:simp:s4','tab','سرعة الإجراء'],['tab:simp:s5','tab','الأنشطة'],['tab:simp:s6','tab','شكل الممولين'],['tab:simp:s7','tab','حد الـ20 مليون'],['tab:simp:s8','tab','مؤشرات المخاطر'],
+  ['tab:simp:s9','tab','الأنشطة بالعمق'],['tab:simp:s10','tab','حمل المراجعة والتوقع'],['tab:simp:s11','tab','مقارنة الفترات'],['tab:simp:s12','tab','أساس الإيراد'],['tab:simp:s13','tab','ماذا لو؟'],
+  ['tab:simp:s17','tab','المسجلين في الفاتورة'],['tab:simp:s18','tab','البحث بالنشاط'],['tab:simp:s19','tab','القراءة التحليلية'],['tab:simp:s20','tab','التقارير والبيانات'],
+  ['tab:simp:s16','map','خريطة المأموريات'],
+  ["ana:simp:s14:mon", "ana", "الطلبات شهر بشهر حسب المنظومة", "s14", "^الطلبات شهر بشهر"],
+  ["ana:simp:s14:move", "ana", "اللي انتقلوا من اكسيل لـ ساب", "s14", "^اللي انتقلوا"],
+  ["ana:simp:s14:top15", "ana", "أكبر 15 مأمورية في طلبات اكسيل", "s14", "^أكبر 15 مأمورية"],
+  ["ana:simp:s14:all", "ana", "كل المأموريات", "s14", "^كل المأموريات"],
+  ["ana:simp:s14:days", "ana", "أيام التقديم على اكسيل", "s14", "^أيام التقديم"],
+  ["ana:simp:s14:hours", "ana", "ساعات التقديم على اكسيل", "s14", "^ساعات التقديم"],
+  ["ana:simp:s0:brief", "ana", "موجز القيادة", "s0", "^موجز القيادة"],
+  ["ana:simp:s0:wk", "ana", "الطلبات أسبوع بأسبوع", "s0", "^الطلبات أسبوع بأسبوع"],
+  ["ana:simp:s2:all", "ana", "كل الأسابيع من الإطلاق", "s2", "^كل الأسابيع"],
+  ["ana:simp:s2:l12", "ana", "آخر 12 أسبوع", "s2", "^آخر \\d+ أسبوع"],
+  ["ana:simp:s2:xl", "ana", "طلبات اكسيل كل أسبوع", "s2", "^طلبات اكسيل كل أسبوع"],
+  ["ana:simp:s3:forms", "ana", "النماذج شهر بشهر", "s3", "^النماذج شهر بشهر"],
+  ["ana:simp:s3:nums", "ana", "الأرقام بالشهر", "s3", "^الأرقام بالشهر"],
+  ["ana:simp:s3:xl", "ana", "طلبات اكسيل بالشهر", "s3", "^طلبات اكسيل بالشهر"],
+  ["ana:simp:s4:time", "ana", "النماذج أخدت قد إيه لحد القرار؟", "s4", "^النماذج أخدت"],
+  ["ana:simp:s4:mon", "ana", "السرعة شهر بشهر", "s4", "^السرعة شهر بشهر"],
+  ["ana:simp:s4:wait", "ana", "النماذج اللي لسه تحت المراجعة", "s4", "^النماذج اللي لسه"],
+  ["ana:simp:s4:sla", "ana", "مستوى الخدمة", "s4", "مستوى الخدمة"],
+  ["ana:simp:s5:all", "ana", "كل الأنشطة", "s5", "^كل الأنشطة"],
+  ["ana:simp:s5:top15", "ana", "أكتر 15 نشاط في طلبات اكسيل", "s5", "^أكتر 15 نشاط"],
+  ["ana:simp:s6:type", "ana", "فردي ولا اعتباري؟", "s6", "^فردي ولا اعتباري"],
+  ["ana:simp:s6:band", "ana", "شرايح حجم الأعمال", "s6", "^شرايح حجم الأعمال"],
+  ["ana:simp:s6:basis", "ana", "حجم الإيراد اتحدد على أساس إيه؟", "s6", "^حجم الإيراد اتحدد"],
+  ["ana:simp:s6:xl", "ana", "شكل الممولين في اكسيل", "s6", "^شكل الممولين في اكسيل"],
+  ["ana:simp:s7:when", "ana", "بيتقدّموا إمتى؟", "s7", "^بيتقدّموا إمتى"],
+  ["ana:simp:s7:acts", "ana", "أكتر الأنشطة", "s7", "^أكتر الأنشطة"],
+  ["ana:simp:s8:list", "ana", "قائمة المراجعة", "s8", "^قائمة المراجعة"],
+  ["ana:simp:s8:r1", "ana", "الأنشطة الأعلى في تجاوز حد الـ20 مليون", "s8", "الأنشطة الأعلى في تجاوز"],
+  ["ana:simp:s8:r2", "ana", "حجم الأعمال صفر واتقبل", "s8", "حجم الأعمال صفر"],
+  ["ana:simp:s8:r3", "ana", "الموافقة الآلية", "s8", "الموافقة الآلية"],
+  ["ana:simp:s8:r4", "ana", "ممولين قدّموا أكتر من نموذج", "s8", "قدّموا أكتر من نموذج"],
+  ["ana:simp:s9:slow", "ana", "الأنشطة الأبطأ في المراجعة", "s9", "الأنشطة الأبطأ"],
+  ["ana:simp:s9:struct", "ana", "هيكل حجم الأعمال جوه كل نشاط", "s9", "هيكل حجم الأعمال"],
+  ["ana:simp:s10:load", "ana", "حمل المراجعة على مدار الأسبوع", "s10", "حمل المراجعة على مدار"],
+  ["ana:simp:s10:d90", "ana", "التقديمات والقرارات يوم بيوم", "s10", "التقديمات والقرارات"],
+  ["ana:simp:s10:fc", "ana", "نطاق التوقع ودقته", "s10", "نطاق التوقع"],
+  ["ana:simp:s11:cmp", "ana", "مقارنة الفترات", "s11", "مقارنة الفترات"],
+  ["ana:simp:s12:basis", "ana", "أساس تحديد الإيراد: مين أدق؟", "s12", "أساس تحديد الإيراد"],
+  ["ana:simp:s13:what", "ana", "ماذا لو اتغيّر حد حجم الأعمال؟", "s13", "ماذا لو اتغيّر"],
+  ["ana:simp:s19:alerts", "ana", "تنبيهات هذا الأسبوع", "s19", "^تنبيهات"],
+  ["ana:simp:s19:msgs", "ana", "ثلاث رسائل رئيسية", "s19", "^ثلاث رسائل"],
+  ["ana:simp:s19:dict", "ana", "قاموس المؤشرات", "s19", "^قاموس المؤشرات"],
+  ['simp_story','btn','الحكاية'],['simp_ask','btn','اسأل البيانات'],['simp_print','btn','تصدير / طباعة (Excel و PDF)']]},
+ {p:'home',name:'الشاشة الرئيسية والأدوات العامة',items:[
+  ['home_story','btn','حكاية القيادة'],['home_gmap','btn','خريطة مصر الضريبية'],['home_ops','btn','غرفة العمليات'],['datastatus','btn','حالة البيانات'],
+  ['my','btn','منصتي'],['refresh','btn','تحديث البيانات'],['tools','btn','أدوات المنصة'],['excel','btn','تحميل الجداول Excel (كل المنصات)']]}];
+var KINDS=[['tab','تبويبات'],['map','خرايط'],['ana','تحليلات'],['btn','زراير']];
+window.TL_PERM_CAT={plats:CAT,kinds:KINDS,ids:function(){var o=[];CAT.forEach(function(P){P.items.forEach(function(i){o.push(i[0])})});return o}};
+
+function off(){return window.TL_NOFEAT||[]}
+function nf(id){return off().indexOf(id)>=0}
+/* the older switch «القراءة التحليلية» covered both systems' readings tab */
+function tabOff(p,t){return nf('tab:'+p+':'+t)||(t==='readings'&&p==='tsrf'&&nf('readings'))||(t==='s19'&&p==='simp'&&nf('readings'))}
+function hide(e){if(!e||e.dataset.tlperm)return;e.hidden=true;e.style.setProperty('display','none','important');e.dataset.tlperm='1'}
+var SIG='';
+function css(){var L=[],o=off();
+ o.forEach(function(id){L.push('[data-perm="'+id+'"]')});
+ [['tsrf','tsrf_story','story'],['tsrf','tsrf_ask','ask'],['tsrf','tsrf_report','report'],['tsrf','tsrf_print','print'],['simp','simp_story','story'],['simp','simp_ask','ask'],['simp','simp_print','print']].forEach(function(r){
+  if(nf(r[1]))L.push('#plat-'+r[0]+' .tlx-bar [data-slot="'+r[2]+'"]')});
+ if(nf('tsrf_story')||nf('simp_story'))L.push('html.tlp-nostory .ims-story');
+ var s=L.length?L.join(',')+'{display:none!important}':'';if(s===SIG)return;SIG=s;
+ var st=D.getElementById('tl-perm-css');if(!st){st=D.createElement('style');st.id='tl-perm-css';(D.head||D.documentElement).appendChild(st)}st.textContent=s}
+/* buttons drawn by the systems themselves carry no hook: find them by their words, inside their own system only */
+var WORDS=[['tsrf','tsrf_story',/^▶?\s*الحكاية$/],['tsrf','tsrf_report',/التقرير الأسبوعي/],['simp','simp_story',/^▶?\s*الحكاية$/],['simp','simp_ask',/اسأل البيانات/]];
+function tabs(){
+ [['tsrf','#plat-tsrf .ex-tab[data-tab]','tab'],['simp','#plat-simp #simp-tabs button[data-p]','p']].forEach(function(q){
+  var all=[].slice.call(D.querySelectorAll(q[1]));if(!all.length)return;var gone=false;
+  all.forEach(function(b){if(tabOff(q[0],b.dataset[q[2]])){if(!b.dataset.tlperm)gone=true;hide(b)}});
+  /* the open page was switched off: move to the first page still offered */
+  var on=all.filter(function(b){return b.getAttribute('aria-selected')==='true'||b.classList.contains('on')})[0];
+  if(on&&on.dataset.tlperm){var first=all.filter(function(b){return!b.dataset.tlperm&&!b.hidden})[0];if(first)first.click()}})}
+function words(){WORDS.forEach(function(w){if(!nf(w[1]))return;var sec=D.getElementById('plat-'+w[0]);if(!sec)return;
+ [].forEach.call(sec.querySelectorAll('button,[role=button]'),function(b){if(b.closest('.tlx-bar'))return;if(w[2].test((b.textContent||'').trim()))hide(b)})})}
+/* the side column's story button belongs to the system on screen */
+function cur(){var r=null;['tsrf','simp','reta','pay'].forEach(function(p){var e=D.getElementById('plat-'+p);if(e&&!e.hidden&&e.offsetParent!==null)r=p});return r}
+function story(){var p=cur();D.documentElement.classList.toggle('tlp-nostory',!!p&&nf(p+'_story'))}
+/* PERM-2: a card is found on its own page by its title (or, for an untitled map, by what it holds) */
+var CARDS={};CAT.forEach(function(P){P.items.forEach(function(i){if(i[3])(CARDS[P.p]=CARDS[P.p]||[]).push(i)})});
+function cname(c){var h=c.querySelector('h2,h3,h4'),t='';if(h&&h.closest('.ex-card,.sp-card')===c){var x=h.cloneNode(true);[].forEach.call(x.querySelectorAll('button,.tlp-nt,.ex-note,.tlp-note,small,sup'),function(e){e.remove()});t=(x.textContent||'').replace(/\s+/g,' ').trim()}
+ return t||(c.innerText||c.textContent||'').replace(/\s+/g,' ').trim().slice(0,80)}
+function hits(i,c,nm){var r=i[4];if(r.indexOf('has:')===0)return !!c.querySelector(r.slice(4));try{return new RegExp(r).test(nm)}catch(e){return false}}
+window.TL_PERM_CARD_OFF=function(p,pg,name){return (CARDS[p]||[]).some(function(i){return i[3]===pg&&nf(i[0])&&i[4].indexOf('has:')<0&&hits(i,null,name)})};
+function page(){var t=D.getElementById('plat-tsrf');if(t&&!t.hidden&&t.offsetWidth){var g=[].filter.call(t.querySelectorAll('.ex-page'),function(x){return!x.hidden})[0];return g?{p:'tsrf',id:g.id,root:g}:null}
+ var s=D.getElementById('plat-simp');if(s&&!s.hidden&&s.offsetWidth){var b=s.querySelector('#simp-tabs button[data-p].on,#simp-tabs button[data-p][aria-selected="true"]'),r=[].filter.call(s.querySelectorAll('.spane'),function(x){return!x.hidden&&x.offsetWidth})[0];return b&&r?{p:'simp',id:b.dataset.p,root:r}:null}return null}
+function cards(){var w=page();if(!w)return;var L=(CARDS[w.p]||[]).filter(function(i){return i[3]===w.id&&nf(i[0])});if(!L.length)return;
+ [].forEach.call(w.root.querySelectorAll('.ex-card,.sp-card'),function(c){if(c.dataset.tlperm||c.parentElement.closest('.ex-card,.sp-card'))return;var nm=cname(c);if(L.some(function(i){return hits(i,c,nm)}))hide(c)})}
+function apply(){if(!off().length){css();return}try{css();tabs();words();story();cards()}catch(e){}}
+window.TL_PERM_APPLY=apply;
+var t=null;function soon(){clearTimeout(t);t=setTimeout(apply,200)}
+window.addEventListener('tl-unlocked',function(){setTimeout(apply,300)});
+window.addEventListener('hashchange',soon);
+function start(){apply();new MutationObserver(soon).observe(D.documentElement,{childList:true,subtree:true})}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script><script>/* TAX Lens · Intelligence in Motion · «قايمة ومسرح» (list and stage) for the analysis pages of Transactions and Facilitation (TIDY-3).
    The owner's approved page-density mix: on a page with several titled cards, a list of the cards sits at the top and one card is shown
@@ -21297,7 +21516,7 @@ function vis(e){return !!e&&e.offsetWidth>0&&e.offsetHeight>0}
 function where(){var t=D.querySelector('#plat-tsrf');if(t&&!t.hidden&&t.offsetWidth){var pg=[].filter.call(t.querySelectorAll('.ex-page'),function(s){return !s.hidden})[0];return pg?{p:'tsrf',id:pg.id,root:pg}:null}
  var s=D.querySelector('#plat-simp');if(s&&!s.hidden&&s.offsetWidth){var b=s.querySelector('#simp-tabs button[data-p].on,#simp-tabs button[data-p][aria-selected="true"]'),root=[].filter.call(s.querySelectorAll('.spane'),function(x){return !x.hidden&&x.offsetWidth})[0];return b&&root?{p:'simp',id:b.dataset.p,root:root}:null}return null}
 function titleOf(c){var h=c.querySelector('h2,h3,h4');if(!h||h.closest('.ex-card,.sp-card')!==c)return'';var x=h.cloneNode(true);[].forEach.call(x.querySelectorAll('button,.tlp-nt,.ex-note,.tlp-note,small,sup'),function(e){e.remove()});var t=(x.textContent||'').replace(/\s+/g,' ').trim();t=t.replace(/ملاحظة على الرسم.*$/,'').trim();return t}
-function cards(root){return[].filter.call(root.querySelectorAll('.ex-card,.sp-card'),function(c){return !c.parentElement.closest('.ex-card,.sp-card')&&!c.closest('.tls-bar')&&(vis(c)||c.classList.contains('tls-off'))}).map(function(c){return{c:c,t:titleOf(c)}}).filter(function(x){return x.t})}
+function cards(root){return[].filter.call(root.querySelectorAll('.ex-card,.sp-card'),function(c){return !c.dataset.tlperm&&!c.parentElement.closest('.ex-card,.sp-card')&&!c.closest('.tls-bar')&&(vis(c)||c.classList.contains('tls-off'))}).map(function(c){return{c:c,t:titleOf(c)}}).filter(function(x){return x.t})}
 function on(){return H.getAttribute('data-im')==='1'&&H.classList.contains('imt-on')&&window.innerWidth>=700&&!H.classList.contains('tlp-bigon')}
 function css(){if(D.getElementById('tls-css'))return;var s=D.createElement('style');s.id='tls-css';s.textContent=
  '.tls-bar{direction:rtl;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 14px;padding:10px 12px;background:#fff;border:1px solid #DCE4F0;border-radius:14px;font-family:Cairo,system-ui,sans-serif}'+
