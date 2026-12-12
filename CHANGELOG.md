@@ -2,6 +2,14 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-356 · «لوحة في شاشة» for the leaders pages of Transactions and Facilitation (202612120803)
+- **Date:** 2026-12-12 · **Class:** Minor · **Owner's approval:** «انشر» (08:02), on the page-density mix he approved at 02:10.
+- **What changed:** a new `web/tl_board.js`. On a page area 760px or wider (outside the phone shell) each leaders page becomes a grid: the big number, a little smaller, beside the weekly chart at the top; the leadership brief and the indicator tiles across below. Layout only; print and narrower screens keep the long page.
+- **Height in screens (before → after):** Transactions 2.3 → 1.9 at 1440x900 and 2.6 → 2.4 at 1280x800; Facilitation 2.3 → 2.1 and 2.7 → 2.6. Most of the rest is the shared page header above the cards.
+- **Also in this release:** the QA matrix script `design/interface-tidy/tests/qa4.py` and its results (design folder only).
+- **IDs:** FR-UX-58 (new).
+- **Verified:** local, synthetic data: qa4 at 1280x800 (stand-in account) and 1440x900 (comparison account) 0 faults, `tidy1.py` `fails []`. Release by the workflow: `verify_build.sh` IDENTICAL, signatures valid against the release key.
+
 ## CR-2026-355 · Interface tidy for tablet and desktop, stage 3: «قايمة ومسرح» on the analysis pages (202612120520)
 - **Date:** 2026-12-12 · **Class:** Major · **Owner's approval:** «انشر» (05:13), on the page-density mix he approved at 02:10.
 - **What changed (Transactions and Facilitation, 700px and wider):** a new `web/tl_stage.js`. On a page with three or more titled cards, a list of the cards sits at the top and one card is on the stage, full width; «الكل» brings back the long page (kept for the session) and the chosen card is kept per page. Untitled cards (indicator tiles, lead strips) always stay, so the executive summary reads as a board with one card large. Print shows every card; phones are unchanged. Staged: Transactions summary, weekly, monthly, channels, foreigners, reasons; Facilitation s2, s3, s4, s6, s8, s10, s14. «افتح الجدول» on the reports page brings a staged card onto the stage.
