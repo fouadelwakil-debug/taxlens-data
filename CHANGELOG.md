@@ -2,6 +2,11 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-370 · Media monitoring in the unified menu (202612130101)
+- Minor · FR-MON-07 (new), FR-UX-28, FR-UX-62. `web/tl_v2.js` (its views in the side menu), `web/tl_im_nav.js`, `web/tl_im_shell.css`, `web/tl_im_page.js`, `web/tl_mglass.js`, `web/tl_global.js` (breadcrumb), `web/tl_perm.js`, `build/remote_admin.js`. Display only: no key, vault, monitoring or service change. Owner's request («بنفس المنهجية»), released on his instruction to finish and publish.
+- Media monitoring had no side menu. Its five views now sit in it as two sections (overview and analyses), with the view buttons above the page and the phone dock, as in the other platforms; its own row of view tabs gives way, and its breadcrumb keeps the view and topic. The admin can switch off each view, the story button and the ask button per user.
+- Checks (local synthetic build): the five views on desktop and phone with no page error; the permission test; English left no Arabic on the five views. Not checked: the views with live monitoring data (the test build has no connection), a real device.
+
 ## CR-2026-369 · Payroll joins the unified design (202612130049)
 - Minor · FR-PAY-03 (new), FR-UX-28, FR-UX-62. `web/tl_im_nav.js`, `web/tl_im_head.css`, `web/tl_im_tidy.js`, `web/tl_im_page.js`, `web/tl_mglass.js`, `web/tl_perm.js`, `web/tl_en3.js`, `build/remote_admin.js`; test bed: `design/cinematic-form/tests/mk_fixture_pay.js` and a super test administrator option in `build_local.sh`. Display only: no key, vault or service change. Owner's request («بنفس المنهجية»), released on his instruction to finish and publish.
 - Payroll's 12 views now sit in the six-section menu (five sections, no reports page), with the compact header, the views as buttons, the phone dock and the shared page motion, laid out like Facilitation (it shares its page structure). The admin can switch off any of its 12 views, 29 analyses and 2 buttons per user. Ten missing English strings and five sentence rules were added. Payroll stays visible only to the super administrator.
