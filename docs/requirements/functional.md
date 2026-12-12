@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612122154`.
+Priority: all listed requirements are **implemented** in build `202612122229`.
 
 
 ## Portal
@@ -70,6 +70,7 @@ Priority: all listed requirements are **implemented** in build `202612122154`.
 | **FR-ADM-14** | When English is chosen the administration screen shall show its drop-down lists, its add-user texts and each user's list of platforms in English, without changing the value any list option sends. On phone widths the hint under the title shall say that a user is pressed to open it, and the add-user form shall be one column. The display layer and the dictionary alone are changed (CR-2026-298). | Choose English and open the administration screen: the lists under Activity and Contact, the design lists and a user's platforms read in English; on a phone open «الناس»: the hint starts with «اضغط على المستخدم عشان يفتح» and the add-user form is one column |
 | **FR-ADM-15** | The administration screen shall rotate a platform key in one action: a new key for the platform box, goal, notices and side files (checked by reading them back), new bundles for the users who keep the platform with their sessions closed, the date recorded and the next due date shown, and a second press shall finish a rotation that stopped halfway. | Admin → «تدوير مفاتيح المنصات» → rotate Facilitation: side files open only with the new key; users of the platform sign in again and see their data; the lookup still finds a known number; the table shows today and a date one year later |
 | **FR-ADM-18** | The administration screen shall rename a group (its code stays the same) and delete a group that has no members; the group with code admin, which grants platform administration, cannot be deleted. Both changes wait for the users publish. | Admin → users → groups: change a group name and publish: the new name shows everywhere and members keep their access. A group with members has its delete button disabled; an empty group is deleted after a second click and the publish |
+| **FR-ADM-19** | The administration screen shall let an admin download a backup of the chat and monitoring database (messages, tasks, channels, members, reads, reactions, pins, targets and the monitoring tables; not presence, temporary staging or the ingest key hashes) as one file encrypted with the admin key and saved on the admin device only, and restore such a file; restoring only adds rows that are missing and never changes or deletes a row that exists. Both run as database functions that refuse anyone who is not an active admin, and anon cannot call them. The card shows when this device last made a backup and asks for a new one after seven days (CR-2026-366). | Admin → «المنصة» → «نسخة احتياطية للمحادثات» → download: a .tlbak file whose text holds no message text; restore it: nothing is added; delete a message in a test copy and restore: it comes back; a non-admin account calling the function gets «admin only» |
 
 ## Notifications
 

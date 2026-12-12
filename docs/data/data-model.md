@@ -19,6 +19,7 @@ All tax data is published as **encrypted JSON files** in `fouadelwakil-debug/tax
 | `simpp/stats.json` | Yes, gzip then AES-GCM (`z:1`), `simp` key | Admin | «المسجلين في الفاتورة» tab | Aggregates only: totals, by status, source, type, turnover band, office, activity, timing |
 | `story/<plat>[-<lang>].json` (`lead`, `tsrf`, `reta`, `simp`, `pay`, `film`) | Scene audio yes | Admin story tools | Story player, studio | `{v, made, voice, lang, k, scenes:{id:{h, k, iv, ct}}}`; `h` = text hash, which shows when narration is stale; `k` (per scene, v2) = key spec of the platform whose figures the scene speaks, `tsrf+simp` for both (layers in order, `iv` = `iv1.iv2`); pack `k` is the default (ADR-0014) |
 | `story/audio/*.mp3` | No | Asset | Story player | Music and sound effects |
+| `TAX Lens - نسخة المحادثات - <date>.tlbak` (admin device only, never published) | Yes (AES-GCM with the admin key, gzip) | Admin → «نسخة احتياطية للمحادثات» (CR-2026-366) | Restore on the same card | `{app:'taxlens-chat-backup', v:1, at, iv, ct, z}`; inside: `{v:1, app:'taxlens-chat', at, counts, tables:{<table>:[rows]}}` from the Supabase function `tl_backup_export` |
 | IndexedDB `tl_studio` (admin device only, never published) | No (local browser storage) | Story studio recorder | «استديو الحكايات» tab | `{id, at, p, lang, ed, ratio, dur, size, name, blob}`; last 12 videos; download or share by hand (ADR-0013) |
 | `geo/`, `geo2/` | No | Asset | Maps | Public geometry (HDX COD-AB Egypt 2017) + office jurisdictions |
 | `launch_*.mp3` | No | Asset | Launch mode | — |

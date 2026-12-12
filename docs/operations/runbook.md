@@ -40,6 +40,7 @@ Automatic since 2026-12-11 (ADR-0020). Works the same from a phone or a computer
 | App | `git checkout <prev> -- app.html app-v2.html`, bump `version.json` with `force:true`. The older app must keep its own `.sig` (restore `app.html.sig` and `app-v2.html.sig` from the same commit); an unsigned copy is refused by the portal (CR-2026-365 removed `backup/`) |
 | Data | Prefer **Admin → history → رجوع** (it re-signs). By hand: `git checkout <prev> -- vault.json` (and affected sidecar folders), commit, push, **then publish once from the admin screen** (any change, e.g. a notice) and confirm the security prompt: devices refuse an older or unsigned vault until it is re-signed with a newer `seq` (ADR-0023) |
 | Portal | Revert commit in `etax-taxlens.github.io`; bump `CACHE` name in `sw.js` |
+| Chat and monitoring database | Admin → «المنصة» → «نسخة احتياطية للمحادثات» → «استرجع من نسخة» with the latest `.tlbak` (it adds missing rows only). After a total loss, publish users first so the chat accounts exist again, then restore. If Supabase paused the project, restore it from the Supabase dashboard; no data is lost (CR-2026-366) |
 
 ## 5. Platform key rotation
 
