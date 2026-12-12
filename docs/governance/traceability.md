@@ -120,7 +120,7 @@
 | FR-STORY-04 | Story | `تشغيل فعلي على مستوى الجمهورية` | Play story as rasha; check TL_STORY_TEXTS | RISK-02 |
 | FR-STORY-05 | Story | `Plateforme de suivi des systèmes fiscaux` | Play story in EN/FR as rasha; check audio packs | RISK-02 |
 | FR-STORY-06 | Story | `سباق المحافظات` | Play tsrf and simp stories in AR/EN; check news, chn, race scenes | RISK-02 |
-| FR-STORY-07 | Story | `استديو الحكايات` | Open the tab, queue tsrf ar and simp ar; both render in the background with progress and download as «platform - language - date».mp4 with sound; share a «للواتساب» file; check log entry and absence of money figures in ext | RISK-02 |
+| FR-STORY-07 | Story | `استديو الحكايات` | Open the tab, queue tsrf ar and simp ar; both render in the background with progress and download as «platform - language - data date».mp4 with sound (the internal Transactions file ends in «- داخلية», the file's title tag carries the same name); share a «للواتساب» file; check log entry and absence of money figures in ext | RISK-02 |
 | FR-STORY-08 | Story | `فيلم العروض` | Open «استديو الحكايات», choose «فيلم العروض» in English; preview runs as one continuous take; download renders an MP4 with the figures and narration | RISK-02 |
 | FR-STORY-09 | Story | `canvas.cnb` | Play the leadership story; the backdrop moves continuously and changes angle at each chapter | RISK-02 |
 | FR-STORY-10 | Story | `نسخة مختصرة` | As a user in an enabled group: open the studio, untick scenes, download; only the external edition is offered without internal permission | RISK-02 |
