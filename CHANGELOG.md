@@ -2,6 +2,9 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-359 · Rename a group and delete an empty group from the admin screen (202612121458)
+- Minor · FR-ADM-16 (new), runbook. `build/remote_admin.js`: each group card has a name field with «غيّر الاسم» (the code stays) and «احذف المجموعة» with a second-click confirmation, enabled only for a group with no members and never for the group with code `admin` (the one that grants «إدارة المنصة»). Both wait for «نشر التغييرات». Asked by the owner on 12 Dec 2026 so his group shows as «admin» without losing administration: a group added from the screen cannot carry the admin flag, and moving a user to another group resets their platforms and flags to that group's defaults (now in the runbook). Same day, data changes made with the owner in the admin screen: group `sysadmin` («admin») added and left empty; fouad kept in `admin`; ramy and rasha moved to `top` («الادارة العليا») with their platforms, monitoring and screens unchanged; the users publish gave every bundle the vault signing key, so the live vault is now signed (ADR-0023). Checked locally: rename and delete published and signed; the admin group has no delete button; a group with members cannot be deleted. Platform test 139 + 67 steps passed locally and in the release workflow.
+
 ## CR-2026-358 · Shorter page header on tablet and desktop, and accessibility fixes (202612121422)
 - **Date:** 2026-12-12 · **Class:** Minor · **Owner's approval:** «اعمل كل المطلوب هنا» (08:38) and «انشر» (14:17).
 - **Header (Transactions and Facilitation, outside the phone shell):** the second title that repeats the system's name goes; the Transactions last-week sentence shows on the leaders and summary pages only; the period line stays. Transactions pages start about 134px higher, Facilitation about 60px (at 1440x900 weekly 1.4 → 1.2 screens, Facilitation leaders 2.3 → 2.0).

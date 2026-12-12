@@ -26,6 +26,7 @@ Automatic since 2026-12-11 (ADR-0020). Works the same from a phone or a computer
 | Task | Steps |
 |---|---|
 | Vault signing key (once, after CR-2026-342) | Admin → users: the bar says «تحديث أمان بانتظار النشر» → press **نشر التغييرات**. Every bundle gets the public key, publishers get the private key |
+| Rename or remove a group | Admin → users → groups: edit the name and press «غيّر الاسم», or «احذف المجموعة» (only when it has no members; the group with code `admin` gives platform administration and cannot be deleted), then «نشر التغييرات». Moving a user to another group resets their platforms and flags to that group's defaults, and only the `admin` group gives «إدارة المنصة»: check the user's boxes before «تطبيق ونشر» (CR-2026-359) |
 | Add user | Admin → users → add; set group, platforms, screens, features; publish; give the password through a separate channel |
 | Disable user | Toggle disabled → publish. Their session ends ≤ 2 min. If they held platform keys that must stay secret, rotate keys (§5) |
 | Reset password | Set a new password → publish. Or approve the user's encrypted change request in the users screen |
