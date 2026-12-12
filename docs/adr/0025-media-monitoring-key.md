@@ -11,11 +11,11 @@ Media Monitoring opened by itself for anyone who held Transactions or Facilitati
 1. **Key.** «الرصد الإعلامي» is a fifth platform in the admin screen. Its 256-bit key is made once, at the publish that turns it on, and kept in the admin-sealed `pk` box beside the other platform keys. It goes into the bundle of each ticked user. It seals no files today (monitoring data lives in Supabase), so it is not offered for rotation and leaves the data-key map at sign-in.
 2. **Switching on without locking anyone out.** The card «فعّل مفتاح الرصد» ticks everyone who sees Monitoring today; nothing publishes by itself until the owner unticks whoever should not see it and presses publish. That publish writes `access.mk = 1`.
 3. **App.** With `access.mk` set, a non-admin without the key gets no Monitoring (no card, no menu, nothing loaded). Without `access.mk` nothing changes.
-4. **Server (separate step, on the owner's word).** `provision.ts` fills `members.mon_plats` from the key, the platforms held and the grants, and returns nothing for a member without the key once `access.mk` is set. Then migration `20261212_monitoring_key.sql` makes `mon_can` rely on `mon_plats` only. Order matters: the function first, the migration after members have signed in again.
+4. **Server: not done (owner's decision 2026-12-12 04:10, «مش هنقفله خالص»).** The prepared step below stays in the source as files and is not deployed or applied. `provision.ts` fills `members.mon_plats` from the key, the platforms held and the grants, and returns nothing for a member without the key once `access.mk` is set. Then migration `20261212_monitoring_key.sql` makes `mon_can` rely on `mon_plats` only. Order matters: the function first, the migration after members have signed in again.
 
 ## Consequences
 **Positive.** Monitoring access follows the key rule; the server can refuse a user without it.
-**Negative.** Users whose permissions change sign in again once. Until the server step, a user without the key who calls Supabase directly can still read monitoring items (the app does not show them).
+**Negative.** Users whose permissions change sign in again once. The server is not locked (owner's decision): a user without the key who holds Transactions or Facilitation and calls Supabase directly can still read monitoring items; the app does not show them. Accepted risk, recorded under RISK-12.
 **Residual.** `access.mk` is a public flag in the vault (it says only that the key is in force).
 
 ## Alternatives considered
