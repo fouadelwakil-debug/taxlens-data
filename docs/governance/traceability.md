@@ -80,10 +80,10 @@
 | FR-RETA-01 | RETA | `RETA runtime adapter` | Open RETA; all sections render |  |
 | FR-RETA-02 | RETA | `النسخة الجديدة` | Compare one day manually |  |
 | FR-SIMP-01 | Simplified regime | `«التسهيلات الضريبية»: نماذج التسجيل` | Totals equal simpr/index.json st counts | NFR-PRIV-01, ADR-0007 |
-| FR-SIMP-02 | Simplified regime | `بحث مشفّر + حكاية الرقم` | Look up a known number | NFR-PRIV-01, ADR-0007 |
+| FR-SIMP-02 | Simplified regime | `لوحة متابعة التسهيلات الضريبية` | Open #p=simp&t=s15: the leadership view opens and no lookup tab shows | NFR-PRIV-01, ADR-0007 |
 | FR-SIMP-03 | Simplified regime | `صفحة التقارير الأسبوعية` | Download a week; opens in Excel | NFR-PRIV-01, ADR-0007 |
 | FR-SIMP-04 | Simplified regime | `«الأنشطة»: اختيار نشاط أو أكتر + تصدير الشركات` | Pick 2 activities; counts match; export opens in Excel | NFR-PRIV-01, ADR-0007 |
-| FR-SIMP-05 | Simplified regime | `«المسجلين في الفاتورة»: موقف ممولين التسهيلات من البوابة` | Upload sheet; lookup shows status; tab totals add up | NFR-PRIV-01, ADR-0007 |
+| FR-SIMP-05 | Simplified regime | `«المسجلين في الفاتورة»: موقف ممولين التسهيلات من البوابة` | Upload sheet; tab totals add up | NFR-PRIV-01, ADR-0007 |
 | FR-SIMP-06 | Simplified regime | `القراءة التحليلية (CR-2026-219)` | Open Facilitation > Analytical reading: the alerts card lists SAP and Excel applications when the latest week differs from the four-week average by more than 15% (or says there are none), shows how many of the week's applications are still under review, and the three messages match the totals on the leadership view. | NFR-PRIV-01, ADR-0007 |
 | FR-SIMP-07 | Simplified regime | `CR-2026-249 (P-03): forecast range` | Local test against an independent recomputation of the replay on the same data: range, median error, bias and table rows identical; Arabic and English, desktop and phone | NFR-PRIV-01, ADR-0007 |
 | FR-SIMP-08 | Simplified regime | `CR-2026-252 (P-09): decision-time service level` | Local test against a direct recomputation of the cumulative shares and pending-age shares; Arabic and English, desktop and phone | NFR-PRIV-01, ADR-0007 |
