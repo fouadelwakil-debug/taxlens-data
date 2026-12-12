@@ -59,7 +59,7 @@
 | 49 | 2 KB |  بناء/تحديث بيانات رقم التسجيل (بيشتغل في الـ Worker) */ var __tlSimpx=function( | **missing** |
 | 50 | 52 KB |  مركز تحديث البيانات (للأدمن): يقرا ملفات «Data Source» من جهاز الأدمن، يحسب الأ | **missing** |
 | 51 | 4 KB |  App version check, refresh without re-login, admin force-update */ (function(){ | **missing** |
-| 52 | 16 KB |  التسهيلات: بيانات رقم تسجيل — بحث مشفّر + حكاية الرقم */ (function(){ var BASE= | **missing** |
+| 52 | 16 KB |  التسهيلات: بيانات رقم تسجيل — بحث مشفّر + حكاية الرقم */ (function(){ var BASE= | removed in CR-2026-350 (the lookup screen left Facilitation) |
 | 53 | 10 KB |  التسهيلات: صفحة التقارير الأسبوعية (ملفات Excel متشفّرة) */ (function(){ var BA | **missing** |
 | 54 | 18 KB |  التسهيلات: خريطة المأموريات التفاعلية */ (function(){ var GEO='https://raw.gith | **missing** |
 | 55 | 3 KB |  زرار اللغة في أول كل صفحة (الدخول، الرئيسية، كل المنصات) */ (function(){ functi | **missing** |
