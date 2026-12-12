@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612120248`.
+Priority: all listed requirements are **implemented** in build `202612120312`.
 
 
 ## Portal
@@ -324,6 +324,7 @@ Priority: all listed requirements are **implemented** in build `202612120248`.
 | ID | Requirement | Acceptance check |
 |---|---|---|
 | **FR-ADM-16** | The permissions matrix shall offer four more per-user switches, ticked by default: «منصتي», «القراءة التحليلية», «تحديث البيانات», «أدوات المنصة». Unticking one takes that control off every layout for that user. They tidy the interface and are not keys: they hide nothing a user's keys do not already open (CR-2026-350). | Local test tidy1_admin.py: the four switches show ticked; tidy1.py with them off: the controls are gone, and present for the comparison account |
+| **FR-ADM-17** | Media Monitoring shall be a platform with a key of its own (ADR-0025): a fifth platform in the admin screen whose 256-bit key is made at the publish that turns it on and kept in the admin-sealed pk box. The card «فعّل مفتاح الرصد» ticks everyone who sees Monitoring today and nothing publishes until the owner presses publish, which sets access.mk. With access.mk set, a non-admin without the key gets no Monitoring in the app (CR-2026-351). | Local test design/monitoring-key/tests/monkey1.py: fails [] |
 
 ## UX
 

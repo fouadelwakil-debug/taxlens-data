@@ -194,6 +194,7 @@
 | FR-UX-51 | UX | `imt-css` | Local test design/interface-tidy/tests/tidy1.py at 800x1280, 1280x800, 1440x900 and 390x800: fails [] |  |
 | FR-UX-52 | UX | `{ids:['collection']},{ids:['story']}` | Open #p=tsrf&t=story: the weekly story opens and «التحليلات» is the active section |  |
 | FR-ADM-16 | Admin | `['tools','أدوات المنصة']` | Local test tidy1_admin.py: the four switches show ticked; tidy1.py with them off: the controls are gone, and present for the comparison account | NFR-SEC-06, RISK-02, RISK-03 |
+| FR-ADM-17 | Admin | `فعّل مفتاح الرصد` | Local test design/monitoring-key/tests/monkey1.py: fails [] | NFR-SEC-06, RISK-02, RISK-03 |
 | FR-UX-35 | UX | `CR-2026-236: small red labels` | Measured on the built app: every text and background pair on the home passes AA; focusing a sheet button with the keyboard brings that platform into focus and Enter opens it; on a 390 pixel window the sheet buttons measure 44 pixels or more in height. |  |
 | FR-UX-36 | UX | `CR-2026-238: without the design the chats button` | On a phone-width window signed in as a user without the design, with the chats button floating: no two floating buttons overlap and they stay visible while scrolling; on desktop positions are as before. |  |
 | FR-UX-37 | UX | `CR-2026-239. The platform redraws its side menu` | Recorded frame by frame on the built app while opening three sections: no frame without the six sections; the marker passes through intermediate positions; the focused section keeps the focus after activation; a user without the design is unaffected. |  |

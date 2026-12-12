@@ -2,6 +2,13 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-351 · Media Monitoring gets a platform key of its own (202612120312)
+- **Date:** 2026-12-12 · **Class:** Architectural · **Owner's approval:** «نفذ مفتاح الرصد» (02:28) and «انشر» (03:12).
+- **What changed:** «الرصد الإعلامي» is a fifth platform in the admin screen; its key is made at the publish that turns it on and kept in the pk box. The card «فعّل مفتاح الرصد» ticks everyone who sees Monitoring today and waits for the owner to untick and publish (no automatic publish during that step). Once `access.mk` is set, sign-in gives no Monitoring to a non-admin without the key. Nothing changes until the owner presses the button.
+- **Server side:** `provision.ts` and migration `20261212_monitoring_key.sql` are in the source but NOT deployed; that step waits for the owner's word (ADR-0025 §4).
+- **IDs:** FR-ADM-17 (new), FR-MON-01, ADR-0025 (new), RISK-12.
+- **Verified:** local end-to-end test with a stand-in for GitHub (`monkey1.py`: activation, cancel, unticking two users, publish, key box holds a 256-bit key, then who is offered Monitoring) `fails []`; admin regression tests adm_s4, adm_s8, tidy1_admin `fails []`.
+
 ## CR-2026-350 · Interface tidy for tablet and desktop, stage 1: one way in to ask, one data date, four hide switches, the weekly story under analyses, the lookup leaves Facilitation (202612120248)
 - **Date:** 2026-12-12 · **Class:** Major · **Owner's approval:** «موافق نفذ وانشر» (12 Dec 02:13) on the brief "Tablet and desktop interface refinement".
 - **What changed (Transactions and Facilitation only):** a new layer `web/tl_im_tidy.js` hides, and never rebuilds: the repeated ways in to «اسأل البيانات» (the header's stays), the repeated data dates (the header chip stays; on an upright tablet the page's own pill), the lines «آخر بيانات…» and «الشاشة بتتحدث لوحدها…» and the «المصدر» footer on screen (a late-data warning and the printed source stay). Four per-user switches in the permissions matrix: «منصتي», «القراءة التحليلية», «تحديث البيانات», «أدوات المنصة» (interface only, not keys). «قصة الأسبوع» moves under «التحليلات». The registration-number lookup screen (`web/simp_lookup.js`, pane s15) is removed from Facilitation; an old link opens the first page.
