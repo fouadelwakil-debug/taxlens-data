@@ -227,3 +227,4 @@
 | FR-UX-07 | Experience | `@keyframes tlxIn` | Watch entrance and press; enable Reduce Motion and reload: no animation |  |
 | FR-UX-08 | Experience | `تصميم 2027 العالمي (ui=lux)` | Set ui=lux for one user; only that user gets the new design |  |
 | FR-UX-09 | Experience | `اللون والخط من نفس الرقم المعروض` | tsrf +79.4 M with collections above last week shows green |  |
+| FR-UX-64 | UX | `m.classList.add('um')` | Local synthetic build: the menu opened on the home screen and in the five platforms on desktop (1440) and phone (390): inside the window and on top, eight swatches with the platform's own default marked, a pick changes the accent and the name with the menu still open, no row under 44 px, no page error; the switch row with a stand-in button (a headless browser has no fingerprint device); English text. |  |

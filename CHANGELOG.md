@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-373 · Account menu redesigned (202612131401)
+- Minor · FR-UX-64 (new). `web/tl_v2.js` (the menu), `web/tl_v2.css`, `web/tl_design.js` (dead entry removed), `web/tl_en3.js`. Display only: no key, vault or service change. Owner's request with a screenshot; an interactive preview was approved before the work («نفذه ويكون كده في كل المنصات»).
+- Before: the name as a small grey line, eight square swatches with no names, an unstyled «تلقائي حسب الوقت» button, and actions in one list. Now: identity header; «المظهر» with round named swatches that apply without closing the menu; «الحساب والأمان» with fingerprint sign-in as a switch; sign-out apart; the version. A bottom sheet on phones. Media monitoring gets a colour choice like the other platforms (its default is unchanged).
+- Differs from the approved preview in one point: the preview had a light / dark / auto control. Night mode was removed for everyone in CR-2026-336, and «تلقائي حسب الوقت» had done nothing since then, so the entry is removed instead of being rebuilt; bringing night mode back would be a separate change.
+- Checks: local synthetic build, home screen and five platforms, desktop and phone, Arabic and English. Not checked: a real fingerprint device, a real phone.
+
 ## CR-2026-372 · Cinematic weekly chart: month labels no longer run over each other (202612131312)
 - Minor · FR-STORY-14. `web/tl_cx.js`. Display only. Owner's report with two screenshots (English, «November · avg.» under «December · avg.»).
 - Cause: each month's label is centred on its own weeks; a month with one or two weeks so far is narrower than its label, so at the start of every month the new label ran over the previous one (all three languages), and could run over the forecast label. Now a label that would touch the one before it drops to a second line.
