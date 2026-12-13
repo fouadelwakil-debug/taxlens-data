@@ -2,6 +2,15 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-385 · Home on desktop re-set on one column system (202612132100)
+- **Date:** 2026-12-13 · **Class:** Minor (layout of the home screen on desktop; no keys, data or permissions) · **Owner's report:** a screenshot of the live home on a wide screen, «شكل الصفحة دي تحسه مش متناسق وفيه مساحات فاضية كتير ومحتاج اعادة تصميم»; then «انشر» after before/after screenshots of the test build.
+- **What was uneven:** the stage and the row under it used two different column systems, so no edge lined up; the scale's red line ran the full width of the page and through the cards; the focus block sat in a column far wider than its figure; the cards were small inside a wide column; the tools were underlined text links beside a boxed news panel.
+- **What (`web/tl_im_shell.css`, `web/tl_im_home.js`; 901px and wider):** one pair of column lines for the whole screen. The focus block has a fixed width (480 to 700px) shared by its brackets, scale and figures (equal parts with thin dividers); the red line stays inside the block. The cards take the rest and grow to 400px (the second pair of side cards needs a 900px row). The weekly news sits exactly under the focus block; the tools sit under the cards, centred on their axis, as white buttons of one height in the same family as the news panel. On short or narrow desktop windows the news is one wrapped line and the tool buttons are smaller, so the page keeps its height. `fit()` sets a figure smaller when it is wider than its brackets.
+- **Unchanged:** every block, word, figure and button (nothing added, removed or calculated); phone and tablet-portrait layouts; the turning cards' behaviour.
+- **Checks (local harness, synthetic data):** `design/home-layout/tests/home_layout.py` at 1920x967, 1440x900, 1366x768, 1280x720, 1024x768 (Arabic) and 1440x900 (English), admin and a stand-in user: `fails []`; `carousel.py`, `perm_user.py` (three sizes), `tidy1.py` (two accounts): `fails []`. Page height against the previous layout on the same build: 1024x768 unchanged (fits), 1280x720 now fits (was 20px over), 1366x650 21px shorter (still scrolls).
+- **Not checked:** a real wide monitor; an account that has the «محتاج انتباهك» panel beside the news; a real phone or tablet.
+- **IDs:** FR-UX-66, FR-UX-65, FR-UX-29.
+
 ## CR-2026-384 · Tablet copy: simpler install (no app change)
 - **Date:** 2026-12-13 · **Class:** Minor (install scripts and guide, `server/android/`) · **IDs:** ADR-0029 · **Request:** «انا عاوز طريقة اسهل من كدة»; the owner chose «Termux بس بخطوات أقل» over a download button in the platform.
 - **What:** one app instead of two (Termux:Boot is optional; the copy starts whenever Termux opens); a direct link to the Termux build F-Droid suggests (0.118.3, `com.termux_1002.apk`); one line that asks for the storage permission, waits for it and takes the newest `TaxLens-Tablet*.tar.gz` in Downloads (a second download named «(1)» works); Node.js installs with no questions (`--force-confnew`); the battery exemption is asked through `termux-wake-lock`.
