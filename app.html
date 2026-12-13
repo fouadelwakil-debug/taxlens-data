@@ -11166,7 +11166,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612131726',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612131821',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -20534,6 +20534,45 @@ html[data-im="1"]:not([lang="en"]) body #tlx2-tools:not(#_){left:calc(29px + env
 html[data-im="1"][lang="en"] body #tla-fab:not(#_),html[data-im="1"][lang="en"] body #tlm-fab:not(#_){left:auto!important;right:calc(22px + env(safe-area-inset-right,0px))!important}
 html[data-im="1"][lang="en"] body #tlx2-tools:not(#_){left:auto!important;right:calc(29px + env(safe-area-inset-right,0px))!important}
 }
+
+/* HOME-C: the platform sheets as one turning row of cards (owner's choice, 2026-12-13, navy and white). The card in the middle is the
+   platform in focus; the cards beside it are smaller and dimmed; the rest wait behind the middle one, so the row closes on itself and
+   keeps its shape with any number of platforms. Two more cards show beside when the row is wide. */
+html[data-im="1"] body #tl-home.im-b-on .im-b-car{position:relative;z-index:1;min-width:0;align-self:center;display:flex;flex-direction:column;gap:clamp(6px,1.2vh,12px);container-type:inline-size}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car{display:grid;grid-template-columns:minmax(0,1fr);gap:0;justify-items:center;align-items:stretch}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy{grid-area:1/1;display:flex;flex-direction:column;gap:6px;width:min(56%,340px);min-height:clamp(230px,34vh,330px);box-sizing:border-box;padding:22px 22px 16px;border-radius:24px;background:#FBFCFE;color:#0B1E46;--sd:-1;--kx:0%;--ks:.5;transform:translateX(calc(var(--kx)*var(--sd))) scale(var(--ks));opacity:0;pointer-events:none;z-index:1;filter:blur(4px);box-shadow:inset 0 0 0 1px #fff,0 14px 30px -18px rgba(11,30,70,.45);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s,background-color .5s,color .5s,box-shadow .5s}
+html[data-im="1"][lang="en"] body #tl-home.im-b-on .im-b-stk.car .sy{--sd:1}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="1"]{--kx:46%;--ks:.82;opacity:.85;pointer-events:auto;z-index:4;filter:blur(1px)}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="-1"]{--kx:-46%;--ks:.82;opacity:.85;pointer-events:auto;z-index:4;filter:blur(1px)}
+@container (min-width:760px){html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="2"]{--kx:78%;--ks:.66;opacity:.45;pointer-events:auto;z-index:3;filter:blur(3px)}html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="-2"]{--kx:-78%;--ks:.66;opacity:.45;pointer-events:auto;z-index:3;filter:blur(3px)}}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="0"]{--ks:1;opacity:1;pointer-events:auto;z-index:5;filter:none;background:#14306A;color:#fff;box-shadow:0 26px 48px -18px rgba(11,30,70,.6)}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy h3,html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy .v span,html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy .wkb .cap,html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy .x,html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy .no,html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy .bt button{transition:color .5s,box-shadow .5s}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy h3{margin:0;padding-inline-end:34px}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy .v{margin-top:auto}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy .ft{margin-top:2px}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="0"] h3{color:#fff}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="0"] .v span,html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="0"] .wkb .cap,html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="0"] .x{color:#D6DEEE}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="0"] .no{color:#FFC2C7}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="0"] .wkb .bs{border-bottom-color:#6F87BD}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="0"] .wkb .bs i{background:#8FA3CC}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="0"] .wkb .bs i.now,html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="0"] .x .key{background:#FF8A92}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="0"] .x b.up{color:#8FE3B0}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="0"] .x b.dn{color:#FFB3B8}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="0"] .bt button{color:#fff;box-shadow:inset 0 -2px 0 #fff}
+html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="0"] .bt button:hover{color:#FFC2C7;box-shadow:inset 0 -2px 0 #FFC2C7}
+html[data-im="1"] body #tl-home.im-b-on .im-b-nav{display:flex;align-items:center;justify-content:center;gap:6px}
+html[data-im="1"] body #tl-home.im-b-on .im-b-nav button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+html[data-im="1"] body #tl-home.im-b-on .im-b-nav [data-nav]{width:44px;height:44px;border-radius:50%;background:#fff;color:#14306A;box-shadow:inset 0 0 0 1px #B9C6DA}
+html[data-im="1"] body #tl-home.im-b-on .im-b-nav [data-nav]:hover{box-shadow:inset 0 0 0 2px #14306A}
+html[data-im="1"][lang="en"] body #tl-home.im-b-on .im-b-nav [data-nav] svg{transform:scaleX(-1)}
+html[data-im="1"] body #tl-home.im-b-on .im-b-nav [data-go]{height:44px;min-width:24px;padding:0 4px}
+html[data-im="1"] body #tl-home.im-b-on .im-b-nav [data-go] i{display:block;height:6px;width:6px;border-radius:3px;background:#6F82A3;transition:width .4s,background-color .4s}
+html[data-im="1"] body #tl-home.im-b-on .im-b-nav [data-go][aria-current] i{width:18px;background:#B4232C}
+html[data-im="1"] body #tl-home.im-b-on .im-b-nav button:focus-visible{outline:3px solid var(--im-focus);outline-offset:2px}
+html[data-im="1"] body .im-b-grow{position:fixed;inset:0;z-index:2147483000;background:#14306A;pointer-events:none;transition:clip-path .42s cubic-bezier(.3,.7,.2,1),opacity .3s}
+html[data-im="1"] body .im-b-grow.out{opacity:0}
+@media (prefers-reduced-motion:reduce){html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy,html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy *,html[data-im="1"] body #tl-home.im-b-on .im-b-nav [data-go] i{transition:none}}
+@media (max-width:820px){html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy{width:min(72%,300px);min-height:0;padding:20px 20px 14px}html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="1"]{--kx:44%}html[data-im="1"] body #tl-home.im-b-on .im-b-stk.car .sy[data-k="-1"]{--kx:-44%}}
 </style><style>/* TAX Lens · Intelligence in Motion · compact page header and one row of view chips (CR-2026-348, FR-UX-49).
    Stage 2 of the page layout the owner approved from an interactive preview (design/phone-layout/ in the source repo),
    for Transactions and Facilitation, and Property tax since CR-2026-368; the other systems keep their headers.
@@ -21249,7 +21288,8 @@ window.TL_NAV_HIST={open:function(l){if(/^[a-z]+\|[a-z0-9_-]{0,24}$/.test(l||'')
 </script><script>/* TAX Lens · Intelligence in Motion · home in the selected language (CR-2026-223, optical composition since CR-2026-226).
    One platform is in focus at a time: its main figure stands inside focus brackets with a measuring scale that shows where the
    newest week sits between the lowest and highest week of its line; the platforms sit beside it as sheets, each with its last
-   weeks as bars from zero (CR-2026-228), and pointing at one brings it into focus. Every word, figure, line and button is read from the home tiles the platform already draws
+   weeks as bars from zero (CR-2026-228). Since HOME-C the sheets are one turning row of cards: the card in the middle is the platform in focus,
+   a card beside it turns into the middle when chosen (also the arrows, the dots, a swipe, the arrow keys), and the row closes on itself, so it keeps its shape with any number of platforms. Every word, figure, line and button is read from the home tiles the platform already draws
    (same values, same translations, same buttons); nothing is calculated here. */
 (function(){'use strict';
 var H=document.documentElement,sig='',F=0;
@@ -21282,26 +21322,51 @@ function focal(t){var L0=TXT[H.lang==='en'?'en':'ar'],L=weekly(t)?L0.w:L0.r,m=t.
   '<dl>'+(t.wk?'<div><dt>'+esc(t.wk[0])+'</dt><dd class="'+esc(t.wk[2])+'">'+val(t.wk[1])+'</dd></div>':'')+t.q.slice(1).map(function(x){return'<div><dt>'+esc(x[0])+'</dt><dd>'+val(x[1])+'</dd></div>'}).join('')+'</dl>'+
   '<div class="upd'+(t.old?' old':'')+'">'+esc(t.upd)+'</div>'}
 function clear(){sig='';var h=document.getElementById('tl-home');if(h)h.classList.remove('im-a-on','im-b-on');[].forEach.call(document.querySelectorAll('.im-a,.im-b'),function(e){e.remove()})}
-function setF(st,T,i){F=i;st.querySelector('.im-b-foc').innerHTML=focal(T[i]);[].forEach.call(st.querySelectorAll('.sy'),function(e,k){e.classList.toggle('near',k===i);e.classList.toggle('far',k!==i)})}
+/* HOME-C: where a card sits for the card in the middle (F): 0 the middle, ±1 and ±2 beside it, b waiting behind the middle one */
+function kOf(i,n){var k=((i-F)%n+n)%n;if(k>n/2)k-=n;if(n>2&&n%2===0&&k===n/2)return'b';return Math.abs(k)>2?'b':String(k)}
+function lay(st){var S=st.querySelectorAll('.im-b-stk .sy'),n=S.length;[].forEach.call(S,function(e,i){var k=kOf(i,n),c=k==='0';e.dataset.k=k;e.classList.toggle('near',c);e.classList.toggle('far',!c);
+  /* only the middle card is read and reached by Tab; the others are reached through the arrows and the dots, which carry their names */
+  if(c)e.removeAttribute('aria-hidden');else e.setAttribute('aria-hidden','true');[].forEach.call(e.querySelectorAll('button'),function(b){b.tabIndex=c?0:-1});if(e.getAttribute('role')==='link')e.tabIndex=c?0:-1});
+ [].forEach.call(st.querySelectorAll('.im-b-nav [data-go]'),function(d,i){if(i===F)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')})}
+function setF(st,T,i){var n=T.length;F=((i%n)+n)%n;st.querySelector('.im-b-foc').innerHTML=focal(T[F]);lay(st)}
+/* entering a platform: the middle card grows until it fills the window, then the platform opens */
+function grow(it,fn){try{if(document.querySelector('.im-b-grow'))return;if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!window.CSS||!CSS.supports||!CSS.supports('clip-path','inset(1px round 2px)'))return fn();
+  var r=it.getBoundingClientRect(),o=document.createElement('div');o.className='im-b-grow';o.setAttribute('aria-hidden','true');
+  o.style.clipPath='inset('+Math.max(0,r.top)+'px '+Math.max(0,innerWidth-r.right)+'px '+Math.max(0,innerHeight-r.bottom)+'px '+Math.max(0,r.left)+'px round 24px)';document.body.appendChild(o);o.getBoundingClientRect();o.style.clipPath='inset(0px 0px 0px 0px round 0px)';
+  setTimeout(function(){try{fn()}catch(e){}setTimeout(function(){o.classList.add('out');setTimeout(function(){o.remove()},340)},260)},430)}catch(e){fn()}}
+var NAVT={ar:{p:'المنصة السابقة',n:'المنصة التالية',g:'المنصات'},en:{p:'Previous platform',n:'Next platform',g:'Platforms'}};
 function tick(){try{var h=document.getElementById('tl-home');if(!on()||!h||h.hidden){if(sig||document.querySelector('.im-b'))clear();return}
  var tiles=[].slice.call(h.querySelectorAll('#tlh2 .tiles > .tile'));if(!tiles.length){if(sig)clear();return}
  var T=tiles.map(read),s2=H.lang+'|'+JSON.stringify(T),st=h.querySelector('.im-b');if(s2===sig&&st)return;sig=s2;if(F>=T.length)F=0;
  if(!st){st=document.createElement('section');st.className='im-b';
-  st.addEventListener('click',function(e){var it=e.target.closest('.sy');if(!it)return;var t=document.querySelectorAll('#tlh2 .tiles > .tile')[+it.dataset.i];if(!t)return;var b=e.target.closest('button[data-b]');
-   if(b){var ob=t.querySelectorAll('.ft .btns button')[+b.dataset.b];if(ob)ob.click()}else t.click()});
-  st.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList.contains('sy')&&e.target.getAttribute('role')==='link')e.target.click()});
-  var foc=function(e){var it=e.target.closest&&e.target.closest('.sy');if(it&&+it.dataset.i!==F&&st.__T)setF(st,st.__T,+it.dataset.i)};st.addEventListener('mouseover',foc);st.addEventListener('focusin',foc);
+  st.addEventListener('click',function(e){var nv=e.target.closest('[data-nav]'),go=e.target.closest('[data-go]');
+   if(nv){if(st.__T)setF(st,st.__T,F+(+nv.dataset.nav));return}if(go){if(st.__T)setF(st,st.__T,+go.dataset.go);return}
+   var it=e.target.closest('.sy');if(!it)return;var i=+it.dataset.i;
+   /* a card beside the middle one turns into the middle; the middle card (or its buttons) opens the platform as before */
+   if(i!==F){if(st.__T)setF(st,st.__T,i);return}
+   var t=document.querySelectorAll('#tlh2 .tiles > .tile')[i];if(!t)return;var b=e.target.closest('button[data-b]');
+   if(b){var ob=t.querySelectorAll('.ft .btns button')[+b.dataset.b];if(ob){if(+b.dataset.b===0&&!/حكاية|story/i.test(tx(b)))grow(it,function(){ob.click()});else ob.click()}}else grow(it,function(){t.click()})});
+  st.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList.contains('sy')&&e.target.getAttribute('role')==='link'){e.target.click();return}
+   /* arrow keys turn the row while the keyboard is inside it (the next platform is on the left in Arabic, on the right in English) */
+   if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&st.__T&&e.target.closest&&e.target.closest('.im-b-car')){e.preventDefault();setF(st,st.__T,F+(((e.key==='ArrowLeft')===(H.lang!=='en'))?1:-1));var m=st.querySelector('.im-b-nav [data-go][aria-current]');if(m&&e.target.closest('.im-b-nav [data-go]'))m.focus()}});
+  var sx=null;st.addEventListener('touchstart',function(e){var c=e.target.closest&&e.target.closest('.im-b-stk');sx=c&&e.touches&&e.touches[0]?e.touches[0].clientX:null},{passive:true});
+  st.addEventListener('touchend',function(e){if(sx==null||!st.__T||!e.changedTouches||!e.changedTouches[0])return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<40)return;setF(st,st.__T,F+(((dx>0)===(H.lang!=='en'))?1:-1))},{passive:true});
   var hero=h.querySelector('.tl-hero');hero.parentNode.insertBefore(st,hero)}
  st.__T=T;st.setAttribute('aria-label',tx(h.querySelector('.tl-hero p'))||'TAX Lens');
- st.innerHTML='<div class="im-b-foc">'+focal(T[F])+'</div><div class="im-b-stk">'+T.map(function(t,i){var k=t.q[0]||['',''],ks=split(k[1]);
+ var NV=NAVT[H.lang==='en'?'en':'ar'];
+ st.innerHTML='<div class="im-b-foc">'+focal(T[F])+'</div><div class="im-b-car"><div class="im-b-stk car">'+T.map(function(t,i){var k=t.q[0]||['',''],ks=split(k[1]);
    /* a sheet is a named group; its own buttons are the keyboard path, so no control sits inside another (a sheet with no button stays a link itself) */
    return'<div class="sy '+(i===F?'near':'far')+'" data-i="'+i+'" '+(t.bt.length?'role="group"':'tabindex="0" role="link"')+' aria-label="'+esc(t.name)+'"><div class="no">'+(i<9?'0':'')+(i+1)+'</div><h3>'+esc(t.name)+'</h3>'+
     '<div class="v"><b>'+esc(ks[0])+'</b><span>'+esc((ks[1]?ks[1]+' · ':'')+k[0])+'</span></div>'+
     bars(t)+
     (t.wk?'<div class="x">'+(weekly(t)&&bars(t)?'<i class="key" aria-hidden="true"></i>':'')+esc(t.wk[0])+' <b class="'+esc(t.wk[2])+'">'+val(t.wk[1])+'</b></div>':'')+
-    '<div class="ft"><span class="bt">'+t.bt.map(function(b,j){return'<span><button type="button" data-b="'+j+'">'+esc(b)+'</button></span>'}).join('')+'</span></div></div>'}).join('')+'</div>';
+    '<div class="ft"><span class="bt">'+t.bt.map(function(b,j){return'<span><button type="button" data-b="'+j+'">'+esc(b)+'</button></span>'}).join('')+'</span></div></div>'}).join('')+'</div>'+
+  (T.length>1?'<div class="im-b-nav" role="group" aria-label="'+esc(NV.g)+'"><button type="button" data-nav="-1" aria-label="'+esc(NV.p)+'"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>'+
+   T.map(function(t,i){return'<button type="button" data-go="'+i+'" aria-label="'+esc(t.name)+'"><i></i></button>'}).join('')+
+   '<button type="button" data-nav="1" aria-label="'+esc(NV.n)+'"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>':'')+'</div>';
+ lay(st);
  h.classList.add('im-b-on');
- if(window.TL_IM&&TL_IM.once)TL_IM.once('home-b',function(){TL_IM.enter(st.querySelectorAll('.im-b-foc,.im-b-stk .sy'),{y:14,stagger:80,duration:TL_IM.D?TL_IM.D.page:420})});
+ if(window.TL_IM&&TL_IM.once)TL_IM.once('home-b',function(){TL_IM.enter(st.querySelectorAll('.im-b-foc,.im-b-car'),{y:14,stagger:80,duration:TL_IM.D?TL_IM.D.page:420})});
  }catch(e){}}
 setInterval(tick,600);window.addEventListener('tl-im',function(){sig='';setTimeout(tick,80)});
 /* CR-2026-353: the older home showed for up to 600 ms (after sign-in, after a remembered sign-in, after the update reload, and on coming back
