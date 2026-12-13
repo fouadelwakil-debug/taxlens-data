@@ -2,6 +2,15 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-387 · The presentation film is withdrawn (202612132235)
+- **Date:** 2026-12-13 · **Class:** Minor (a story removed from the studio; no keys, no data) · **Owner's decision:** «انا عاوز الغي فيلم العروض من استديو الحكايه ومش هيكون موجود تاني بعد كدة», then «انشر».
+- **What (`web/tl_story.js`, `web/tl_studio.js`):** «فيلم العروض» (CR-2026-177) is no longer a story: its name, scene list and default switch are removed and it builds no scenes, so the studio does not offer it and the admin's voice recording skips it by itself. A browser that last had it selected opens the first story. `web/tl_film.js` stays: the leadership story uses its cinematic drawing.
+- **Data repository:** the published voice files `story/film.json`, `story/film-en.json`, `story/film-fr.json` are deleted (they remain in the repository's history).
+- **Checks:** `design/film-withdrawn/tests/no_film.py` on the local harness: `fails []`.
+- **Not checked:** the copies of the three voice files on the internal server (they are not read by anything once the story is gone).
+- **Also on 13 December (no code change):** after the owner's upload of the new source files (30,657 registrants read), the story voices were recorded from the admin screen: 181 scenes, 23,300 characters; voice files published for the Transactions, Facilitation and leadership stories in Arabic, English and French (and for the film, before its withdrawal). The studio reports the Transactions voice as ready.
+- **IDs:** FR-STORY-08.
+
 ## CR-2026-386 · Transactions: the SAP exports as the weekly source; analyses without data are not drawn (202612132154)
 - **Date:** 2026-12-13 · **Class:** Major (how a data source is read; analyses removed from screens; no keys, no top-level vault change) · **Owner's decision:** after the structure report of the two new files, «1. عدّل مركز التحديث يقرا الملفين الجداد. 2. التحليلات اللي بياناتها ناقصة هنشيلها», then «انشر».
 - **Background:** from 13 December 2026 the weekly source is two SAP exports (`ZREG_ADD`, `ZINNCOME`) with English titles and a technical suffix. They carry no tax due, transaction value, passport or national ID (and no names). The raw files did not leave the admin PC: their shape was read with a local tool (`tools/xlsx-structure`: titles, counts, masked patterns, no values).
