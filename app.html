@@ -11090,7 +11090,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612131243',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612131312',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -15818,10 +15818,13 @@ function pillar(c,hh,rgb,k,rad){var r=[],i;for(i=0;i<26;i++)r.push([c[0]+rad*Mat
 var GOLDA=[246,196,83],CYA=[120,196,255];
 /* ---------------- chart extras (weekly chart lives in the head part) ---------------- */
 b1.setAttribute('y',C[1]+C[3]-52);b2.setAttribute('y',C[1]+C[3]-52);
-var gMon=s('g',{},ch);MON.forEach(function(m){s('line',{x1:cx(m[1])-24,x2:cx(m[2])+24,y1:cy(m.av),y2:cy(m.av),stroke:'#FFE3A1','stroke-opacity':.6,'stroke-width':2.5,'stroke-dasharray':'2 7','stroke-linecap':'round'},gMon);
-  var t=s('text',{x:(cx(m[1])+cx(m[2]))/2,y:C[1]+C[3]-12,'text-anchor':'middle',fill:'#E8D9B0','font-size':22,'font-family':'Cairo','font-weight':600},gMon);t.textContent=tx(m[0]+' · متوسط '+fmt(m.av));
+var gMon=s('g',{},ch),MLB=[];MON.forEach(function(m){s('line',{x1:cx(m[1])-24,x2:cx(m[2])+24,y1:cy(m.av),y2:cy(m.av),stroke:'#FFE3A1','stroke-opacity':.6,'stroke-width':2.5,'stroke-dasharray':'2 7','stroke-linecap':'round'},gMon);
+  var t=s('text',{x:(cx(m[1])+cx(m[2]))/2,y:C[1]+C[3]-12,'text-anchor':'middle',fill:'#E8D9B0','font-size':22,'font-family':'Cairo','font-weight':600},gMon);t.textContent=tx(m[0]+' · متوسط '+fmt(m.av));MLB.push(t);
   if(m[1]>0)s('line',{x1:(cx(m[1]-1)+cx(m[1]))/2,x2:(cx(m[1]-1)+cx(m[1]))/2,y1:C[1]+C[3]-34,y2:C[1]+C[3],stroke:'#E8D9B0','stroke-opacity':.35,'stroke-width':1.5},gMon)});
 var decT=s('text',{x:(cx(NW)+cx(NT-1))/2,y:C[1]+C[3]-12,'text-anchor':'middle',fill:TEAL,'font-size':22,'font-family':'Cairo','font-weight':700},ch);decT.textContent=tx('توقع · متوسط '+fmt(DEC/NF));
+/* CR-2026-372: a month with one or two weeks is narrower than its own label, so its label ran over its neighbour's (and over the forecast label). A label that would touch the one before it drops to a second line. */
+(function(){var L2=MLB.concat([decT]).map(function(t){var tx2=t.textContent,w=tx2.length*(/[\u0600-\u06FF]/.test(tx2)?11:12.5),c=+t.getAttribute('x');return{t:t,a:c-w/2,b:c+w/2}}).sort(function(p,q){return p.a-q.a}),end=[-1e9,-1e9];
+  L2.forEach(function(l){var r=l.a>=end[0]+16?0:l.a>=end[1]+16?1:(end[0]<=end[1]?0:1);end[r]=Math.max(end[r],l.b);if(r)l.t.setAttribute('y',+l.t.getAttribute('y')+27)})})();
 un.textContent=tx('عملية تصرف في الأسبوع');
 /* ---------------- engine ---------------- */
 var SC=[],TT=0,INT=L3('مشهد للنسخة الداخلية · أرقام الفلوس ما بتظهرش في النسخة الخارجية','Internal edition only','Édition interne uniquement');
