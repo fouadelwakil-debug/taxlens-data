@@ -107,4 +107,5 @@ On the owner's PC in `Documents\TaxLens\` (outside OneDrive). Instructions in Ar
 - A release without GitHub: put the signed files in `incoming\`, run `5-activate.cmd` (refuses anything unsigned or changed).
 - Internet: Tailscale installed and signed in, Funnel allowed in the Tailscale admin console, then `6-funnel.cmd` as administrator; `7-funnel-off.cmd` closes it.
 - Backups: every replaced file under `backups\<time>\`, a daily copy `backups\daily-YYYY-MM-DD` kept 7 days.
+- **Control panel (ADR-0028, CR-2026-379):** once, `server\8-control-install.cmd` (desktop icon «TAX Lens Control», no administrator rights). Then the icon opens `http://127.0.0.1:8788/` with a one-time ticket: state, start / stop / restart, sync now, activate, backup now, Funnel on / off (Windows asks yes/no), emergency lock, today's activity. It runs beside the server, not instead of it: every `.cmd` file above still works. Its record: `logs\control-YYYY-MM-DD.log`; its output: `logs\control.log`. Opened without the icon it shows a locked page and runs nothing.
 
