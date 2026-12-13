@@ -2,6 +2,15 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-383 · Home cards: the platform's name and its two buttons only (202612132017)
+- **Date:** 2026-12-13 · **Class:** Minor (shape of the home cards; no keys, data or permissions) · **Owner's request:** «خلي الكارت فيه اسم المنصة وزرار الدخول والحكاية فقط واظبط شكلها والتصميم بتاعها», then «انشر» after two screenshots of the test build.
+- **What (`web/tl_im_home.js`, `web/tl_im_shell.css`):** a card of the turning row (CR-2026-380) now holds the platform's name and its buttons only. The name sits in the middle over a short red rule; the buttons are two equal pills 44px tall, enter filled and story outlined (a card with one button gets one full-width pill); the middle card carries one quiet circle. The card is shorter and a little narrower.
+- **Withdrawn from the home screen:** on each card the main figure, the weekly bars (CR-2026-228), the change line against last week and the order number. The figures of the platform in focus stay in the focus block beside the row; the weekly bars and the change line are no longer shown on the home screen (they remain inside each platform). The bar helpers were removed from the source.
+- **Unchanged:** the turning row and its controls, which buttons a user gets (the story still follows the permissions matrix), where the buttons lead, the focus block.
+- **Checks (local harness, synthetic data):** `design/home-carousel/tests/carousel.py` with three new checks (a card holds the name and buttons only; buttons 44px tall and inside the card; the two buttons equal) at 1440x900, 800x1280, 390x844, Arabic and English, and reduced motion: `fails []` for the admin (4 platforms) and a stand-in user (3 cards); `perm_user.py` at three sizes and `tidy1.py` on two accounts: `fails []`.
+- **Not checked:** a real phone or tablet; more than four platforms on a real screen.
+- **IDs:** FR-UX-65, FR-UX-29.
+
 ## CR-2026-382 · A read-only copy of the platform on the owner's Android tablet, opened with no connection (ADR-0029, no app change)
 - **Date:** 2026-12-13 · **Class:** Architectural (new place the platform runs; reviewed with the owner, go-ahead «تمام») · **IDs:** ADR-0029, ADR-0027, ADR-0023, NFR-AVL-02, RISK-09, RISK-39
 - **Request:** «عندي تابلت شغال اندرويد وعاوز اعمل نسخة محلية علي الجهاز بنفسه من غير ما احتاج اشتغل علي الانترنت» — the same as the internal server on his PC, on the tablet itself. Improving the browser's offline cache was offered first and declined.
