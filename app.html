@@ -185,9 +185,11 @@ window.TL_GZ=function(bytes){if(!window.CompressionStream)return Promise.resolve
   fetchVault=function(){return fv0().then(trusted,function(err){return cached(err).then(function(v){window.TL_OFFLINE=true;return v})})};
   window.TL_FETCH_VAULT=fetchVault;
   var ready=Promise.resolve();
-  if(window.TL_REMOTE){
+  /* SRV-2: on the internal server the vault is not handed out before sign-in; it is loaded once the server session is open (end of this file) */
+  window.TL_VSET=function(v){window.__TL_VRAW=v;window.TL_ACCESS=v.access;window.TL_VAULT=v.vault;window.TL_ADMIN_BOX=v.admin||null;window.TL_BUILT=v.built;window.TL_LOG_URL=v.logUrl||'';window.TL_NOTICES=[];window.TL_NOTICES_RAW=v.notices||[];window.TL_NOTICES_SET&&window.TL_NOTICES_SET(v.notices||[]);window.TL_UIALL=v.uiAll||'v1';window.TL_STORY=v.story||null;window.TL_GOALS_BOX=v.goals||null;window.TL_LAYOUT=v.layout||null;window.TL_PK_BOX=v.pk||null;window.TL_PWPUB=v.pwPub||null;window.TL_PWPRIV_BOX=v.pwPriv||null;window.dispatchEvent(new Event('tl-vault'))};
+  if(window.TL_REMOTE&&!window.TL_SERVER_EDITION){
     ready=fetchVault()
-      .then(function(v){window.__TL_VRAW=v;window.TL_ACCESS=v.access;window.TL_VAULT=v.vault;window.TL_ADMIN_BOX=v.admin||null;window.TL_BUILT=v.built;window.TL_LOG_URL=v.logUrl||'';window.TL_NOTICES=[];window.TL_NOTICES_RAW=v.notices||[];window.TL_NOTICES_SET&&window.TL_NOTICES_SET(v.notices||[]);window.TL_UIALL=v.uiAll||'v1';window.TL_STORY=v.story||null;window.TL_GOALS_BOX=v.goals||null;window.TL_LAYOUT=v.layout||null;window.TL_PK_BOX=v.pk||null;window.TL_PWPUB=v.pwPub||null;window.TL_PWPRIV_BOX=v.pwPriv||null;window.dispatchEvent(new Event('tl-vault'))});
+      .then(window.TL_VSET);
     ready.catch(function(){var e=document.querySelector('#tl-err');if(e)e.textContent='تعذر تحميل البيانات. تأكد من الاتصال بالإنترنت ثم أعد فتح الملف.'});
   }
   window.TL_READY=ready;
@@ -481,6 +483,43 @@ if(false)window.addEventListener('tl-unlocked',function(){var b=document.createE
   var hand=null;try{hand=JSON.parse(sessionStorage.getItem('tl_hand')||'null');sessionStorage.removeItem('tl_hand')}catch(e){}
   if(hand){var go=function(){var u=document.getElementById('tl-u'),p=document.getElementById('tl-p'),b=document.getElementById('tl-go');if(!u||!b)return setTimeout(go,200);u.value=hand.u;p.value=hand.p;(window.TL_READY||Promise.resolve()).then(function(){b.click();setTimeout(function(){p.value=''},3000)})};
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
+})();
+
+/* SRV-2 · internal server edition (window.TL_SERVER_EDITION is set by the server's address shim).
+   Sign-in: the server hands out only this user's sign-in record (looked up by the hash of the username); the browser opens it with the
+   password as before, and proves to the server that it could, with the random gate secret inside the bundle (g). The server keeps only
+   a hash of g (vault access.gate). Then a session cookie opens the vault and the data files. The password never reaches the server. */
+(function(){
+  if(!window.TL_SERVER_EDITION)return;
+  var S=crypto.subtle,TE=new TextEncoder();
+  function ub(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+  function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+  function j(u,o){return fetch(u,Object.assign({credentials:'same-origin',cache:'no-store'},o||{})).then(function(r){return r.json().then(function(x){x.__s=r.status;return x},function(){return{__s:r.status}})})}
+  function loadVault(){return window.TL_FETCH_VAULT().then(window.TL_VSET)}
+  var st=j('/api/status').catch(function(){return{gate:false}});
+  /* a session still open from earlier (12 hours): load the data now, as the GitHub edition does before sign-in */
+  window.TL_SRV_READY=st.then(function(s){if(!s.gate)return loadVault().then(function(){window.__TL_SRV_OK=1});
+    return j('/api/me').then(function(m){if(m.ok){window.__TL_SRV_OK=1;return loadVault()}})}).catch(function(){});
+  window.TL_READY=window.TL_SRV_READY;
+  function login(u,p){return S.digest('SHA-256',TE.encode('tl:'+u)).then(function(h){var hx=hex(h);
+      return j('/api/login/'+hx).then(function(r){if(r.__s!==200)throw new Error(r.__s===429?'busy':'no');
+        return S.importKey('raw',TE.encode(p),'PBKDF2',false,['deriveKey']).then(function(base){return S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:ub(r.salt),iterations:r.it||200000},base,{name:'AES-GCM',length:256},false,['decrypt'])})
+          .then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(r.iv)},k,ub(r.ct))})
+          .then(function(b){var body=JSON.parse(new TextDecoder().decode(b));if(!body.g)throw new Error('nogate');
+            return j('/api/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:hx,g:body.g})})})
+          .then(function(x){if(!x.ok)throw new Error(x.__s===429?'busy':'no')})})})}
+  function say(t){var e=document.querySelector('#tl-err');if(e)e.textContent=t}
+  var O=window.TL_UNLOCK;
+  window.TL_UNLOCK=function(u,p){
+    return window.TL_SRV_READY.then(function(){if(window.__TL_SRV_OK)return;
+      return login(u,p).then(function(){window.__TL_SRV_OK=1;return loadVault()})})
+      .then(function(){return O(u,p)})
+      .catch(function(e){var m=String(e&&e.message);
+        if(m==='busy')say('محاولات كتير. استنى ربع ساعة وجرّب تاني.');
+        else if(m==='nogate')say('حسابك محتاج تحديث من الأدمن (نشر المستخدمين) قبل الدخول من السيرفر الداخلي.');
+        return null})};
+  /* signing out or the 30-minute lock ends the server session too */
+  var L=window.TL_LOCK;window.TL_LOCK=function(){try{navigator.sendBeacon('/api/logout')}catch(e){}window.__TL_SRV_OK=0;return L&&L()};
 })();
 </script>
 <style>/* TAX Lens v2: unified shell (top bar, side navigation, tokens, light/dark) */
@@ -6750,7 +6789,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
     var ng=R('ng');var keep=ng.value;ng.replaceChildren();Object.keys(GROUPS).forEach(function(g){ng.appendChild(new Option(GROUPS[g].name,g))});if(keep)ng.value=keep;
     var gl=R('groups');gl.replaceChildren();Object.keys(GROUPS).forEach(function(g){var G=GROUPS[g];var p=el('div');p.style.padding='6px 0';p.style.borderBottom='1px solid var(--l)';p.appendChild(el('b',null,G.name));p.appendChild(document.createTextNode(' · '+platLabel(groupPlats(g))+(G.admin?' · إدارة':'')));/* CR-2026-200: تصميم المجموعة مرة واحدة: بيغيّر خانة «التصميم» لكل أعضاء المجموعة، وبعدها النشر العادي */var mem=Object.keys(WORK).filter(function(u){return WORK[u].group===g&&!WORK[u].disabled});var nL=mem.filter(function(u){return WORK[u].ui==='current'}).length;var gw=el('div','gui');gw.style.cssText='display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px';gw.appendChild(el('span','sub',mem.length+' عضو · '+nL+' على التصميم الاحتياطي'));var gs=el('select');gs.dataset.gui=g;gs.setAttribute('aria-label','تصميم أعضاء '+G.name);[['','Intelligence in Motion (الأساسي)'],['current','التصميم الحالي (احتياطي مؤقت)']].forEach(function(x){gs.appendChild(new Option(x[1],x[0]))});var gb=el('button','btn','طبّق على الأعضاء');gb.type='button';gb.dataset.a='gui';gb.dataset.g=g;gb.disabled=!mem.length;gw.append(gs,gb);p.appendChild(gw);/* CR-2026-359: تغيير اسم المجموعة (الكود ثابت) وحذف مجموعة فاضية. مجموعة الكود admin هي اللي بتدّي «إدارة المنصة» فمبتتحذفش */var gr=el('div','gren');gr.style.cssText='display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px';var gi=el('input');gi.type='text';gi.value=G.name;gi.dataset.gname=g;gi.setAttribute('aria-label','اسم المجموعة '+G.name);gi.style.maxWidth='220px';var gnb=el('button','btn','غيّر الاسم');gnb.type='button';gnb.dataset.a='gren';gnb.dataset.g=g;gr.append(el('span','sub','الكود: '+g),gi,gnb);if(g!=='admin'){var gd=el('button','btn','احذف المجموعة');gd.type='button';gd.dataset.a='gdel';gd.dataset.g=g;var anyM=Object.keys(WORK).some(function(u){return WORK[u].group===g});gd.disabled=anyM;if(anyM)gd.title='انقل أعضاءها لمجموعة تانية الأول';gr.appendChild(gd)}p.appendChild(gr);/* PERM-1 */if(g!=='admin'){var pw2=el('div');pw2.style.marginTop='6px';if(EDIT==='#g:'+g){var Gm=Object.keys(WORK).filter(function(u){return WORK[u].group===g}).map(function(u){return WORK[u].name||u});pw2.appendChild(permBox(grpOff(g),null,null,'صلاحيات مجموعة «'+G.name+'»','المعلَّم بيظهر لكل أعضاء المجموعة'+(Gm.length?' ('+Gm.join('، ')+')':'')+'. لو عضو ليه استثناء، استثناؤه بيفضل زي ما هو. الإخفاء هنا للعرض بس: الأرقام بيحميها مفتاح المنصة.'));var pa=el('div','acts');pa.style.marginTop='8px';var b1=el('button','btn p','تطبيق ونشر');b1.type='button';b1.dataset.a='gpapply';b1.dataset.g=g;var b2=el('button','btn','إلغاء');b2.type='button';b2.dataset.a='cancel';pa.append(b1,b2);pw2.appendChild(pa)}else{var gpb=el('button','btn','🔒 صلاحيات المجموعة ('+((G.off||[]).length?(G.off.length+' مقفول'):'كله مفتوح')+')');gpb.type='button';gpb.dataset.a='gperm';gpb.dataset.g=g;gpb.disabled=EDIT!=null;pw2.appendChild(gpb)}p.appendChild(pw2)}gl.appendChild(p)});
     var gp=R('gp');if(!gp.childNodes.length)PLATS.forEach(function(P){var l=el('label','chk');var c=el('input');c.type='checkbox';c.value=P.id;l.append(c,document.createTextNode(P.name));gp.appendChild(l)});
-    var n=diffCount()+(state.groupsChanged?1:0);R('pending').textContent=n?('فيه '+n+' تعديل بانتظار النشر'):(needVk()?'تحديث أمان بانتظار النشر: كل الشنط تاخد مفتاح توقيع الخزنة (مرة واحدة)':'مفيش تعديلات');
+    var n=diffCount()+(state.groupsChanged?1:0);R('pending').textContent=n?('فيه '+n+' تعديل بانتظار النشر'):(needVk()?'تحديث أمان بانتظار النشر: كل الشنط تاخد مفتاح توقيع الخزنة وسر السيرفر الداخلي (مرة واحدة)':'مفيش تعديلات');
   }
   sec.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,tr=b.closest('tr[data-u]'),u=tr&&tr.dataset.u;
     if(a==='back'){sec.hidden=true;var h=$('#tl-home');if(h)h.hidden=false;return}
@@ -6826,7 +6865,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
       var c=el('button','btn','إلغاء تفعيل المفتاح');c.type='button';c.style.marginTop='8px';c.disabled=EDIT!=null;
       c.addEventListener('click',function(){state.monOn=false;Object.keys(WORK).forEach(function(u){var r=WORK[u];if((r.platforms||[]).indexOf('mon')>=0)r.platforms=r.platforms.filter(function(p){return p!=='mon'})});render()});bx.appendChild(c)}
     m.appendChild(bx)}
-  function needVk(){var U=((window.TL_ACCESS||{}).users)||{};return Object.keys(U).some(function(h){return !U[h].vk})}
+  function needVk(){var U=((window.TL_ACCESS||{}).users)||{};return Object.keys(U).some(function(h){return !U[h].vk||!U[h].gk/* SRV-2 */})}
   function loadAllKeys(){if(!window.TL_PK_BOX||!window.TL_ADMINKEY)return;S.importKey('raw',ub(window.TL_ADMINKEY),'AES-GCM',false,['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(window.TL_PK_BOX.iv)},k,ub(window.TL_PK_BOX.ct))}).then(function(b){ALLK=JSON.parse(new TextDecoder().decode(b));window.TL_SEALKEYS=ALLK/* CR-2026-325: الأدمن بيشفّر إشعارات كل المنصات حتى اللي مش في صلاحياته */;renderRot();/* ADR-0025: the activation card waits for the keys */try{if(EDIT==null&&document.getElementById('tla-monkey'))drawMatrix()}catch(e){}}).catch(function(){});if(window.__TL_VRAW)readOps(window.__TL_VRAW).then(function(o){if(o&&o.vs){OPS=o;window.TL_VAULT_SETKEYS&&window.TL_VAULT_SETKEYS(o.vs,o.vp)}renderRot()}).catch(function(){})}
   function decDir(V){var b=V&&V.admin;if(!b||!window.TL_ADMINKEY)return Promise.resolve(null);return S.importKey('raw',ub(window.TL_ADMINKEY),'AES-GCM',false,['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(b.iv)},k,ub(b.ct))}).then(function(d){return JSON.parse(new TextDecoder().decode(d))})}
   function normDir(D){Object.keys(D||{}).forEach(function(u){var r=D[u];if(!r.platforms)r.platforms=[];if(r.admin==null)r.admin=false;if(r.pw==null)r.pw=''});return D||{}}
@@ -6844,12 +6883,14 @@ var box=el('div','tlst-grid');c.appendChild(box);
     if(info.scr)body.s=info.scr;if(info.ui)body.ui=info.ui;if(info.nof&&info.nof.length)body.x=info.nof;
     /* CR-2026-326: سر الشات (٢٥٦ بت) جوه الشنطة. السيرفر بيعرف المستخدم من بصمته (cv) في ملف متشفر بمفتاح السيرفر (cx)، فمش محتاج كلمة السر ولا يفك الشنطة */
     if(info.cs)body.cs=info.cs;
+    /* SRV-2: the gate secret for the internal server (256 bits); the server keeps only its SHA-256 (access.gate) */
+    if(info.gk)body.g=info.gk;
     /* CR-2026-342 (ADR-0023): المفتاح العام لتوقيع الخزنة لكل مستخدم، والسري لكل اللي بينشر (نفس قاعدة مفتاح GitHub) */
     if(OPS&&OPS.vp){body.vp=OPS.vp;if(info.upload||info.admin)body.vs=OPS.vs}
     /* CR-2026-328: كل الشنط بنفس الحجم تقريباً علشان شنطة الأدمن متبانش من حجمها */
     var bj=JSON.stringify(body),tgt=Math.max(2048,Math.ceil((bj.length+16)/1024)*1024);body.pd=Array(Math.max(0,tgt-bj.length-8)+1).join('.');
     return S.importKey('raw',enc(pw),'PBKDF2',false,['deriveKey']).then(function(base){return S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:salt,iterations:600000/* CR-2026-312 */},base,{name:'AES-GCM',length:256},false,['encrypt'])})
-     .then(function(k){return S.encrypt({name:'AES-GCM',iv:iv},k,enc(JSON.stringify(body)))}).then(function(ct){var e={salt:b64(salt),iv:b64(iv),ct:b64(ct),it:600000};if(body.vp)e.vk=1;
+     .then(function(k){return S.encrypt({name:'AES-GCM',iv:iv},k,enc(JSON.stringify(body)))}).then(function(ct){var e={salt:b64(salt),iv:b64(iv),ct:b64(ct),it:600000};if(body.vp)e.vk=1;if(body.g)e.gk=1;
        if(!info.cs||!info.kbox)return e;
        return S.digest('SHA-256',enc(info.cs)).then(function(d){var prof={cv:hx(d),k:Object.keys(body.k),a:!!body.a,x:body.x||[],name:body.name||''},iv2=crypto.getRandomValues(new Uint8Array(12));
          return S.importKey('raw',ub(info.kbox),'AES-GCM',false,['encrypt']).then(function(kb){return S.encrypt({name:'AES-GCM',iv:iv2},kb,enc(JSON.stringify(prof)))}).then(function(c2){e.cx={iv:b64(iv2),ct:b64(c2)};return e})})});
@@ -6877,9 +6918,12 @@ var box=el('div','tlst-grid');c.appendChild(box);
         if(base&&th&&cmp(th)!==cmp(base))conflicts.push(u);w.rev=Math.max((th&&th.rev)||0,(base&&base.rev)||0)+1;dir[u]=w});
       var missing=Object.keys(dir).filter(function(u){return!dir[u].disabled&&!dir[u].pw});if(missing.length)throw new Error('المستخدمين دول محتاجين كلمة سر: '+missing.join('، '));
       return Promise.all(Object.keys(dir).map(function(u){var w=dir[u];if(w.disabled)return null;return uhash(u).then(function(h){
-        if(!touched[u]&&oldUsers[h]&&(oldUsers[h].rev||0)===(w.rev||0)&&(oldUsers[h].it||0)>=600000/* CR-2026-312/288: الشنط القديمة (200 ألف دورة) بتتعمل من جديد مرة واحدة */&&(oldUsers[h].cx||!KBOX)/* CR-2026-326: والشنط اللي مفيهاش سر الشات كمان */&&w.cs&&oldUsers[h].vk/* CR-2026-342: والشنط اللي مفيهاش مفتاح التوقيع */){users[h]=oldUsers[h];return}
-        if(!w.cs)w.cs=newCs();return entryFor(w.pw,Object.assign({__u:u,kbox:KBOX},w)).then(function(e){e.rev=w.rev||0;users[h]=e})})}))})
-    .then(function(){V.access={groups:state.groupsChanged?GROUPS:((V.access&&V.access.groups)||GROUPS),users:users};if(MK0||state.monOn)V.access.mk=1;/* ADR-0025 */var iv=crypto.getRandomValues(new Uint8Array(12));
+        if(!touched[u]&&oldUsers[h]&&(oldUsers[h].rev||0)===(w.rev||0)&&(oldUsers[h].it||0)>=600000/* CR-2026-312/288: الشنط القديمة (200 ألف دورة) بتتعمل من جديد مرة واحدة */&&(oldUsers[h].cx||!KBOX)/* CR-2026-326: والشنط اللي مفيهاش سر الشات كمان */&&w.cs&&oldUsers[h].vk/* CR-2026-342: والشنط اللي مفيهاش مفتاح التوقيع */&&w.gk&&oldUsers[h].gk/* SRV-2: والشنط اللي مفيهاش سر السيرفر الداخلي */){users[h]=oldUsers[h];return}
+        if(!w.cs)w.cs=newCs();if(!w.gk)w.gk=newCs();return entryFor(w.pw,Object.assign({__u:u,kbox:KBOX},w)).then(function(e){e.rev=w.rev||0;users[h]=e})})}))})
+    /* SRV-2: what the internal server needs to open a session: the hash of each user's gate secret, and who may write there (admins and data uploaders) */
+    .then(function(){var hs=Object.keys(dir).filter(function(u){return!dir[u].disabled&&dir[u].gk});return Promise.all(hs.map(function(u){return Promise.all([uhash(u),S.digest('SHA-256',enc(dir[u].gk)).then(hx)])})).then(function(L){var gate={},gw=[];
+      L.forEach(function(x,i){gate[x[0]]=x[1];var w=dir[hs[i]];if(w.admin||w.upload)gw.push(x[0])});return{gate:gate,gw:gw}})})
+    .then(function(G){V.access={groups:state.groupsChanged?GROUPS:((V.access&&V.access.groups)||GROUPS),users:users,gate:G.gate,gw:G.gw};if(MK0||state.monOn)V.access.mk=1;/* ADR-0025 */var iv=crypto.getRandomValues(new Uint8Array(12));
       return S.importKey('raw',ub(window.TL_ADMINKEY),'AES-GCM',false,['encrypt']).then(function(k){return S.encrypt({name:'AES-GCM',iv:iv},k,enc(JSON.stringify(dir)))})
        .then(function(ct){V.admin={iv:b64(iv),ct:b64(ct)};return ensurePwKeys(V)}).then(function(){return window.TL_VAULT_SEAL?window.TL_VAULT_SEAL(V):V/* CR-2026-325 */}).then(function(){V.built=new Date().toISOString();
          return gh('PUT',{message:'Update users from TAX Lens ('+window.TL_USER+')',content:b64(enc(JSON.stringify(V))),sha:fileSha},tok).then(function(r){window.TL_SET_MY_ENTRY&&window.TL_SET_MY_ENTRY(V);return r})})})
@@ -11118,7 +11162,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612131432',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612131532',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
