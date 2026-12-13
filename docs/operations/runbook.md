@@ -96,6 +96,10 @@ Data already published under the old key stays readable in Git history to anyone
 | `check_docs.py` | Every release |
 | Bundle size (< 5.5 MB alert) | Every release |
 
+## Transactions weekly source (CR-2026-386)
+
+Folder `Data Source\RTA\تحليل بيانات التسجيل` on the admin PC. From 13 December 2026 the source is two SAP exports: `ZREG_ADD-YYYY-MM-DD-HH-MM.xlsx` (registrants) and `ZINNCOME-YYYY-MM-DD-HH-MM.xlsx` (disposals). The update centre takes the newest of each; the earlier Arabic reports still work. The exports carry no tax due, transaction value, passport or national ID, so the analyses that need them are not drawn until the source carries them again. When a source changes shape: run `Documents\TaxLens\tools\1-structure-report.cmd` (source `tools/xlsx-structure` in taxlens-src); it writes `structure-report.txt` with sheet names, titles, counts and masked patterns only, so the shape can be read without the raw file leaving the PC.
+
 ## Internal server (ADR-0027, CR-2026-375)
 
 On the owner's PC in `Documents\TaxLens\` (outside OneDrive). Instructions in Arabic: `server\README-AR.txt`.
