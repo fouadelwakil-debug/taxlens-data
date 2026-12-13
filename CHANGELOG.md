@@ -2,6 +2,11 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-372 · Cinematic weekly chart: month labels no longer run over each other (202612131312)
+- Minor · FR-STORY-14. `web/tl_cx.js`. Display only. Owner's report with two screenshots (English, «November · avg.» under «December · avg.»).
+- Cause: each month's label is centred on its own weeks; a month with one or two weeks so far is narrower than its label, so at the start of every month the new label ran over the previous one (all three languages), and could run over the forecast label. Now a label that would touch the one before it drops to a second line.
+- Checks: local synthetic build with a two-week last month, Arabic, English and French, the weekly and forecast shots: no two labels intersect. Not checked: the real figures.
+
 ## CR-2026-371 · Story voice loads faster, the opening keeps its voice, three cinematic scenes reworked (202612131243)
 - Minor · FR-STORY-14 (new). `web/tl_story.js` (voice file loading, spoken opening), `web/tl_story_i18n.js`, `web/tl_cx.js` (world, river, appointments, edition note), `web/tl_hellomgr.js`, `build/remote_admin.js` (the recorder reads the newest file and refreshes the session copy). No key, vault or service change; the flags are the ones already in the app's world data. Owner's report and request.
 - Why the opening was silent: its spoken line carried today's date, and a recording is tied to the exact line, so the day after recording it no longer matched. The spoken opening now has no date (owner's choice); the dates stay on screen. The opening line needs one new recording in each language.
