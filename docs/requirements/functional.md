@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612131726`.
+Priority: all listed requirements are **implemented** in build `202612131821`.
 
 
 ## Portal
@@ -416,3 +416,4 @@ Priority: all listed requirements are **implemented** in build `202612131726`.
 | ID | Requirement | Acceptance check |
 |---|---|---|
 | **FR-UX-64** | The account menu shall be the same on the home screen and in every platform: a header with the user's mark, name and the platform that is open; under «المظهر», the open platform's colour as eight round swatches, the chosen one marked and named, and choosing one applies it without closing the menu (Media monitoring has its colour too); under «الحساب والأمان», change password, fingerprint sign-in as a switch that shows its state (only on a device that has it), install as an app and, for an account with the admin key, platform management; sign-out apart in red; and the app version. Every row is at least 44 px high and is a real button. On a phone the menu rises from the bottom over a dimmed page. The menu has no night-mode entry (night mode was removed in CR-2026-336). | Local synthetic build: the menu opened on the home screen and in the five platforms on desktop (1440) and phone (390): inside the window and on top, eight swatches with the platform's own default marked, a pick changes the accent and the name with the menu still open, no row under 44 px, no page error; the switch row with a stand-in button (a headless browser has no fingerprint device); English text. |
+| **FR-UX-65** | The home screen shall show the platform cards as one turning row that closes on itself, so the page keeps its shape with any number of platforms: the card in the middle is the platform in focus and the large figure follows it; a card beside it turns into the middle when chosen, and so do the arrows, the dots, a swipe and the arrow keys; the middle card or its buttons open the platform. Only the middle card is read and reached by Tab, the arrows and dots carry the platforms' names, and the motion stops under reduced motion. Every value is read from the existing tiles, so a user sees only the platforms whose key he holds. | Local test design/home-carousel/tests/carousel.py at 1440x900, 800x1280 and 390x844 in Arabic and English and under reduced motion: one middle card that matches the focus block and the active dot; arrows, dots, a side card, the arrow keys and a swipe turn the row; the cards stay inside their column with no sideways scroll; the middle card opens the platform. |
