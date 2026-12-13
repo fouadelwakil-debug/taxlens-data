@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612132235`.
+Priority: all listed requirements are **implemented** in build `202612132330`.
 
 
 ## Portal
@@ -34,6 +34,18 @@ Priority: all listed requirements are **implemented** in build `202612132235`.
 | **FR-AUTH-15** | Session secrets shall not be stored in browser storage in plain form: the chat token stays in memory, and the bundle kept for the reload after an update is encrypted with a one-time non-extractable key. | Update the app while signed in; sessionStorage tl_resume has iv and ct only and is gone after the reload |
 | **FR-AUTH-16** | On a device whose own authenticator can verify the user (Face ID, Touch ID, Windows Hello, Android fingerprint) the app shall offer biometric sign-in once after a sign-in with a typed password, with or without «تذكرني», and from the account menu at any time. When it is on, the sign-in screen shall show the biometric button first and ask for the biometric by itself once, keeping the password fields usable; a check the screen asked for that is refused shows no error, one the user asked for shows a message. Turning it on writes the remember-me record (FR-AUTH-05) with the credential id and nothing else; the typed password is held in memory for at most three minutes for the offer, and the account menu asks for the password again and checks it. Turning it off from the account menu, sign-out, a wrong or changed password and an admin change remove the record (ADR-0022, RISK-32). | On a laptop or phone with a fingerprint or face reader sign in with the password: the question appears; turn it on and reopen the portal: the device asks for the biometric and opens without typing; refuse it: the screen stays with the button and the password still works; turn it off from the account menu and reopen: the password is asked; on a device without a reader no question and no menu entry appear |
 | **FR-AUTH-17** | Every publish shall sign vault.json and raise its sequence number; the app shall refuse a vault whose signature does not verify with the key in the user's bundle, or whose number is lower than one the device has accepted, and shall then use the last good copy. | Publish users once: every bundle has vk and the vault has seq and sig. Change logUrl in vault.json by hand: a device that signed in before keeps the old copy and logs vault_rejected; a new device refuses to sign in with a clear message. Put back an older signed vault: refused on devices that saw the newer one |
+| **FR-AUTH-21** | In the tablet app (ADR-0031) the sign-in shall offer and use «الدخول بالبصمة» as FR-AUTH-16 does on the web, with the device's own check (Android 9 and later) through the app's channel instead of WebAuthn; the page shall take that channel only from a message with no sending window, and in a browser nothing shall change. | In a browser with the app marker: a frame from another site offering a channel is ignored; with the app's channel, sign in with the password, turn the fingerprint on, reopen: the check comes by itself and signs in; a refused check keeps the sign-in screen (design/tablet-app/tests/t_bio.py) |
+
+## Story
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-STORY-16** | In the tablet app (ADR-0031) a file the platform offers as a download (the studio's story video, reports, exports), clicked by the page or by hand, shall be saved into the tablet's Downloads/TaxLens with the name the platform gave it; in a browser downloads shall be unchanged. | With the app's channel: a 2.5 MB story video saved from code arrives whole with its stamped name, a link clicked by hand also; in a browser the same click downloads as before (design/tablet-app/tests/t_bio.py) |
+
+## Access
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
 | **FR-AUTH-18** | Every password field (sign-in, change password, biometric confirmation, admin fields) shall have a show/hide button inside the field: a real button reachable by keyboard with a fixed name «إظهار كلمة السر», its state in aria-pressed and a polite screen-reader announcement, a 40 px target and a visible focus ring; pressing it keeps the focus and the caret in the field and never submits; the password is hidden again before any button acts, on Enter, when the page is hidden and one minute after the last keystroke; spell-check and auto-correct are off on these fields so a shown password is not sent to a spelling service (NIST SP 800-63B, WCAG 2.2, CR-2026-365). | On the sign-in screen type a password and press the eye: the text shows, the caret stays where it was and a screen reader says «كلمة السر ظاهرة»; Tab reaches the eye and Space toggles it; press «دخول»: the field is a password field again and sign-in works; open «كلمة السر» from the account menu: all three fields have the eye |
 
 ## Story

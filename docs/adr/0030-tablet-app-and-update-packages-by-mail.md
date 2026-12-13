@@ -3,7 +3,7 @@
 - **Status:** Accepted · built 2026-12-13 (CR-2026-388); install and pairing on the tablet are the owner's (the session cannot reach the tablet)
 - **Date:** 2026-12-13
 - **Deciders:** Owner («عاوز طريقة… ابعت بيها البيانات الخام كملفات للتابلت علشان يحدث نفسه بنفسه… ومن غير ما احتاج ادوات بفلوس», «ماينفعش من صفحتي كادمن اخرج نسخة بيانات مشفرة وابعتها بالايميل… والتابلت نفسه ياخد الملف دة من الايميل اوتوماتيك», chose «الأوتوماتيك الكامل بصندوق بريد مخصص», «عاوزك تطلعلي apk للمنصة», chose «البيانات جوه التطبيق», agreed to the Android SDK licence for the build, 2026-12-13)
-- **Related:** ADR-0029 (read-only copy, Termux), ADR-0028 (control panel), ADR-0027 (internal server), ADR-0023 (signed vault), RISK-39, RISK-40, CR-2026-388
+- **Related:** ADR-0031 (several tablets; fingerprint and downloads in the app), ADR-0029 (read-only copy, Termux), ADR-0028 (control panel), ADR-0027 (internal server), ADR-0023 (signed vault), RISK-39, RISK-40, CR-2026-388
 
 ## Context
 The owner wants the tablet to run its own copy with no connection (ADR-0029 did that inside Termux), to be installed as an ordinary app, and to receive updates from his PC rather than from GitHub, without paid tools. He asked whether an encrypted copy could be sent by e-mail and taken by the tablet by itself, and chose the fully automatic way with a mailbox used for nothing else. Raw source files stay on the admin device (non-negotiable rule 1): what travels is what is already published, encrypted, on the PC's copy.
