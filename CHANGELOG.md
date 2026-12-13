@@ -2,6 +2,14 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-378 · Internal server: the sync no longer stops when Windows holds a file for a moment (no app change)
+- **Date:** 2026-12-13 · **Class:** Minor (fix, server programs only; the app and its version are unchanged) · **Owner's report:** `sync stopped: EPERM: operation not permitted, rename '…app-v2.html.part' -> '…app-v2.html'` after `3-sync.cmd`.
+- **Cause:** on Windows, replacing a file is refused for a moment while another program holds it (the server handing it to a browser, the antivirus reading the new copy, the automatic sync at the same second). The sync gave up at the first refusal. Nothing was damaged: it stopped before any file was replaced.
+- **Fix (`server/` in taxlens-src):** `sync-from-github.js` tries the replacement again for up to 15 seconds, writes its temporary copy under its own name (two syncs at once no longer share one), and removes a copy left by an earlier stopped sync. `activate.js` waits the same way. `taxlens-server.js` (publishing copy from the admin screen) tries again for up to 5 seconds without holding other requests, and answers 503 "the file is busy" instead of a misleading 413 if Windows never lets go.
+- **Checks (simulated refusal on Linux, GitHub replaced by a local stand-in):** 5 refusals then success: every file updated, no temporary file left; never lets go: stops after 15 s with the reason, old file intact, no half file; a vault older than the one here is still kept; admin write: 200 after 3 refusals, 503 with the old file intact when it never lets go, server keeps answering; a signed release activates after 4 refusals. Not checked: Windows itself.
+- **On the owner's PC:** `sync-from-github.js` and `activate.js` replaced in `Documents/TaxLens/server` (both were identical to the source). `taxlens-server.js` there was **not** replaced: it carries work in progress from another session (`tl-install.js`) that is not in the source yet; the server fix reaches the PC with the next delivery of that file.
+- **IDs:** ADR-0027.
+
 ## CR-2026-377 · The user's seal no longer shows as a broken picture (202612131726)
 - **Date:** 2026-12-13 · **Class:** Minor (fix) · **Owner's report:** two screenshots, the mark of the accounts of رشا and أحمد shown as a broken picture in the top bar.
 - **Cause:** accounts named by a post (minister, head of an authority) show the body's seal, and the seal was fetched from the GitHub portal (`https://etax-taxlens.github.io/org/…`). Wherever that address is slow or out of reach (the internal server of ADR-0027 away from GitHub, a restricted network, Claude's built-in browser) the picture failed and the browser drew its broken-picture icon. In an ordinary browser on the portal the three files load (checked).
