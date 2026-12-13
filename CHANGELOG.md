@@ -2,6 +2,13 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-376 · Admin publish bar for the security refresh; internal server live on the internet (202612131621)
+- **Date:** 2026-12-13 · **Class:** Minor (app); server operations · **Approval:** «انشر تصليح شاشه الادارة» (16:21).
+- **Admin:** the publish bar and «نشر التغييرات» showed only when the waiting message held a count, so the one-time security refresh of CR-2026-375 had no button; it now shows whenever something waits (`build/remote_admin.js`, `web/tl_admin2.js`). The refresh itself was published on 2026-12-13 15:58 (all 5 bundles carry the gate secret).
+- **Internal server (ADR-0027, stage 5):** Tailscale Funnel open on the owner's PC; the sign-in gate is on. Fixed on the PC the same day: requests from the internet are recognised by proxy headers too (Tailscale rewrites Host), `/api/me` answers 200 before sign-in, `6-funnel.cmd` signs the computer in to Tailscale first and says when the address is already open.
+- **Checks:** from outside the owner's network: data files 401 without sign-in, the signed app and start page 200, a wrong name and password refused, no request to GitHub; the owner signed in from a phone outside the network (16:21) and the server log shows the session, the vault and the data loading. Local: the publish bar test at three sizes; test_gate.py `fails []`.
+- **IDs:** FR-ADM-22 (new); ADR-0027 status.
+
 ## CR-2026-375 · Internal server: sign-in gate and publishing to both (202612131532)
 - **Date:** 2026-12-13 · **Class:** Architectural (hosting, trust boundary) · **Owner's request:** «انا مش عاوز انشر اي بيانات اونلاين في الاساس وعاوز استخدم سيرفر داخلي يكون عليه الكود والمنصة بالكامل وتتاح بعد كدة المنصة نفسها اونلاين» (14:11) · **Approvals:** design and decisions D1–D4 (14:36, 14:41, 14:55), «حمل وانشر» (15:29).
 - **App:** on the internal server (`TL_SERVER_EDITION`), sign-in fetches one user's record, opens it, proves the bundle's gate secret and gets a session; the vault loads only then; sign-out and the 30-minute lock end the session (`build/unlock.js`). The GitHub edition signs in as before.

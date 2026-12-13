@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612131532`.
+Priority: all listed requirements are **implemented** in build `202612131621`.
 
 
 ## Portal
@@ -348,6 +348,12 @@ Priority: all listed requirements are **implemented** in build `202612131532`.
 |---|---|---|
 | **FR-AUTH-19** | On the internal server (ADR-0027) the vault and every data file shall be handed out only after sign-in: the browser fetches one user's sign-in record, opens it with the password, and proves the gate secret inside the bundle; the server keeps only its SHA-256 (access.gate) and never sees the password or a platform key. | Local test server/test_gate.py: data files 401 before sign-in, the app and its signatures 200; a wrong password signs no one in; the admin signs in and reads the vault; sign-out closes it; seven wrong secrets for one name end in 429. |
 | **FR-AUTH-20** | Publishing users shall give every bundle a gate secret (g) and write its hash per user (access.gate) and the users who may write on the internal server (access.gw: admins and data uploaders); bundles without it are rebuilt once («تحديث أمان»). | Local tests: the synthetic build carries access.gate for every user and access.gw for the admin; test_gate.py: a reader's write is refused (403), the admin's publishing copy lands on the server. |
+
+## Admin
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-ADM-22** | The admin screen's publish bar (with «نشر التغييرات») shall show whenever something waits to be published, including the one-time security refresh whose message has no count. | Local test: a build with one bundle missing the gate secret shows «تحديث أمان بانتظار النشر» and a visible «نشر التغييرات» at 1440×900, 800×1280 and 430×900. |
 
 ## UX
 
