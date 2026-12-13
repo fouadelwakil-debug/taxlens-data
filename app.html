@@ -320,6 +320,31 @@ window.TL_GZ=function(bytes){if(!window.CompressionStream)return Promise.resolve
   if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
 })();
 
+/* CR-2026-389 (ADR-0031, FR-AUTH-21, FR-STORY-16, RISK-41): inside the tablet app only. The app hands the main frame of http://127.0.0.1:8790 a private message channel
+   (e.source is null: it comes from the app, never from a frame). Through it the page asks the app for the fingerprint check and saves the files it makes
+   (story videos, exports) into the tablet's Downloads. In a browser nothing here runs. */
+(function(){
+  var INAPP=/ TaxLensApp\/\d/.test(navigator.userAgent)&&location.hostname==='127.0.0.1'&&location.port==='8790',done=null,port=null,seq=0,W={};
+  window.TL_APP_READY=INAPP?new Promise(function(ok){done=ok;setTimeout(function(){ok(null)},3000)}):Promise.resolve(null);
+  if(!INAPP)return;
+  function call(m){return new Promise(function(ok,no){if(!port){no(new Error('no-app'));return}var id=++seq;m.id=id;W[id]={ok:ok,no:no};port.postMessage(JSON.stringify(m))})}
+  /* the app hands a fresh channel after each load it sees; only a message with no sending window (the app's) is taken, and what was waiting on the old one ends as not done */
+  window.addEventListener('message',function(e){if(e.source!==null||e.data!=='tl-bridge'||!e.ports||!e.ports[0])return;
+    for(var k in W){W[k].ok({id:+k,ok:false});delete W[k]}port=e.ports[0];port.onmessage=function(ev){var r;try{r=JSON.parse(ev.data)}catch(x){return}var w=W[r.id];if(!w)return;delete W[r.id];w.ok(r)};
+    window.TL_APP={call:call};done(window.TL_APP)});
+  function b64(ab){var u=new Uint8Array(ab),s='',i;for(i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
+  function save(href,name){return fetch(href).then(function(r){return r.blob()}).then(function(b){var CH=786432;
+    return call({op:'save-begin',name:name||'TaxLens',mime:b.type||'application/octet-stream',size:b.size}).then(function(r){if(!r.ok)throw new Error('begin');var h=r.h,off=0;
+      function next(){if(off>=b.size)return call({op:'save-end',h:h}).then(function(x){if(!x.ok)throw new Error('end')});var part=b.slice(off,off+CH);off+=CH;
+        return part.arrayBuffer().then(function(ab){return call({op:'save-chunk',h:h,b64:b64(ab)})}).then(function(x){if(!x.ok)throw new Error('chunk');return next()})}
+      return next().catch(function(e){call({op:'save-abort',h:h}).catch(function(){});e.told=1;throw e})})})
+    .catch(function(e){if(!e||!e.told)call({op:'note',k:'save-failed'}).catch(function(){})})}
+  /* the platform saves its files with a[download] on a blob: or data: link, clicked by code or by hand; in the app they go to the app instead */
+  function grab(a){var h=a.getAttribute('href')||'';if(!window.TL_APP||!a.hasAttribute('download')||!/^(blob|data):/i.test(h))return false;save(a.href,a.getAttribute('download')||'');return true}
+  var click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(grab(this))return;return click.apply(this,arguments)};
+  document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[download]');if(a&&grab(a)){e.preventDefault();e.stopImmediatePropagation()}},true);
+})();
+
 /* Remember me: the password is kept encrypted with a key that never leaves this browser (IndexedDB, non-extractable).
    Cleared on sign-out, on a wrong/changed password, and when the admin edits, kicks or disables the account. */
 (function(){
@@ -331,15 +356,17 @@ window.TL_GZ=function(bytes){if(!window.CompressionStream)return Promise.resolve
   function hx(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
   function revFor(u){return S.digest('SHA-256',new TextEncoder().encode('tl:'+u)).then(function(h){var e=((window.TL_ACCESS||{}).users||{})[hx(h)];return e?'r'+(e.rev||0):'none'})}
   window.TL_FORGET=function(){return del().catch(function(){})};
-  function bioOK(){return window.isSecureContext&&location.protocol==='https:'&&window.PublicKeyCredential&&navigator.credentials}
+  function bioOK(){return !!window.TL_APP||!!(window.isSecureContext&&location.protocol==='https:'&&window.PublicKeyCredential&&navigator.credentials)}
+  /* CR-2026-389: in the tablet app the check is the device's own fingerprint prompt through its channel (ADR-0031) */
+  function appBio(why){return window.TL_APP.call({op:'bio-auth',why:why}).then(function(r){if(!r.ok)throw new Error('bio')})}
   function b64e(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)))}function b64d(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
   /* CR-2026-338 (FR-AUTH-16, ADR-0022): biometrics are offered plainly after a password sign-in, with or without «تذكرني», and can be turned off from the home.
      The password just typed stays in memory for at most three minutes for that offer and is written to this device only if the user turns biometrics on.
      Storage is the remember-me record unchanged (password under the non-extractable device key); the biometric check is a gate on this device (RISK-32). */
   var pend=null,pendT=0,seen=null;
   function pendClear(){pend=null;clearTimeout(pendT)}
-  function bioAvail(){if(!bioOK()||!PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)return Promise.resolve(false);return PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(a){return !!a},function(){return false})}
-  function bioMake(u){return navigator.credentials.create({publicKey:{rp:{name:'TAX Lens'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:u,displayName:u},challenge:crypto.getRandomValues(new Uint8Array(32)),
+  function bioAvail(){if(window.TL_APP)return window.TL_APP.call({op:'bio-avail'}).then(function(r){return !!r.ok},function(){return false});if(!bioOK()||!PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)return Promise.resolve(false);return PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(a){return !!a},function(){return false})}
+  function bioMake(u){if(window.TL_APP)return appBio('on').then(function(){return{rawId:crypto.getRandomValues(new Uint8Array(16)).buffer}});return navigator.credentials.create({publicKey:{rp:{name:'TAX Lens'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:u,displayName:u},challenge:crypto.getRandomValues(new Uint8Array(32)),
       pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}})}
   function pwOk(p){var r=((window.TL_ACCESS||{}).users||{})[window.TL_UHASH];if(!r||!p)return Promise.resolve(false);
     return S.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']).then(function(base){return S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64d(r.salt),iterations:r.it||200000},base,{name:'AES-GCM',length:256},false,['decrypt'])})
@@ -397,13 +424,13 @@ window.TL_GZ=function(bytes){if(!window.CompressionStream)return Promise.resolve
     box=document.createElement('input');box.type='checkbox';box.style.cssText='width:18px;height:18px;margin:0;accent-color:#14306A';l.append(box,document.createTextNode('تذكرني'));go.parentNode.insertBefore(l,go);
     var noauto=false;try{noauto=!!sessionStorage.getItem('tl_noauto');sessionStorage.removeItem('tl_noauto')}catch(e){}
     var note=function(e){if(!e.isTrusted||(e.type==='keydown'&&e.key!=='Enter'))return;var uu=document.getElementById('tl-u');seen=pw.value&&uu?{u:(uu.value||'').trim().toLowerCase(),p:pw.value,at:Date.now()}:null};go.addEventListener('click',note,true);pw.addEventListener('keydown',note,true);var uf=document.getElementById('tl-u');if(uf)uf.addEventListener('keydown',note,true);
-    (window.TL_READY||Promise.resolve()).then(function(){return get('who')}).then(function(w){if(!w)return;
+    (window.TL_READY||Promise.resolve()).then(function(){return window.TL_APP_READY}).then(function(){return get('who')}).then(function(w){if(!w)return;
       return Promise.all([devKey(),revFor(w.u)]).then(function(x){if(x[1]!==w.rev)return window.TL_FORGET();
         return S.decrypt({name:'AES-GCM',iv:w.iv},x[0],w.ct).then(function(b){var p=new TextDecoder().decode(b),u=document.getElementById('tl-u');u.value=w.u;box.checked=true;
           var run=function(){pw.value=p;auto=true;go.click();setTimeout(function(){auto=false;pw.value=''},4000)};
           if(w.bio&&bioOK()){var bb=document.createElement('button'),nm=document.createElement('span'),busy=false;bb.type='button';bb.className='tl-lbtn';bb.id='tl-bio-go';bb.style.cssText='margin-bottom:10px;background:#1E7B45';bb.textContent='🔒 الدخول بالبصمة / Face ID';nm.textContent=' · '+w.u;bb.appendChild(nm);
             /* CR-2026-338: quiet = the screen asked by itself; a refusal or a browser that wants a tap first leaves the button and says nothing */
-            var bioGo=function(quiet){if(busy)return;busy=true;navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:b64d(w.bio)}],userVerification:'required',timeout:60000}}).then(function(){bb.remove();run()}).catch(function(){busy=false;if(quiet)return;var e=document.getElementById('tl-err');if(e)e.textContent='التحقق بالبصمة ماتمش. جرّب تاني أو اكتب كلمة السر.'})};
+            var bioGo=function(quiet){if(busy)return;busy=true;(window.TL_APP?appBio('in'):navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:b64d(w.bio)}],userVerification:'required',timeout:60000}})).then(function(){bb.remove();run()}).catch(function(){busy=false;if(quiet)return;var e=document.getElementById('tl-err');if(e)e.textContent='التحقق بالبصمة ماتمش. جرّب تاني أو اكتب كلمة السر.'})};
             bb.onclick=function(){bioGo(false)};
             go.parentNode.insertBefore(bb,l);u.value=w.u;
             if(!noauto&&document.visibilityState==='visible'&&(!document.hasFocus||document.hasFocus()))setTimeout(function(){var lg=document.getElementById('tl-login');if(bb.isConnected&&!(lg&&lg.hidden)&&!window.TL_USER)bioGo(true)},700);
@@ -11186,7 +11213,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612132235',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612132330',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
