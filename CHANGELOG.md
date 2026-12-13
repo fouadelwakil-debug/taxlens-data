@@ -2,6 +2,13 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-377 · The user's seal no longer shows as a broken picture (202612131726)
+- **Date:** 2026-12-13 · **Class:** Minor (fix) · **Owner's report:** two screenshots, the mark of the accounts of رشا and أحمد shown as a broken picture in the top bar.
+- **Cause:** accounts named by a post (minister, head of an authority) show the body's seal, and the seal was fetched from the GitHub portal (`https://etax-taxlens.github.io/org/…`). Wherever that address is slow or out of reach (the internal server of ADR-0027 away from GitHub, a restricted network, Claude's built-in browser) the picture failed and the browser drew its broken-picture icon. In an ordinary browser on the portal the three files load (checked).
+- **Fix:** the seal now comes from inside the app: the ministry's and the tax authority's are the ones already embedded for the sign-in page, the real-estate authority's is embedded beside them (`web/tl_usercard.js`). A mark that still fails gives way to the user's initial, in the top bar, the account menu and the home card (`web/tl_v2.js`). The print header and footer use the same embedded seals and hide a picture that cannot load (`web/tl_global.js`).
+- **Checks:** local synthetic build with every outside address blocked: the three post accounts show their seal in the top bar and the menu, a personal name shows its initial, no request to the portal, and a picture that cannot load turns into the initial. Not checked: the owner's own device.
+- **IDs:** FR-UX-64.
+
 ## CR-2026-376 · Admin publish bar for the security refresh; internal server live on the internet (202612131621)
 - **Date:** 2026-12-13 · **Class:** Minor (app); server operations · **Approval:** «انشر تصليح شاشه الادارة» (16:21).
 - **Admin:** the publish bar and «نشر التغييرات» showed only when the waiting message held a count, so the one-time security refresh of CR-2026-375 had no button; it now shows whenever something waits (`build/remote_admin.js`, `web/tl_admin2.js`). The refresh itself was published on 2026-12-13 15:58 (all 5 bundles carry the gate secret).
