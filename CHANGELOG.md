@@ -2,6 +2,11 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-374 · Update centre: reading the chart figures from a PDF works again (202612131432)
+- Minor (fix) · `web/tl_update_center.js`. Owner's report: «✕ returnocrLib is not defined» while updating from «تحليل أسباب التحويل للفحص بالمنظومة V1.3».
+- Cause: a missing space (`returnocrLib()` for `return ocrLib()`) entered with the security hardening that moved the image reader into the app's own library (CR-2026-311, 10 Dec). Since then every update that needed to read figures from a chart image stopped with that message. One character; no other place has the same slip (the sources were searched for it).
+- Checks: local synthetic build under the app's own security policy: the reader's library, worker and core load from the app's library with their fingerprints, and it read «12,345», «67.8%» and «9,012» from a test image in 1.2 s (the language data was served from the repository's copy, since the test browser has no outside network). Not checked: the owner's real file on the live site.
+
 ## CR-2026-373 · Account menu redesigned (202612131401)
 - Minor · FR-UX-64 (new). `web/tl_v2.js` (the menu), `web/tl_v2.css`, `web/tl_design.js` (dead entry removed), `web/tl_en3.js`. Display only: no key, vault or service change. Owner's request with a screenshot; an interactive preview was approved before the work («نفذه ويكون كده في كل المنصات»).
 - Before: the name as a small grey line, eight square swatches with no names, an unstyled «تلقائي حسب الوقت» button, and actions in one list. Now: identity header; «المظهر» with round named swatches that apply without closing the menu; «الحساب والأمان» with fingerprint sign-in as a switch; sign-out apart; the version. A bottom sheet on phones. Media monitoring gets a colour choice like the other platforms (its default is unchanged).
