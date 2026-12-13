@@ -33,6 +33,8 @@ vault.json
 ├── built        string ISO-8601  time of last publish
 ├── access
 │   ├── groups   { <groupId>: { name, platforms: [id|'*'], admin?: bool, off?: [item ids] } }   off = items of Transactions, Facilitation and the home screen switched off for the group's members (CR-2026-364; ids from TL_PERM_CAT, no figures)
+│   ├── gate     { <userHash>: SHA-256 hex of the user's gate secret }   internal server sign-in gate (CR-2026-375, ADR-0027); the secret itself is only inside the bundle (g) and the sealed directory (gk)
+│   ├── gw       [ <userHash> ]   who may write on the internal server (admins and data uploaders)
 │   │            current: admin, ret_team (tsrf), reta_team (reta)
 │   └── users    { <SHA-256("tl:"+username) hex>: { salt, iv, ct, rev, it, cx, vk } }
 │                ct = AES-GCM(KEK, UserBundle); KEK = PBKDF2-SHA256(password, salt, it); it = 600 000 for bundles written since CR-2026-312, missing = 200 000
@@ -71,6 +73,7 @@ vault.json
 | `el` | ElevenLabs API key. Kept in memory only (CR-2026-309) | Story admins **(sensitive)** |
 | `s` | Allowed screens per platform `{tsrf:[tabIds], …}`; `null` = all | Per user |
 | `x` | Disabled features / grants (`grant_force`, `grant_announce`, `grant_studio`, `grant_mon_<plat>`); since CR-2026-364 also the switched-off items of TL_PERM_CAT (`tab:<plat>:<page>`, `ana:<plat>:<page>:<id>`, `map:…`, button ids) from the group and the user's exceptions | Per user |
+| `g` | Gate secret for the internal server (256 bits, base64url); the vault holds only its SHA-256 in `access.gate` (CR-2026-375, ADR-0027) | Per user |
 | `r` | Can generate reports | Per user |
 | `cs` | Chat secret, 256 random bits (base64url). The chat signs in with it instead of the password (CR-2026-326, ADR-0021) | All, from the first user publish after CR-2026-326 |
 | `pd` | Padding so every bundle is at least 2 KB and a multiple of 1 KB; the admin bundle no longer stands out by size (CR-2026-328) | All |

@@ -95,3 +95,16 @@ Data already published under the old key stays readable in Git history to anyone
 | GitHub commits list (only expected publishes) | Weekly |
 | `check_docs.py` | Every release |
 | Bundle size (< 5.5 MB alert) | Every release |
+
+## Internal server (ADR-0027, CR-2026-375)
+
+On the owner's PC in `Documents\TaxLens\` (outside OneDrive). Instructions in Arabic: `server\README-AR.txt`.
+
+- First time: `server\1-install.cmd` (folders, first copy from GitHub, start at every sign-in, opens `http://127.0.0.1:8787/`).
+- Start / stop: `2-start.cmd`, `4-stop.cmd`. Logs: `logs\server.log`, `logs\access-YYYY-MM-DD.log` (no contents).
+- Level with GitHub: automatic every 15 minutes; by hand `3-sync.cmd`. The vault is never stepped back.
+- Sign-in gate: switches on by itself once the vault holds `access.gate` (the admin's one-time «تحديث أمان» users publish after CR-2026-375). Until then the server answers nothing to the internet.
+- A release without GitHub: put the signed files in `incoming\`, run `5-activate.cmd` (refuses anything unsigned or changed).
+- Internet: Tailscale installed and signed in, Funnel allowed in the Tailscale admin console, then `6-funnel.cmd` as administrator; `7-funnel-off.cmd` closes it.
+- Backups: every replaced file under `backups\<time>\`, a daily copy `backups\daily-YYYY-MM-DD` kept 7 days.
+
