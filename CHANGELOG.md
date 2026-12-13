@@ -2,6 +2,11 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-384 · Tablet copy: simpler install (no app change)
+- **Date:** 2026-12-13 · **Class:** Minor (install scripts and guide, `server/android/`) · **IDs:** ADR-0029 · **Request:** «انا عاوز طريقة اسهل من كدة»; the owner chose «Termux بس بخطوات أقل» over a download button in the platform.
+- **What:** one app instead of two (Termux:Boot is optional; the copy starts whenever Termux opens); a direct link to the Termux build F-Droid suggests (0.118.3, `com.termux_1002.apk`); one line that asks for the storage permission, waits for it and takes the newest `TaxLens-Tablet*.tar.gz` in Downloads (a second download named «(1)» works); Node.js installs with no questions (`--force-confnew`); the battery exemption is asked through `termux-wake-lock`.
+- **Checks:** the one line run end to end in a stand-in home folder with the package saved as `TaxLens-Tablet (1).tar.gz`: extracted, synced, started, portal 200, stopped. Not run on a real tablet.
+
 ## CR-2026-383 · Home cards: the platform's name and its two buttons only (202612132017)
 - **Date:** 2026-12-13 · **Class:** Minor (shape of the home cards; no keys, data or permissions) · **Owner's request:** «خلي الكارت فيه اسم المنصة وزرار الدخول والحكاية فقط واظبط شكلها والتصميم بتاعها», then «انشر» after two screenshots of the test build.
 - **What (`web/tl_im_home.js`, `web/tl_im_shell.css`):** a card of the turning row (CR-2026-380) now holds the platform's name and its buttons only. The name sits in the middle over a short red rule; the buttons are two equal pills 44px tall, enter filled and story outlined (a card with one button gets one full-width pill); the middle card carries one quiet circle. The card is shorter and a little narrower.
