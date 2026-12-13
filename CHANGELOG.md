@@ -2,6 +2,13 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-371 · Story voice loads faster, the opening keeps its voice, three cinematic scenes reworked (202612131243)
+- Minor · FR-STORY-14 (new). `web/tl_story.js` (voice file loading, spoken opening), `web/tl_story_i18n.js`, `web/tl_cx.js` (world, river, appointments, edition note), `web/tl_hellomgr.js`, `build/remote_admin.js` (the recorder reads the newest file and refreshes the session copy). No key, vault or service change; the flags are the ones already in the app's world data. Owner's report and request.
+- Why the opening was silent: its spoken line carried today's date, and a recording is tied to the exact line, so the day after recording it no longer matched. The spoken opening now has no date (owner's choice); the dates stay on screen. The opening line needs one new recording in each language.
+- Why the voice was slow: the 2 to 5 MB file was downloaded in full on every opening, the admin through the slower API first, with a retry after 8 seconds. It is now revalidated instead of re-downloaded, kept for the session, given 30 seconds, and a waiting label shows.
+- Scenes: «من العالم لمصر» lists up to eight countries by flag with a stream from each into Cairo (far countries used to fall outside the frame); «نهر المتحصلات» is redrawn; the internal/external note is gone from every shot; the appointment row names no longer run under their bars.
+- Checks: local synthetic build only (frames in Arabic and English, no page error). Not checked: timing and sound on the live site.
+
 ## CR-2026-370 · Media monitoring in the unified menu (202612130101)
 - Minor · FR-MON-07 (new), FR-UX-28, FR-UX-62. `web/tl_v2.js` (its views in the side menu), `web/tl_im_nav.js`, `web/tl_im_shell.css`, `web/tl_im_page.js`, `web/tl_mglass.js`, `web/tl_global.js` (breadcrumb), `web/tl_perm.js`, `build/remote_admin.js`. Display only: no key, vault, monitoring or service change. Owner's request («بنفس المنهجية»), released on his instruction to finish and publish.
 - Media monitoring had no side menu. Its five views now sit in it as two sections (overview and analyses), with the view buttons above the page and the phone dock, as in the other platforms; its own row of view tabs gives way, and its breadcrumb keeps the view and topic. The admin can switch off each view, the story button and the ask button per user.
