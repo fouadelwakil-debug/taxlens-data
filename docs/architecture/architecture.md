@@ -214,6 +214,7 @@ sequenceDiagram
 | Supabase project | Chat tables, `monitor_items`, edge functions `provision`, `monitor_ingest` | Separate trust zone, see [integrations](../integrations/integrations.md) |
 | Google Apps Script web app (`TAX_Lens_Log.gs` + Google Sheet) | Activity log, presence, password-change queue, e-mail notifications | Deployment *TAX Lens* (v6, 9 Nov), access *Anyone*. Restored on 2026-11-30 (RISK-08) |
 | Client device | Cache Storage `tl-v1` (app, vault), `tl-shell-v3` (shell), localStorage, IndexedDB | Offline operation |
+| Owner's Android tablet (ADR-0029) | Read-only copy of the whole site in Termux, served on `127.0.0.1:8787` | Syncs from GitHub when online; vault taken only with a good signature; no publishing; works with no connection |
 
 **Build.** `build_single.js` concatenates the web sources (`web/`, `web2/`), `access.json`, `credentials.csv`, `keys.json` into one HTML file and an encrypted vault. **These sources are not in any repository.** The owner's PC (`Desktop\TAX_Lens\local`) holds older sources: `web/` (9 Nov), `tools/` (build, unlock, remote_admin, ETL scripts, Apps Script) and source snapshots dated 10 and 16 Nov. The live build (30 Nov) is newer than all of them. See the [source map](source-map.md) and [RISK-01](../security/threat-model.md).
 
