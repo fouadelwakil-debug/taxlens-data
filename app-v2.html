@@ -6741,7 +6741,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
     reta:[['p0','الملخص التنفيذي'],['p1','نظرة عامة'],['p10','المقارنة اليومية'],['p7','الخريطة وبطاقات الأداء'],['p8','ماذا لو؟'],['p9','المستهدف والتوقعات'],['p6','التشغيل والمخاطر'],['p5','التحليلات والرؤى'],['p2','المحافظات'],['p3','النشاط بالساعة'],['p4','التحصيل'],['p13','مسار المستخدم'],['p12','قصة الأسبوع']],
     pay:[['y0','عرض القيادة'],['y1','مسار الإلزام'],['y2','التطور'],['y3','المناطق'],['y4','المأموريات'],['y5','النماذج والتكامل'],['y6','الموظفين'],['y10','الموظفين والتأمينات'],['y11','الضريبة'],['y7','التوقع'],['y8','ماذا لو؟'],['y9','قصة الأسبوع']],
     simp:[['s14','المنظومتين'],['s0','عرض القيادة'],['s1','مسار المستخدم'],['s2','التحليل الأسبوعي'],['s3','التحليل الشهري'],['s4','سرعة الإجراء'],['s5','الأنشطة'],['s6','شكل الممولين'],['s9','الأنشطة بالعمق'],['s12','أساس الإيراد'],['s7','حد الـ20 مليون'],['s8','مؤشرات المخاطر'],['s10','حمل المراجعة والتوقع'],['s11','مقارنة الفترات'],['s13','ماذا لو؟']]};
-  var FEAT={tsrf:[['tsrf_show','وضع العرض'],['tsrf_ask','اسأل عن بياناتك'],['tsrf_mods','التحليلات المتقدمة (10 موديلات)'],['tsrf_print','طباعة / PDF']],reta:[['reta_mods','التحليلات المتقدمة (10 موديلات)'],['reta_ask','اسأل عن بياناتك'],['reta_ops','غرفة العمليات'],['reta_print','طباعة / PDF']],simp:[['simp_print','تصدير / طباعة'],['simp_ask','اسأل عن بياناتك']],pay:[['pay_ask','اسأل عن بياناتك']],all:[['excel','تحميل الجداول Excel'],['my','منصتي'],['readings','القراءة التحليلية'],['refresh','تحديث البيانات'],['tools','أدوات المنصة'],['datastatus','حالة البيانات']]/* TIDY-1: four more switches (TIDY-7 adds «حالة البيانات», and «تصدير / طباعة» for Facilitation); unticked = not shown to that user. They tidy the interface; they are not keys */};var GRANT={grant_force:1,grant_announce:1,grant_studio:1,grant_mon_reta:1,grant_mon_tsrf:1,grant_mon_simp:1};
+  var FEAT={tsrf:[['tsrf_show','وضع العرض'],['tsrf_mods','التحليلات المتقدمة (10 موديلات)'],['tsrf_print','طباعة / PDF']],reta:[['reta_mods','التحليلات المتقدمة (10 موديلات)'],['reta_ops','غرفة العمليات'],['reta_print','طباعة / PDF']],simp:[['simp_print','تصدير / طباعة']],all:[['excel','تحميل الجداول Excel'],['readings','القراءة التحليلية'],['refresh','تحديث البيانات'],['tools','أدوات المنصة'],['datastatus','حالة البيانات']]/* TIDY-1: four more switches (TIDY-7 adds «حالة البيانات», and «تصدير / طباعة» for Facilitation); unticked = not shown to that user. They tidy the interface; they are not keys */};var GRANT={grant_force:1,grant_announce:1,grant_studio:1,grant_mon_reta:1,grant_mon_tsrf:1,grant_mon_simp:1};
   /* PERM-1: Transactions, Facilitation and the home screen are switched item by item from one list (web/tl_perm.js).
      A group holds the items that are off for its members (GROUPS[g].off); a member may differ from the group (r.xo = {on,off}).
      The user's bundle gets the result in nof, as before. Older users keep what they had until their first save: their screen list
@@ -11222,7 +11222,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612142026',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612142100',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -21907,7 +21907,6 @@ var CAT=[
   ['tab:tsrf:geo','map','الخريطة والمأموريات'],['tab:tsrf:imap','map','الخرائط التفاعلية'],['tab:tsrf:ofcmap','map','خريطة المأموريات'],
   /* analyses and maps inside a page: [id, kind, label, page, title pattern or has:selector] (PERM-2) */
   ["ana:tsrf:leaders:total", "ana", "إجمالي المتحصلات من الإطلاق", "leaders", "^إجمالي المتحصلات"],
-  ["ana:tsrf:leaders:brief", "ana", "موجز القيادة", "leaders", "^موجز القيادة"],
   ["ana:tsrf:leaders:ops", "ana", "عمليات التصرف المنفذة", "leaders", "^عمليات التصرف المنفذة"],
   ["ana:tsrf:leaders:rate", "ana", "نسبة تحصيل الضريبة", "leaders", "^نسبة تحصيل الضريبة"],
   ["ana:tsrf:leaders:fc", "ana", "المتوقع تحصيله في الشهر", "leaders", "^المتوقع تحصيله"],
@@ -21975,7 +21974,7 @@ var CAT=[
   ["ana:tsrf:readings:msgs", "ana", "ثلاث رسائل رئيسية", "readings", "^ثلاث رسائل"],
   ["ana:tsrf:readings:read", "ana", "قراءة تحليلية للأرقام", "readings", "^قراءة تحليلية"],
   ["ana:tsrf:readings:dict", "ana", "قاموس المؤشرات", "readings", "^قاموس المؤشرات"],
-  ['tsrf_story','btn','الحكاية'],['tsrf_ask','btn','اسأل البيانات'],['tsrf_report','btn','التقرير الأسبوعي'],['tsrf_print','btn','تصدير / طباعة PDF'],['tsrf_show','btn','وضع العرض'],['tsrf_mods','btn','التحليلات المتقدمة (10 موديلات)']]},
+  ['tsrf_story','btn','الحكاية'],['tsrf_report','btn','التقرير الأسبوعي'],['tsrf_print','btn','تصدير / طباعة PDF'],['tsrf_show','btn','وضع العرض'],['tsrf_mods','btn','التحليلات المتقدمة (10 موديلات)']]},
  {p:'simp',name:'التسهيلات الضريبية',items:[
   ['tab:simp:s14','tab','المنظومتين'],['tab:simp:s0','tab','عرض القيادة'],['tab:simp:s1','tab','مسار المستخدم'],['tab:simp:s2','tab','التحليل الأسبوعي'],['tab:simp:s3','tab','التحليل الشهري'],
   ['tab:simp:s4','tab','سرعة الإجراء'],['tab:simp:s5','tab','الأنشطة'],['tab:simp:s6','tab','شكل الممولين'],['tab:simp:s7','tab','حد الـ20 مليون'],['tab:simp:s8','tab','مؤشرات المخاطر'],
@@ -21988,7 +21987,6 @@ var CAT=[
   ["ana:simp:s14:all", "ana", "كل المأموريات", "s14", "^كل المأموريات"],
   ["ana:simp:s14:days", "ana", "أيام التقديم على اكسيل", "s14", "^أيام التقديم"],
   ["ana:simp:s14:hours", "ana", "ساعات التقديم على اكسيل", "s14", "^ساعات التقديم"],
-  ["ana:simp:s0:brief", "ana", "موجز القيادة", "s0", "^موجز القيادة"],
   ["ana:simp:s0:wk", "ana", "الطلبات أسبوع بأسبوع", "s0", "^الطلبات أسبوع بأسبوع"],
   ["ana:simp:s2:all", "ana", "كل الأسابيع من الإطلاق", "s2", "^كل الأسابيع"],
   ["ana:simp:s2:l12", "ana", "آخر 12 أسبوع", "s2", "^آخر \\d+ أسبوع"],
@@ -22024,7 +22022,7 @@ var CAT=[
   ["ana:simp:s19:alerts", "ana", "تنبيهات هذا الأسبوع", "s19", "^تنبيهات"],
   ["ana:simp:s19:msgs", "ana", "ثلاث رسائل رئيسية", "s19", "^ثلاث رسائل"],
   ["ana:simp:s19:dict", "ana", "قاموس المؤشرات", "s19", "^قاموس المؤشرات"],
-  ['simp_story','btn','الحكاية'],['simp_ask','btn','اسأل البيانات'],['simp_print','btn','تصدير / طباعة (Excel و PDF)']]},
+  ['simp_story','btn','الحكاية'],['simp_print','btn','تصدير / طباعة (Excel و PDF)']]},
  {p:'reta',name:'الضريبة العقارية (RETA)',items:[/* CR-2026-368 */
   ["tab:reta:p0", "tab", "الملخص التنفيذي"],
   ["tab:reta:p1", "tab", "نظرة عامة"],
@@ -22130,7 +22128,6 @@ var CAT=[
   ["ana:reta:p9:4", "ana", "توقعات بالوتيرة الحالية (تقديرية)", "p9", "^توقعات بالوتيرة الحالية"],
   ["ana:reta:p9:5", "ana", "القراءة", "p9", "^القراءة"],
   ["reta_story", "btn", "الحكاية"],
-  ["reta_ask", "btn", "اسأل البيانات"],
   ["reta_report", "btn", "التقرير اليومي"],
   ["reta_print", "btn", "تصدير"],
   ["reta_ops", "btn", "غرفة العمليات"],
@@ -22177,14 +22174,13 @@ var CAT=[
   ["ana:pay:y7:1", "ana", "المقدّمين: اللي فات واللي جاي", "y7", "^المقدّمين"],
   ["ana:pay:y8:1", "ana", "جرّب بنفسك: نسبة التقديم في المأموريات غير المدمجة", "y8", "^جرّب بنفسك"],
   ["ana:pay:y8:2", "ana", "ماذا لو؟ الضريبة والسداد", "y8", "^ماذا لو؟ الضريبة والسداد"],
-  ["pay_story", "btn", "الحكاية"],
-  ["pay_ask", "btn", "اسأل البيانات"]]},
+  ["pay_story", "btn", "الحكاية"]]},
  {p:'mon',name:'الرصد الإعلامي',items:[/* CR-2026-370: views and buttons; its cards depend on live data and are not listed */
   ["tab:mon:mon","tab","الرصد"],["tab:mon:ax","tab","التحليل"],["tab:mon:kw","tab","مركز الكلمات"],["tab:mon:fb","tab","تفاعل فيسبوك"],["tab:mon:vd","tab","غرفة الفيديو"],
-  ["mon_story","btn","حكاية الرصد"],["mon_ask","btn","اسأل البيانات"]]},
+  ["mon_story","btn","حكاية الرصد"]]},
  {p:'home',name:'الشاشة الرئيسية والأدوات العامة',items:[
   ['home_story','btn','حكاية القيادة'],['home_gmap','btn','خريطة مصر الضريبية'],['home_ops','btn','غرفة العمليات'],['datastatus','btn','حالة البيانات'],
-  ['my','btn','منصتي'],['refresh','btn','تحديث البيانات'],['tools','btn','أدوات المنصة'],['excel','btn','تحميل الجداول Excel (كل المنصات)']]}];
+  /* CR-2026-398: «منصتي», «اسأل البيانات» and «موجز القيادة» left these lists: withdrawn for everyone in CR-2026-390 and CR-2026-391 */['refresh','btn','تحديث البيانات'],['tools','btn','أدوات المنصة'],['excel','btn','تحميل الجداول Excel (كل المنصات)']]}];
 var KINDS=[['tab','تبويبات'],['map','خرايط'],['ana','تحليلات'],['btn','زراير']];
 window.TL_PERM_CAT={plats:CAT,kinds:KINDS,ids:function(){var o=[];CAT.forEach(function(P){P.items.forEach(function(i){o.push(i[0])})});return o}};
 
