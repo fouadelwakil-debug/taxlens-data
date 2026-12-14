@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-398 · The users page no longer offers switches for withdrawn items (202612142100)
+- **Date:** 2026-12-14 · **Class:** Minor (users page lists only; no keys, no vault schema) · Open item from CR-2026-391, carried after the owner's «كمل».
+- **Changed:** `web/tl_perm.js` and `build/remote_admin.js` drop «منصتي», «اسأل البيانات» / «اسأل عن بياناتك» (Transactions, Facilitation, Real-estate tax, Payroll, Monitoring) and «موجز القيادة» (Transactions, Facilitation), all withdrawn for everyone in CR-2026-390 and CR-2026-391. Switches already saved for them stay in the users' records and do nothing. FR-ADM-24; FR-RETA-03 and FR-PAY-03 button counts updated (5 and 1).
+- **Checks:** the users page's permission list in a test build: 315 items, none of the withdrawn ones (323 with 8 of them before); `tools/ci_test.sh` 0 page errors.
+- **IDs:** FR-ADM-24, FR-RETA-03, FR-PAY-03.
+
 ## CR-2026-397 · Tablets: the mailbox is cleared after each answer, and the control panel alerts on a quiet tablet or refused answers (server only)
 - **Date:** 2026-12-14 · **Number:** CR-2026-396 was taken at the same time by the story-form change, so this is 397; source commit a05bab6 still says 396 in its message · **Class:** Major (PC server and control panel; no keys, no encryption change, no app or tablet change) · **From the tablet map proposals 5 and 7**, carried by the handoff board tickets «تنضيف صندوق التابلت بعد الرد» and «تنبيهات في لوحة التحكم» after the owner's «كمل».
 - **Clearing:** `server/tablet-mail.js` gains a subject search and a remove (UID MOVE to the server's Trash, else flag deleted and expunge). `server/tablet-pack.js` removes, after a genuine answer, this tablet's own package and answer messages numbered up to the answered one; at most 400 looked at per round; a failure is logged and retried next round. Setting `tabletMailClean` (on by default).
