@@ -2,6 +2,13 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-395 · Payroll opened: its key is given to the users the admin chooses, like any platform (202612141710)
+- **Date:** 2026-12-14 · **Class:** Architectural (key distribution; reverses CR-2026-313) · **Owner's request and approval:** «وعاوز افتح كمان منظومة المرتبات», then «انشر» in answer to the approval question. ADR-0033.
+- **Changed:** `build/remote_admin.js` and `build/build_single.js` write the payroll key into the bundle of each user given payroll; `build/unlock.js` no longer removes it for non-super users (FR-AUTH-10, RISK-03).
+- **For the owner:** existing bundles hold no payroll key. Give payroll to the users you choose on the users page and press «نشر التغييرات»; they see it at their next sign-in.
+- **Checks:** `design/cinematic-form/tests/pay_open.py` (3 cases, ordinary user), `tools/ci_test.sh` 0 page errors. **Not checked:** payroll with the real data; an independent tester.
+- **IDs:** FR-AUTH-10, RISK-03, ADR-0033.
+
 ## CR-2026-394 · Real-estate tax opened again; direct links and empty data no longer stop it (202612141420)
 - **Date:** 2026-12-14 · **Class:** Minor (no keys, encryption, vault schema or new service; who sees the platform is the key already in each bundle) · **Owner's request:** «عاوز افتح منصة الضرائب العقارية», then: he chooses the users himself on the users page, fix the direct link first, open with the data already published (9 Dec).
 - **Opened (FR-RETA-04, FR-RETA-03):** `build/unlock.js` no longer removes the Real-estate tax key after sign-in (`var OFF=[]`). Users whose bundle carries the key see the platform at once; the owner sets them on the users page and publishes users.

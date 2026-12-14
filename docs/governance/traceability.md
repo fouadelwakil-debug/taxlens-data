@@ -16,7 +16,7 @@
 | FR-AUTH-07 | Access | `['tl_gh_token','TL_GH_TOKEN']` | Sign in as admin; localStorage holds no tl_gh_token, tl_el_key or tl_log_key | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-AUTH-08 | Access | `window.TL_LIBTEXT=function` | Change one byte of a lib file; it refuses to load | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-AUTH-09 | Access | `iterations:r.it\|\|200000` | Sign in with an old and a new bundle; publish users; vault records it:600000 | NFR-SEC-01..05, ADR-0002, RISK-02 |
-| FR-AUTH-10 | Access | `if(p==='pay'&&!sup)return` | Publish users; a non-super bundle holds no pay key | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-10 | Access | `the payroll key goes into the bundle of every user` | design/cinematic-form/tests/pay_open.py: an ordinary (non-super) user whose group allows payroll holds the pay key, sees the payroll card, and opens it from #p=pay at 1440 and 390 px with no page error; tools/ci_test.sh 0 page errors. | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-AUTH-11 | Access | `Content-Security-Policy` | fetch to an unlisted host is refused and csp_block is logged | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-AUTH-12 | Access | `window.TL_IDX_OPEN=function` | Publish a weekly report; the index on GitHub is {v:2,iv,ct} and the report list still opens | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-AUTH-13 | Access | `window.TL_VAULT_SEAL=function` | Publish a data update; vault.json notices carry tx and no text; signed-in users see the text in the bell | NFR-SEC-01..05, ADR-0002, RISK-02 |
