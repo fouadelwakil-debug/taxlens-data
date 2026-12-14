@@ -94,6 +94,7 @@
 | FR-RETA-01 | RETA | `RETA runtime adapter` | Open RETA; all sections render |  |
 | FR-RETA-03 | RETA | `reta:{sel:'#plat-reta .reta-root nav.tabs button[data-p]'` | Local synthetic build with the platform opened for the test only: 16 views on desktop and phone with no overflow or page error, six sections, three switched-off analyses, a view and three buttons gone for the user, and in English no Arabic left on the 16 views apart from action titles typed by users. |  |
 | FR-RETA-02 | RETA | `النسخة الجديدة` | Compare one day manually |  |
+| FR-RETA-04 | RETA | `var OFF=[]` | design/cinematic-form/tests/reta_link.py on the synthetic build (CX_SUPER=1): #p=reta and #p=reta&t=p7 open on the asked view at 1440 and 390 px, longest block about 0.15 s, no page error; tools/ci_test.sh, which now opens the platform with placeholder data: 0 page errors, 0 CSP blocks (it stopped with 'R.slice is not a function' before the empty-data message). |  |
 | FR-SIMP-01 | Simplified regime | `«التسهيلات الضريبية»: نماذج التسجيل` | Totals equal simpr/index.json st counts | NFR-PRIV-01, ADR-0007 |
 | FR-SIMP-02 | Simplified regime | `لوحة متابعة التسهيلات الضريبية` | Open #p=simp&t=s15: the leadership view opens and no lookup tab shows | NFR-PRIV-01, ADR-0007 |
 | FR-SIMP-03 | Simplified regime | `صفحة التقارير الأسبوعية` | Download a week; opens in Excel | NFR-PRIV-01, ADR-0007 |
