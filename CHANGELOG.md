@@ -2,6 +2,16 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-399 · The payroll story: narrated and cut in shots; its chapter back in the leadership story (202612142332)
+- **Date:** 2026-12-14 · **Class:** Major (story content and drawing; no keys, no encryption, no vault key, no outside service) · **Owner's request:** after CR-2026-396 the owner asked to start on the deferred items («ابدا فيهم»), put the real-estate tax cut aside («مش هنعمل فيديوها للعقارية دلوقتي»), and between a narrated and a silent payroll cut said «اعمل الاحلي والاصح». Go-ahead «انشر» after the twelve narration lines and a preview video of the test copy.
+- **Narration (`web/tl_story.js`, FR-STORY-20):** the payroll scenes had no narration; each now has one line built from the figures its own scene shows. The admin's own opening and closing lines still replace the defaults. No figure is new and no calculation changed.
+- **Shots (`web/tl_cx.js`):** `SHOTS.pay` (nine shots), `mkDataPay` (the figures of the scenes themselves; the model's weeks only for the stage's axis), the payroll block of `film()`. The tax regions are ranked bars with the map as background, and the story closes on its three closing figures instead of «مصر بتنوّر», because payroll data is not by governorate. The on-screen title of the regions shot is «المناطق اللي فيها أكبر فرصة».
+- **Leadership story:** the payroll chapter is back in the Arabic story (11 scenes). In English and French it is left out, because the payroll story exists in Arabic only; the closing lights stay on a stage that has them.
+- **Voice:** nothing is recorded by this change. The payroll scenes and the payroll chapter of the leadership story are new texts for the recorder (about 23 short scenes); until they are recorded each scene shows its line in the lower bar.
+- **Checks (local synthetic build, Chromium):** `order_walk.py pay` and `tsrf`, `sheet.py pay` (12 scenes, every shot built), the payroll chapter drawn inside the leadership story, `story_one.py`, `cx_de.py` 31 of 31, `cx_lang.py` no page error, and the release's platform walk: 0 page errors, 0 CSP blocks, no secret in storage.
+- **Not checked:** real payroll figures and region names (long names or larger numbers may need fitting); any recording; the story on a real phone or tablet. Seen and not part of this change: in the English leadership story the summary scene shows two Arabic labels of the real-estate tax platform.
+- **IDs:** FR-STORY-13, FR-STORY-20, FR-STORY-09.
+
 ## CR-2026-398 · The users page no longer offers switches for withdrawn items (202612142100)
 - **Date:** 2026-12-14 · **Class:** Minor (users page lists only; no keys, no vault schema) · Open item from CR-2026-391, carried after the owner's «كمل».
 - **Changed:** `web/tl_perm.js` and `build/remote_admin.js` drop «منصتي», «اسأل البيانات» / «اسأل عن بياناتك» (Transactions, Facilitation, Real-estate tax, Payroll, Monitoring) and «موجز القيادة» (Transactions, Facilitation), all withdrawn for everyone in CR-2026-390 and CR-2026-391. Switches already saved for them stay in the users' records and do nothing. FR-ADM-24; FR-RETA-03 and FR-PAY-03 button counts updated (5 and 1).
