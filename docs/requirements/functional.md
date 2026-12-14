@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612140230`.
+Priority: all listed requirements are **implemented** in build `202612140320`.
 
 
 ## Portal
@@ -55,6 +55,19 @@ Priority: all listed requirements are **implemented** in build `202612140230`.
 | **FR-UX-67** | The top bar shall carry «A−» and «A+»: the whole platform smaller or larger in fixed steps (90, 100, 110, 125, 150%), kept on the device. A step shall be offered only while the screen width divided by it leaves 820px, and after each change and each change of the bar's controls the bar is measured and the zoom steps down if a control left the screen; a narrower screen shows the largest step that fits and the chosen step returns when the screen is wide again. | 1280-wide screen: A+ up to 150%, kept after a reload, no sideways scroll, every bar control on screen inside a platform; turned to 800 wide: shown at 100% with A+ off and the choice kept; 1024 wide: steps down to what the bar holds (design/ui-390/tests/t_zcap.py) |
 | **FR-UX-68** | A second press on the button of an open header menu (account, systems) shall close it; pressing the other menu's button swaps to that menu. | Press the account button twice: the menu opens then closes, aria-expanded false (design/ui-390/tests/t_ui.py) |
 | **FR-UX-69** | Pulling the page down at its top shall not reload the platform (the app's own pull-to-refresh is removed and the browser's is switched off); a new version arrives through the update mechanism only. | Signed in, drag down 400px from the top of the page with a finger: no reload, still signed in (design/ui-390/tests/t_ui.py) |
+
+## Admin
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-ADM-23** | The users screen shall publish nothing by itself: every applied change (a user's edit, a new or removed user, a group, the permissions matrix, queued password requests taken in on opening) waits in the draft, the bar counts the waiting changes, and one press on «نشر التغييرات» publishes them together. The user form's button reads «تطبيق». Leaving the page with changes waiting shall ask the browser's leave question first, except when the platform locks itself. | As an admin edit two users one after the other and apply each: no request goes to the publishing service, the bar reads 1 then 2 changes waiting and shows «نشر التغييرات»; reload the page: the browser asks first (design/ui-391/tests/t_391.py) |
+
+## UX
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-UX-70** | «اسأل عن بياناتك» shall not be offered to any user, on the home screen or in any system: not in the top bar, as a floating button, in a system's toolbar, in the side rail or in the phone sheet; the phone's search button no longer names it. The assistant's code stays (ASK_OFF) so it can return. The interactive map's own question box is not part of it. | Sign in on a desktop in each design and on a phone, open the home screen and the four systems: no visible control names «اسأل البيانات» (design/ui-391/tests/t_391.py) |
+| **FR-UX-71** | The «موجز القيادة» card shall not be drawn for any user, in Transactions (leadership page) or in Facilitation (overview); the facts it was written from stay available to the stories. The code stays so it can return. | Open the leadership page of Transactions and the overview of Facilitation: no card titled «موجز القيادة» |
 
 ## Access
 
