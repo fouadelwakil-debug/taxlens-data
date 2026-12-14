@@ -313,7 +313,7 @@ window.TL_GZ=function(bytes){if(!window.CompressionStream)return Promise.resolve
   var btn=document.createElement('button');btn.className='tl-xo';btn.type='button';btn.textContent='⎋ تسجيل الخروج';btn.hidden=true;
   function ask(){var m=document.createElement('div');m.className='tl-xm';m.setAttribute('dir','rtl');m.innerHTML='<div><h3>تسجيل الخروج</h3><p>متأكد إنك عاوز تخرج من TAX Lens؟</p><button class="d" type="button">خروج</button><button type="button">إلغاء</button></div>';
     document.body.appendChild(m);var b=m.querySelectorAll('button');b[1].onclick=function(){m.remove()};m.onclick=function(e){if(e.target===m)m.remove()};
-    b[0].onclick=function(){window.TL_LOG('logout');(window.TL_FORGET?window.TL_FORGET():Promise.resolve()).then(function(){setTimeout(function(){window.TL_LOCK()},150)})}}
+    b[0].onclick=function(){window.TL_LOG('logout');/* CR-2026-390: signing out keeps the user name, and the fingerprint sign-in when it is on; a password remembered without a fingerprint is deleted */try{sessionStorage.setItem('tl_noauto','1')}catch(e){}(window.TL_SIGNOUT?window.TL_SIGNOUT():window.TL_FORGET?window.TL_FORGET():Promise.resolve()).then(function(){setTimeout(function(){window.TL_LOCK()},150)})}}
   btn.onclick=ask;
   document.addEventListener('click',function(e){var o=e.target.closest&&e.target.closest('#tl-out');if(o&&window.TL_USER){e.preventDefault();e.stopImmediatePropagation();ask()}},true);
   function mount(){document.head.appendChild(st);place(btn)}
@@ -356,6 +356,10 @@ window.TL_GZ=function(bytes){if(!window.CompressionStream)return Promise.resolve
   function hx(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
   function revFor(u){return S.digest('SHA-256',new TextEncoder().encode('tl:'+u)).then(function(h){var e=((window.TL_ACCESS||{}).users||{})[hx(h)];return e?'r'+(e.rev||0):'none'})}
   window.TL_FORGET=function(){return del().catch(function(){})};
+  /* CR-2026-390 (FR-AUTH-22): what stays on this device after «تسجيل الخروج». With fingerprint sign-in on, the record stays and is marked signed-out, so only the fingerprint opens it;
+     otherwise the remembered password is deleted and the user name alone stays. «إيقاف الدخول بالبصمة» still deletes everything. */
+  function nameOnly(u){return put('who',{u:u})}
+  window.TL_SIGNOUT=function(){return get('who').then(function(w){if(!w||!w.u)return;if(w.bio&&w.ct){w.out=1;return put('who',w)}return nameOnly(w.u)}).catch(function(){})};
   function bioOK(){return !!window.TL_APP||!!(window.isSecureContext&&location.protocol==='https:'&&window.PublicKeyCredential&&navigator.credentials)}
   /* CR-2026-389: in the tablet app the check is the device's own fingerprint prompt through its channel (ADR-0031) */
   function appBio(why){return window.TL_APP.call({op:'bio-auth',why:why}).then(function(r){if(!r.ok)throw new Error('bio')})}
@@ -425,7 +429,10 @@ window.TL_GZ=function(bytes){if(!window.CompressionStream)return Promise.resolve
     var noauto=false;try{noauto=!!sessionStorage.getItem('tl_noauto');sessionStorage.removeItem('tl_noauto')}catch(e){}
     var note=function(e){if(!e.isTrusted||(e.type==='keydown'&&e.key!=='Enter'))return;var uu=document.getElementById('tl-u');seen=pw.value&&uu?{u:(uu.value||'').trim().toLowerCase(),p:pw.value,at:Date.now()}:null};go.addEventListener('click',note,true);pw.addEventListener('keydown',note,true);var uf=document.getElementById('tl-u');if(uf)uf.addEventListener('keydown',note,true);
     (window.TL_READY||Promise.resolve()).then(function(){return window.TL_APP_READY}).then(function(){return get('who')}).then(function(w){if(!w)return;
-      return Promise.all([devKey(),revFor(w.u)]).then(function(x){if(x[1]!==w.rev)return window.TL_FORGET();
+      /* CR-2026-390: the name alone (after a sign-out, or after the admin changed the account): fill it, keep «تذكرني» ticked, wait for the password */
+      var named=function(){var uu=document.getElementById('tl-u');if(uu&&w.u){uu.value=w.u;box.checked=true;try{if(matchMedia('(pointer:fine)').matches)pw.focus({preventScroll:true})}catch(e){}}};
+      if(!w.ct||(w.out&&!(w.bio&&bioOK()))){if(w.ct)nameOnly(w.u).catch(function(){});named();return}
+      return Promise.all([devKey(),revFor(w.u)]).then(function(x){if(x[1]!==w.rev)return nameOnly(w.u).then(named,named);
         return S.decrypt({name:'AES-GCM',iv:w.iv},x[0],w.ct).then(function(b){var p=new TextDecoder().decode(b),u=document.getElementById('tl-u');u.value=w.u;box.checked=true;
           var run=function(){pw.value=p;auto=true;go.click();setTimeout(function(){auto=false;pw.value=''},4000)};
           if(w.bio&&bioOK()){var bb=document.createElement('button'),nm=document.createElement('span'),busy=false;bb.type='button';bb.className='tl-lbtn';bb.id='tl-bio-go';bb.style.cssText='margin-bottom:10px;background:#1E7B45';bb.textContent='🔒 الدخول بالبصمة / Face ID';nm.textContent=' · '+w.u;bb.appendChild(nm);
@@ -10300,11 +10307,8 @@ function loginSky(){var lg=document.getElementById('tl-login');if(!lg||lg.hidden
   P.forEach(function(p){var x=((p.x+t*p.s)%1)*W,y=p.y*Hh+Math.sin(t/1600+p.p)*6,a=.25+.35*Math.sin(t/900+p.p);ctx.beginPath();ctx.arc(x,y,p.r,0,6.283);ctx.fillStyle='rgba(120,170,255,'+Math.max(0,a)+')';ctx.fill()})}
  raf=requestAnimationFrame(f)}
 
-/* ---------- 29) سحب للتحديث (موبايل) ---------- */
-(function(){var y0=null,dy=0,ptr=null,TL='<svg viewBox="0 0 512 512"><rect width="512" height="512" rx="118" fill="#14306A"/><path d="M182 140V322Q182 357 222 357H272M104 220H276" stroke="#fff" stroke-width="60" fill="none"/><path d="M328 118V322Q328 357 368 357H410" stroke="#D6202E" stroke-width="60" fill="none"/></svg>';
- document.addEventListener('touchstart',function(e){if(scrollY>2||!window.TL_USER||ov||document.querySelector('#tls,.mg-sh.open,.tl-mfs'))return;y0=e.touches[0].clientY;dy=0},{passive:true});
- document.addEventListener('touchmove',function(e){if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy<=0){if(ptr)ptr.style.transform='translateY(-60px)';return}if(!ptr){ptr=el('div',null,TL);ptr.id='tlp-ptr';document.body.appendChild(ptr)}var d=Math.min(110,dy*.5);ptr.style.transform='translateY('+(d-44)+'px) rotate('+(d*3)+'deg)';ptr.style.opacity=Math.min(1,d/60)},{passive:true});
- document.addEventListener('touchend',function(){if(y0==null)return;y0=null;if(!ptr)return;if(dy*.5>=80){ptr.classList.add('go');ptr.style.transform='translateY(30px)';try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}setTimeout(function(){location.reload()},450)}else{ptr.style.transition='transform .3s';ptr.style.transform='translateY(-60px)';setTimeout(function(){if(ptr){ptr.remove();ptr=null}},320)}},{passive:true})})();
+/* ---------- 29) سحب للتحديث: اتلغى (CR-2026-390). السحب لتحت في أول الصفحة كان بيعيد تحميل المنصة ويخرّج المستخدم؛ النسخة الجديدة بتتاخد من آلية التحديث نفسها ---------- */
+(function(){try{var st=document.createElement('style');st.textContent='html,body{overscroll-behavior-y:contain}';document.head.appendChild(st)}catch(e){}})();
 
 /* ---------- توحيد الأيقونات: أي إيموجي في زرار أو عنوان بيتحول لأيقونة خطية موحّدة ---------- */
 var IC={play:'<polygon points="6 3 20 12 6 21 6 3"/>',pause:'<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',
@@ -11213,7 +11217,7 @@ setInterval(btn,1500);window.__TLU={latestIn:function(a,b){return latestIn(a,b)}
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612132330',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612140230',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -13207,18 +13211,32 @@ window.TL_MOF_BRAND=function(on){try{localStorage.setItem('tl_mof_brand',on?'1':
   theme(ls('tl_theme2')||'light');
   function accKey(p){return'tl_acc_'+(window.TL_USER||'')+'_'+p}
   function applyAcc(){var p=cur()||'reta',c=ls(accKey(p))||ACC[p];document.documentElement.style.setProperty('--acc',c);document.documentElement.style.setProperty('--acc-soft',c+'22')}
+  /* CR-2026-390 (FR-UX-67): the zoom is the page's own (CSS zoom on the root), so layout rules that read the screen width do not see it. Two guards keep it usable:
+     a step is offered only while the screen divided by it leaves 820px of layout width, and after each change the top bar is measured and the zoom steps down if a control left the screen.
+     The chosen step is kept; a narrower screen (the tablet turned upright) shows the largest step that fits and the chosen one returns when the screen is wide again. */
+  var ZS=[.9,1,1.1,1.25,1.5],ZMIN=820,zNow=1;
+  function zoomGet(){var z=parseFloat(ls('tl_zoom'));return ZS.indexOf(z)<0?1:z}
+  function zoomFits(z){return z<=1||innerWidth/z>=ZMIN}
+  function zoomPaint(z){zNow=z;var H=document.documentElement;H.style.zoom=z===1?'':String(z);H.classList.toggle('tl-zoomed',z!==1);var a=document.getElementById('v2-zout'),b=document.getElementById('v2-zin'),i=ZS.indexOf(z),p=Math.round(z*100)+'%',more=i<ZS.length-1&&zoomFits(ZS[i+1]);
+    if(a){a.disabled=i<=0;a.title='تصغير العرض · '+p}if(b){b.disabled=!more;b.title=more||i>=ZS.length-1?'تكبير العرض · '+p:'ده أكبر حجم للشاشة دي · '+p}}
+  function zoomSet(z){var i=ZS.indexOf(z);while(i>1&&!zoomFits(ZS[i]))i--;zoomPaint(ZS[i]);
+    requestAnimationFrame(function(){var t=document.querySelector('.v2-top');if(!t||t.hidden||zNow<=1)return;var out=[].some.call(t.children,function(e){if(!e.getClientRects().length)return false;var r=e.getBoundingClientRect();return r.left<-1||r.right>innerWidth+1});if(out)zoomSet(ZS[ZS.indexOf(zNow)-1])})}
+  function zoomStep(d){var i=ZS.indexOf(zNow)+d;if(i<0||i>=ZS.length||!zoomFits(ZS[i]))return;ls('tl_zoom',String(ZS[i]));zoomSet(ZS[i]);try{window.dispatchEvent(new Event('resize'))}catch(x){}
+    setTimeout(function(){if(window.TL_NOTIFY)try{TL_NOTIFY({kind:'info',key:'zoom',ms:1600,text:'حجم العرض '+Math.round(zNow*100)+'%'})}catch(x){}},60)}
+  try{zoomSet(zoomGet())}catch(x){}
+  var zT=0,zAgain=function(){clearTimeout(zT);zT=setTimeout(function(){var w=zoomGet();if(w!==1||zNow!==1)zoomSet(w)},200)};addEventListener('resize',zAgain);
   // top bar
   var top=el('header','v2-top');top.setAttribute('dir','rtl');
   top.innerHTML='<span class="v2-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="22 10 204 186" class="tl-mk" width="26" height="24" aria-hidden="true" ><defs><clipPath id="tlmkc"><rect x="0" y="0" width="147.3" height="210"/></clipPath></defs><path fill="#14306A" d="M72 31H102V65H136V98H102V124C102 136 109 144 122 144H133C145 144 147 138 147 125V66H191V125C191 138 197 144 210 144H218V184C209 187 201 188 191 188C171 188 158 180 150 165C142 180 129 188 108 188C77 188 56 168 56 140V98H30V65H56V55C56 42 63 34 72 31Z" clip-path="url(#tlmkc)"/><path fill="#D6202E" d="M147 66H191V125C191 138 197 144 210 144H218V184C209 187 201 188 191 188C171 188 158 180 150 165C149 163 148 161 147 159Z"/><path fill="#D6202E" d="M147 66.6V27C147 21 152 17 158 17H191V66.6Z"/></svg><span>TAX <b>Lens</b></span></span><span class="v2-sep"></span><button type="button" class="v2-btn" id="v2-sw"><span class="v2-dot"></span><span id="v2-swl">الرئيسية</span>'+svg('M6 9l6 6 6-6',14)+'</button><span class="v2-sp"></span>'+
     '<button type="button" class="v2-btn solid" id="v2-ask" hidden>'+svg('M8 9a4 4 0 008 0V7a4 4 0 00-8 0zM5 11a7 7 0 0014 0M12 18v3')+'<span class="v2-hide-m">اسأل عن بياناتك</span></button>'+
-    '<span class="v2-chip" id="v2-asof" hidden><i></i><span></span></span><span id="v2-bell"></span><button type="button" class="v2-btn icon" id="v2-theme" aria-label="تبديل الوضع الليلي"></button>'+
+    '<span class="v2-chip" id="v2-asof" hidden><i></i><span></span></span><span id="v2-bell"></span><button type="button" class="v2-btn icon v2-zm" dir="ltr" id="v2-zout" aria-label="تصغير العرض" title="تصغير العرض">A−</button><button type="button" class="v2-btn icon v2-zm" dir="ltr" id="v2-zin" aria-label="تكبير العرض" title="تكبير العرض">A+</button><button type="button" class="v2-btn icon" id="v2-theme" aria-label="تبديل الوضع الليلي"></button>'+
     '<button type="button" class="v2-btn icon" id="v2-user" aria-label="قائمة المستخدم"><span class="v2-av">؟</span></button><span class="v2-logo"><img alt="eTax" id="v2-logo"></span>';
   var side=el('nav','v2-side');side.setAttribute('aria-label','شاشات المنصة');side.setAttribute('dir','rtl');side.hidden=true;
   var menu=null;function closeMenu(){if(menu){var a0=menu.__a;menu.remove();menu=null;if(a0)a0.setAttribute('aria-expanded','false')}}
   /* NAV-1: Escape closes the open header menu and gives the focus back to its button */
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu){var a0=menu.__a;closeMenu();if(a0)try{a0.focus()}catch(x){}}});document.addEventListener('tl-overlay',function(e){if(e.detail!=='menu')closeMenu()});
   document.addEventListener('click',function(e){if(menu&&!menu.contains(e.target)&&!e.target.closest('#v2-sw,#v2-user'))closeMenu()});
-  function openMenu(anchor,build){closeMenu();menu=el('div','v2-menu');menu.__a=anchor;anchor.setAttribute('aria-haspopup','true');anchor.setAttribute('aria-expanded','true');try{document.dispatchEvent(new CustomEvent('tl-overlay',{detail:'menu'}))}catch(x){}build(menu);document.body.appendChild(menu);var r=anchor.getBoundingClientRect();menu.style.top=(r.bottom+8)+'px';var w=menu.offsetWidth;menu.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';
+  function openMenu(anchor,build){/* CR-2026-390: a second press on the menu's own button closes it (it used to close and open again at once) */if(menu&&menu.__a===anchor){closeMenu();return}closeMenu();menu=el('div','v2-menu');menu.__a=anchor;anchor.setAttribute('aria-haspopup','true');anchor.setAttribute('aria-expanded','true');try{document.dispatchEvent(new CustomEvent('tl-overlay',{detail:'menu'}))}catch(x){}build(menu);document.body.appendChild(menu);var r=anchor.getBoundingClientRect();menu.style.top=(r.bottom+8)+'px';var w=menu.offsetWidth;menu.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';
    /* NAV-7: the menu is at the end of the page, so the focus is moved into it; arrows, Home and End move inside; Tab closes it and goes on from its button */
    var m0=menu,its=function(){return [].filter.call(m0.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled])'),function(x){return x.getClientRects().length})},f0=m0.querySelector('.it.on')||its()[0];if(f0)try{f0.focus({preventScroll:true})}catch(x){}
    m0.addEventListener('keydown',function(e){var L=its(),i=L.indexOf(document.activeElement),n=i;if(e.key==='Tab'){closeMenu();try{anchor.focus()}catch(x){}return}if(/^(INPUT|SELECT)$/.test(e.target.tagName)&&e.key!=='Home'&&e.key!=='End'&&e.target.type!=='color')return;
@@ -13229,6 +13247,9 @@ window.TL_MOF_BRAND=function(on){try{localStorage.setItem('tl_mof_brand',on?'1':
   function build(){
     top.hidden=true;document.body.insertBefore(top,document.body.firstChild);document.body.appendChild(side);
     var lg=window.REP_IMG&&window.REP_IMG.etax;if(lg)document.getElementById('v2-logo').src=lg;
+    /* CR-2026-390 (FR-UX-67): the whole platform larger or smaller from the top bar, in fixed steps, kept on this device */
+    document.getElementById('v2-zout').onclick=function(){zoomStep(-1)};document.getElementById('v2-zin').onclick=function(){zoomStep(1)};zoomSet(zoomGet());
+    /* the bar gains and loses controls from page to page: measure again when it changes */try{new MutationObserver(zAgain).observe(top,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','style','class']})}catch(x){}
     document.getElementById('v2-theme').onclick=function(){theme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')};theme(document.documentElement.getAttribute('data-theme'));
     document.getElementById('v2-sw').onclick=function(){var me=this;openMenu(me,function(m){item(m,'الرئيسية',goHome,!cur(),'M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z');
       Object.keys(NAME).forEach(function(p){if(p==='mon'){if(!(window.TL_MONPLATS||[]).length&&!document.getElementById('card-mon'))return}else if(window.TL_KEYS&&!window.TL_KEYS[p])return;item(m,NAME[p],function(){goPlat(p)},cur()===p,p==='reta'?ICON.p2:p==='simp'?ICON.s6:p==='pay'?ICON.y6:p==='mon'?'M4 6h16v10H4zM8 20h8M12 16v4':'M4 12h16M14 6l6 6-6 6')})})};
@@ -17164,15 +17185,15 @@ function mount(){var ask=document.getElementById('v2-ask');if(!ask||document.get
   b.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>';
   b.onclick=function(){on?exit():enter()};
   var m=el('button','v2-btn');m.id='tld-mybtn';m.type='button';m.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><span>'+T('منصتي')+'</span>';
-  m.onclick=function(){myOpen?closeMy():openMy()};m.hidden=!multi();
-  var mt=el('button','v2-btn icon');mt.id='tld-meetbtn';mt.type='button';mt.title=T('وضع الاجتماع');mt.setAttribute('aria-label',T('وضع الاجتماع'));mt.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8.5v5l4-2.5z"/></svg>';mt.onclick=startMeet;
+  m.onclick=function(){myOpen?closeMy():openMy()};/* CR-2026-390: «منصتي» and «وضع الاجتماع» are withdrawn from the bar for everyone (owner's decision); the code stays so they can return */m.hidden=true;
+  var mt=el('button','v2-btn icon');mt.id='tld-meetbtn';mt.type='button';mt.title=T('وضع الاجتماع');mt.setAttribute('aria-label',T('وضع الاجتماع'));mt.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8.5v5l4-2.5z"/></svg>';mt.onclick=startMeet;mt.hidden=true;
   ask.parentElement.insertBefore(m,ask);ask.parentElement.insertBefore(b,ask);ask.parentElement.insertBefore(mt,ask);
   /* CR-2026-373: the «تلقائي حسب الوقت» entry is gone from the account menu: the night mode was removed for everyone in CR-2026-336, so the entry did nothing */
   return true}
 
 /* ---------- مراقبة التغييرات ---------- */
 var mo=null,tm=0;
-function watch(){if(mo)return;mo=new MutationObserver(function(){if(busy||inApply||dragU)return;clearTimeout(tm);tm=setTimeout(function(){if(!myOpen)apply();var m=document.getElementById('tld-mybtn');if(m)m.hidden=!multi();},180)});
+function watch(){if(mo)return;mo=new MutationObserver(function(){if(busy||inApply||dragU)return;clearTimeout(tm);tm=setTimeout(function(){if(!myOpen)apply();},180)});
   ['plat-reta','plat-tsrf','plat-simp','plat-pay'].forEach(function(id){var r=document.getElementById(id);if(r)mo.observe(r,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']})})}
 function boot(){if(!window.TL_USER)return false;load();if(!mount())return false;watch();apply();newDefault();autoTheme();return true}
 var iv=setInterval(function(){if(boot()){clearInterval(iv)}},700);
@@ -17206,7 +17227,7 @@ var css=el('style');css.textContent=[
 '.tld-hint{margin-top:6px;font-size:11.5px;color:var(--v2-muted,#4A5875)}',
 '.tld-toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:200;background:#141413;color:#fff;padding:9px 16px;border-radius:10px;font:600 13px Cairo,sans-serif;direction:rtl}',
 '.tld-banner{position:fixed;top:calc(var(--v2-top,64px) + 10px);left:50%;transform:translateX(-50%);z-index:120;display:flex;gap:8px;align-items:center;background:#FFF6D6;color:#5C4A00;border:1px solid #E0B15A;padding:8px 12px;border-radius:12px;font:600 13px Cairo,sans-serif}.tld-banner button{cursor:pointer;border:0;border-radius:8px;padding:4px 10px;font:700 12.5px Cairo,sans-serif;background:#fff}.tld-banner .p{background:#14306A;color:#fff}',
-'#tld-mybtn.on,#tld-btn.on,.tld-on #tld-btn{background:#D6202E;border-color:#D6202E}',
+'#tld-mybtn.on,#tld-btn.on,.tld-on #tld-btn{background:#D6202E;border-color:#D6202E}','#tld-mybtn,#tld-meetbtn{display:none!important}',
 '.tld-my{position:fixed;top:var(--v2-top,64px);right:0;left:0;bottom:0;z-index:70;overflow:auto;background:var(--v2-bg,#EEF3FA);color:var(--v2-ink,#141413);padding:22px clamp(12px,3vw,34px) 110px;font-family:Cairo,"Segoe UI",Tahoma,sans-serif;box-sizing:border-box}',
 '.tld-my-on .v2-side{visibility:hidden}',
 '.tld-myh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tld-myh h1{margin:0;font:800 26px Cairo,sans-serif;color:var(--v2-navy,#14306A)}[data-theme=dark] .tld-myh h1{color:#fff}.tld-sp{flex:1}',
