@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612132330`.
+Priority: all listed requirements are **implemented** in build `202612140230`.
 
 
 ## Portal
@@ -21,7 +21,7 @@ Priority: all listed requirements are **implemented** in build `202612132330`.
 | **FR-AUTH-02** | After sign-in a user shall see only the platforms whose keys are in their bundle; with one platform they go straight to it. | Sign in as single-platform user |
 | **FR-AUTH-03** | While signed in, access shall be re-checked every 2 minutes and on tab focus; if the user's access changed the session ends. | Disable a signed-in user; they are signed out within 2 min |
 | **FR-AUTH-04** | The session shall end after 30 idle minutes and sign-out shall ask for confirmation. | Leave idle 30 min |
-| **FR-AUTH-05** | Remember-me shall keep the password encrypted with a non-extractable browser key and clear it on sign-out, wrong/changed password or admin change. | Inspect IndexedDB; change password |
+| **FR-AUTH-05** | Remember-me shall keep the password encrypted with a non-extractable browser key and clear it on a wrong or changed password or an admin change; what stays after sign-out is FR-AUTH-22 (ADR-0032). | Inspect IndexedDB; change password |
 | **FR-AUTH-06** | A user shall be able to request a password change; the request is encrypted with the admin public key and applied when an admin opens user management. | Request change; admin opens users; new password works |
 | **FR-AUTH-07** | Publishing and service keys (GitHub token, ElevenLabs key, log key) shall be kept only inside the user's encrypted bundle and in memory for the session; they are never written to device storage, and copies left by earlier versions are removed at sign-in (used for that session by admins only). | Sign in as admin; localStorage holds no tl_gh_token, tl_el_key or tl_log_key |
 | **FR-AUTH-08** | Every third-party library shall load from the platform's own lib/ folder with a pinned version and an SRI hash, served first from the portal itself (same origin, GitHub Pages) and then from jsDelivr (CR-2026-367, ADR-0026), and worker code shall be built only from library text whose hash was verified (tesseract.js runs its worker and core from verified text too; its language data is fetched from lib/tessdata). | Change one byte of a lib file; it refuses to load |
@@ -41,6 +41,20 @@ Priority: all listed requirements are **implemented** in build `202612132330`.
 | ID | Requirement | Acceptance check |
 |---|---|---|
 | **FR-STORY-16** | In the tablet app (ADR-0031) a file the platform offers as a download (the studio's story video, reports, exports), clicked by the page or by hand, shall be saved into the tablet's Downloads/TaxLens with the name the platform gave it; in a browser downloads shall be unchanged. | With the app's channel: a 2.5 MB story video saved from code arrives whole with its stamped name, a link clicked by hand also; in a browser the same click downloads as before (design/tablet-app/tests/t_bio.py) |
+
+## Access
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-AUTH-22** | After «تسجيل الخروج» the user name shall stay on the sign-in screen with «تذكرني» ticked. When fingerprint sign-in is on, its record shall stay, marked signed-out: the screen shows the fingerprint button, does not ask by itself right after the sign-out, and where the device check is not available the record is reduced to the name. A password remembered without a fingerprint shall be deleted on sign-out (no «متابعة كـ»). Unticking «تذكرني» and signing in deletes everything (ADR-0032). | Sign in with «تذكرني», sign out: the name is filled, the password is asked, IndexedDB holds the name only. With fingerprint on: after sign-out the fingerprint button signs in; with no device check available the password is asked and the record holds the name only (design/ui-390/tests/t_ui.py) |
+
+## UX
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-UX-67** | The top bar shall carry «A−» and «A+»: the whole platform smaller or larger in fixed steps (90, 100, 110, 125, 150%), kept on the device. A step shall be offered only while the screen width divided by it leaves 820px, and after each change and each change of the bar's controls the bar is measured and the zoom steps down if a control left the screen; a narrower screen shows the largest step that fits and the chosen step returns when the screen is wide again. | 1280-wide screen: A+ up to 150%, kept after a reload, no sideways scroll, every bar control on screen inside a platform; turned to 800 wide: shown at 100% with A+ off and the choice kept; 1024 wide: steps down to what the bar holds (design/ui-390/tests/t_zcap.py) |
+| **FR-UX-68** | A second press on the button of an open header menu (account, systems) shall close it; pressing the other menu's button swaps to that menu. | Press the account button twice: the menu opens then closes, aria-expanded false (design/ui-390/tests/t_ui.py) |
+| **FR-UX-69** | Pulling the page down at its top shall not reload the platform (the app's own pull-to-refresh is removed and the browser's is switched off); a new version arrives through the update mechanism only. | Signed in, drag down 400px from the top of the page with a finger: no reload, still signed in (design/ui-390/tests/t_ui.py) |
 
 ## Access
 
@@ -384,7 +398,7 @@ Priority: all listed requirements are **implemented** in build `202612132330`.
 
 | ID | Requirement | Acceptance check |
 |---|---|---|
-| **FR-ADM-16** | The permissions matrix shall offer four more per-user switches, ticked by default: «منصتي», «القراءة التحليلية», «تحديث البيانات», «أدوات المنصة». Unticking one takes that control off every layout for that user. They tidy the interface and are not keys: they hide nothing a user's keys do not already open (CR-2026-350). | Local test tidy1_admin.py: the four switches show ticked; tidy1.py with them off: the controls are gone, and present for the comparison account |
+| **FR-ADM-16** | The permissions matrix shall offer four more per-user switches, ticked by default: «منصتي», «القراءة التحليلية», «تحديث البيانات», «أدوات المنصة». Unticking one takes that control off every layout for that user. From CR-2026-390 «منصتي» and «وضع الاجتماع» are withdrawn from the bar for every user by the owner, so the «منصتي» switch has no effect while that stands. They tidy the interface and are not keys: they hide nothing a user's keys do not already open (CR-2026-350). | Local test tidy1_admin.py: the four switches show ticked; tidy1.py with them off: the controls are gone, and present for the comparison account |
 | **FR-ADM-17** | Media Monitoring shall be a platform with a key of its own (ADR-0025): a fifth platform in the admin screen whose 256-bit key is made at the publish that turns it on and kept in the admin-sealed pk box. The card «فعّل مفتاح الرصد» ticks everyone who sees Monitoring today and nothing publishes until the owner presses publish, which sets access.mk. With access.mk set, a non-admin without the key gets no Monitoring in the app (CR-2026-351). | Local test design/monitoring-key/tests/monkey1.py: fails [] |
 
 ## UX

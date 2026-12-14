@@ -22,4 +22,4 @@ TAX Lens has no server that could check a passkey: the password opens the user's
 ## Alternatives considered
 - **Bind the record to the authenticator (WebAuthn PRF):** the wrapping key would come from the authenticator, so the record could not be opened without the biometric. Stronger, but not available on every device and browser the users have, and it needs a second code path to test on real devices. Kept on the roadmap for devices that support it.
 - **Passkeys checked by a server:** there is no sign-in server, and adding one would change the trust model (ADR-0003).
-- **Keep the record after sign-out for biometric users:** closer to phone apps, but it would weaken the meaning of sign-out on shared computers.
+- **Keep the record after sign-out for biometric users:** closer to phone apps, but it would weaken the meaning of sign-out on shared computers. *Adopted later by the owner's decision: see ADR-0032 (CR-2026-390).*
