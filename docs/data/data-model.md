@@ -48,7 +48,7 @@ vault.json
 ├── pwPriv       { iv, ct }   private key wrapped with adminKey
 ├── notices      [ { id, plat: <id>|'all', type: 'data'|'msg', at, tx: { iv, ct } } ]   kept 30 days; tx = AES-GCM(platformKey of plat, text) since CR-2026-325; plat 'all' keeps a plain `text` (admin messages to everyone, no figures). Older entries with a plain `text` are still read and are sealed at the next publish
 ├── uiAll        'v1'|'v2'    default UI for everyone
-├── story        story settings (voices, enabled platforms, scenes on/off, scene order per story: order.<plat>=[scene ids])
+├── story        story settings (voices, enabled platforms, scenes on/off, scene order per story: order.<plat>=[scene ids], for stories without a shot cut; shot order of a story cut in shots: shots.<plat>=[shot names], set from the Stories Studio, CR-2026-396)
 ├── upd          update metadata (source file names and times): { v: 2, iv, ct } = AES-GCM(adminKey, …) since CR-2026-325; the plain form is still read
 ├── layout       (optional) layout settings
 │   (each vault.<plat> box may carry z:1 = JSON gzipped before AES-GCM; readers accept both, CR-2026-035)
