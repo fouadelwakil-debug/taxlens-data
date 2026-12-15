@@ -11,6 +11,9 @@ CR-2026-313 wrote the payroll (`pay`) key only into the super administrator's bu
 ## Decision
 The payroll key is handled like the other platform keys. When the admin gives a user payroll on the users page and publishes users, the key is written into that user's bundle, and the platform appears for them. A user without payroll on the users page gets no payroll key. The unlock step no longer removes it.
 
+## Amendment (CR-2026-404, 15 Dec 2026)
+An independent review found that the decision did more than intended. A group with every platform («*») counted payroll as one of them, so its users and the users page's pre-ticks included payroll. Ticks saved before CR-2026-395 had done nothing, but they now gave the key at the next rebuild of a bundle (for example after rotating any platform's key). Since CR-2026-404, «*» does not include payroll, except for the super admin. Payroll goes to a user only when it is ticked for that user or named in the group. The users page names everyone else who holds payroll and can take it off them in the draft, so the owner decides before publishing.
+
 ## Consequences
 - Who sees payroll is decided per user on the users page, with the same mechanism as every platform (one key per platform; permission is the key in the bundle).
 - Existing bundles do not hold the payroll key. A user gets it only after the admin gives payroll and publishes users.
