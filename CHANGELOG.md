@@ -2,6 +2,27 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-408 · The server control panel redesigned: a live 3D scene, a page per section, light and dark, Arabic and English (server only)
+- **Date:** 2026-12-15 · **Class:** Major (the panel's page and two static files it serves; no app, tablet app, key, vault-schema, outside-service or deployment change) · **IDs:** ADR-0028 (the panel, unchanged decisions), RISK-38 (one sentence added), integrations (one row added) · **Request:** «لوحة التحكم دي بالكامل محتاجة اعادة تصميم احترافي ويكون فيه 3D animations ويكون فيها تفاصيل». A first preview was judged cheap; the second was accepted («حلو»), then «اعمل منه نسخة فاتحة والنسخة الغامقة بزرار ... عربي وانجليزي بردة بزرار», then «كمل ونفذ وانشر». Preview: https://claude.ai/artifact/T56Uyh73RZWfGGBigxJVkv
+- **Changed:**
+  - `server/control.html`:
+    - The panel's own logic is kept: the same elements with the same ids, the same orders, the same questions before an order that signs people out. What changed is the arrangement.
+    - A side menu with one page per section («نظرة عامة», «التابلتات», «الهارد المحمول», «التحديثات», «الإنترنت والأمان», «النسخ الاحتياطية», «التشغيل», «السجل الحي»), also reachable by name after `#`.
+    - A health strip: the server, the tablets, the portable drive, the secrets lock, the internet address.
+    - «نظرة عامة» is a live scene (three.js r128, a file beside the panel) fed from the state the panel already asks for: the server, one device per paired tablet (built again when the list changes), the published release, the internet address, the portable drive. Lines pulse while something is really sent, an answer returns in green or red, and the lock ring turns amber when the secrets do not open. Picking a name moves the camera and shows that item's details; the server's restart, stop and start buttons are there. The old band's lines and pings call the scene.
+    - Light and dark (one set of tokens for each), and Arabic or English: every Arabic string of the panel goes through one table (367 entries) plus the page's own texts; the choice is one word kept in the browser and a change reloads the page. Counts, "ago" and clock times have an English form.
+    - Cairo is now a file beside the panel (it was used only when installed on the computer).
+    - A slow computer: when most frames take too long the scene first drops its reflection and glow, then becomes a still picture drawn only when the state changes. With no WebGL it is a plain list of names. `prefers-reduced-motion` gives the still picture from the start.
+  - `server/control.js`: serves three fixed files from its own folder (`/ctl-three.min.js`, `/ctl-cairo-arabic.woff2`, `/ctl-cairo-latin.woff2`), and the page policy gained `font-src 'self'`. Nothing else is served, and the policy is otherwise the same.
+  - New `server/ctl-three.min.js` (the app's own `web/three_r128.min.js`), `server/ctl-cairo-arabic.woff2`, `server/ctl-cairo-latin.woff2` (Cairo, SIL OFL 1.1). `portable.js` copies the whole server folder, so a prepared drive gets them.
+  - Tests: `server/test_control.py` reaches each section by its page, reads a running order in one look (the row lives about a second), and has new checks (below). `t_pvpanel.py` opens the drive page first.
+- **Checks:**
+  - `server/test_control.py`: no failure, three runs in a row. New checks: the policy and the three files (and that `control.js`, `config.json` and any other name are not served), eight pages and the menu, the health strip, seven names in the scene for three tablets, a tablet picked in the scene shows its details, light and dark, English (direction, title, the hub's line), no Arabic left on any of the eight English pages apart from the made-up tablet names and update titles, and back to Arabic. The old checks still hold: no console error, no outside request, no inline style attribute, no sideways scroll at 1440, 800 and 390.
+  - `t_lock.py` then `t_lockpanel.py`, `t_clean.py` then `t_alerts.py`, `t_portable.py` then `t_pvpanel.py`: no failure.
+  - The page was looked at in a browser with software WebGL: the overview in dark and light, in Arabic and English, the tablets page, a tablet picked, an order running.
+  - Not checked: the panel on the owner's Windows PC (frame rate with its graphics card, the font, the real tablets and drive). `t_tabpage2.py` was not run: it looks for `.card` elements the panel has not had since the tablets became devices, so it was already out of date.
+- **Docs:** runbook (the pages, the switches, the three files), threat model RISK-38, integrations, `updates.json`.
+
 ## CR-2026-407 · Tablets: the PC lists only a tablet's own answers in its mailbox; a round is stopped after ten minutes (no app change)
 - **Date:** 2026-12-15 · **Class:** Minor (fix; no key, encryption, vault-schema, build or trust-boundary change; no new outside address) · **IDs:** ADR-0030, ADR-0031 (unchanged) · **Source:** owner's report («ببعت لتابلت وبقالي كتير اوي ومش بيبعت حاجة») after pairing a third tablet.
 - **Seen on the PC:** the automatic round that started one minute after the new tablet was paired, and the owner's own send 19 minutes later, were both still running more than half an hour on (their marks in `private/sending`), with no line in the tablet log and no state file for the new tablet; no later round started, because the server starts a round only when the one before has ended, so the two earlier tablets were held too.
