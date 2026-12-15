@@ -7,6 +7,7 @@ All tax data is published as **encrypted JSON files** in `fouadelwakil-debug/tax
 | Path | Encrypted | Written by | Read by | Notes |
 |---|---|---|---|---|
 | `version.json` | No | Admin release / force update | Portal, app | `{v: "YYYYMMDDHHmm", force: bool, sha}` |
+| `updates.json` | No (titles only) | Written with each change (CR-2026-405) | Control panel on the owner's PC | `{note, updates: [{v, cr, d: "YYYY-MM-DD", on: app/server/tablet/tools, ar}]}`: one Arabic line per change, newest first; no figures, names or secrets |
 | `app.html`, `app-v2.html` | No (code) | Build | Portal | Currently identical files; portal picks one by `tl_ui` |
 | `vault.json` | Partly (see §2) | Admin publish | App | Access list + platform data + settings |
 | `simpr/index.json` | No (metadata) | Data update centre | `simp` reports page | Last 12 weekly reports: date, file name, counts per status, size |
