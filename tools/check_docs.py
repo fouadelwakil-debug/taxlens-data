@@ -69,10 +69,24 @@ def check():
         elif anc not in app:
             errs.append("%s: anchor missing in app.html: %s" % (i, anc))
     v = json.load(open(os.path.join(ROOT, "version.json")))["v"]
+    # A release is two commits: the app first, then version.json pointing at it (runbook step 5).
+    # Between them the app is one release ahead, which is expected; version.json must never point past the app.
+    mine = {}
     for f in ("app.html", "app-v2.html"):
         p = os.path.join(ROOT, f)
-        if os.path.exists(p) and ("var MY='%s'" % v) not in read(p):
-            errs.append("%s does not carry version %s from version.json" % (f, v))
+        if os.path.exists(p):
+            m = re.search(r"var MY='(\d+)'", read(p))
+            if not m:
+                errs.append("%s has no version marker (var MY)" % f)
+            else:
+                mine[f] = m.group(1)
+    if len(set(mine.values())) > 1:
+        errs.append("app.html and app-v2.html carry different versions: %s" % mine)
+    for f, mv in sorted(mine.items()):
+        if int(mv) < int(v):
+            errs.append("%s carries %s but version.json points to newer %s" % (f, mv, v))
+        elif int(mv) > int(v):
+            print("::warning::%s is %s and version.json is still %s; the release is not finished until version.json is committed" % (f, mv, v))
     vault = json.load(open(os.path.join(ROOT, "vault.json"), encoding="utf-8"))
     new = set(vault) - VAULT_KEYS
     if new:

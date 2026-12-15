@@ -2,6 +2,13 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-400 · docs-check no longer fails on the first commit of every release (tools only)
+- **Date:** 2026-12-15 · **Class:** Minor (CI check script only; no app, keys, vault schema or outside service) · **Owner's request:** go-ahead «انشره» after the cause and the fix were shown.
+- **Cause:** a release is two commits (the signed app, then `version.json` pinning it). The check required `var MY` in `app.html` and `app-v2.html` to equal `version.json`, so the app commit always failed and the `version.json` commit passed, which sent a failure mail for every release.
+- **Changed (`tools/check_docs.py`):** the version rule now fails only when `version.json` points to a newer version than the app, or when `app.html` and `app-v2.html` differ, or when an app file has no `var MY`. An app one release ahead of `version.json` is a warning. Versions are compared as numbers.
+- **Checks:** run on main and on nine past release commits (Dec 11 and Dec 14): every app commit now passes with a warning, every `version.json` commit passes, and the real failure in a06a802 (FR-ADM-24 anchor) still fails. Edge cases on a copy: `version.json` ahead fails, mismatched app files fail, a version that gains a digit compares correctly.
+- **IDs:** none (tooling).
+
 ## CR-2026-399 · The payroll story: narrated and cut in shots; its chapter back in the leadership story (202612142332)
 - **Date:** 2026-12-14 · **Class:** Major (story content and drawing; no keys, no encryption, no vault key, no outside service) · **Owner's request:** after CR-2026-396 the owner asked to start on the deferred items («ابدا فيهم»), put the real-estate tax cut aside («مش هنعمل فيديوها للعقارية دلوقتي»), and between a narrated and a silent payroll cut said «اعمل الاحلي والاصح». Go-ahead «انشر» after the twelve narration lines and a preview video of the test copy.
 - **Narration (`web/tl_story.js`, FR-STORY-20):** the payroll scenes had no narration; each now has one line built from the figures its own scene shows. The admin's own opening and closing lines still replace the defaults. No figure is new and no calculation changed.
