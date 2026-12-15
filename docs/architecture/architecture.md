@@ -214,7 +214,6 @@ sequenceDiagram
 | Supabase project | Chat tables, `monitor_items`, edge functions `provision`, `monitor_ingest` | Separate trust zone, see [integrations](../integrations/integrations.md) |
 | Google Apps Script web app (`TAX_Lens_Log.gs` + Google Sheet) | Activity log, presence, password-change queue, e-mail notifications | Deployment *TAX Lens* (v6, 9 Nov), access *Anyone*. Restored on 2026-11-30 (RISK-08) |
 | Client device | Cache Storage `tl-v1` (app, vault), `tl-shell-v3` (shell), localStorage, IndexedDB | Offline operation |
-| Owner's Android tablet (ADR-0029) | Read-only copy of the whole site in Termux, served on `127.0.0.1:8787` | Syncs from GitHub when online; vault taken only with a good signature; no publishing; works with no connection |
 | Owner's tablet app (ADR-0030) | Android app with Node.js inside: the same read-only server and the tablet side of the update packages, WebView on `127.0.0.1:8790` | Carries the published copy; updated by sealed packages from the PC through a dedicated mailbox (or by cable); no publishing; works with no connection |
 | Owner's tablets (ADR-0031) | Any number of tablets with the app, each paired with its own mailbox and key | Each follows the PC through its own mailbox; one tablet off does not hold back the others; users and permissions are the signed vault. The page reaches the device only through a channel the app hands its main frame: the fingerprint check and saving files to Downloads (RISK-41) |
 

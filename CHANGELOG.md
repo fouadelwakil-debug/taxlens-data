@@ -2,6 +2,13 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-401 · The Termux tablet copy removed (owner's decision; no app change)
+- **Date:** 2026-12-15 · **Class:** Minor (removes install scripts that nothing running uses) · **IDs:** ADR-0029 (superseded by ADR-0030), RISK-39
+- **Request:** «Termux أنا قفلت الطريقه وعملت طريقه تانيه فإنسي الفكره دي خالص وشيلها من عندنا» — the owner uses the tablet app (ADR-0030) instead.
+- **Removed:** `server/android/` (install, start, stop, sync, boot and pack scripts, Arabic guide); the runbook section, the Termux row in integrations and the Termux row in the deployment table.
+- **Kept, because the tablet app runs on it:** the server's `readOnly` mode, the sync's vault signature check and `vaultOk` (used by `tablet-pack.js`), and the vault's public key, moved from `server/android/config.android.json` to `server/vault-public-key.json` (`android-app/make-assets.js` and `test_tablet.py` read it there). Comments that named the Termux copy now name the tablet app. ADR-0029 is marked superseded, not deleted; RISK-39 now names the tablet app.
+- **Checks:** `server/test_tablet.py` PASS on a full copy with no outside connection (sign-in screen, 20 libraries with SRI on the device, publish and delete 403, other host and proxy 403, sync refused without a key and with a wrong key); the moved key verifies the live vault; every changed program passes `node --check`. The tablet app itself was not rebuilt.
+
 ## CR-2026-400 · docs-check no longer fails on the first commit of every release (tools only)
 - **Date:** 2026-12-15 · **Class:** Minor (CI check script only; no app, keys, vault schema or outside service) · **Owner's request:** go-ahead «انشره» after the cause and the fix were shown.
 - **Cause:** a release is two commits (the signed app, then `version.json` pinning it). The check required `var MY` in `app.html` and `app-v2.html` to equal `version.json`, so the app commit always failed and the `version.json` commit passed, which sent a failure mail for every release.

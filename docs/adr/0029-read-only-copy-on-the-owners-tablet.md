@@ -1,6 +1,6 @@
 # ADR-0029: A read-only copy of the platform on the owner's Android tablet
 
-- **Status:** Accepted · built 2026-12-13 (CR-2026-382); install on the tablet is the owner's (the session cannot reach it)
+- **Status:** Superseded by ADR-0030 · the Termux way withdrawn by the owner on 2026-12-15 (CR-2026-401: «Termux أنا قفلت الطريقه وعملت طريقه تانيه فإنسي الفكره دي خالص وشيلها من عندنا»). Its scripts (`server/android/`) are removed. What stays, because the tablet app (ADR-0030) runs on it: the server's `readOnly` mode, the sync's vault signature check (`vaultKey`), and the vault's public key, now in `server/vault-public-key.json`.
 - **Date:** 2026-12-13
 - **Deciders:** Owner («عندي تابلت شغال اندرويد وعاوز اعمل نسخة محلية علي الجهاز بنفسه من غير ما احتاج اشتغل علي الانترنت», «احنا دلوقتي عملنا نسخة علي جهازي كسيرفر صح ؟», go-ahead «تمام», 2026-12-13)
 - **Related:** ADR-0027 (internal server), ADR-0023 (signed vault), ADR-0017 / ADR-0020 (signed app), NFR-AVL-02, RISK-09, RISK-39, CR-2026-382
