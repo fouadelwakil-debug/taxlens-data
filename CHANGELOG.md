@@ -2,6 +2,23 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-410 · The platform opens beside the panel, and what is published goes with the work between the PC and the drive (server only)
+- **Date:** 2026-12-16 · **Class:** Major (the portable server's handover and start, a link in the panel; no app, tablet app, key, vault-schema, outside-service or deployment change) · **IDs:** ADR-0035 (amended), RISK-43 (amended) · **Request:** «انا عاوز مع صفحة السيرفر يفتح كمان المنصة نفسها علشان اقدر اعمل تحديث واحط الملفات الجديدة للبيانات», then «تمام ابدا وانشر».
+- **Review, and one proposal dropped:** the first review said data published from the drive never came back to the PC, and proposed that a standby copy refuse publishing. Both were wrong in part. Publishing goes to GitHub first and is then copied to the server it was made from (ADR-0027, D1), so the PC does get it at its next sync when it is online; and a refusal on a standby server would only have shown the red «اتنشر على GitHub، بس النسخة اللي على السيرفر الداخلي ما اتحدّثتش» warning while the publish went through. The refusal was built, tested, then removed before release. What stayed true: a handover brought no data across, so the PC was behind until its next sync, and never caught up offline; and new source files never came back at all.
+- **Changed:**
+  - `server/portable.js`:
+    - Handover first copies the active copy's published data (the vault and the data folders, without `lib`) to the other copy, compared by content; keeps what it replaces under `backups\handover-<time>`; never puts an older vault over a later one; removes nothing. With the same vault on both, only new or later files go across. A failure here leaves the roles as they were (`data-failed`).
+    - Handover copies new and later source files where both copies keep them; nothing is removed, a later file there stays.
+    - «Start TAX Lens» opens the platform in the browser beside the panel once the server answers, and says so.
+    - The drive's config no longer carries the PC's `rawSource`.
+  - `server/control.html`: «افتح المنصة» at the top of the panel (a link to the server's own address on this computer, in a tab of its own; Arabic and English); the handover message says the data and source files moved; a message for `data-failed`.
+  - `server/README-CONTROL-AR.txt`: the drive section.
+- **Checks:**
+  - `t_portable.py`: no failure; 14 new checks. Publish on the PC, handover, the drive has it; publish on the drive with its clock three hours behind and a file of the same size, handover back, the PC has it; nothing removed; what was replaced is in backups; release files untouched; same vault, only additions; a later vault is kept; source files both ways without removing or replacing a later file; the drive's config; «Start TAX Lens» prints the platform's address.
+  - `t_pvpanel.py`, `t_lock.py` then `t_lockpanel.py`, `t_clean.py` then `t_alerts.py`: no failure. `server/test_control.py`: no failure, with a new check of the link.
+  - Not checked: on the owner's PC and drive (the real data, about 260 MB published and 1 GB of source files; the browser opening from «Start TAX Lens» on Windows; a second computer; a real publish made from the drive).
+- **Docs:** ADR-0035, threat model RISK-43, runbook, `updates.json`.
+
 ## CR-2026-410 · Tablet app: the tablet lists only its own packages in its mailbox (new app file; no platform change)
 - **Date:** 2026-12-16 · **Class:** Minor (fix; the tablet side of CR-2026-407; no key, encryption, vault-schema or trust-boundary change; no new outside address) · **IDs:** ADR-0030, ADR-0031 (unchanged) · **Source:** owner's report: the PC's package was in the mailbox, and «تحديث» on the tablet answered «ما قدرتش أوصل لصندوق البريد: read ECONNABORTED»; asked for the fix in the app file.
 - **Likely cause (not confirmed on the device):** on its first read the tablet asked for every message in the mailbox and fetched each subject in turn; on a mailbox that already holds a lot of other mail the long session is cut by the device or the network. The tablet keeps its place, so repeated tries do get further.
