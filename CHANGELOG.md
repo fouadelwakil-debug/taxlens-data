@@ -2,6 +2,20 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-409 · The drive's "copy the source files" option follows the config file while the panel runs (server only)
+- **Date:** 2026-12-16 · **Class:** Minor (one function of the control panel; no app, tablet app, key, vault-schema, outside-service or deployment change) · **IDs:** ADR-0035 (unchanged decision: raw files go on the drive only when the owner ticks the option) · **Request:** the owner prepared drive `E:` and asked whether the raw files were on it. They were not: the option never appeared, because `rawSource` was not in the PC's config, and nothing on the page said so. Then «اعمل كل المطلوب بنفسك».
+- **Found:** the panel read `rawSource` once, when its program started. Setting it afterwards changed nothing until the panel's program was started again, and the panel has no button for that (closing the page leaves the program running).
+- **Changed:**
+  - `server/control.js`: `rawSource` is read from the config file at each drive scan and at each prepare. It counts only when it is a full path of a folder that is there; a ticked option whose folder has gone is refused with the existing "raw-failed" message instead of preparing without the files.
+  - On the owner's PC, `rawSource` was added to `server\config.json` (the folder `TAX_Lens\local\Data Source`); the file is otherwise as it was. The config file is not in either repository.
+  - `t_pvpanel.py`: five new checks, and the test can be run twice in a row.
+- **Checks:**
+  - `t_portable.py` then `t_pvpanel.py` (twice): no failure. New: no folder in the config, no option; a folder that is not there, no option; the folder set while the panel runs, the option appears with no restart; ticked, a made-up file in a folder with spaces in its name is on the drive under `raw`; nothing is added to the PC copy.
+  - `server/test_control.py`: no failure.
+  - The tests' own mail certificate had expired (made for two days); a new one was made for the test servers. No product file is involved.
+  - Not checked: the copy of the real source files on the owner's PC and drive (about 1 GB in 412 files, under OneDrive). The owner runs it, because it needs the drive password, which is typed only by him.
+- **Docs:** runbook, `updates.json`.
+
 ## CR-2026-408 · The server control panel redesigned: a live 3D scene, a page per section, light and dark, Arabic and English (server only)
 - **Date:** 2026-12-15 · **Class:** Major (the panel's page and two static files it serves; no app, tablet app, key, vault-schema, outside-service or deployment change) · **IDs:** ADR-0028 (the panel, unchanged decisions), RISK-38 (one sentence added), integrations (one row added) · **Request:** «لوحة التحكم دي بالكامل محتاجة اعادة تصميم احترافي ويكون فيه 3D animations ويكون فيها تفاصيل». A first preview was judged cheap; the second was accepted («حلو»), then «اعمل منه نسخة فاتحة والنسخة الغامقة بزرار ... عربي وانجليزي بردة بزرار», then «كمل ونفذ وانشر». Preview: https://claude.ai/artifact/T56Uyh73RZWfGGBigxJVkv
 - **Changed:**
