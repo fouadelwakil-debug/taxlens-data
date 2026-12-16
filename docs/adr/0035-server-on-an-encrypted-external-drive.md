@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-15
 - **Deciders:** Fouad El Wakil (owner)
-- **Related:** ADR-0027, ADR-0028, ADR-0030, ADR-0031, ADR-0034, RISK-40, RISK-42, RISK-43, CR-2026-406, CR-2026-410 (the data and the source files go with the work)
+- **Related:** ADR-0027, ADR-0028, ADR-0030, ADR-0031, ADR-0034, RISK-40, RISK-42, RISK-43, CR-2026-406, CR-2026-411 (the data and the source files go with the work)
 
 ## Context
 The internal server (ADR-0027) runs from the owner's PC, so TAX Lens works only where that PC is. The owner wants the same server on an external drive that he plugs into any of his own Windows machines, protected by encryption and opened with a password. He also wants to choose which drive is in use, and to swap drives.
@@ -31,8 +31,8 @@ ADR-0034 had just bound the tablets' pairing keys to the PC's Windows account. O
    - The old copy becomes standby first. If anything then fails, both copies are standby, so nothing sends twice, and either can take over.
    - The active copy's tablet states replace the other's whole, whatever the file sizes and clocks say. A pairing removed on the active copy is removed on the other too.
    - The published copy goes across whole only when the active copy has the newer release, so files of two releases never mix.
-   - **Published data (CR-2026-410).** Publishing still goes to GitHub and is copied to the server it was made from (ADR-0027, D1), on an active or a standby copy alike; another copy gets it at its next sync, when it is online. A handover brings it across at once, online or not: the active copy's vault and data folders (the ones the server hands out, without `lib`) go to the other copy, compared by content and not by clocks, and what is replaced there is kept under `backups\handover-<time>`. The vault's number says which is later: a later vault on the other copy is never replaced by an older one. Nothing is removed. When the two vaults are the same, only files that are new or later on the active copy go across. This runs before the roles change, so a failure leaves the old copy active.
-   - **Source files (CR-2026-410).** Where both copies keep source files (the PC's `rawSource` folder, the drive's `raw\` folder), new and later files go from the active copy to the other at a handover. Nothing is removed and a later file there is not replaced. The drive's config no longer carries the PC's `rawSource`.
+   - **Published data (CR-2026-411).** Publishing still goes to GitHub and is copied to the server it was made from (ADR-0027, D1), on an active or a standby copy alike; another copy gets it at its next sync, when it is online. A handover brings it across at once, online or not: the active copy's vault and data folders (the ones the server hands out, without `lib`) go to the other copy, compared by content and not by clocks, and what is replaced there is kept under `backups\handover-<time>`. The vault's number says which is later: a later vault on the other copy is never replaced by an older one. Nothing is removed. When the two vaults are the same, only files that are new or later on the active copy go across. This runs before the roles change, so a failure leaves the old copy active.
+   - **Source files (CR-2026-411).** Where both copies keep source files (the PC's `rawSource` folder, the drive's `raw\` folder), new and later files go from the active copy to the other at a handover. Nothing is removed and a later file there is not replaced. The drive's config no longer carries the PC's `rawSource`.
    - On the drive, «the main PC» is the copy it was prepared from, recognised by its id and not only by its path.
 6. **Take over.** If the active copy is lost, stolen or broken, a standby copy can take the tablets over from its panel. Each tablet's package numbers jump ahead by 1000, past anything the lost copy can have sent, so the tablets accept what comes next. The lost copy must be prepared afresh («حدّث النسخة») before it is used again.
 7. **Control panel.** The section «الهارد المحمول» does the following:
@@ -40,13 +40,13 @@ ADR-0034 had just bound the tablets' pairing keys to the PC's Windows account. O
    - prepares a drive (the drive password is asked twice);
    - makes a copy the active one;
    - ejects a drive, so BitLocker locks it.
-8. **On the drive.** «Start TAX Lens» asks for the drive password, checks that it opens the secrets, and starts the server and the panel, then opens the platform itself in the browser beside the panel once the server answers (CR-2026-410). It refuses to start while another TAX Lens server holds the ports on that machine. «Stop TAX Lens» stops this copy's server (the one whose process id its logs recorded at start) and its panel, leaves another copy's server alone, and ejects the drive.
+8. **On the drive.** «Start TAX Lens» asks for the drive password, checks that it opens the secrets, and starts the server and the panel, then opens the platform itself in the browser beside the panel once the server answers (CR-2026-411). It refuses to start while another TAX Lens server holds the ports on that machine. «Stop TAX Lens» stops this copy's server (the one whose process id its logs recorded at start) and its panel, leaves another copy's server alone, and ejects the drive.
 
 ## Consequences
 - **Protection.** Without the BitLocker password or the recovery key, the drive shows nothing: no file names, no data, no server files. Without the drive password, the tablet secrets stay locked even on an unlocked drive.
 - **Exposure while open.** While the drive is open on a machine, that machine and whoever uses it see everything on it. The drive goes only into the owner's own machines, and «Stop TAX Lens» locks it again. Windows' «unlock automatically on this PC» must stay off.
 - **Recovery.** A forgotten BitLocker password, with the recovery key lost, loses the drive. A forgotten drive password leaves the PC's own copy working through Windows protection, and the drive can be prepared again from the PC.
-- **Two copies to keep.** Only the active copy is current for the tablets. Handing over moves the active role and, with it, what was published and the new source files (CR-2026-410); taking over is for a lost active copy only. Source files added on a standby drive do not come back by themselves: only a handover from the drive carries them.
+- **Two copies to keep.** Only the active copy is current for the tablets. Handing over moves the active role and, with it, what was published and the new source files (CR-2026-411); taking over is for a lost active copy only. Source files added on a standby drive do not come back by themselves: only a handover from the drive carries them.
 - **Environment.** The drive password is in the environment of the drive's server, its panel and the programs they start. Other programs running under the same Windows account could read it. That is the same boundary as ADR-0034.
 - **Not covered.** Android and iOS cannot run the drive. The internet link (Tailscale) stays with the main PC.
 

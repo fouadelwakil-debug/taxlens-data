@@ -2,7 +2,7 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
-## CR-2026-410 · The platform opens beside the panel, and what is published goes with the work between the PC and the drive (server only)
+## CR-2026-411 · The platform opens beside the panel, and what is published goes with the work between the PC and the drive (server only)
 - **Date:** 2026-12-16 · **Class:** Major (the portable server's handover and start, a link in the panel; no app, tablet app, key, vault-schema, outside-service or deployment change) · **IDs:** ADR-0035 (amended), RISK-43 (amended) · **Request:** «انا عاوز مع صفحة السيرفر يفتح كمان المنصة نفسها علشان اقدر اعمل تحديث واحط الملفات الجديدة للبيانات», then «تمام ابدا وانشر».
 - **Review, and one proposal dropped:** the first review said data published from the drive never came back to the PC, and proposed that a standby copy refuse publishing. Both were wrong in part. Publishing goes to GitHub first and is then copied to the server it was made from (ADR-0027, D1), so the PC does get it at its next sync when it is online; and a refusal on a standby server would only have shown the red «اتنشر على GitHub، بس النسخة اللي على السيرفر الداخلي ما اتحدّثتش» warning while the publish went through. The refusal was built, tested, then removed before release. What stayed true: a handover brought no data across, so the PC was behind until its next sync, and never caught up offline; and new source files never came back at all.
 - **Changed:**
@@ -17,7 +17,7 @@ Format: `version` · date · CR · summary · IDs affected.
   - `t_portable.py`: no failure; 14 new checks. Publish on the PC, handover, the drive has it; publish on the drive with its clock three hours behind and a file of the same size, handover back, the PC has it; nothing removed; what was replaced is in backups; release files untouched; same vault, only additions; a later vault is kept; source files both ways without removing or replacing a later file; the drive's config; «Start TAX Lens» prints the platform's address.
   - `t_pvpanel.py`, `t_lock.py` then `t_lockpanel.py`, `t_clean.py` then `t_alerts.py`: no failure. `server/test_control.py`: no failure, with a new check of the link.
   - Not checked: on the owner's PC and drive (the real data, about 260 MB published and 1 GB of source files; the browser opening from «Start TAX Lens» on Windows; a second computer; a real publish made from the drive).
-- **Docs:** ADR-0035, threat model RISK-43, runbook, `updates.json`.
+- **Docs:** ADR-0035, threat model RISK-43, runbook, `updates.json`. The number: 410 was reserved on the board for this change, but the tablet app's change took it first without reserving, so this one became 411; its first docs commit (d72db81) still says 410.
 
 ## CR-2026-410 · Tablet app: the tablet lists only its own packages in its mailbox (new app file; no platform change)
 - **Date:** 2026-12-16 · **Class:** Minor (fix; the tablet side of CR-2026-407; no key, encryption, vault-schema or trust-boundary change; no new outside address) · **IDs:** ADR-0030, ADR-0031 (unchanged) · **Source:** owner's report: the PC's package was in the mailbox, and «تحديث» on the tablet answered «ما قدرتش أوصل لصندوق البريد: read ECONNABORTED»; asked for the fix in the app file.
