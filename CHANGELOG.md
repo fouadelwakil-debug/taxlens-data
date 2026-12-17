@@ -2,6 +2,18 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-414 · The panel no longer calls a slow server «واقف», and looks for drives less often (server only)
+- **Date:** 2026-12-17 · **Class:** Minor (the panel's own check of the server and one timer in its page; no app, tablet app, key, vault-schema, outside-service or deployment change) · **IDs:** ADR-0028 (unchanged), ADR-0035 (unchanged) · **Request:** on the first real run from the drive on another computer: «كل شوية بيقولي السيرفر واقف» and «اللوحة مش بترد». Asked whether the platform itself opened at `127.0.0.1:8787`, the owner answered «ايوه».
+- **Found:** the server was up. The panel asked for its status once, with 1.5 s to answer, and reported «واقف» on anything slower; from a USB drive on another computer the answer can take longer. Separately, CR-2026-413 made the panel look for drives every time its tab came back into view; with the platform now open in a second tab (CR-2026-411) that is every switch between the two, and each look starts PowerShell. The second is a likely cause of the panel feeling stuck, not a proven one: the drive's own logs have not been read yet.
+- **Changed:**
+  - `server/control.js`: the status call gets 2.5 s. When it gives nothing, a server this panel has already heard from counts as up while something still listens on its port, and the state says `slow`. A refused connection is «stopped» at once, as before.
+  - `server/control.html`: the health strip says «شغال، بيرد ببطء» in that case. Drives are looked for when the tab comes back at most once a minute, and not at all from a drive away from its PC.
+- **Checks:**
+  - `server/test_control.py`: no failure; 2 new checks (the server process frozen with its port still open: the panel says up and slow, within a few seconds; once it answers again: up and not slow).
+  - `t_lock.py` then `t_lockpanel.py`, `t_clean.py` then `t_alerts.py`, `t_portable.py` then `t_pvpanel.py`: no failure.
+  - Not checked: on the other computer with the owner's drive. Why the panel did not answer there is still to be read from the drive's `logs\control-*.log` and `logs\server.log` when the drive is back.
+- **Docs:** runbook, `updates.json`.
+
 ## CR-2026-413 · The portable drive with one button for each moment, and no password at every update (server only)
 - **Date:** 2026-12-17 · **Class:** Architectural (one field added to the password copy of the store key; the owner approved it in so many words) · **IDs:** ADR-0036 (new), ADR-0035 (amended), RISK-43 (amended) · **Request:** «انا دلوقتي الخطوات دي كتير اوي وبتلغبط فيها عاوزك تسهلها وتبسطها اكتر بكتير», then the design was put to him with the fingerprint named as the part that needs his word, and «ابدا».
 - **Changed:**
