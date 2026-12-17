@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-15
 - **Deciders:** Fouad El Wakil (owner)
-- **Related:** ADR-0027, ADR-0028, ADR-0030, ADR-0031, ADR-0034, RISK-40, RISK-42, RISK-43, CR-2026-406, CR-2026-411 (the data and the source files go with the work)
+- **Related:** ADR-0027, ADR-0028, ADR-0030, ADR-0031, ADR-0034, RISK-40, RISK-42, RISK-43, CR-2026-406, CR-2026-411 (the data and the source files go with the work), CR-2026-412 (two active copies)
 
 ## Context
 The internal server (ADR-0027) runs from the owner's PC, so TAX Lens works only where that PC is. The owner wants the same server on an external drive that he plugs into any of his own Windows machines, protected by encryption and opened with a password. He also wants to choose which drive is in use, and to swap drives.
@@ -35,6 +35,7 @@ ADR-0034 had just bound the tablets' pairing keys to the PC's Windows account. O
    - **Source files (CR-2026-411).** Where both copies keep source files (the PC's `rawSource` folder, the drive's `raw\` folder), new and later files go from the active copy to the other at a handover. Nothing is removed and a later file there is not replaced. The drive's config no longer carries the PC's `rawSource`.
    - On the drive, «the main PC» is the copy it was prepared from, recognised by its id and not only by its path.
 6. **Take over.** If the active copy is lost, stolen or broken, a standby copy can take the tablets over from its panel. Each tablet's package numbers jump ahead by 1000, past anything the lost copy can have sent, so the tablets accept what comes next. The lost copy must be prepared afresh («حدّث النسخة») before it is used again.
+   - **When the other copy was not lost (CR-2026-412).** The panel refuses a take-over while the active copy is in sight (its drive plugged in and open, or the PC the drive came from) and says to hand over instead. If two copies do end up saying active, the panel shows «خلّي الهارد ده احتياطي» (or «خلّي الجهاز الأساسي احتياطي») beside the other one: the copy the panel runs from keeps the work, its package numbers move 1000 ahead again so the tablets accept it whatever the other sent, and the other becomes standby with nothing on it removed. It can then be updated or handed to as usual.
 7. **Control panel.** The section «الهارد المحمول» does the following:
    - lists the drives with their BitLocker state and any copy on them;
    - prepares a drive (the drive password is asked twice);

@@ -2,6 +2,21 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-412 · Two copies that both say active can be settled from the panel, and a take-over is refused while the active copy is in sight (server only)
+- **Date:** 2026-12-16 · **Class:** Major (the one-active-copy rule of the portable server; no app, tablet app, key, vault-schema, outside-service or deployment change) · **IDs:** ADR-0035 (amended), RISK-43 (amended) · **Request:** found in the owner's control log, then «ماشي اعمله وحدث طريقة الشغل».
+- **Found:** the owner made the drive the active copy, then tried to send to a tablet and to unpair it from the PC (refused: the PC was standby), then pressed «النسخة الشغالة ضاعت: اشتغل من دي» on the PC. The drive was not lost, so both copies now say active. The panel had no way out: «حدّث النسخة» shows only for a standby drive and the handover button only when the two roles differ; the alert named a button that was not there.
+- **Changed:**
+  - `server/portable.js`: `demote <me> <other>`: `<me>` must be active and of the same server; its tablets' package numbers move 1000 ahead (the same step as a take-over, now one function), then `<other>` becomes standby. Nothing on `<other>` is removed. Refused while a send is running.
+  - `server/control.js`: the order `demote` (stops this copy's server for the moment, as a take-over does); a take-over is refused with `active-present` while an active copy is in sight.
+  - `server/control.html`: «خلّي الهارد ده احتياطي» / «خلّي الجهاز الأساسي احتياطي» on the other copy's row when both say active (the main PC's row now shows in that case too); the alert names that button; messages for `demoted` and `active-present`; Arabic and English.
+  - `server/README-CONTROL-AR.txt`: one item.
+- **Checks:**
+  - `t_portable.py`: no failure; 7 new checks (an active drive cannot be prepared over; demote refused for a folder that is not a copy and from a copy that is not active; the PC keeps the work, the drive is standby, the PC's numbering moves ahead; the tablet accepts the PC's next package; the drive can be updated again).
+  - `t_pvpanel.py`: no failure; 7 new checks in the browser (take-over refused while the active drive is plugged in, with the message, and nothing changed; two active copies show the alert and the button and no «حدّث النسخة»; it asks to confirm; afterwards the drive is standby, can be updated, the alert is gone, this copy keeps the work; the log has both lines).
+  - `server/test_control.py`, `t_lock.py` then `t_lockpanel.py`, `t_clean.py` then `t_alerts.py`: no failure.
+  - Not checked: on the owner's PC with his drive.
+- **Docs:** ADR-0035, threat model RISK-43, runbook, `updates.json`.
+
 ## CR-2026-411 · The platform opens beside the panel, and what is published goes with the work between the PC and the drive (server only)
 - **Date:** 2026-12-16 · **Class:** Major (the portable server's handover and start, a link in the panel; no app, tablet app, key, vault-schema, outside-service or deployment change) · **IDs:** ADR-0035 (amended), RISK-43 (amended) · **Request:** «انا عاوز مع صفحة السيرفر يفتح كمان المنصة نفسها علشان اقدر اعمل تحديث واحط الملفات الجديدة للبيانات», then «تمام ابدا وانشر».
 - **Review, and one proposal dropped:** the first review said data published from the drive never came back to the PC, and proposed that a standby copy refuse publishing. Both were wrong in part. Publishing goes to GitHub first and is then copied to the server it was made from (ADR-0027, D1), so the PC does get it at its next sync when it is online; and a refusal on a standby server would only have shown the red «اتنشر على GitHub، بس النسخة اللي على السيرفر الداخلي ما اتحدّثتش» warning while the publish went through. The refusal was built, tested, then removed before release. What stayed true: a handover brought no data across, so the PC was behind until its next sync, and never caught up offline; and new source files never came back at all.
