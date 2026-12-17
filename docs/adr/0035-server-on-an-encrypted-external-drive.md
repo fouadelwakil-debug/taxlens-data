@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-15
 - **Deciders:** Fouad El Wakil (owner)
-- **Related:** ADR-0027, ADR-0028, ADR-0030, ADR-0031, ADR-0034, RISK-40, RISK-42, RISK-43, CR-2026-406, CR-2026-411 (the data and the source files go with the work), CR-2026-412 (two active copies)
+- **Related:** ADR-0027, ADR-0028, ADR-0030, ADR-0031, ADR-0034, RISK-40, RISK-42, RISK-43, CR-2026-406, CR-2026-411 (the data and the source files go with the work), CR-2026-412 (two active copies), ADR-0036 and CR-2026-413 (the store key's fingerprint; one order for each moment)
 
 ## Context
 The internal server (ADR-0027) runs from the owner's PC, so TAX Lens works only where that PC is. The owner wants the same server on an external drive that he plugs into any of his own Windows machines, protected by encryption and opened with a password. He also wants to choose which drive is in use, and to swap drives.
@@ -15,7 +15,7 @@ ADR-0034 had just bound the tablets' pairing keys to the PC's Windows account. O
 ## Decision
 1. **The drive.** The drive is a BitLocker To Go volume, with a password and a printed recovery key. The owner turns BitLocker on in Windows, because it needs administrator rights and its password must not pass through TAX Lens. A copy is never prepared on a drive whose BitLocker protection is not on and open.
 2. **The copy.** The copy on the drive is the server folder layout: `server`, `site`, `private`, `logs`, and a portable `node`. Its config keeps the PC's settings, such as the mail servers, but drops the PC's own folders, so it uses its own `site` and `logs`. `private` also carries the server's session secret, so a sign-in is valid on both copies; it is protected by BitLocker. Raw source files go only if the owner ticks the option, which appears only when `rawSource` in `server\config.json` names their folder; the drive then becomes the admin device for those files. The signing keys are kept outside the server folder (`Documents\TaxLens-Signing`), so they never go.
-3. **Two locks on one store key.** The same store key that locks the tablet secrets is also kept under a drive password (`private/store-key.pass`, scrypt N=2^17, AES-256-GCM). On the PC, Windows protection opens it as before. On any machine, the password opens it.
+3. **Two locks on one store key.** The same store key that locks the tablet secrets is also kept under a drive password (`private/store-key.pass`, scrypt N=2^17, AES-256-GCM). On the PC, Windows protection opens it as before. On any machine, the password opens it. The file also carries a fingerprint of the store key, so the PC can update a drive that already holds this key without asking for the password (ADR-0036).
    - The password is typed when the drive's server starts («Start TAX Lens»).
    - It lives only in memory: in the environment of the server and the panel that start from the drive, and of the programs they start, never on disk.
    - «Start TAX Lens» checks the typed password itself, even on the PC, where Windows protection would open the key anyway.

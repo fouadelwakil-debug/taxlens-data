@@ -2,6 +2,25 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-413 · The portable drive with one button for each moment, and no password at every update (server only)
+- **Date:** 2026-12-17 · **Class:** Architectural (one field added to the password copy of the store key; the owner approved it in so many words) · **IDs:** ADR-0036 (new), ADR-0035 (amended), RISK-43 (amended) · **Request:** «انا دلوقتي الخطوات دي كتير اوي وبتلغبط فيها عاوزك تسهلها وتبسطها اكتر بكتير», then the design was put to him with the fingerprint named as the part that needs his word, and «ابدا».
+- **Changed:**
+  - `server/secret-lock.js`: the password copy of the store key records `id`, a fingerprint of the key (HMAC-SHA256 under the key over a fixed label, 32 hex characters). `keyId()` and `passId()` read it; neither returns a secret.
+  - `server/portable.js`: `prepare` with no password is accepted when the drive is already a copy whose fingerprint matches the PC's store key; the password file there is then left as it is. Otherwise it answers `need-pass`. A short password is refused as before.
+  - `server/control.js`: the order `take` (prepare with the source files when a source folder is set, handover to the drive, eject), from the PC and only while it holds the work. The drive scan also says whether the panel runs from a drive.
+  - `server/control.html`:
+    - The drive page opens on one card: where the work is, one sentence, one button («خد الشغل على الهارد», «رجّع الشغل للجهاز» or «صلّح الهارد»). The rows and buttons of before, and the take-over button, are folded under «متقدم: كل خطوة بإيدك».
+    - The first page says where the work is, with the same button, whenever it is not on this PC or two copies hold it. The drive's panel in the scene has the button too. The health strip's words for the drive are plain («موصّل وجاهز», «الشغل على الهارد», «محتاج يتصلّح»).
+    - When the password is needed, the same form opens for it, without the source-files box.
+    - The drives are looked for again when the panel's tab comes back into view. Arabic and English.
+  - `server/README-CONTROL-AR.txt`: the drive section starts with the simple way.
+- **Checks:**
+  - `t_portable.py`: no failure; 8 new checks (the fingerprint is there and is not the key file's content; same key, updated with no password and the password file untouched; another fingerprint or none, `need-pass`; a short password refused; with the password the same fingerprint returns; a new password keeps it).
+  - `t_pvpanel.py`: no failure; 15 new checks in the browser (the old rows folded and closed; the three buttons in their three states; the password form once when the drive has no fingerprint and nothing moved before it; the source files went along; the first page's line and button; what was published away comes back; then no password and the password file untouched; two copies fixed with one button; the log has the orders and no password).
+  - `server/test_control.py`, `t_lock.py` then `t_lockpanel.py`, `t_clean.py` then `t_alerts.py`: no failure.
+  - Not checked: on the owner's PC with his drive (Windows protection opening the key for the fingerprint, the real eject, the time the update takes with about 1.3 GB on the drive).
+- **Docs:** ADR-0036, ADR-0035, architecture (the drive's row), threat model RISK-43, runbook, `updates.json`.
+
 ## CR-2026-412 · Two copies that both say active can be settled from the panel, and a take-over is refused while the active copy is in sight (server only)
 - **Date:** 2026-12-16 · **Class:** Major (the one-active-copy rule of the portable server; no app, tablet app, key, vault-schema, outside-service or deployment change) · **IDs:** ADR-0035 (amended), RISK-43 (amended) · **Request:** found in the owner's control log, then «ماشي اعمله وحدث طريقة الشغل».
 - **Found:** the owner made the drive the active copy, then tried to send to a tablet and to unpair it from the PC (refused: the PC was standby), then pressed «النسخة الشغالة ضاعت: اشتغل من دي» on the PC. The drive was not lost, so both copies now say active. The panel had no way out: «حدّث النسخة» shows only for a standby drive and the handover button only when the two roles differ; the alert named a button that was not there.
