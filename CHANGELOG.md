@@ -2,6 +2,20 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-415 · A new pairing code for a tablet that has not taken its pairing yet (server only)
+- **Date:** 2026-12-17 · **Class:** Major (how a pairing's key and mailbox sign-in reach the tablet; the same file format and code as before, no new key, no app or tablet-app change) · **IDs:** ADR-0031 (amended), RISK-40 (amended) · **Request:** the owner paired «تابلت فؤاد», the code appeared, and he closed the screen before typing it into the tablet. Told that the way out was to unpair and pair again: «انا مش موافق ان دة يكون الحل اني افصل واعمل كل الاجرائات دي تاني».
+- **Corrected on the way:** the first answer to him read an «ANSWER seq 18» line in the tablets' log as coming from the new tablet and said it was probably paired. That line was the older tablet answering a package sent two days before; the log line does not name the tablet. The new tablet had not answered.
+- **Changed:**
+  - `server/tablet-pack.js`: `pair-again --tablet <id>` writes a new pairing file for the same pairing under a new code, replacing the earlier file. Refused on a standby copy, for an unknown tablet, when the secrets do not open, and when the tablet has ever answered (`in-use`). Writing the file is now one function for both the first pairing and this one, and goes through a `.part` file.
+  - `server/control.js`: `/api/tablet-pair-again`; the code is returned to the page only, and the log line carries the tablet's short id and the outcome.
+  - `server/control.html`: «كود ربط جديد» on the card of a tablet that has never answered; it asks first, then shows the code in the same box as a first pairing. A pairing refused because the work is on the drive now says so and what to do (before, it said only «الربط ما اتعملش»). Arabic and English.
+- **Checks:**
+  - `t_multi.py`: no failure; 5 new checks (same tablet and file place with another code; the earlier code opens nothing; nothing for a tablet that is not there; refused once the tablet has answered; the log has the event and not the code). The second test mailbox server had to be started for this test; no product file is involved.
+  - `server/test_control.py`: no failure; 5 new checks in the browser (the button only on the tablet that never answered; it asks first; the code and its title; three tablets before and after; the panel log has the order and not the code).
+  - `t_lock.py` then `t_lockpanel.py`, `t_clean.py` then `t_alerts.py`, `t_portable.py` then `t_pvpanel.py`: no failure.
+  - Not checked: on the owner's PC with his tablet.
+- **Docs:** ADR-0031, threat model RISK-40, runbook, `updates.json`.
+
 ## CR-2026-414 · The panel no longer calls a slow server «واقف», and looks for drives less often (server only)
 - **Date:** 2026-12-17 · **Class:** Minor (the panel's own check of the server and one timer in its page; no app, tablet app, key, vault-schema, outside-service or deployment change) · **IDs:** ADR-0028 (unchanged), ADR-0035 (unchanged) · **Request:** on the first real run from the drive on another computer: «كل شوية بيقولي السيرفر واقف» and «اللوحة مش بترد». Asked whether the platform itself opened at `127.0.0.1:8787`, the owner answered «ايوه».
 - **Found:** the server was up. The panel asked for its status once, with 1.5 s to answer, and reported «واقف» on anything slower; from a USB drive on another computer the answer can take longer. Separately, CR-2026-413 made the panel look for drives every time its tab came back into view; with the platform now open in a second tab (CR-2026-411) that is every switch between the two, and each look starts PowerShell. The second is a likely cause of the panel feeling stuck, not a proven one: the drive's own logs have not been read yet.
