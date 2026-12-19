@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-426 · The Data Centre button was not visible on the home page (app 202612192139)
+- **Date:** 2026-12-19 · **Class:** Minor (fix) · **IDs:** FR-DATA-16 · **Request:** the owner, 19 December: «انا دخلت من حسابي fouad ومالقتش مركز البيانات».
+- **Cause:** CR-2026-424 added «📥 مركز البيانات» to the old row of home actions (`#tl-acts`), which the current home design hides; the home page draws its own actions (`web/tl_home2.js`). The screen was reachable only for a data owner without dashboards (it opens by itself). The checks opened the screen from code, not through the button, so they did not see it.
+- **Changed:** `web/tl_home2.js` draws the button with the home actions, for an admin and for a data owner; `web/tl_datacenter.js` no longer adds it to the hidden row.
+- **Checks:** `server/test_datacenter.py` (28) now waits for the button, requires it to be visible and opens the screen by pressing it; `server/test_dc_admin.py` (21), `server/test_dc_online.py` (14), the platform walk (97 + 75 steps): no failure.
+
 ## CR-2026-425 · The Data Centre on the online edition (app 202612192106, server)
 - **Date:** 2026-12-19 · **Class:** Architectural (the GitHub token reaches a new kind of user) · **IDs:** ADR-0040 (amended), FR-DATA-19 (new), RISK-47 (amended), data model, runbook §1a · **Request:** the owner, 19 December: «انشر وكمل ونفس اللي بنعمله ده هنعمله على GitHub علشان لو هستخدم النسخة الأونلاين كمان»; of three ways offered he chose the GitHub token in the data owner's account, per user.
 - **Changed (app):** `build/remote_admin.js` (the switch «يحدّث من النسخة الأونلاين كمان» per data owner, `dgh`; the token in that bundle, never the vault key; «(أونلاين)» in the users table); `web/tl_dfile.js` (data files read on the online edition from GitHub, with the session's token when it has one; `v:0` = reserved empty place; publish to GitHub in one commit when the session holds a token, else to the internal server; the new number above both copies; a signed-in session asks only for its platforms); `web/tl_update_center.js` (a session that cannot sign the vault uses the data-file path with or without a token; side files through GitHub when it has one); `web/tl_datacenter.js` (update and «رجّع نسخة سابقة» online, earlier copies from the file's history on GitHub); `build/unlock.js` (a token without the vault key is not the old «upload» right).
