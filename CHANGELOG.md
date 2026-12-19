@@ -2,6 +2,16 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-430 · The Data Centre: try-out, backup owner, compliance record, guard limits, committee report, e-mail summary (app 202612200048)
+- **Date:** 2026-12-20 · **Class:** Major (new fields inside `access.dc` and inside the platform's log; a new flag in the bundle that carries no key; one more use of the existing mail action) · **IDs:** FR-DATA-26, FR-DATA-27 (new), data model, runbook §1a · **Request:** the owner, 20 December: of ten further ideas «١ و٢ و٣ لا … هنعمل الباقي كله», then «كمل كل شغلك وانشر بعد ما تخلص أنا موافق».
+- **Changed:**
+  - `web/tl_update_center.js`: the try-out mode (stops before publishing, writes nothing); the guard takes the platform's limits; each log entry records late, guard warnings, guard stops before it, a publish past a stop, and sent again after a rejection.
+  - `web/tl_dguard.js`: limits as options (`big`, `shrink`, `noDown`).
+  - `web/tl_datacenter.js`: «🎓 جرّب من غير نشر»; the guard limits in «⚙ إعدادات المنصة»; «سجل الالتزام» per platform and per person; «📄 تقرير متابعة للجنة» (formal Arabic HTML, no figures); «✉ ابعت الملخص بالإيميل» for the admin through the existing mail action; a backup is told only when a platform is late.
+  - `build/remote_admin.js`, `build/unlock.js`: «بديل» per data owner (`dalt`).
+- **Changed from what was proposed:** the try-out runs on the user's own files instead of a practice platform with made-up data (a made-up file would be stopped by the guard against the real published figures and would not rehearse the user's real files). The e-mail summary is sent when the admin presses, not weekly by itself (a schedule would need a change to the owner's Apps Script deployment).
+- **Checks:** `server/test_dc_more.py` (new, 13, in a browser), `tools/test_dguard.js` (18), and again `server/test_dc_admin.py` (24), `server/test_dc_approval.py` (24), `server/test_datacenter.py` (28), `server/test_dc_shape.py` (15), `server/test_dc_group.py` (18), `server/test_dc_online.py` (14), `server/test_gate.py`, the platform walk (97 + 75 steps): see the release note. Not checked: the e-mail summary against the real mail service (the test site has none); the «بديل» tick through a real users publish; real accounts and files.
+
 ## CR-2026-429 · File, sheet and column names written differently; a missing or a new column (app 202612200027)
 - **Date:** 2026-12-20 · **Class:** Major (how source files are read; new fields inside the platform's encrypted box, no key, no top-level schema) · **IDs:** FR-DATA-24, FR-DATA-25 (new), RISK-49 (amended), data model, runbook §1a · **Request:** the owner, 20 December: «أوقات اسم الملف بيجي غلط أو اسم الشيت جوه الاكسيل غلط سواء حروف أو طريقة كتابة … ولو بيان زاد أو نقص عاوز ليه معالجة» («عمود أو خانة مش قيم أرقام»).
 - **Before:** names were matched letter for letter; a different spelling stopped the update with a general message, and a column that disappeared or appeared was only noticed if the computing failed.

@@ -41,7 +41,7 @@ vault.json
 │   ├── gate     { <userHash>: SHA-256 hex of the user's gate secret }   internal server sign-in gate (CR-2026-375, ADR-0027); the secret itself is only inside the bundle (g) and the sealed directory (gk)
 │   ├── gw       [ <userHash> ]   who may write on the internal server (admins and data uploaders)
 │   ├── writers  { <platform>: { <kid>: { kty, crv, x, y } } }   public halves of the personal signing keys allowed to sign that platform's data file `data/<platform>.json`: its data owners and the admins; a key may carry `a: 1` (an admin's) or `ap: 1` (an approver's, CR-2026-427); kid = first 16 hex of SHA-256("tl-w:"+x+"."+y) (CR-2026-424, ADR-0040)
-│   ├── dc       { <platform>: { every: days, day?: 0–6 (weekday of a weekly platform), appr?: 1 } }   Data Centre settings per platform, set by an admin: the expected update rhythm, and whether data owners' updates wait for approval (CR-2026-427, ADR-0040)
+│   ├── dc       { <platform>: { every?: days, day?: 0-6, appr?: 1, g?: { big?: %, shrink?: %, noDown?: 1 } } }   the Data Centre's settings per platform: expected update, approval required, and the guard's limits (CR-2026-427, CR-2026-430); set by the admin, signed with the vault
 │   ├── dw       { <userHash>: [platforms] }   data owners: the platforms each may write a data file and side files for on the internal server; they are not in gw and cannot write the vault (ADR-0040)
 │   │            current: admin, ret_team (tsrf), reta_team (reta)
 │   └── users    { <SHA-256("tl:"+username) hex>: { salt, iv, ct, rev, it, cx, vk } }
@@ -61,6 +61,7 @@ vault.json
 ├── layout       (optional) layout settings
 │   (each vault.<plat> box may carry z:1 = JSON gzipped before AES-GCM; readers accept both, CR-2026-035)
 │   (the decrypted box of any platform may hold `_m`, a JSON string: { v:1, upd: { <sourceId>: { mtime, sig, at, files? } }, log: [ { at, by, src: [sourceIds], notes: [text], via: 'do'|'admin'|'rollback' } ] (last 30), guide?: the admin's note for the data owner (CR-2026-427) }: the update log of that platform. The app reads it into memory as `TL_DMETA.<plat>` and does not show it as data; ADR-0040)
+│   (since CR-2026-430 a log entry may also carry `late: 1`, `gw: <n>`, `gs: <n>`, `ov: 1`, `rej: 1`: after its expected time, guard warnings, guard stops before it on that device, published past a stop by the admin, sent again after a rejection)
 │   (since CR-2026-429 `_m` may also hold `shape`: { "<sourceId>:<kind>": { <sheet or '*' for the first sheet>: [column headings at the last successful update] } } and `dict`: { <sourceId>: { f: { <evened-out actual file name>: <expected name> }, n: { <evened-out name without digits>: 1 } (a file type picked by hand), s: { <actual sheet>: <expected> }, c: { <sheet>: { <actual heading>: <expected> } } } }: names confirmed by a user; headings and names only, no figures)
 │   (the decrypted simp box may hold `_ik`: the HMAC key of the blind index, kept from before the first rotation so lookup ids stay the same; the app reads it into memory as `TL_IKEYS.simp` and does not show it as data, ADR-0024)
 ├── goals        (optional) national goal per system, each {iv, ct} encrypted with that platform's key (ADR-0010)
@@ -92,6 +93,7 @@ vault.json
 | `dp` | Platforms this user is data owner of (CR-2026-424, ADR-0040) | Data owners |
 | `dk` | `{ platform: base64 AES key }` for platforms in `dp` that the user does not view: used only by the Data Centre to lock figures; the app shows no dashboard for them | Data owners without that platform in `k` |
 | `ds` | Personal signing key (ECDSA P-256 private JWK) that signs platform data files. Kept in memory only after sign-in **(sensitive)**; its public half is in `access.writers` | Data owners and admins |
+| `dalt` | `1` marks a backup data owner: notices only when a platform is late (CR-2026-430) | Backup data owners |
 | `ui` | Design for this user. Since CR-2026-335 everyone gets Intelligence in Motion on top of `lux` (ADR-0009, FR-UX-43). The only other value read is `current`: the `lux` design without Motion, a temporary fallback the admin can set per user or per group until 25 Dec 2026. Older values (`lens`, `motion`, `legacy`, `clean`, `pro`, `lux`) all give Motion; `?legacy` in the URL remains an emergency switch, `localStorage.tl_legacy` is removed | Per user |
 
 ### 2.2 PlatformData (decrypted)
