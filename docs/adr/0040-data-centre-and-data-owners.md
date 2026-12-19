@@ -1,6 +1,6 @@
 # ADR-0040: The Data Centre: data owners, signed platform data files, the guard
 
-- **Status:** Accepted · built 2026-12-19 (CR-2026-424); in force once the owner publishes users with at least one data owner
+- **Status:** Accepted · built 2026-12-19 (CR-2026-424); amended the same day for the online edition (CR-2026-425, see the amendment at the end); in force once the owner publishes users with at least one data owner
 - **Date:** 2026-12-19
 - **Deciders:** Owner (Fouad El Wakil), architect
 - **Related:** ADR-0002 (envelope encryption), ADR-0005 (in-browser ETL), ADR-0006 (platform isolation), ADR-0023 (signed vault), ADR-0024 (key rotation), ADR-0027 (internal server), ADR-0030 (tablet packages), FR-DATA-13 to FR-DATA-18, RISK-47, RISK-48, RISK-49, CR-2026-424
@@ -43,3 +43,17 @@ The owner asked (19 December) for a full platform for data updates with its own 
 - **The server signs on behalf of data owners:** the server would hold a key that changes what users see; today it holds none.
 - **An asymmetric «drop box» so a data owner never holds the platform key:** someone with the key (the admin) would have to re-lock and publish every update, which is the central step this change removes.
 - **Moving every platform out of the vault at once:** more change than needed; the vault box stays the fallback and the admin's path is unchanged.
+
+## Amendment (2026-12-19, CR-2026-425): the same on the online edition
+**Context.** The owner asked for the same work on GitHub, to use the online edition too («نفس اللي بنعمله ده هنعمله على GitHub»), and chose between three ways: the GitHub token in the data owner's bundle, a side repository with a checking workflow, or the internal server pushing by itself. He chose the first, per user.
+
+**Decision.**
+1. A switch per data owner, «يحدّث من النسخة الأونلاين» (`dgh` in the sealed directory). With it the bundle also carries the GitHub token `t`. It still carries **no vault signing key and no admin key**.
+2. Such a data owner publishes `data/<platform>.json` (and the platform's side files) to GitHub in one commit, from the online edition or from the internal server; from the server the same write is copied there at once (the existing publishing copy), and the server checks it like any data file. The new number is above both the server's and GitHub's.
+3. Readers on the online edition read `data/<platform>.json` from GitHub and apply decision 4 unchanged. A signed-in session asks only for the platforms it holds keys for. `data/<platform>.json` holding `{"v":0}` is a reserved empty place (so the request is not a 404) and counts as no file.
+4. «رجّع نسخة سابقة» on the online edition reads earlier copies from the file's history on GitHub with the session's token.
+5. A session that cannot sign the vault always uses the data-file path, with or without a token; the old `upload` switch is unchanged.
+
+**Consequences.** A data owner with the switch works from anywhere and their figures reach online readers and the internal server alike; decision 6 no longer needs an admin publish for them. The token is repository-wide: its holder can overwrite or delete any file in `taxlens-data`. They cannot make any device accept changed figures, access lists or an app: the vault, each data file and the app are checked by signature, and the token signs nothing. What is exposed is availability (files deleted or replaced until restored from Git history), the same exposure RISK-02 records for uploaders, now without the vault signing key. A data owner without the switch still works only through the internal server. The internal server's check of the file it already holds now counts that file only when it is itself correctly signed.
+
+**Alternatives.** A side repository with a workflow that checks signatures and copies (no repository-wide token with users; needs a second repository and two secrets set by the owner, and adds a minute or two per update): offered, not chosen. The internal server pushing to GitHub: the server would hold the token and the PC would have to be on.

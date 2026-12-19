@@ -2,6 +2,13 @@
  "note": "One plain Egyptian-Arabic line per published change, newest first, for the owner's control panel (CR-2026-405). Titles only: no figures, no names, no secrets. on: app (a new platform version, v = its number), server, tablet, tools.",
  "updates": [
   {
+   "v": "202612192106",
+   "cr": "CR-2026-425",
+   "d": "2026-12-19",
+   "on": "app",
+   "ar": "مركز البيانات بقى شغال من النسخة الأونلاين كمان: علامة «يحدّث من النسخة الأونلاين» لمسؤول البيانات، وتحديثه يوصل GitHub والسيرفر مع بعض"
+  },
+  {
    "v": "202612192050",
    "cr": "CR-2026-424",
    "d": "2026-12-19",
