@@ -2,6 +2,46 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-423 · The PC's server programs updated with one press (server, release workflow)
+- **Date:** 2026-12-19 · **Class:** Architectural (a new key per PC, a new published bundle, a new workflow) · **IDs:** ADR-0039 (new), RISK-46 (new), data model · **Request:** workflow review of 19 December: copying server files to the PC by hand made every server change wait for a session that can reach the PC; «أبدا».
+- **Changed:**
+  - `server/server-update.js` (new): `keygen` (the PC's RSA key, private half locked with the PC's secrets), `pack` (the workflow: bundle, lock, list), `check`, `apply` (signature, hashes, names; programs of before kept; `.part` writes), `rollback`, `watch` (programs of before back if the new panel does not answer in 90 s).
+  - `server/control.js`, `server/control.html`: «فعّل التحديث بزرار» and the state on «التحديثات»; «فيه تحديث لبرامج السيرفر» with «حدّث السيرفر» on the first page; the update restarts the platform's server and the panel, with the watch; «فحص شامل» names a waiting update, a PC not turned on, a bad signature.
+  - `server/sync-from-github.js`: the three files are part of the copy. `server/tablet-pack.js` and `server/android-app/make-assets.js`: never in a tablet package or the tablet app file.
+  - `server/update-keys.json` (new, empty until the PC's key is added) and `.github/workflows/server-code.yml` (new): pack, sign, check against the start page's keys, publish.
+- **Checks:** `server/test_srvupd.py` (new, 19 checks): no failure (no key, key made and locked, packed without config or tests, unreadable without the key, offered; refused for another key's signature, a changed bundle, another PC's bundle; applied with the programs of before kept and the config untouched; not offered again or when older; rolled back by hand; a panel that does not answer: back by itself in 91 s and started again; the log holds no key).
+- **Not checked:** on the owner's PC (Windows data protection, the panel restarting itself there). Off until the PC's key is in `server/update-keys.json`.
+- **Owner action, once:** «التحديثات» → «فعّل التحديث بزرار».
+- **Docs:** ADR-0039, threat model RISK-46, architecture, data model, runbook, `updates.json`.
+
+## CR-2026-422 · Pairing a tablet over the office network with the code only (server, tablet app)
+- **Date:** 2026-12-19 · **Class:** Architectural (a trust boundary: the PC answers on the office network for a short window) · **IDs:** ADR-0038 (new), RISK-45 (new), ADR-0030, ADR-0031 · **Request:** in the workflow review of 19 December the owner was offered pairing by QR; he said he pairs each tablet once, in his office on the same network, and said «أبدا».
+- **Changed from what was offered:** no QR. Reading a QR on the tablet needs a code-reading library and the camera inside the app file for a step done once per tablet; the tablet asks the network for the PC instead, and the owner types the same code as before. No file to carry.
+- **Changed:**
+  - `server/lan-pair.js` (new): the window (UDP 8796, TCP 8795; ten minutes, one tablet, the pairing file only, the proof closes it, twenty asks per address, logged by address) and the tablet's side (finds the PC, fetches, opens with the code, proves).
+  - `server/tablet-pack.js`: `pair-lan` on the tablet; on the PC the pairing file of a tablet that has never answered (`lanFile`) and the proof check (`lanProofOk`).
+  - `server/tablet-app.js`: `/ctl/pair-lan`. `server/tablet-code.js`: `lan-pair.js` is one of the tablet's programs.
+  - `server/control.js`, `server/control.html`: a new pairing and «كود ربط جديد» open the window; the code box says what to press on the tablet, until when, and the PC's address; «اقفل النافذة»; `"lanPair": false` keeps it shut.
+  - `server/android-app/java/.../SettingsActivity.java`: «اربط من شبكة المكتب (بالكود بس)» with the code and, only if needed, the PC's address.
+  - `.github/workflows/tablet-code.yml`: watches `lan-pair.js`.
+- **Checks:** `design/tablet-app/tests/t_lan.py` (new, 16 checks): no failure; here the tablet found the PC by itself. `server/test_control.py`: 2 new checks (the window opens with a new code, says what to press, closes from the box). The tablet app's Java compiles.
+- **Not checked:** on the office Wi-Fi with the real tablet and PC (whether the network lets the question through; Windows's first-time network prompt).
+- **Docs:** ADR-0038, threat model RISK-45, architecture, runbook, `updates.json`.
+
+## CR-2026-421 · The drive fixes itself when both copies hold the work (server only)
+- **Date:** 2026-12-19 · **Class:** Minor (the panel asks by itself; the fix brings files across first) · **IDs:** ADR-0035, ADR-0036 (unchanged decisions), RISK-43 · **Request:** workflow review of 19 December; «أبدا».
+- **Changed:**
+  - `server/portable.js`: `demote` first brings from the other copy what was done there while both held the work, as a handover does: published data newer there (never an older vault over a later one) and new or later source files; nothing removed, nothing newer here replaced. It reports how many files came.
+  - `server/control.html`: when the drive is plugged in and both copies say they hold the work, the panel asks once «الهارد محتاج يتصلّح» with «صلّحه دلوقتي» and «بعدين»; the question goes away if it is fixed another way. `server/control.js` logs and returns the counts (no names).
+- **Checks:** `t_portable.py`: 2 new checks (a source file and a recording made on the drive reach the PC, without replacing the PC's later file); `t_pvpanel.py`: 4 new checks (asks by itself, «بعدين» does not ask again for the same plugging, asks again next time, one press fixes it). Both no failure.
+- **Docs:** runbook, `updates.json`.
+
+## CR-2026-420 · «وصل لفين؟» after a publish (server only)
+- **Date:** 2026-12-19 · **Class:** Minor (read-only, in the control panel) · **IDs:** ADR-0028 · **Request:** workflow review of 19 December; «أبدا». (420 had been reserved for lighter loading of the platform, which the owner was advised against after measuring: about 0.6 MB of 6.8 MB, only on the first open of a release, against changes in about 15 files.)
+- **Changed:** `server/control.js` works out, for the newest data number and release, whether GitHub, this PC and each tablet have them (from the tablets' own answers), and since when it is on its way (kept in `logs\reach.json`); `server/control.html` shows it on the first page with «ابعت للتابلتات دلوقتي» for tablets still waiting, until all have it and then six hours as «وصل كله». Numbers, times and the names the owner gave the tablets only.
+- **Checks:** `server/test_control.py`: 5 new checks (number 7 here: the PC ✓, GitHub unknown without a connection, each tablet still to get it; nothing secret in it; a tablet that answered with 7 is ✓; the strip with five chips and the send button). No failure.
+- **Docs:** runbook, `updates.json`.
+
 ## CR-2026-419 · The tablet's programs updated inside the signed package (server, tablet app; one last app file)
 - **Date:** 2026-12-19 · **Class:** Architectural (code signing and a new trust path for programs; a new published file; the release workflows) · **IDs:** ADR-0037 (new), ADR-0030 (amended), RISK-44 (new), data model · **Request:** in the review of 19 December the owner approved moving the tablet's programs into the package («أنا موافق علي كل المقترحات»), was told it needs one last app file, and said «تمام كمل».
 - **Changed:**

@@ -8,6 +8,7 @@ All tax data is published as **encrypted JSON files** in `fouadelwakil-debug/tax
 |---|---|---|---|---|
 | `version.json` | No | Admin release / force update | Portal, app | `{v: "YYYYMMDDHHmm", force: bool, sha}` |
 | `tablet-code.json` + `.sig` | No (names and SHA-256 hashes only; signed) | The `tablet-code` workflow on each change to the tablet's programs (CR-2026-419, ADR-0037) | The PC (to decide whether to send its programs), the tablet's fixed starter | `{kind: "tablet-code", v: "YYYYMMDDHHmm", files: {<name>: <sha256>}}`; `.sig` = base64 r‖s, ECDSA P-256 over the file's bytes, the platform's signing key |
+| `server-code.json` + `.sig` + `server-code.bin` | Yes (the bundle: AES-256-GCM, key wrapped to each PC's RSA key; the list holds hashes and wrapped keys only; signed) | The `server-code` workflow on each change to `server/` (CR-2026-423, ADR-0039) | The PC's panel (`server-update.js`); never the tablets | `{kind: "server-code", v, size, sha, iv, tag, keys: [{kid, wk}], files: {<name>: <sha256>}}` |
 | `updates.json` | No (titles only) | Written with each change (CR-2026-405) | Control panel on the owner's PC | `{note, updates: [{v, cr, d: "YYYY-MM-DD", on: app/server/tablet/tools, ar}]}`: one Arabic line per change, newest first; no figures, names or secrets |
 | `app.html`, `app-v2.html` | No (code) | Build | Portal | Currently identical files; portal picks one by `tl_ui` |
 | `vault.json` | Partly (see §2) | Admin publish | App | Access list + platform data + settings |
