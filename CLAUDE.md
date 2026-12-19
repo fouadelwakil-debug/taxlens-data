@@ -13,7 +13,7 @@ State to the user (Egyptian Arabic): class (Data-only / Minor / Major / Architec
 Architectural = encryption or keys, trust boundaries or external services, top-level `vault.json` schema, build or deployment, platform isolation.
 
 ## Non-negotiable rules
-1. Publish aggregated figures only; raw source files never leave the admin device.
+1. Publish aggregated figures only; raw source files never leave the device of the admin or of the data owner assigned to that platform (ADR-0040).
 2. One AES key per platform. Permission = the key is in the user's bundle, never only a hidden button.
 3. No secret (tokens, API keys, passwords, `ADMIN_KEY`, `credentials.csv`, `keys.json`) in any file, doc or commit.
 4. New external scripts pinned (+ SRI where possible) and listed in `docs/integrations/integrations.md`.

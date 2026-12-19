@@ -12,6 +12,7 @@ All tax data is published as **encrypted JSON files** in `fouadelwakil-debug/tax
 | `updates.json` | No (titles only) | Written with each change (CR-2026-405) | Control panel on the owner's PC | `{note, updates: [{v, cr, d: "YYYY-MM-DD", on: app/server/tablet/tools, ar}]}`: one Arabic line per change, newest first; no figures, names or secrets |
 | `app.html`, `app-v2.html` | No (code) | Build | Portal | Currently identical files; portal picks one by `tl_ui` |
 | `vault.json` | Partly (see §2) | Admin publish | App | Access list + platform data + settings |
+| `data/<platform>.json` | Yes (the platform's box, AES-GCM with its key; signed) | Data Centre: a data owner on the internal server, or an admin (CR-2026-424, ADR-0040) | App (after the vault), internal server (checks before taking it) | `{v:1, p, seq, at, kid, iv, ct, z?, f?, sig}`: the same box as `vault.<platform>`; `seq` rises by one per publish; `kid` names a key in `access.writers.<p>`; `sig` = ECDSA-SHA-256 with that key over the fields in the order v, p, seq, at, kid, iv, ct, z, f; `f` (optional) = `{path: SHA-256}` of side files. Used instead of the vault box only when it verifies, is not older than the device's last `seq`, and is not older than the box. Not on GitHub until an admin publish carries it into the vault |
 | `simpr/index.json` | No (metadata) | Data update centre | `simp` reports page | Last 12 weekly reports: date, file name, counts per status, size |
 | `simpr/<date>.json` | Yes | Data update centre | `simp` reports page | `{v, iv, ct}`: encrypted weekly Excel content |
 | `simpr20/index.json`, `simpr20/<date>_{all,ok,wait}.json` | Index no, files yes | Data update centre | `simp` | Subset of registrations above EGP 20 million |
@@ -38,13 +39,15 @@ vault.json
 │   ├── groups   { <groupId>: { name, platforms: [id|'*'], admin?: bool, off?: [item ids] } }   off = items of Transactions, Facilitation and the home screen switched off for the group's members (CR-2026-364; ids from TL_PERM_CAT, no figures)
 │   ├── gate     { <userHash>: SHA-256 hex of the user's gate secret }   internal server sign-in gate (CR-2026-375, ADR-0027); the secret itself is only inside the bundle (g) and the sealed directory (gk)
 │   ├── gw       [ <userHash> ]   who may write on the internal server (admins and data uploaders)
+│   ├── writers  { <platform>: { <kid>: { kty, crv, x, y } } }   public halves of the personal signing keys allowed to sign that platform's data file `data/<platform>.json`: its data owners and the admins; kid = first 16 hex of SHA-256("tl-w:"+x+"."+y) (CR-2026-424, ADR-0040)
+│   ├── dw       { <userHash>: [platforms] }   data owners: the platforms each may write a data file and side files for on the internal server; they are not in gw and cannot write the vault (ADR-0040)
 │   │            current: admin, ret_team (tsrf), reta_team (reta)
 │   └── users    { <SHA-256("tl:"+username) hex>: { salt, iv, ct, rev, it, cx, vk } }
 │                ct = AES-GCM(KEK, UserBundle); KEK = PBKDF2-SHA256(password, salt, it); it = 600 000 for bundles written since CR-2026-312, missing = 200 000
 │                rev increments on every admin change → triggers sign-out of open sessions
 │                vk = 1 when the bundle carries the vault signing key `vp` (CR-2026-342); a user publish rebuilds bundles without it
 │                cx = AES-GCM(boxKey, { cv: SHA-256(chat secret) hex, k: [platforms], a, x, name }) — the chat server's view of the user (CR-2026-326, ADR-0021); boxKey = HMAC(service-role key, "chatbox:v1") is known to the chat server and fetched by an admin when publishing users
-├── vault        { tsrf|reta|simp|pay: { iv, ct } }   AES-GCM(platformKey, PlatformData)
+├── vault        { tsrf|reta|simp|pay: { iv, ct, at? } }   AES-GCM(platformKey, PlatformData); at = ISO time, written when a vault publish changed that box (since CR-2026-424), so a device can tell it from an older or newer data file (ADR-0040)
 ├── admin        { iv, ct }   AES-GCM(adminKey, directory of users: name, group, platforms, …)   a user record may hold xo = { on: [ids], off: [ids] }, its differences from its group (CR-2026-364)
 ├── pk           { iv, ct }   AES-GCM(adminKey, { <platform>: platformKey })  lets admins gain keys of new platforms
 ├── pwPub        JWK RSA-OAEP-256 public key   for password-change requests
@@ -55,6 +58,7 @@ vault.json
 ├── upd          update metadata (source file names and times): { v: 2, iv, ct } = AES-GCM(adminKey, …) since CR-2026-325; the plain form is still read
 ├── layout       (optional) layout settings
 │   (each vault.<plat> box may carry z:1 = JSON gzipped before AES-GCM; readers accept both, CR-2026-035)
+│   (the decrypted box of any platform may hold `_m`, a JSON string: { v:1, upd: { <sourceId>: { mtime, sig, at, files? } }, log: [ { at, by, src: [sourceIds], notes: [text], via: 'do'|'admin'|'rollback' } ] (last 30) }: the update log of that platform. The app reads it into memory as `TL_DMETA.<plat>` and does not show it as data; ADR-0040)
 │   (the decrypted simp box may hold `_ik`: the HMAC key of the blind index, kept from before the first rotation so lookup ids stay the same; the app reads it into memory as `TL_IKEYS.simp` and does not show it as data, ADR-0024)
 ├── goals        (optional) national goal per system, each {iv, ct} encrypted with that platform's key (ADR-0010)
 ├── logUrl       Apps Script endpoint for the activity log ('' = off)
@@ -82,6 +86,9 @@ vault.json
 | `pd` | Padding so every bundle is at least 2 KB and a multiple of 1 KB; the admin bundle no longer stands out by size (CR-2026-328) | All |
 | `vp` | Public key that signs the vault (ECDSA P-256 JWK). Sign-in verifies the vault with it, then the device remembers it (ADR-0023, CR-2026-342) | All, from the first user publish after CR-2026-342 |
 | `vs` | Private key that signs the vault. Kept in memory only after sign-in **(sensitive)** | Admins and uploaders (same rule as `t`) |
+| `dp` | Platforms this user is data owner of (CR-2026-424, ADR-0040) | Data owners |
+| `dk` | `{ platform: base64 AES key }` for platforms in `dp` that the user does not view: used only by the Data Centre to lock figures; the app shows no dashboard for them | Data owners without that platform in `k` |
+| `ds` | Personal signing key (ECDSA P-256 private JWK) that signs platform data files. Kept in memory only after sign-in **(sensitive)**; its public half is in `access.writers` | Data owners and admins |
 | `ui` | Design for this user. Since CR-2026-335 everyone gets Intelligence in Motion on top of `lux` (ADR-0009, FR-UX-43). The only other value read is `current`: the `lux` design without Motion, a temporary fallback the admin can set per user or per group until 25 Dec 2026. Older values (`lens`, `motion`, `legacy`, `clean`, `pro`, `lux`) all give Motion; `?legacy` in the URL remains an emergency switch, `localStorage.tl_legacy` is removed | Per user |
 
 ### 2.2 PlatformData (decrypted)

@@ -10,6 +10,15 @@
 
 **If figures look wrong:** do not publish again on top. Restore the previous `vault.json` from Git history (§4), fix, then publish.
 
+## 1a. Data owners and the Data Centre (ADR-0040, CR-2026-424)
+- **Give the role:** admin screen → «أعدّل مستخدم أو صلاحية» → the user → «📥 مسؤول بيانات (مركز البيانات) لـ» → tick the platforms → «تطبيق» → «نشر التغييرات». Leave the platform itself unticked above if the user should see the Data Centre only. The old «رفع وتحديث البيانات» switch gives the GitHub token and the vault key: take it off users who only update.
+- **Where they work:** the internal server's address (office network or the Tailscale address), signed in with their own account. From the GitHub portal the Data Centre shows the state but does not publish.
+- **An update:** «مركز البيانات» → «حدّث البيانات» → the device's folder or dropped files → the guard's «قبل وبعد» → «انشر التحديث». A stop (⛔) means the file looks wrong: fix the file; only an admin can publish past a stop.
+- **Going back:** the platform's card → «رجّع نسخة سابقة» → the copy → press twice. The server keeps the previous copy of each data file in `backups/`.
+- **Admins:** once data owners are in use, publish from the internal server, not from the GitHub portal, so a publish builds on the data owners' figures. Any admin publish from the server also carries those figures to GitHub.
+- **Remove a data owner:** untick the platforms (or disable the user) and publish users. Their key leaves the vault and devices refuse their files; the figures fall back to the vault's box, so publish an update or return to a good copy if needed.
+- **Checks:** `tools/test_dfile.js`, `tools/test_dfile_server.js`, `tools/test_dguard.js`, `server/test_dataowner.js`, `server/test_datacenter.py`, `server/test_dc_admin.py` (all in `tools/run_all_tests.sh`).
+
 ## 2. Releasing a new app version
 
 Automatic since 2026-12-11 (ADR-0020). Works the same from a phone or a computer; nothing to sign by hand.

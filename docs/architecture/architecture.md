@@ -21,7 +21,7 @@ Structure follows arc42. Diagrams follow the C4 model, written in Mermaid so the
 
 **Top quality goals** (detail in [NFR](../requirements/non-functional.md))
 
-1. **Confidentiality:** each platform's data is readable only by its authorised users. Raw records never leave the admin's device.
+1. **Confidentiality:** each platform's data is readable only by its authorised users. Raw records never leave the device of the admin or of the data owner assigned to that platform (ADR-0040).
 2. **Zero infrastructure:** no server to run, patch or pay for.
 3. **Always available, even offline:** last data stays usable without a connection.
 4. **Extensibility:** a new platform is added as a module without touching others.
@@ -218,6 +218,7 @@ sequenceDiagram
 | Tablet programs (ADR-0037) | A fixed starter (`boot.js`) inside the app file picks the programs: those of the app file, or a newer set received in the package whose list (`tablet-code.json`, names and hashes only) is signed by the release workflow with the platform's signing key | The list is published beside the copy; the programs travel from the PC's server folder in the package, only when they match the signed list; a set that stops early three times is dropped |
 | Pairing window (ADR-0038) | The panel opens, for one tablet and ten minutes at most, UDP 8796 and TCP 8795 on the office network: the tablet finds the PC and fetches the pairing file locked with the code shown on the PC | The only thing the PC ever answers on the network; the platform and the data stay on 127.0.0.1 |
 | Server programs (ADR-0039) | The `server-code` workflow publishes the server folder as a bundle locked to each PC's public key, with a signed list; the panel applies it with one press and keeps the programs of before | The PC's private key never leaves it; a panel that does not answer after an update brings the programs of before back by itself |
+| Platform data files (ADR-0040) | `data/<platform>.json` on the internal server: the platform's box signed by a data owner's personal key; the vault names the keys allowed per platform; the app and the server check the signature, the server holds no key | Updating figures without the admin: a data owner's account can change one platform's figures and nothing else |
 | Owner's tablets (ADR-0031) | Any number of tablets with the app, each paired with its own mailbox and key | Each follows the PC through its own mailbox; one tablet off does not hold back the others; users and permissions are the signed vault. The page reaches the device only through a channel the app hands its main frame: the fingerprint check and saving files to Downloads (RISK-41) |
 | Encrypted external drive (ADR-0035) | A copy of the internal server: server, published copy, locked tablet secrets, portable Node; raw files when the PC has a source folder set (ADR-0036) | BitLocker To Go, opened on the owner's own Windows machines; the tablet secrets open with a drive password typed at start; one copy (PC or drive) is active and sends to the tablets, the others are standby |
 
