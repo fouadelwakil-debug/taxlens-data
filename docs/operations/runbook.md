@@ -15,10 +15,12 @@
 - **Where they work:** the internal server's address (office network or the Tailscale address), signed in with their own account. From the GitHub portal the Data Centre shows the state but does not publish, unless the admin ticked «يحدّث من النسخة الأونلاين كمان» for that user (CR-2026-425): then they publish from the portal or the server alike and the update reaches both. That switch puts the GitHub token in their bundle (not the vault key): give it only where needed.
 - **After a new GitHub token (§6):** publish users once so data owners with the online switch receive it.
 - **An update:** «مركز البيانات» → «حدّث البيانات» → the device's folder or dropped files → the guard's «قبل وبعد» → «انشر التحديث». A stop (⛔) means the file looks wrong: fix the file; only an admin can publish past a stop.
+- **Expected day and approval (CR-2026-427):** the platform's card → «⚙ إعدادات المنصة» (admin): how often, which weekday, and «تحديثات مسؤولي البيانات تستنى اعتماد». With approval on, an update shows as «⏳ تحديث مستني الاعتماد»; an admin, or a data owner marked «معتمِد» in the users screen (not the one who sent it), opens «راجع واعتمد» and approves or rejects with a reason. Approve where the data owner published (server or online). Nothing is released by time.
+- **Guide:** the card → «دليل التحديث»; an admin writes the note for the data owner there (export steps, timing).
 - **Going back:** the platform's card → «رجّع نسخة سابقة» → the copy → press twice. The server keeps the previous copy of each data file in `backups/`.
 - **Admins:** once data owners are in use, publish from the internal server, not from the GitHub portal, so a publish builds on the data owners' figures. Any admin publish from the server also carries those figures to GitHub.
 - **Remove a data owner:** untick the platforms (or disable the user) and publish users. Their key leaves the vault and devices refuse their files; the figures fall back to the vault's box, so publish an update or return to a good copy if needed.
-- **Checks:** `tools/test_dfile.js`, `tools/test_dfile_server.js`, `tools/test_dguard.js`, `server/test_dataowner.js`, `server/test_datacenter.py`, `server/test_dc_admin.py`, `server/test_dc_online.py` (all in `tools/run_all_tests.sh`).
+- **Checks:** `tools/test_dfile.js`, `tools/test_dfile_server.js`, `tools/test_dguard.js`, `server/test_dataowner.js`, `server/test_datacenter.py`, `server/test_dc_admin.py`, `server/test_dc_online.py`, `server/test_dc_approval.py` (all in `tools/run_all_tests.sh`).
 
 ## 2. Releasing a new app version
 
