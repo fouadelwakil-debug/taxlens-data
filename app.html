@@ -10764,7 +10764,7 @@ function agg(rows){if(!rows.length)throw new Error('شيت Daily Data فاضي')
  var csv=TS.join(',')+'\n'+D.map(function(x){return TS.map(function(c){var v=x[c];if(v==null)return'';if(DT[c])return v;return isInt[c]?String(Math.round(v)):(Number.isInteger(v)?v+'.0':String(v))}).join(',')}).join('\n')+'\n';
  var last=D.filter(function(x){return x.disposals!=null}).pop()||D[D.length-1];
  return{csv:csv,days:D.length,from:D[0].date,to:last.date,lastDisp:last.disposals}}
-var api={agg:agg};if(typeof module!=='undefined')module.exports=api;else{root.TL_UPD_PROC=root.TL_UPD_PROC||{};root.TL_UPD_PROC.tsrf=api}})(this);
+var api={agg:agg,cols:AR};if(typeof module!=='undefined')module.exports=api;else{root.TL_UPD_PROC=root.TL_UPD_PROC||{};root.TL_UPD_PROC.tsrf=api}})(this);
 </script><script>/* التسهيلات الضريبية: نفس حسابات simp_prep.py + simp_xl.py داخل المتصفح. أرقام مجمّعة فقط.
    رقم التسجيل بيُستخدم جوه الحساب بس لإزالة التكرار والربط، ومش بيتكتب في المخرجات. */
 var __tluSimp=function(root){'use strict';
@@ -11125,6 +11125,66 @@ var api={profile:profile,compare:compare,fmt:fmt,NAMES:NAMES};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.TL_DGUARD=api;
 })(typeof window!=='undefined'?window:this);
 </script>
+<script>/* CR-2026-429: «شكل الملف». أسماء الملفات والشيتات والأعمدة اللي بتيجي مكتوبة بشكل مختلف (حروف، مسافات، همزات، «(1)»، حرف ناقص)
+   بتتعرف على مراحل: نفس الاسم · نفس الاسم بعد توحيد الكتابة · اسم متأكد قبل كده (قاموس المنصة) · أقرب اسم (محتاج تأكيد) · من محتوى الشيت.
+   وبتقارن أعمدة الملف بآخر شكل نجح للمصدر: عمود اسمه اتغيّر، عمود ناقص، عمود جديد. بعد التأكيد الأسماء بتتوحّد جوه الملف وهو في الذاكرة،
+   فباقي كود التحديث بيشتغل زي ما هو. مفيش بيانات بتتبعت لأي مكان. نفس الملف بيشتغل في المتصفح وفي الـ worker وفي الاختبار. */
+function __tlShape(root){
+'use strict';
+var AR={'\u0623':'\u0627','\u0625':'\u0627','\u0622':'\u0627','\u0671':'\u0627','\u0629':'\u0647','\u0649':'\u064A','\u0624':'\u0648','\u0626':'\u064A'};
+function norm(s){s=String(s==null?'':s).toLowerCase();try{s=s.normalize('NFKC')}catch(e){}
+  s=s.replace(/\s*-\s*(copy|\u0646\u0633\u062E\u0629)(\s*\(\d+\))?(?=\.[a-z0-9]{2,5}$|$)/g,'').replace(/\s*\(\d+\)\s*(?=\.[a-z0-9]{2,5}$|$)/g,'').replace(/^(copy of|\u0646\u0633\u062E\u0629 \u0645\u0646)\s+/,'');
+  s=s.replace(/[\u064B-\u0652\u0640\u200e\u200f\u202a-\u202e]/g,'').replace(/[\u0623\u0625\u0622\u0671\u0629\u0649\u0624\u0626]/g,function(c){return AR[c]}).replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x660)});
+  return s.replace(/[\s_\-.\u060C,;:]+/g,'')}
+function dist(a,b,max){if(a===b)return 0;var n=a.length,m=b.length;if(Math.abs(n-m)>max)return max+1;var p=[],i,j;for(j=0;j<=m;j++)p[j]=j;
+  for(i=1;i<=n;i++){var c=[i],lo=i;for(j=1;j<=m;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],p[j-1]);/* حرفين متبدّلين */if(c[j]<lo)lo=c[j]}if(lo>max)return max+1;p=c}return p[m]}
+function lim(a,b){var l=Math.min(a.length,b.length);return l<4?0:l<8?1:l<16?2:3}
+/* بيختار من cands الاسم اللي يقصده want. alias: {norm(اسم فعلي): الاسم المطلوب} من قاموس المنصة. بيرجّع {name, how} أو null */
+function pick(want,cands,alias){var w=String(want).trim().toLowerCase(),nw=norm(want),i,c;
+  for(i=0;i<cands.length;i++)if(String(cands[i]).trim().toLowerCase()===w)return{name:cands[i],how:'exact'};
+  var eq=cands.filter(function(x){return norm(x)===nw});if(eq.length===1)return{name:eq[0],how:'norm'};if(eq.length>1)return null;
+  if(alias){var al=cands.filter(function(x){return alias[norm(x)]===want});if(al.length===1)return{name:al[0],how:'alias'}}
+  var best=null,bd=99,tie=false;for(i=0;i<cands.length;i++){c=norm(cands[i]);var L=lim(nw,c);if(!L)continue;var d=dist(nw,c,L);if(d>L)continue;if(d<bd){bd=d;best=cands[i];tie=false}else if(d===bd)tie=true}
+  return best&&!tie?{name:best,how:'fuzzy'}:null}
+function colName(n){var s='';n++;while(n>0){var r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s}
+function colNum(s){var n=0;for(var i=0;i<s.length;i++)n=n*26+(s.charCodeAt(i)-64);return n-1}
+function ref(ws){var m=/^\$?([A-Z]+)\$?(\d+)(?::\$?([A-Z]+)\$?(\d+))?$/.exec((ws&&ws['!ref'])||'');return m?{c0:colNum(m[1]),r0:+m[2],c1:colNum(m[3]||m[1])}:null}
+/* أول صف في الشيت: [{a: عنوان الخانة, h: النص}] */
+function headCells(ws){var R=ref(ws),out=[];if(!R)return out;for(var c=R.c0;c<=R.c1&&c<R.c0+400;c++){var a=colName(c)+R.r0,x=ws[a];if(x&&x.v!=null&&String(x.v).trim()!=='')out.push({a:a,h:String(x.v).trim()})}return out}
+function heads(wb){var o={};(wb.SheetNames||[]).forEach(function(n){var ws=wb.Sheets[n];if(ws)o[n]=headCells(ws).map(function(x){return x.h})});return o}
+function overlap(a,b){if(!a||!b||!a.length||!b.length)return 0;var B={};b.forEach(function(x){B[norm(x)]=1});return a.filter(function(x){return B[norm(x)]}).length/a.length}
+/* file: {اسم الشيت الفعلي:[عناوين]} · base: {الشيت المطلوب:[عناوين آخر مرة]} ('*' = أول شيت) · named: الشيتات اللي الكود بيطلبها بالاسم · dict: {s:{norm(فعلي):مطلوب}, c:{شيت:{norm(فعلي):مطلوب}}}
+   بيرجّع {sheetMap:{فعلي:مطلوب}, colMap:{مطلوب:{فعلي:مطلوب}}, issues:[{t,sheet,want,got}], seen:{مطلوب:[عناوين بعد التوحيد]}} */
+function inspect(file,base,named,dict){base=base||{};named=named||[];dict=dict||{};var names=Object.keys(file),R={sheetMap:{},colMap:{},issues:[],seen:{}},used={};
+  var wantS=named.slice();Object.keys(base).forEach(function(s){if(s!=='*'&&wantS.indexOf(s)<0&&named.length)wantS.push(s)});
+  wantS.forEach(function(S){var free=names.filter(function(n){return!used[n]&&(n===S||wantS.indexOf(n)<0)}),p=pick(S,free,dict.s);
+    if(!p&&base[S]&&base[S].length){var best=null,bo=0;free.forEach(function(n){var o=overlap(base[S],file[n]);if(o>bo){bo=o;best=n}});if(best&&bo>=0.6)p={name:best,how:'content'}}
+    if(!p){if(named.indexOf(S)>=0)R.issues.push({t:'sheet-missing',sheet:S,want:S,got:null,have:names.slice(0,12)});return}
+    used[p.name]=S;if(p.name!==S)R.sheetMap[p.name]=S;if(p.how==='fuzzy'||p.how==='content')R.issues.push({t:'sheet-guess',sheet:S,want:S,got:p.name,how:p.how})});
+  var pairs=Object.keys(used).map(function(n){return[n,used[n]]});if(!named.length&&names.length)pairs.push([names[0],'*']);
+  pairs.forEach(function(pr){var H1=file[pr[0]]||[],S=pr[1],H0=base[S],al=(dict.c||{})[S]||{},map={},taken={};
+    if(!H0||!H0.length){R.seen[S]=H1.slice();return}
+    var have={};H1.forEach(function(h){have[h]=1});var extra=H1.filter(function(h){return H0.indexOf(h)<0});
+    H0.forEach(function(h){if(have[h])return;var p=pick(h,extra.filter(function(x){return!taken[x]}),al);if(!p){R.issues.push({t:'col-missing',sheet:S,want:h,got:null});return}
+      taken[p.name]=1;map[p.name]=h;if(p.how==='fuzzy')R.issues.push({t:'col-guess',sheet:S,want:h,got:p.name,how:'fuzzy'})});
+    extra.forEach(function(x){if(!taken[x])R.issues.push({t:'col-new',sheet:S,want:null,got:x})});
+    if(Object.keys(map).length)R.colMap[S]=map;R.seen[S]=H1.map(function(h){return map[h]||h})});
+  return R}
+/* بيوحّد الأسماء جوه الملف وهو في الذاكرة: الشيت بياخد اسمه المطلوب، وعناوين الأعمدة بتتكتب بأسمائها المطلوبة */
+function apply(wb,sheetMap,colMap){if(!wb||!wb.Sheets)return wb;sheetMap=sheetMap||{};colMap=colMap||{};
+  Object.keys(sheetMap).forEach(function(a){var c=sheetMap[a];if(!wb.Sheets[a]||wb.Sheets[c])return;wb.Sheets[c]=wb.Sheets[a];delete wb.Sheets[a];var i=wb.SheetNames.indexOf(a);if(i>=0)wb.SheetNames[i]=c});
+  var first=wb.SheetNames&&wb.SheetNames[0];Object.keys(colMap).forEach(function(S){var ws=wb.Sheets[S==='*'?first:S],m=colMap[S];if(!ws)return;headCells(ws).forEach(function(x){var to=m[x.h];if(to){var cell=ws[x.a];cell.v=to;cell.t='s';cell.w=to;delete cell.h;delete cell.r}})});
+  return wb}
+/* بيلفّ XLSX.read: الخرايط اللي اتأكدت في «افحص الملفات» بتتطبق على أي ملف بيتقري وقت التحديث. maps(): {sheetMap, colMap} أو null */
+function wrap(XLSX,maps){if(!XLSX||XLSX.__tlShape)return;var rd=XLSX.read;XLSX.__tlShape=1;XLSX.__tlRead=rd;
+  XLSX.read=function(data,opts){var M=maps();if(!M)return rd.call(XLSX,data,opts);var o=opts;
+    if(opts&&opts.sheets!=null){var back={};Object.keys(M.sheetMap||{}).forEach(function(a){back[M.sheetMap[a]]=a});o={};Object.keys(opts).forEach(function(k){o[k]=opts[k]});o.sheets=[].concat(opts.sheets).map(function(s){return typeof s==='string'&&back[s]?back[s]:s})}
+    return apply(rd.call(XLSX,data,o),M.sheetMap,M.colMap)}}
+var api={norm:norm,dist:dist,pick:pick,heads:heads,headCells:headCells,inspect:inspect,apply:apply,wrap:wrap,overlap:overlap};
+if(typeof module!=='undefined'&&module&&module.exports)module.exports=api;else root.TL_SHAPE=api;
+}
+__tlShape(typeof self!=='undefined'?self:this);if(typeof window!=='undefined')window.__TL_SHAPE_SRC='('+__tlShape.toString()+')(self);';
+</script>
 <script>/* مركز تحديث البيانات (للأدمن): يقرا ملفات «Data Source» من جهاز الأدمن، يحسب الأرقام المجمّعة في المتصفح،
    يشفّرها وينشرها، والمنصة تتحدث في مكانها. الملفات الأصلية مش بتطلع من الجهاز. */
 ;(function(){
@@ -11160,22 +11220,22 @@ var DIR=null;
 function perm(h){return h.queryPermission({mode:'read'}).then(function(p){return p==='granted'?p:h.requestPermission({mode:'read'})})}
 function pickDir(){return window.showDirectoryPicker({id:'tldata',mode:'read'}).then(function(h){DIR=h;return kvSet('dir',h).then(function(){return h})})}
 function findFile(dir,path){var i=0;function step(h){var nm=path[i++];var want=nm.trim().toLowerCase();var it=h.values(),hit=null;
-  function nx(){return it.next().then(function(r){if(r.done)return null;if(r.value.name.trim().toLowerCase()===want){hit=r.value;return hit}return nx()})}
-  return nx().then(function(x){if(!x)return null;return i<path.length?(x.kind==='directory'?step(x):null):(x.kind==='file'?x:null)})}return step(dir)}
-function latestIn(dir,path){var i=0;function step(h){if(i>=path.length)return Promise.resolve(h);var want=path[i++].trim().toLowerCase(),it=h.values();function nx(){return it.next().then(function(r){if(r.done)return null;if(r.value.kind==='directory'&&r.value.name.trim().toLowerCase()===want)return step(r.value);return nx()})}return nx()}
+  function nx(){return it.next().then(function(r){if(r.done)return null;if(EQN(r.value.name,want)){hit=r.value;return hit}return nx()})}
+  return nx().then(function(x){if(!x&&i>=path.length)return pickFile(h,nm,aliasFor(nm));if(!x)return null;return i<path.length?(x.kind==='directory'?step(x):null):(x.kind==='file'?x:null)})}return step(dir)}
+function latestIn(dir,path){var i=0;function step(h){if(i>=path.length)return Promise.resolve(h);var want=path[i++].trim().toLowerCase(),it=h.values();function nx(){return it.next().then(function(r){if(r.done)return null;if(r.value.kind==='directory'&&EQN(r.value.name,want))return step(r.value);return nx()})}return nx()}
  return step(dir).then(function(d){if(!d)return null;var it=d.values(),best=null,bk=-1;function nx(){return it.next().then(function(r){if(r.done)return best;var f=r.value,m=/(\d{1,2})-(\d{1,2})-(\d{4})/.exec(f.name);if(f.kind==='file'&&/\.xlsx$/i.test(f.name)&&!/^~\$/.test(f.name)&&f.name.indexOf('Copy')<0&&m){var k=(+m[3])*1e4+(+m[2])*100+(+m[1]);if(k>bk){bk=k;best=f}}return nx()})}return nx()})}
-function listDir(path,pat){var i=0;function step(h){if(i>=path.length)return Promise.resolve(h);var want=path[i++].trim().toLowerCase(),it=h.values();function nx(){return it.next().then(function(r){if(r.done)return null;if(r.value.kind==='directory'&&r.value.name.trim().toLowerCase()===want)return step(r.value);return nx()})}return nx()}
+function listDir(path,pat){var i=0;function step(h){if(i>=path.length)return Promise.resolve(h);var want=path[i++].trim().toLowerCase(),it=h.values();function nx(){return it.next().then(function(r){if(r.done)return null;if(r.value.kind==='directory'&&EQN(r.value.name,want))return step(r.value);return nx()})}return nx()}
  return step(DIR).then(function(d){if(!d)throw new Error('المجلد مش موجود: '+path.join(' / '));var it=d.values(),out=[];function nx(){return it.next().then(function(r){if(r.done)return out;var f=r.value;if(f.kind==='file'&&pat.test(f.name)&&!/copy/i.test(f.name)&&!/^~\$/.test(f.name))out.push(f);return nx()})}return nx()}).then(function(hs){if(!hs.length)throw new Error('مفيش تقارير في '+path.join(' / '));return Promise.all(hs.map(function(h){return h.getFile()}))})}
 function isoOf(n){n=n.trim();var m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(n);if(m)return m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2);m=/^(\d{1,2})[-.](\d{1,2})[-.](\d{4})$/.exec(n);return m?m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2):null}
-function listSub(path){var i=0;function step(h){if(i>=path.length)return Promise.resolve(h);var want=path[i++].trim().toLowerCase(),it=h.values();function nx(){return it.next().then(function(r){if(r.done)return null;if(r.value.kind==='directory'&&r.value.name.trim().toLowerCase()===want)return step(r.value);return nx()})}return nx()}
+function listSub(path){var i=0;function step(h){if(i>=path.length)return Promise.resolve(h);var want=path[i++].trim().toLowerCase(),it=h.values();function nx(){return it.next().then(function(r){if(r.done)return null;if(r.value.kind==='directory'&&EQN(r.value.name,want))return step(r.value);return nx()})}return nx()}
  return step(DIR).then(function(d){if(!d)throw new Error('المجلد مش موجود: '+path.join(' / '));var it=d.values(),subs=[];function nx(){return it.next().then(function(r){if(r.done)return subs;if(r.value.kind==='directory'&&isoOf(r.value.name))subs.push(r.value);return nx()})}return nx()})
  .then(function(subs){subs.sort(function(a,b){return isoOf(a.name)<isoOf(b.name)?-1:1});subs=subs.slice(-6);return Promise.all(subs.map(function(sd){var it=sd.values(),fs=[];function nx(){return it.next().then(function(r){if(r.done)return fs;if(r.value.kind==='file'&&/\.pdf$/i.test(r.value.name))fs.push(r.value);return nx()})}return nx().then(function(hs){return Promise.all(hs.map(function(h){return h.getFile()})).then(function(F){F.forEach(function(f){f.__d=isoOf(sd.name)});return F})})}))}).then(function(a){var F=[].concat.apply([],a);if(!F.length)throw new Error('مفيش تقارير PDF في مجلدات payroll');return F})}
-function dirOf(path){var i=0;function step(h){if(i>=path.length)return Promise.resolve(h);var want=path[i++].trim().toLowerCase(),it=h.values();function nx(){return it.next().then(function(r){if(r.done)return null;if(r.value.kind==='directory'&&r.value.name.trim().toLowerCase()===want)return step(r.value);return nx()})}return nx()}return step(DIR)}
+function dirOf(path){var i=0;function step(h){if(i>=path.length)return Promise.resolve(h);var want=path[i++].trim().toLowerCase(),it=h.values();function nx(){return it.next().then(function(r){if(r.done)return null;if(r.value.kind==='directory'&&EQN(r.value.name,want))return step(r.value);return nx()})}return nx()}return step(DIR)}
 function filesIn(d){var it=d.values(),o=[];function nx(){return it.next().then(function(r){if(r.done)return o;if(r.value.kind==='file'&&/\.xlsx$/i.test(r.value.name)&&!/^~\$/.test(r.value.name))o.push(r.value);return nx()})}return nx()}
 var SAPRE=/مقدمي\s*نموذج\s*المحاسبة\s*المبسط\s*(\d{1,2})[.\-](\d{1,2})[.\-](\d{4})/;
 function simpFiles(){return dirOf(['Simplified regestration']).then(function(d){if(!d)throw new Error('مجلد Simplified regestration مش موجود');return filesIn(d).then(function(hs){
   var sap=null,sk=-1;hs.forEach(function(h){var m=SAPRE.exec(h.name);if(m){var k=+m[3]*1e4+ +m[2]*100+ +m[1];if(k>sk){sk=k;sap=h;sap.__date=m[1]+'-'+m[2]+'-'+m[3]}}});
-  if(!sap)sap=hs.filter(function(h){return h.name.trim().toLowerCase()==='source data.xlsx'})[0];var by=function(n){return hs.filter(function(h){return h.name.trim().toLowerCase()===n})[0]};
+  if(!sap)sap=hs.filter(function(h){return h.name.trim().toLowerCase()==='source data.xlsx'})[0];var by=function(n){var x=hs.filter(function(h){return h.name.trim().toLowerCase()===n})[0];if(x||!SH)return x;var p=SH.pick(n,hs.map(function(h){return h.name}),aliasFor(n));if(!p)return x;if(p.how==='fuzzy')GUESSF.push({want:n,got:p.name});return hs.filter(function(h){return h.name===p.name})[0]};
   var xl=by('excel data.xlsx'),dist=by('income_districts.xlsx'),tpl=by('template_1_10.xlsx');if(!sap||!xl)throw new Error('ملف ناقص في التسهيلات (ملف ساب أو EXcel DATA)');
   return Promise.all([latestIn(DIR,['Simplified regestration','weekly report']),dirOf(['Simplified regestration','Excel weekly']).then(function(a){return a?filesIn(a):[]})]).then(function(z){
    var L=[[sap,'sap'],[xl,'xl']].concat(dist?[[dist,'dist']]:[]).concat(z[0]?[[z[0],'wk']]:[]).concat(z[1].map(function(h){return[h,'arc']}));if(tpl)L.push([tpl,'tpl']);
@@ -11198,6 +11258,46 @@ function askNums(d,tot){return new Promise(function(ok){var b=M&&M.querySelector
  ins.forEach(function(x){x.disabled=false;x.oninput=chk});okb.disabled=true;box.querySelector('.tlu-skip').disabled=false;
  okb.onclick=function(){var v={};R5.forEach(function(r,i){v[r]=+ins[i].value});tot.insp=+ins[5].value;tot.sales=+ins[6].value;box.remove();ok(v)};box.querySelector('.tlu-skip').onclick=function(){box.remove();ok(null)}})}
 /* الخزنة */
+/* ---------- CR-2026-429: أسماء الملفات والشيتات والأعمدة اللي بتيجي مكتوبة بشكل مختلف (web/tl_shape.js) ----------
+   META: سجل وقاموس وشكل كل منصة (من بياناتها المتشفّرة) · GUESSF: أسماء ملفات اتخمّنت ومحتاجة تأكيد · ACTIVE: الخرايط المتأكدة للمصدر اللي بيتحسب دلوقتي */
+var SH=window.TL_SHAPE,META={},GUESSF=[],ACTIVE=null,MAPS={},LEARN={};
+function EQN(a,w){a=String(a).trim().toLowerCase();return a===w||(!!SH&&SH.norm(a)===SH.norm(w))}
+var NAMED={tsrf:{f:['Daily Data']},simp:{sap:['simplified','rejected'],xl:['البيانات المجمعة'],wk:['EXCEL']}},COLS={tsrf:{f:1},appts:{f:1},reg:{reg:1,tx:1},simp:{sap:1,xl:1}};
+function kindOf(id,f){return f.__role||(id==='reg'?(/المسجلين|^ZREG/i.test(f.name)?'reg':'tx'):'f')}
+function platOfSrc(id){return SRC.filter(function(z){return z.id===id})[0].plat}
+function dictOf(id){var m=META[platOfSrc(id)]||{},d=(m.dict||{})[id]||{};return{f:d.f||{},s:d.s||{},c:d.c||{},n:d.n||{}}}
+function baseOf(id,kind){var m=META[platOfSrc(id)]||{},b=(m.shape||{})[id+':'+kind];if(b)return b;if(id==='tsrf'&&window.TL_UPD_PROC&&TL_UPD_PROC.tsrf&&TL_UPD_PROC.tsrf.cols)return{'Daily Data':TL_UPD_PROC.tsrf.cols.slice()};return{}}
+function isSheetFile(f){return /\.(xlsx|xlsm|xls|csv)$/i.test(f.name)}
+function headsOf(f){return f.arrayBuffer().then(function(buf){var rd=XLSX.__tlRead||XLSX.read,wb=/\.csv$/i.test(f.name)?rd.call(XLSX,new TextDecoder('utf-8').decode(buf).replace(/^\uFEFF/,''),{type:'string',raw:true,sheetRows:1}):rd.call(XLSX,buf,{type:'array',sheetRows:1});return SH.heads(wb)})}
+/* اسم ملف في المجلد: نفس الاسم، أو بعد توحيد الكتابة، أو من القاموس، أو أقرب اسم (بيتسجّل في GUESSF علشان يتأكد) */
+function pickFile(h,name,alias){var it=h.values(),L=[];function nx(){return it.next().then(function(r){if(r.done)return null;if(r.value.kind==='file'&&!/^~\$/.test(r.value.name))L.push(r.value);return nx()})}
+ return nx().then(function(){if(!SH)return null;var p=SH.pick(name,L.map(function(x){return x.name}),alias);if(!p)return null;if(p.how==='fuzzy')GUESSF.push({want:name,got:p.name});return L.filter(function(x){return x.name===p.name})[0]})}
+function aliasFor(name){var o={};SRC.forEach(function(s){var f=dictOf(s.id).f;Object.keys(f).forEach(function(k){if(f[k]===name)o[k]=name})});return o}
+/* «افحص الملفات»: بيقرا أول صف من كل شيت ويقارنه بآخر شكل نجح للمصدر. بيرجّع وعد: بيكمّل لما كل تخمين يتأكد، وبيترفض لو المستخدم لغى */
+function precheck(ids,b,P,only){MAPS={};LEARN={};if(!SH||!window.XLSX)return Promise.resolve();var ISS=[];
+ return ids.reduce(function(pr,id){return pr.then(function(){var fs=(ST[id].files||[ST[id].file]).filter(function(f){var k=kindOf(id,f);return isSheetFile(f)&&((NAMED[id]||{})[k]||(COLS[id]||{})[k])});MAPS[id]={sheetMap:{},colMap:{}};LEARN[id]={shape:{},dict:{f:{},s:{},c:{},n:{}},news:[]};
+   GUESSF.filter(function(g){return dictOf(id).f[SH.norm(g.got)]!==g.want&&(ST[id].files||[]).some(function(f){return f.name===g.got})}).forEach(function(g){ISS.push({id:id,t:'file-guess',file:g.got,want:g.want,got:g.got})});
+   (ST[id].files||[]).forEach(function(f){if(f.__fz&&dictOf(id).f[SH.norm(f.name)]!==f.__fz)ISS.push({id:id,t:'file-guess',file:f.name,want:f.__fz,got:f.name});if(f.__pick)LEARN[id].dict.n[nameKey(f.name)]=1;if(f.__guess)ISS.push({id:id,t:'file-guess',file:f.name,want:(SRC.filter(function(z){return z.id===id})[0]).name,got:f.name,content:1})});
+   if(fs.length>12)fs=fs.slice(-12);return fs.reduce(function(p2,f){return p2.then(function(){P(14,'بيفحص شكل الملف: '+f.name+'…');return headsOf(f).then(function(H){var k=kindOf(id,f),cols=(COLS[id]||{})[k],base=baseOf(id,k),named=(NAMED[id]||{})[k]||[];if(!cols){var nb={};named.forEach(function(s){nb[s]=null});base=nb}
+     var R=SH.inspect(H,base,named,dictOf(id));Object.keys(R.sheetMap).forEach(function(a){MAPS[id].sheetMap[a]=R.sheetMap[a]});Object.keys(R.colMap).forEach(function(S){MAPS[id].colMap[S]=Object.assign(MAPS[id].colMap[S]||{},R.colMap[S])});
+     if(cols){var key=id+':'+k,sh=LEARN[id].shape[key]=LEARN[id].shape[key]||{};Object.keys(R.seen).forEach(function(S){sh[S]=R.seen[S]})}
+     R.issues.forEach(function(x){x.id=id;x.file=f.name;ISS.push(x)})},function(e){ISS.push({id:id,t:'unread',file:f.name,got:String(e&&e.message||e).slice(0,80)})})})},Promise.resolve())})},Promise.resolve()).then(function(){
+  window.__TLU_LASTCHECK=ISS;var guess=ISS.filter(function(x){return /-guess$/.test(x.t)}),miss=ISS.filter(function(x){return /-missing$/.test(x.t)||x.t==='unread'}),news=ISS.filter(function(x){return x.t==='col-new'});
+  news.forEach(function(x){LEARN[x.id].news.push(x.got+' ('+x.file+')')});
+  if(!guess.length&&!miss.length&&!(only&&news.length)){P(16,news.length?'ℹ فيه '+news.length+' عمود جديد في الملفات. هيتسجّل في سجل التحديث.':'✓ شكل الملفات سليم.','ok');if(!only)return;}
+  return new Promise(function(ok,no){var box=document.createElement('div');box.className='tlu-rev tlu-chk';box.setAttribute('role','group');box.setAttribute('aria-label','فحص شكل الملفات');
+   var T={'file-guess':'اسم الملف مختلف','sheet-guess':'اسم الشيت مختلف','col-guess':'اسم العمود مختلف'},h='<h3>فحص الملفات قبل التحديث</h3>';
+   if(!ISS.length)h+='<div class="rv-note">✓ كل الملفات شكلها زي المتوقع: أسماء الشيتات والأعمدة سليمة.</div>';
+   if(guess.length)h+='<div class="rv-warn"><b>أسماء مكتوبة بشكل مختلف. أكّد كل واحد لو هو المقصود ('+guess.length+')</b>'+guess.map(function(x,i){return'<label class="rv-ov"><input type="checkbox" class="ck-g" data-i="'+ISS.indexOf(x)+'"> '+T[x.t]+' في «'+esc(x.file)+'»: لقيت «<bdi>'+esc(x.got)+'</bdi>»'+(x.content?' واتعرفت من محتواه إنه ':' بدل «<bdi>'+esc(x.want)+'</bdi>»'+(x.how==='content'?' (اتعرف من أعمدته)':''))+(x.content?'«'+esc(x.want)+'»':'')+'. أيوه هو ده.</label>'}).join('')+'<div class="rv-note">اللي تأكده هيتحفظ في قاموس المنصة ويتعرف لوحده المرة الجاية.</div></div>';
+   if(miss.length)h+='<div class="rv-stop"><b>حاجات ناقصة ('+miss.length+')</b><ul>'+miss.map(function(x){return'<li>'+(x.t==='sheet-missing'?'الشيت «'+esc(x.want)+'» مش موجود في «'+esc(x.file)+'». الشيتات اللي فيه: '+esc((x.have||[]).join('، ')||'—'):x.t==='unread'?'الملف «'+esc(x.file)+'» ما اتقراش ('+esc(x.got)+')':'العمود «'+esc(x.want)+'» كان موجود آخر مرة في «'+esc(x.file)+'»'+(x.sheet&&x.sheet!=='*'?' (شيت '+esc(x.sheet)+')':'')+' ومش موجود دلوقتي')+'</li>'}).join('')+'</ul><label class="rv-ov"><input type="checkbox" class="ck-m"> راجعت الملف وده مقصود، كمّل. لو العمود أساسي للحساب التحديث هيقف لوحده.</label></div>';
+   if(news.length)h+='<div class="rv-note"><b>أعمدة جديدة ('+news.length+')</b>: '+news.map(function(x){return'«'+esc(x.got)+'» في '+esc(x.file)}).join('، ')+'. مش هتأثر على الحساب، وهتتسجّل في سجل التحديث علشان الإدارة تقرر لو عاوزاها تظهر في اللوحات.</div>';
+   h+='<div class="act">'+(only?'<button class="go ck-no">تمام</button>':'<button class="go ck-ok">كمّل التحديث</button><button class="ck-no">إلغاء</button>')+'</div>';box.innerHTML=h;b.insertBefore(box,b.querySelector('.tlu-pg'));box.querySelectorAll('button,input').forEach(function(x){x.disabled=false});try{box.scrollIntoView({block:'nearest'})}catch(e){}
+   var okb=box.querySelector('.ck-ok'),chk=function(){if(okb)okb.disabled=![].every.call(box.querySelectorAll('.ck-g'),function(x){return x.checked})||(!!box.querySelector('.ck-m')&&!box.querySelector('.ck-m').checked)};box.querySelectorAll('input').forEach(function(x){x.onchange=chk});chk();
+   P(16,guess.length||miss.length?'⚠ راجع فحص الملفات فوق.':'✓ شكل الملفات سليم.',miss.length?'bad':'ok');
+   box.querySelector('.ck-no').onclick=function(){box.remove();only?ok():no(new Error('اتلغى قبل التحديث، ومفيش حاجة اتنشرت'))};
+   if(okb)okb.onclick=function(){guess.forEach(function(x){var D=LEARN[x.id].dict;if(x.t==='file-guess'){if(x.content)D.n[nameKey(x.got)]=1;else D.f[SH.norm(x.got)]=x.want}else if(x.t==='sheet-guess')D.s[SH.norm(x.got)]=x.want;else{(D.c[x.sheet]=D.c[x.sheet]||{})[SH.norm(x.got)]=x.want}});
+     if(miss.length)window.TL_LOG&&window.TL_LOG('data_shape_override',miss.length+' missing');box.querySelectorAll('button,input').forEach(function(x){x.disabled=true});ok()}})})}
+function nameKey(n){return SH?SH.norm(String(n).replace(/\.[a-z0-9]{2,5}$/i,'').replace(/[0-9\u0660-\u0669]+/g,'')):''}
 function getVault(){/* CR-2026-424: مسؤول البيانات بيقرا آخر نسخة من مكان المنصة (السيرفر الداخلي) ومعاها ملفات البيانات، من غير مفتاح GitHub */
  if(DO())return window.TL_FETCH_VAULT().then(function(V0){var V=JSON.parse(JSON.stringify(V0)),dv=V0.__dv||V0.vault||{};V.vault={};Object.keys(dv).forEach(function(p){V.vault[p]=dv[p]});return window.TL_VAULT_OPEN?window.TL_VAULT_OPEN(V):V});
  var t=tok();var H={'Accept':'application/vnd.github.raw+json'};if(t)H.Authorization='Bearer '+t;
@@ -11205,7 +11305,7 @@ function getVault(){/* CR-2026-424: مسؤول البيانات بيقرا آخ�
 function dec(V,pl){var kb=KEYS()[pl];if(!kb)throw new Error('مفيش صلاحية على منصة '+(PN[pl]||pl));var S=crypto.subtle;
  return S.importKey('raw',ub(kb),'AES-GCM',false,['decrypt','encrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(V.vault[pl].iv)},k,ub(V.vault[pl].ct)).then(function(b){return window.TL_UNZ?TL_UNZ(b,V.vault[pl]):b}).then(function(b){var d=JSON.parse(new TextDecoder().decode(b));if(d._ik&&!(window.TL_IKEYS||{})[pl])(window.TL_IKEYS=window.TL_IKEYS||{})[pl]=d._ik;return{k:k,d:d}})})}
 function enc(k,obj){var iv=crypto.getRandomValues(new Uint8Array(12)),raw=new TextEncoder().encode(JSON.stringify(obj));return(window.TL_GZ?TL_GZ(raw):Promise.resolve(null)).then(function(z){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,z||raw).then(function(ct){var o={iv:b64(iv),ct:b64(ct)};if(z)o.z=1;return o})})}
-function xlsxLib(){return window.XLSX?Promise.resolve():TL_LIB('xlsx').catch(function(){throw new Error('مكتبة قراءة الإكسل مش قادرة تتحمّل')})}
+function xlsxLib(){return(window.XLSX?Promise.resolve():TL_LIB('xlsx').catch(function(){throw new Error('مكتبة قراءة الإكسل مش قادرة تتحمّل')})).then(function(){if(SH&&window.XLSX)SH.wrap(XLSX,function(){return ACTIVE})})}
 /* المعالجات */
 function readWB(file,opts){return file.arrayBuffer().then(function(buf){return XLSX.read(buf,Object.assign({type:'array'},opts||{}))})}
 function rowsOf(wb,sn,header,pick){var ws=wb.Sheets[sn];if(!ws)throw new Error('شيت «'+sn+'» مش موجود');if(!pick)return XLSX.utils.sheet_to_json(ws,header?{defval:null,raw:true,header:1}:{defval:null,raw:true});
@@ -11222,7 +11322,7 @@ var PROC={tsrf:function(file,pay,files,P){return readWB(file,{sheets:['Daily Dat
    var DIST=role('dist')[0]||fileOf(HS&&HS.dist),WK=role('wk')[0],wkh=HS&&HS.wk?fileOf(HS.wk):null;if(wkh&&(!WK||(dateIn(WK.name)||'')<(HS.wkd||'')))WK=wkh;
    if(!DIST||!WK)throw new Error('التسهيلات محتاجة آخر تقرير أسبوعي وملف income_districts. حدّث مرة واحدة من فولدر الجهاز الأصلي علشان التاريخ يتحفظ على المنصة، أو اسحبهم مع الملفات.');
    return Promise.all([TL_LIBTEXT('xlsx'),TL_LIBTEXT('jszipw')]).then(function(LB){return new Promise(function(ok,no){var src=window.__TLU_SIMP_SRC;if(!src){no(new Error('كود التسهيلات مش متحمّل'));return}
-   var code=LB[0]+"\n;\n"+LB[1]+"\n;var module=undefined;"+src+(window.__TLU_SIMPX_SRC||'')+
+   var code=LB[0]+"\n;\n"+LB[1]+"\n;var module=undefined;"+(window.__TL_SHAPE_SRC||'')+";if(self.TL_SHAPE&&self.XLSX)TL_SHAPE.wrap(XLSX,function(){return "+JSON.stringify(ACTIVE||null)+"});"+src+(window.__TLU_SIMPX_SRC||'')+
     ";function sheet(wb,n){var k=wb.SheetNames.filter(function(s){return s.trim().toLowerCase()===n.toLowerCase()})[0];if(!k)throw new Error('شيت «'+n+'» مش موجود');return k}"+
     "function rowsOf(wb,sn,header,pick){var ws=wb.Sheets[sn];if(!pick)return XLSX.utils.sheet_to_json(ws,header?{defval:null,raw:true,header:1}:{defval:null,raw:true});var A=XLSX.utils.sheet_to_json(ws,{defval:null,raw:true,header:1}),H=(A[0]||[]).map(function(h){return String(h==null?'':h).trim()}),ix=pick.map(function(c){return H.indexOf(c)}),out=new Array(Math.max(0,A.length-1));for(var i=1;i<A.length;i++){var r=A[i],o={};for(var j=0;j<pick.length;j++)if(ix[j]>=0)o[pick[j]]=r[ix[j]]==null?null:r[ix[j]];out[i-1]=o;A[i]=null}return out}"+
     "\nvar XC=['unique_tax_id','district','senddate','Activity code Level Four','type_name'];function rd(f,o){return XLSX.read(new FileReaderSync().readAsArrayBuffer(f),Object.assign({type:'array'},o||{}))}"+
@@ -11328,7 +11428,7 @@ function commitOnce(files,msg){var ref;return ghApi('/git/ref/heads/main').then(
 function sxFetch(){var t=tok(),H={'Accept':'application/vnd.github.raw+json'};if(t)H.Authorization='Bearer '+t;var L=[];for(var i=0;i<64;i++)L.push(i);
  return Promise.all(L.map(function(i){var nm=(i<10?'0':'')+i;return fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/simpx/'+nm+'.json?t='+Date.now(),{headers:H,cache:'no-store'}).then(function(r){if(r.status===404)return'';if(!r.ok)throw new Error('مقدرتش أجيب بيانات أرقام التسجيل ('+r.status+')');return r.text()})})).then(function(a){return fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/simpx/meta.json?t='+Date.now(),{headers:H,cache:'no-store'}).then(function(r){return r.ok?r.json():{weeks:[]}}).then(TL_IDX_OPEN).then(function(m){return{sh:a,meta:m}})})}function tplDate(f){return xlsxLib().then(function(){return f.arrayBuffer()}).then(function(b){var wb=XLSX.read(b,{type:'array',dense:true}),r=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:null,raw:true}),mx=-Infinity;r.forEach(function(x){var v=x.senddate,t=typeof v==='number'?(v-25569)*864e5:Date.parse(String(v||'').replace(' ','T')+'Z');if(t>mx)mx=t});return isFinite(mx)?new Date(mx).toISOString().slice(0,10):null}).catch(function(){return null})}
 function wdir(path,create){var i=0;function step(h){if(i>=path.length)return Promise.resolve(h);var nm=path[i++];return dirOf0(h,nm).then(function(x){if(x)return step(x);if(!create)return null;return h.getDirectoryHandle(nm,{create:true}).then(step)})}return step(DIR)}
-function dirOf0(h,nm){var want=nm.trim().toLowerCase(),it=h.values();function nx(){return it.next().then(function(r){if(r.done)return null;if(r.value.kind==='directory'&&r.value.name.trim().toLowerCase()===want)return r.value;return nx()})}return nx()}
+function dirOf0(h,nm){var want=nm.trim().toLowerCase(),it=h.values();function nx(){return it.next().then(function(r){if(r.done)return null;if(r.value.kind==='directory'&&EQN(r.value.name,want))return r.value;return nx()})}return nx()}
 function wfile(dir,name,data){return dir.getFileHandle(name,{create:true}).then(function(h){return h.createWritable()}).then(function(w){return w.write(data).then(function(){return w.close()})})}
 var M=null,ST={},UPD={};function U0(id){return!!(UPD[id]&&UPD[id].files)}
 /* ---------- CR-2026-196: «ملفات من أي جهاز» — فولدر افتراضي من الملفات اللي اتسحبت، بنفس شكل Data Source.
@@ -11338,12 +11438,13 @@ function vfileH(f){return{kind:'file',name:f.name,getFile:function(){return Prom
 function vdirH(name){var K=new Map();return{kind:'directory',name:name,__v:1,K:K,values:function(){var a=Array.from(K.values()),i=0;return{next:function(){return Promise.resolve(i<a.length?{done:false,value:a[i++]}:{done:true,value:undefined})}}},
  queryPermission:function(o){return Promise.resolve(o&&o.mode==='readwrite'?'denied':'granted')},requestPermission:function(o){return Promise.resolve(o&&o.mode==='readwrite'?'denied':'granted')},
  getDirectoryHandle:function(){return Promise.reject(new Error('الملفات المسحوبة للقراية بس'))},getFileHandle:function(){return Promise.reject(new Error('الملفات المسحوبة للقراية بس'))}}}
-function vput(root,path,f){var d=root;path.forEach(function(nm){var k=String(nm).trim().toLowerCase(),x=d.K.get(k);if(!x||x.kind!=='directory'){x=vdirH(nm);d.K.set(k,x)}d=x});d.K.set(f.name.trim().toLowerCase(),vfileH(f))}
+function vput(root,path,f,as){var d=root;path.forEach(function(nm){var k=String(nm).trim().toLowerCase(),x=d.K.get(k);if(!x||x.kind!=='directory'){x=vdirH(nm);d.K.set(k,x)}d=x});var h=vfileH(f);if(as)h.name=as;/* CR-2026-429: ملف اسمه مكتوب بشكل مختلف بيتحط باسمه المتوقع */d.K.set((as||f.name).trim().toLowerCase(),h)}
 var VTOPS=['rta','reta','payroll','simplified regestration'];
 function dateIn(n){var m=/(\d{4})-(\d{1,2})-(\d{1,2})/.exec(n);if(m)return m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2);m=/(\d{1,2})[.\-_](\d{1,2})[.\-_](\d{4})/.exec(n);if(m)return m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);return null}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 /* بيتعرّف على الملف من مكانه جوه فولدر (لو اتسحب فولدر) أو من اسمه */
-function vplace(f,rel){if(rel&&rel.length>1){var low=rel.map(function(s){return String(s).trim().toLowerCase()});for(var i=0;i<low.length-1;i++)if(VTOPS.indexOf(low[i])>=0)return{path:rel.slice(i,rel.length-1),how:'folder'}}
+function vplace(f,rel){var known=null;if(SH){var nk=nameKey(f.name);SRC.forEach(function(s){if(!known&&s.ready&&nk&&dictOf(s.id).n[nk])known=s.id})}if(known){var kp=vByChoice(known,f);if(kp)return kp}
+ if(SH&&!(rel&&rel.length>1)){var pt=SH.pick('tasrofat.xlsx',[f.name]);if(pt&&f.name.trim().toLowerCase()!=='tasrofat.xlsx'){if(pt.how==='fuzzy')f.__fz='tasrofat.xlsx';return{path:['RTA'],src:'tsrf',as:'tasrofat.xlsx'}}}if(rel&&rel.length>1){var low=rel.map(function(s){return String(s).trim().toLowerCase()});for(var i=0;i<low.length-1;i++)if(VTOPS.indexOf(low[i])>=0)return{path:rel.slice(i,rel.length-1),how:'folder'}}
  var n=f.name.trim(),l=n.toLowerCase();if(/^~\$/.test(n))return null;
  if(l==='tasrofat.xlsx')return{path:['RTA'],src:'tsrf'};
  if(/appointment.*\.(csv|xlsx)$/i.test(n))return{path:['RTA','Appointments'],src:'appts'};
@@ -11356,9 +11457,12 @@ function vplace(f,rel){if(rel&&rel.length>1){var low=rel.map(function(s){return 
  if(/\.pdf$/i.test(n)&&/مرتب|payroll|salar/i.test(n))return{path:['payroll',dateIn(n)||today()],src:'pay',pd:1};
  return null}
 var VOPT=[['','اختار نوع الملف…'],['pay','تقرير المرتبات (PDF)'],['insp','أسباب التحويل للفحص (PDF)'],['appts','حجز المواعيد'],['reg','تحليل المسجلين أو العمليات'],['tsrf','الأرقام اليومية (tasrofat)'],['reta','تقرير الضرائب العقارية'],['skip','تجاهل الملف ده']];
-function vByChoice(v,f){var P={insp:['RTA','الفحص'],appts:['RTA','Appointments'],reg:['RTA','تحليل بيانات التسجيل'],tsrf:['RTA'],reta:['RETA']};if(v==='pay')return{path:['payroll',dateIn(f.name)||today()],src:'pay',pd:1};return P[v]?{path:P[v],src:v}:null}
-function vAdd(list){list.forEach(function(x){var f=x.f;if(VFS.some(function(y){return y.f.name===f.name&&y.f.size===f.size}))return;VFS.push({f:f,rel:x.rel,pl:vplace(f,x.rel)})});vBuild()}
-function vBuild(){var root=vdirH('الملفات اللي اخترتها');VFS.forEach(function(x){if(x.pl&&x.pl.path)vput(root,x.pl.path,x.f)});DIR=VFS.length?root:null}
+function vByChoice(v,f){var P={insp:['RTA','الفحص'],appts:['RTA','Appointments'],reg:['RTA','تحليل بيانات التسجيل'],tsrf:['RTA'],reta:['RETA']};if(v==='pay')return{path:['payroll',dateIn(f.name)||today()],src:'pay',pd:1};return P[v]?(v==='tsrf'?{path:P[v],src:v,as:'tasrofat.xlsx'}:{path:P[v],src:v}):null}
+function vAdd(list){list.forEach(function(x){var f=x.f;if(VFS.some(function(y){return y.f.name===f.name&&y.f.size===f.size}))return;var it={f:f,rel:x.rel,pl:vplace(f,x.rel)};VFS.push(it);if(!it.pl&&isSheetFile(f))vGuess(it)});vBuild()}
+/* CR-2026-429: ملف اسمه مش معروف: بنفتح أول صف فيه ونشوف أعمدته شبه أنهي مصدر. اللي يتعرف كده بيتأكد في «فحص الملفات» */
+function vGuess(it){if(!SH)return;xlsxLib().then(function(){return headsOf(it.f)}).then(function(H){if(it.pl)return;var best=null,bo=0;['tsrf','appts','reg'].forEach(function(id){['f','reg','tx'].forEach(function(k){var B=baseOf(id,k);Object.keys(B).forEach(function(S){Object.keys(H).forEach(function(n){var o=SH.overlap(B[S],H[n]);if(o>bo){bo=o;best=id}})})})});
+  if(best&&bo>=0.6){it.pl=vByChoice(best,it.f);it.f.__guess=1;vBuild();if(M)draw()}}).catch(function(){})}
+function vBuild(){var root=vdirH('الملفات اللي اخترتها');VFS.forEach(function(x){if(x.pl&&x.pl.path)vput(root,x.pl.path,x.f,x.pl.as)});DIR=VFS.length?root:null}
 /* قراية فولدر اتسحب (Chrome/Edge/Firefox/Safari) */
 function walkEntry(en,pre,out){return new Promise(function(ok){if(en.isFile){en.file(function(f){out.push({f:f,rel:pre.concat(f.name)});ok()},function(){ok()})}else if(en.isDirectory){var r=en.createReader(),all=[];var rd=function(){r.readEntries(function(es){if(!es.length){Promise.all(all.map(function(e){return walkEntry(e,pre.concat(en.name),out)})).then(ok)}else{all=all.concat(es);rd()}},function(){ok()})};rd()}else ok()})}
 function vDrop(dt){var items=dt.items?Array.from(dt.items):[],ents=items.map(function(i){return i.webkitGetAsEntry&&i.webkitGetAsEntry()}).filter(Boolean),out=[];
@@ -11374,7 +11478,7 @@ function vPanel(b){var box=document.createElement('div');box.className='tlu-drop
  dz.addEventListener('drop',function(e){e.preventDefault();dz.classList.remove('on');vDrop(e.dataTransfer).then(draw)});
  var vl=box.querySelector('.vl');if(VFS.length){var NM={};SRC.forEach(function(s){NM[s.id]=s.name});var h='<div class="vh">'+VFS.length+' ملف</div>';
   VFS.forEach(function(x,i){var pl=x.pl,lab=pl?(pl.src?NM[pl.src]:pl.path.join(' / ')):'';h+='<div class="vr'+(pl?'':' unk')+'"><span class="fn">'+esc(x.f.name)+'</span>'+(pl?'<span class="ok">✓ '+esc(lab)+'</span>'+(pl.pd?'<label class="pd">تاريخ التقرير <input type="date" data-pd="'+i+'" value="'+esc(pl.path[1])+'"></label>':''):'<select data-u="'+i+'">'+VOPT.map(function(o){return'<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select>')+'</div>'});
-  vl.innerHTML=h;vl.querySelectorAll('select[data-u]').forEach(function(s){s.onchange=function(){var x=VFS[+s.dataset.u];x.pl=s.value==='skip'?{path:null,skip:1}:vByChoice(s.value,x.f);vBuild();draw()}});
+  vl.innerHTML=h;vl.querySelectorAll('select[data-u]').forEach(function(s){s.onchange=function(){var x=VFS[+s.dataset.u];x.pl=s.value==='skip'?{path:null,skip:1}:vByChoice(s.value,x.f);if(x.pl&&x.pl.path)x.f.__pick=1;/* CR-2026-429: الاختيار بيتحفظ في قاموس المنصة مع النشر */vBuild();draw()}});
   vl.querySelectorAll('input[data-pd]').forEach(function(inp){inp.onchange=function(){var x=VFS[+inp.dataset.pd];if(inp.value)x.pl.path=['payroll',inp.value];vBuild()}});
   var unk=VFS.filter(function(x){return!x.pl}).length;if(unk)vl.insertAdjacentHTML('beforeend','<div class="warn" style="margin-top:8px">فيه '+unk+' ملف المنصة ما عرفتش نوعه. اختار نوعه من القايمة أو اختار «تجاهل».</div>')}
  b.appendChild(box);return box}
@@ -11395,11 +11499,11 @@ function draw(){var b=M&&M.querySelector('.body');if(!b)return;if(!MODE)MODE=win
  SRC.forEach(function(s){if(DO()&&!mine(s.plat))return;var x=ST[s.id]||{};var tag=!s.ready?'<span class="tag soon">قريبًا</span>':x.err?'<span class="tag miss">'+esc(x.err)+'</span>':x.changed?'<span class="tag new">✅ فيه تحديث</span>':x.file?'<span class="tag same">⏸ زي ما هو</span>':'<span class="tag same">…</span>';
   H+='<div class="row'+(s.ready?'':' off')+'"><input type="checkbox" data-id="'+s.id+'"'+(s.ready&&x.file?'':' disabled')+(x.sel?' checked':'')+' aria-label="'+esc(s.name)+'"><div><div class="n">'+esc(s.name)+' <small style="color:#94A3B8;font-weight:600">· '+PN[s.plat]+'</small></div><div class="m">'+
    (s.ready?(x.msg?esc(x.msg):x.file?((s.dir?x.files.length+' تقرير'+(x.nNew&&U0(s.id)?' · '+x.nNew+' جديد أو متعدّل':''):x.files&&x.files.length>1?x.files.length+' ملفات':'الملف: '+esc(s.path.join(' / ')))+' · آخر تعديل '+fmtT(x.mtime)+(x.last?' · آخر تحديث منشور من نسخة '+fmtT(x.last):' · لسه ما اتحدّثش من هنا')):esc(s.path.join(' / '))):'هيتضاف في المرحلة الجاية')+'</div></div>'+tag+'</div>'});
- H+='</div><div class="act"><button class="go run"'+(ST.busy?' disabled':'')+'>حدّث المختار</button><button class="rescan"'+(ST.busy?' disabled':'')+'>افحص تاني</button></div><div class="tlu-pg" hidden><div class="tlu-bar"><i></i></div><div class="tlu-pgt"><span class="st"></span><b class="pc">0%</b></div><div class="tlu-log"></div></div>';
- b.insertAdjacentHTML('beforeend',H);var cg=b.querySelector('.chg');if(cg)cg.onclick=function(){pickDir().then(scan).catch(function(){})};var sn=b.querySelector('.scn');if(sn)sn.onclick=scan;b.querySelector('.rescan').onclick=scan;
+ H+='</div><div class="act"><button class="go run"'+(ST.busy?' disabled':'')+'>حدّث المختار</button><button class="chkf"'+(ST.busy?' disabled':'')+'>افحص الملفات بس</button><button class="rescan"'+(ST.busy?' disabled':'')+'>افحص تاني</button></div><div class="tlu-pg" hidden><div class="tlu-bar"><i></i></div><div class="tlu-pgt"><span class="st"></span><b class="pc">0%</b></div><div class="tlu-log"></div></div>';
+ b.insertAdjacentHTML('beforeend',H);var cg=b.querySelector('.chg');if(cg)cg.onclick=function(){pickDir().then(scan).catch(function(){})};var sn=b.querySelector('.scn');if(sn)sn.onclick=scan;b.querySelector('.rescan').onclick=scan;b.querySelector('.chkf').onclick=checkOnly;
  b.querySelectorAll('input[data-id]').forEach(function(c){c.onchange=function(){ST[c.dataset.id].sel=c.checked}});b.querySelector('.run').onclick=run}
-function scan(){if(!DIR)return draw();return perm(DIR).then(function(p){if(p!=='granted')throw new Error('محتاج إذن قراءة المجلد');return getVault()}).then(function(V){var U0=(V.upd&&!V.upd.ct)?V.upd:{};UPD=U0;/* CR-2026-424: آخر تحديث لكل مصدر متسجّل كمان جوه بيانات المنصة نفسها (_m)، فالأدمن ومسؤول البيانات يشوفوا نفس الحالة */
-  return Promise.all(Object.keys(V.vault||{}).filter(mine).map(function(pl){return dec(V,pl).then(function(x){var mu=metaOf(x.d).upd;Object.keys(mu).forEach(function(id){if(!U0[id]||String(mu[id].at||'')>String(U0[id].at||''))U0[id]=mu[id]})}).catch(function(){})})).then(function(){return V})}).then(function(V){var U=UPD;
+function scan(){if(!DIR)return draw();GUESSF=[];return perm(DIR).then(function(p){if(p!=='granted')throw new Error('محتاج إذن قراءة المجلد');return getVault()}).then(function(V){var U0=(V.upd&&!V.upd.ct)?V.upd:{};UPD=U0;/* CR-2026-424: آخر تحديث لكل مصدر متسجّل كمان جوه بيانات المنصة نفسها (_m)، فالأدمن ومسؤول البيانات يشوفوا نفس الحالة */
+  return Promise.all(Object.keys(V.vault||{}).filter(mine).map(function(pl){return dec(V,pl).then(function(x){var mm=META[pl]=metaOf(x.d),mu=mm.upd;Object.keys(mu).forEach(function(id){if(!U0[id]||String(mu[id].at||'')>String(U0[id].at||''))U0[id]=mu[id]})}).catch(function(){})})).then(function(){return V})}).then(function(V){var U=UPD;
   return Promise.all(SRC.filter(function(s){return s.ready}).map(function(s){ST[s.id]={};if(s.plat&&!mine(s.plat)){ST[s.id]={err:'المنصة مقفولة حاليًا',msg:'المنصة دي مقفولة لحد إشعار تاني، فمش هتتحدّث'};return}return getFiles(s).then(function(fs0){var fs=s.simp?fs0.filter(function(f){return /^(sap|xl|dist|tpl)$/.test(f.__role)}):fs0,sig=fs.map(function(f){return f.name+':'+f.lastModified}).join('|'),mt=Math.max.apply(null,fs.map(function(f){return f.lastModified})),last=U[s.id]&&U[s.id].mtime,lsig=U[s.id]&&U[s.id].sig;
    var pf=U[s.id]&&U[s.id].files,nNew=s.dir?fs.filter(function(f){return!pf||pf[f.name]!==f.lastModified}).length:0;
    var inOld=function(){var M={};String(lsig||'').split('|').forEach(function(x){M[x]=1});return fs.every(function(f){return M[f.name+':'+f.lastModified]})};ST[s.id]={files:fs0,file:fs0[0],mtime:mt,sig:sig,last:last,nNew:nNew,changed:s.dir?(!pf||nNew>0):(!last||(lsig?(s.simp?!inOld():String(lsig).split('|').sort().join('|')!==sig.split('|').sort().join('|')):mt!==last))};ST[s.id].sel=ST[s.id].changed}).catch(function(e){var nf=/مش موجود|مفيش/.test(e.message);ST[s.id]=DIR&&DIR.__v&&nf&&!s.simp?{err:'مش موجود في الملفات',msg:'ما اخترتش ملفات للمصدر ده المرة دي'}:{err:nf?'ملف ناقص':'مش قادر أقرا الملف',msg:e.message}})}))})
@@ -11421,6 +11525,9 @@ function review(b,applied,BEFORE,plats,P){var G=window.TL_DGUARD;if(!G)return Pr
   P(70,blocked?'⛔ حارس البيانات وقّف النشر. راجع الملاحظات فوق.':all.warns.length?'⚠ فيه ملاحظات. راجع «قبل وبعد» فوق واختار.':'✓ الأرقام شكلها سليم. راجع «قبل وبعد» فوق واختار.',blocked?'bad':'ok');try{box.scrollIntoView({block:'nearest'})}catch(e){}
   okb.onclick=function(){box.querySelectorAll('button,input').forEach(function(x){x.disabled=true});if(blocked)window.TL_LOG&&window.TL_LOG('data_guard_override',all.stops.length+' stop');ok()};
   nob.onclick=function(){box.remove();no(new Error('اتلغى قبل النشر، ومفيش حاجة اتنشرت'))}})}
+/* «افحص الملفات بس»: نفس الفحص من غير حساب ولا نشر */
+function checkOnly(){var ids=SRC.filter(function(s){return ST[s.id]&&ST[s.id].sel&&ST[s.id].file}).map(function(s){return s.id});if(!ids.length||ST.busy)return;var b=M.querySelector('.body'),old=b.querySelector('.tlu-chk');if(old)old.remove();var pg=b.querySelector('.tlu-pg');pg.hidden=false;var stE=pg.querySelector('.st');ST.busy=1;
+ xlsxLib().then(function(){return precheck(ids,b,function(v,t){if(t)stE.textContent=t},true)}).catch(function(e){stE.textContent='✕ '+(e&&e.message||e)}).then(function(){ST.busy=0})}
 function run(){var ids=SRC.filter(function(s){return ST[s.id]&&ST[s.id].sel&&ST[s.id].file}).map(function(s){return s.id});if(!ids.length)return;
  ST.busy=1;var b=M.querySelector('.body');b.querySelectorAll('button,input').forEach(function(x){x.disabled=true});var pg=b.querySelector('.tlu-pg');pg.hidden=false;var bar=pg.querySelector('.tlu-bar i'),stE=pg.querySelector('.st'),pcE=pg.querySelector('.pc'),lg=pg.querySelector('.tlu-log');
  function P(v,t,cls){bar.style.width=v+'%';pcE.textContent=Math.round(v)+'%';if(t){stE.textContent=t;lg.insertAdjacentHTML('beforeend','<div class="'+(cls||'')+'">'+esc(t)+'</div>')}}
@@ -11428,13 +11535,16 @@ function run(){var ids=SRC.filter(function(s){return ST[s.id]&&ST[s.id].sel&&ST[
  P(3,'بيجهّز أدوات القراءة…');REPORT=null;HSAVE=null;var wperm=ids.indexOf('simp')>=0?DIR.requestPermission({mode:'readwrite'}).catch(function(){return'denied'}):Promise.resolve('n/a');
  wperm.then(function(wp){ST.wp=wp;return xlsxLib()}).then(function(){P(10,'بيقرا آخر نسخة منشورة…');return getVault()}).then(function(v){V=v;
   var need={};ids.forEach(function(id){need[SRC.filter(function(s){return s.id===id})[0].plat]=1});
-  return Promise.all(Object.keys(need).map(function(pl){return dec(V,pl).then(function(x){plats[pl]=x;BEFORE[pl]=JSON.parse(JSON.stringify(x.d))})}))}).then(function(){
+  return Promise.all(Object.keys(need).map(function(pl){return dec(V,pl).then(function(x){plats[pl]=x;META[pl]=metaOf(x.d);BEFORE[pl]=JSON.parse(JSON.stringify(x.d))})}))}).then(function(){P(13,'بيفحص شكل الملفات…');return precheck(ids,b,P)}).then(function(){
   var n=ids.length,i=0;return ids.reduce(function(pr,id){return pr.then(function(){var s=SRC.filter(function(z){return z.id===id})[0];P(18+i/n*50,'بيحسب: '+s.name+'…');
-   return PROC[id](ST[id].file,plats[s.plat].d,ST[id].files||[ST[id].file],function(t){P(18+(i+.5)/n*50,t)}).then(function(r){i++;applied.push([s.plat,r.keys]);if(r.note)notes.push({plat:s.plat,text:r.note});checks.push([s.plat,r.check]);V.upd=V.upd||{};V.upd[id]={mtime:ST[id].mtime,sig:ST[id].sig,at:new Date().toISOString()};if(r.files)V.upd[id].files=r.files;else if(s.dir&&ST[id].files){var fm={};ST[id].files.forEach(function(f){fm[f.name]=f.lastModified});V.upd[id].files=fm}P(18+i/n*50,'✓ خلص: '+s.name,'ok')})})},Promise.resolve())}).then(function(){
+   ACTIVE=MAPS[id]&&(Object.keys(MAPS[id].sheetMap).length||Object.keys(MAPS[id].colMap).length)?MAPS[id]:null;
+   return PROC[id](ST[id].file,plats[s.plat].d,ST[id].files||[ST[id].file],function(t){P(18+(i+.5)/n*50,t)}).then(function(r){ACTIVE=null;return r},function(e){ACTIVE=null;throw e}).then(function(r){i++;applied.push([s.plat,r.keys]);if(r.note)notes.push({plat:s.plat,text:r.note});checks.push([s.plat,r.check]);V.upd=V.upd||{};V.upd[id]={mtime:ST[id].mtime,sig:ST[id].sig,at:new Date().toISOString()};if(r.files)V.upd[id].files=r.files;else if(s.dir&&ST[id].files){var fm={};ST[id].files.forEach(function(f){fm[f.name]=f.lastModified});V.upd[id].files=fm}P(18+i/n*50,'✓ خلص: '+s.name,'ok')})})},Promise.resolve())}).then(function(){
   P(70,'حارس البيانات بيراجع الأرقام قبل النشر…');return review(b,applied,BEFORE,plats,P).then(function(){
   /* CR-2026-424: سجل التحديث جوه بيانات المنصة (متشفّر بمفتاحها): مين حدّث وإمتى وأنهي مصادر، وآخر حالة لكل مصدر */
   var at=new Date().toISOString();Object.keys(plats).forEach(function(pl){var d=plats[pl].d,m=metaOf(d),mineIds=ids.filter(function(id){return SRC.filter(function(z){return z.id===id})[0].plat===pl});
-    mineIds.forEach(function(id){if(V.upd&&V.upd[id])m.upd[id]=V.upd[id]});m.log.unshift({at:at,by:who(),src:mineIds,notes:notes.filter(function(n){return n.plat===pl}).map(function(n){return n.text}),via:DO()?'do':'admin'});m.log=m.log.slice(0,30);d._m=JSON.stringify(m)});
+    /* CR-2026-429: شكل الملفات اللي نجح والأسماء اللي اتأكدت بيتحفظوا مع بيانات المنصة، والأعمدة الجديدة بتتكتب في السجل */
+    var newsN=[];mineIds.forEach(function(id){var L=LEARN[id];if(!L)return;m.shape=m.shape||{};Object.keys(L.shape).forEach(function(k){m.shape[k]=Object.assign(m.shape[k]||{},L.shape[k])});m.dict=m.dict||{};var D=m.dict[id]=m.dict[id]||{};['f','s','n'].forEach(function(t){if(Object.keys(L.dict[t]).length)D[t]=Object.assign(D[t]||{},L.dict[t])});Object.keys(L.dict.c).forEach(function(S){D.c=D.c||{};D.c[S]=Object.assign(D.c[S]||{},L.dict.c[S])});if(!Object.keys(D).length)delete m.dict[id];if(L.news.length){newsN.push('أعمدة جديدة في الملفات: '+L.news.slice(0,8).join('، ')+'.');window.TL_LOG&&window.TL_LOG('data_new_column',id+' · '+L.news.length)}});
+    mineIds.forEach(function(id){if(V.upd&&V.upd[id])m.upd[id]=V.upd[id]});m.log.unshift({at:at,by:who(),src:mineIds,notes:notes.filter(function(n){return n.plat===pl}).map(function(n){return n.text}).concat(newsN),via:DO()?'do':'admin'});m.log=m.log.slice(0,30);d._m=JSON.stringify(m)});
   P(72,'بيشفّر البيانات…');return Promise.all(Object.keys(plats).map(function(pl){return enc(plats[pl].k,plats[pl].d).then(function(e){V.vault[pl]=e})}))})}).then(function(){
   P(80,'بيتأكد إن البيانات المشفّرة سليمة…');return Promise.all(checks.map(function(c){return dec(V,c[0]).then(function(x){if(!c[1](x.d))throw new Error('التحقق فشل، ومفيش حاجة اتنشرت')})}))}).then(function(){
   var now=new Date();V.built=now.toISOString();V.notices=(V.notices||[]).concat(notes.map(function(n,i){return{id:'n'+(now.getTime()+i),plat:n.plat,type:'data',at:now.toISOString(),text:n.text}})).slice(-60);
@@ -11530,11 +11640,16 @@ function css(){if(document.getElementById('tldc-css'))return;var s=document.crea
  '.tldc-chip.ap{background:#E3EAFB!important;color:#14306A!important}.tldc-pend{background:#FFF6DD;border:1px solid #EBCB73;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:13.5px;color:#5A3F00}.tldc-rej{background:#FDECEE;border:1px solid #F0B4BA;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:13.5px;color:#8A1620}'+
  '.tldc-rvb,.tldc-apok{margin-top:8px;border:0;background:#14306A;color:#fff;border-radius:9px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer}.tldc-rv{margin-top:10px;background:#fff;border-radius:8px;padding:10px;color:#1E293B}.tldc-rv table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px;font-variant-numeric:tabular-nums}.tldc-rv caption{text-align:start;font-weight:800;color:#14306A;padding-bottom:3px}.tldc-rv th,.tldc-rv td{padding:3px 4px;text-align:start;border-bottom:1px solid #EEF2F7}'+
  '.tldc-stop{background:#FDECEE;color:#8A1620;border-radius:8px;padding:8px 10px;margin-bottom:8px}.tldc-warn{background:#FFF6E0;color:#7A5200;border-radius:8px;padding:8px 10px;margin-bottom:8px}.tldc-lb{display:block;font-size:13px;font-weight:700;color:#334155;margin:10px 0 0}.tldc-lb select,.tldc-lb input,.tldc-lb textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;border:1px solid #C9D4E6;border-radius:8px;padding:7px 9px;font:inherit;font-weight:400;background:#fff}.tldc-ck{display:block;font-size:13px;margin:10px 0 0}.tldc-note{background:#F1F5FB;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13px}.tldc-note p{margin:4px 0 0;white-space:pre-wrap}'+
+ '.tldc-del{border:1px solid #C9D4E6;background:#fff;color:#8A1620;border-radius:7px;padding:2px 8px;font:inherit;font-size:12px;cursor:pointer;margin-inline-start:6px}'+
  '#tldc-btn{font-weight:800}@media(max-width:560px){.tldc{padding:14px 12px 50px}.tldc-top{flex-wrap:wrap}.tldc-go button{width:100%}}';
  document.head.appendChild(s)}
 function close(){if(M&&!BUSY){M.remove();M=null;document.removeEventListener('keydown',onKey)}}
 function onKey(e){if(e.key==='Escape'&&!document.querySelector('.tlu-bg'))close()}
 function srcOf(p){var L=(window.__TLU&&window.__TLU.sources)?window.__TLU.sources():[];return L.filter(function(s){return s.plat===p&&s.ready})}
+function dictRows(D){var o=[];Object.keys(D||{}).forEach(function(id){var d=D[id]||{};Object.keys(d.f||{}).forEach(function(k){o.push({kind:'ملف',from:k,to:d.f[k],path:[id,'f',k]})});Object.keys(d.n||{}).forEach(function(k){o.push({kind:'ملف (اختيار يدوي)',from:k,to:id,path:[id,'n',k]})});Object.keys(d.s||{}).forEach(function(k){o.push({kind:'شيت',from:k,to:d.s[k],path:[id,'s',k]})});Object.keys(d.c||{}).forEach(function(S){Object.keys(d.c[S]).forEach(function(k){o.push({kind:'عمود',from:k,to:d.c[S][k],path:[id,'c',S,k]})})})});return o}
+function delDict(st,c,i){var p=st.p,msg=c.querySelector('[data-dmsg]'),e=dictRows(st.m.dict)[i];if(!e)return;if(!(window.TL_DF_CAN&&window.TL_DF_CAN(p))){msg.className='tldc-msg bad';msg.textContent='محتاج مفتاح توقيع البيانات. انشر المستخدمين مرة وسجّل دخول تاني.';return}
+ msg.className='tldc-msg';msg.textContent='بيمسح…';BUSY=true;openBox(p,(window.TL_VAULT||{})[p]).then(function(d){var m=metaOf(d),o=m.dict||{},q=e.path,x=o[q[0]]||{};if(q[1]==='c'){if(x.c&&x.c[q[2]])delete x.c[q[2]][q[3]]}else if(x[q[1]])delete x[q[1]][q[2]];d._m=JSON.stringify(m);return sealBox(p,d)}).then(function(nb){return window.TL_DF_PUBLISH(p,nb)}).then(fresh)
+  .then(function(){BUSY=false;msg.className='tldc-msg good';msg.textContent='✓ اتمسح. المرة الجاية الاسم ده هيتسأل عنه تاني.';setTimeout(draw,1000)},function(er){BUSY=false;msg.className='tldc-msg bad';msg.textContent='✕ '+(er&&er.message||er)})}
 function canAp(st){return !!(st.pend&&st.role&&st.role.approver&&(st.role.admin||!st.pend.mine))}
 function card(st){var p=st.p,nm=PN[p]||p,lab={ok:'محدّثة',due:'ميعاد تحديثها جه',late:'متأخرة',unk:'لسه ما اتحدّثتش من هنا'}[st.lvl||'unk'];
  if(st.err||st.none)return'<section class="tldc-card" data-p="'+p+'"><h2>'+esc(nm)+' <span class="tldc-chip">مش متاحة</span></h2><p class="tldc-by">مقدرتش أقرا بيانات المنصة دي بمفتاحك. اطلب من الإدارة تنشر المستخدمين.</p></section>';
@@ -11546,6 +11661,8 @@ function card(st){var p=st.p,nm=PN[p]||p,lab={ok:'محدّثة',due:'ميعاد 
  /* دليل التحديث: اللي المنصة محتاجاه من الملفات، وملاحظات الإدارة للمسؤول (جوه بيانات المنصة، متشفّرة بمفتاحها) */
  h+='<details class="tldc-guide"><summary>دليل التحديث'+(src.length?' ('+src.length+' ملف)':'')+'</summary><ul>'+src.map(function(s){return'<li>'+esc(s.name)+(s.hint?'<br><small>'+esc(s.hint)+'</small>':'')+(s.path?'<br><small dir="ltr">'+esc(s.path.join(' / '))+'</small>':'')+'</li>'}).join('')+'</ul>'+
    (st.m.guide?'<div class="tldc-note"><b>ملاحظات الإدارة</b><p></p></div>':'')+(isAdm()?'<label class="tldc-lb">ملاحظات للمسؤول (خطوات تصدير الملفات، مواعيد، أي تنبيه)<textarea data-guide="'+p+'" rows="4"></textarea></label><button type="button" class="tldc-back" data-gsave="'+p+'">احفظ الملاحظات</button><div class="tldc-msg" data-gmsg="'+p+'" role="status"></div>':'')+'</details>';
+ /* CR-2026-429: قاموس المنصة: الأسماء المكتوبة بشكل مختلف اللي اتأكدت قبل كده (ملفات، شيتات، أعمدة). الإدارة تقدر تمسح أي واحد */
+ var DE=dictRows(st.m.dict);if(DE.length)h+='<details class="tldc-dict"><summary>قاموس المنصة ('+DE.length+')</summary><ul>'+DE.map(function(e,i){return'<li>'+e.kind+': «<bdi>'+esc(e.from)+'</bdi>» بيتقري «<bdi>'+esc(e.to)+'</bdi>»'+(isAdm()?' <button type="button" class="tldc-del" data-dict="'+p+'" data-i="'+i+'">امسح</button>':'')+'</li>'}).join('')+'</ul><div class="tldc-msg" data-dmsg="'+p+'" role="status"></div></details>';
  if(isAdm())h+='<details class="tldc-set"><summary>⚙ إعدادات المنصة</summary><label class="tldc-lb">بتتحدّث كل<select data-every="'+p+'">'+[[1,'يوم'],[7,'أسبوع'],[14,'أسبوعين'],[30,'شهر']].map(function(o){return'<option value="'+o[0]+'"'+(cfg.every===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'+
    '<label class="tldc-lb">يوم التحديث (للأسبوعي)<select data-day="'+p+'"><option value="">من غير يوم محدد</option>'+DAYS.map(function(d,i){return'<option value="'+i+'"'+(cfg.day===i?' selected':'')+'>'+d+'</option>'}).join('')+'</select></label>'+
    '<label class="tldc-ck"><input type="checkbox" data-appr="'+p+'"'+(cfg.appr?' checked':'')+'> تحديثات مسؤولي البيانات تستنى اعتماد قبل ما توصل للمستخدمين</label><button type="button" class="tldc-back" data-ssave="'+p+'">احفظ الإعدادات</button><div class="tldc-msg" data-smsg="'+p+'" role="status"></div></details>';
@@ -11561,7 +11678,7 @@ function draw(){if(!M)return;var body=M.querySelector('.tldc-body'),ps=plats();b
   body.querySelector('.tldc-run').onclick=function(){if(window.TL_UPDATE)window.TL_UPDATE.open()};
   body.querySelectorAll('[data-back]').forEach(function(b){b.onclick=function(){history(b.dataset.back)}});
   L.forEach(function(st){if(st.err||st.none)return;var c=body.querySelector('.tldc-card[data-p="'+st.p+'"]');if(!c)return;var np=c.querySelector('.tldc-note p');if(np)np.textContent=st.m.guide;var ta=c.querySelector('[data-guide]');if(ta)ta.value=st.m.guide||'';
-    var rb=c.querySelector('[data-rv]');if(rb)rb.onclick=function(){review(st)};var gs=c.querySelector('[data-gsave]');if(gs)gs.onclick=function(){saveGuide(st,c)};var ss=c.querySelector('[data-ssave]');if(ss)ss.onclick=function(){saveSet(st,c)};
+    var rb=c.querySelector('[data-rv]');if(rb)rb.onclick=function(){review(st)};c.querySelectorAll('[data-dict]').forEach(function(db){db.onclick=function(){delDict(st,c,+db.dataset.i)}});var gs=c.querySelector('[data-gsave]');if(gs)gs.onclick=function(){saveGuide(st,c)};var ss=c.querySelector('[data-ssave]');if(ss)ss.onclick=function(){saveSet(st,c)};
     var ev=c.querySelector('[data-every]'),dy=c.querySelector('[data-day]');if(ev&&dy){var sync=function(){dy.disabled=ev.value!=='7';if(dy.disabled)dy.value=''};ev.onchange=sync;sync()}})})}
 function fresh(){return(window.TL_FETCH_VAULT?window.TL_FETCH_VAULT().then(function(v){window.TL_VAULT=v.__dv||v.vault}):Promise.resolve()).catch(function(){})}
 /* CR-2026-426: مراجعة التحديث المستني: «قبل وبعد» بين المنشور والمستني، وبعدها اعتماد أو رفض بسبب */
@@ -11625,7 +11742,7 @@ window.TL_DATACENTER={can:can,label:label,open:open,close:close,state:state,plat
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612192252',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612200027',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
