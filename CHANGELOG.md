@@ -2,6 +2,16 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-429 · File, sheet and column names written differently; a missing or a new column (app 202612200027)
+- **Date:** 2026-12-20 · **Class:** Major (how source files are read; new fields inside the platform's encrypted box, no key, no top-level schema) · **IDs:** FR-DATA-24, FR-DATA-25 (new), RISK-49 (amended), data model, runbook §1a · **Request:** the owner, 20 December: «أوقات اسم الملف بيجي غلط أو اسم الشيت جوه الاكسيل غلط سواء حروف أو طريقة كتابة … ولو بيان زاد أو نقص عاوز ليه معالجة» («عمود أو خانة مش قيم أرقام»).
+- **Before:** names were matched letter for letter; a different spelling stopped the update with a general message, and a column that disappeared or appeared was only noticed if the computing failed.
+- **Changed:**
+  - `web/tl_shape.js` (new): evening out of names, closest-name matching, inspection of a file's sheets and headings against the recorded shape, evening the names out inside the workbook, a wrapper around the Excel reader.
+  - `web/tl_update_center.js`: «فحص الملفات قبل التحديث» before computing and «افحص الملفات بس»; guesses must be ticked; missing columns named with a decision; new columns reported and written in the update log; the confirmed maps applied while each source is computed, also inside the Facilitation worker; the recorded shape and the dictionary saved in `_m` at publish; folder and file names tolerant in the device-folder mode; in the dropped-files mode a remembered or close name, and an unknown Excel file recognised by its columns (to confirm); a file type picked by hand is remembered.
+  - `web/tl_datacenter.js`: «قاموس المنصة» in each card, with «امسح» for the admin. `web/etl_tsrf_daily.js`: the expected headings exposed for the built-in shape.
+- **Limits:** Excel and CSV only; PDF and PowerPoint reports are read from the page layout (file names only). The Facilitation and registration files get their column check from the second update on (their shape is recorded at the first). A new column is not shown on dashboards by itself.
+- **Checks:** `tools/test_shape.js` (new, 23), `server/test_dc_shape.py` (new, 15, in a browser with Excel files made in the page: guesses confirmed, published, remembered, missing columns, missing sheet, the dictionary listed), `server/test_datacenter.py` (28), `server/test_dc_approval.py` (24), `server/test_dc_online.py` (14), `server/test_gate.py`, the platform walk (97 + 75 steps): see the release note. Not checked: the owner's real weekly files (only made-up files with the Transactions daily layout were used), the Facilitation worker with real SAP files, the device-folder mode in a real browser folder.
+
 ## CR-2026-428 · A «مركز البيانات» work group in the admin screen (app 202612192252)
 - **Date:** 2026-12-19 · **Class:** Minor (admin screen; one optional mark inside `access.groups`, no key, no new trust) · **IDs:** FR-ADM-26 (new), data model, runbook §1a · **Request:** the owner, 19 December: «عاوز اعمل مجموعة عمل جديدة اسمها مركز البيانات … متخصصة في تحديث البيانات فقط واقدر وانا ادمن … احط صلاحيات المستخدم هيعمل تحديث لانهي منظومة فقط او كل المنظومات».
 - **Before:** a group needed at least one dashboard platform, so a group of updaters only could not be made; the data owner role was set user by user under any group.

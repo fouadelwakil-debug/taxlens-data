@@ -61,6 +61,7 @@ vault.json
 ├── layout       (optional) layout settings
 │   (each vault.<plat> box may carry z:1 = JSON gzipped before AES-GCM; readers accept both, CR-2026-035)
 │   (the decrypted box of any platform may hold `_m`, a JSON string: { v:1, upd: { <sourceId>: { mtime, sig, at, files? } }, log: [ { at, by, src: [sourceIds], notes: [text], via: 'do'|'admin'|'rollback' } ] (last 30), guide?: the admin's note for the data owner (CR-2026-427) }: the update log of that platform. The app reads it into memory as `TL_DMETA.<plat>` and does not show it as data; ADR-0040)
+│   (since CR-2026-429 `_m` may also hold `shape`: { "<sourceId>:<kind>": { <sheet or '*' for the first sheet>: [column headings at the last successful update] } } and `dict`: { <sourceId>: { f: { <evened-out actual file name>: <expected name> }, n: { <evened-out name without digits>: 1 } (a file type picked by hand), s: { <actual sheet>: <expected> }, c: { <sheet>: { <actual heading>: <expected> } } } }: names confirmed by a user; headings and names only, no figures)
 │   (the decrypted simp box may hold `_ik`: the HMAC key of the blind index, kept from before the first rotation so lookup ids stay the same; the app reads it into memory as `TL_IKEYS.simp` and does not show it as data, ADR-0024)
 ├── goals        (optional) national goal per system, each {iv, ct} encrypted with that platform's key (ADR-0010)
 ├── logUrl       Apps Script endpoint for the activity log ('' = off)

@@ -2,6 +2,13 @@
  "note": "One plain Egyptian-Arabic line per published change, newest first, for the owner's control panel (CR-2026-405). Titles only: no figures, no names, no secrets. on: app (a new platform version, v = its number), server, tablet, tools.",
  "updates": [
   {
+   "v": "202612200027",
+   "cr": "CR-2026-429",
+   "d": "2026-12-20",
+   "on": "app",
+   "ar": "التحديث بقى بيقبل اسم الملف أو الشيت أو العمود لو مكتوب بشكل مختلف (بتأكيد منك أول مرة)، وبينبّه لو عمود ناقص أو جديد، وزرار «افحص الملفات بس»، وقاموس لكل منصة"
+  },
+  {
    "v": "202612192252",
    "cr": "CR-2026-428",
    "d": "2026-12-19",
