@@ -7,6 +7,7 @@ All tax data is published as **encrypted JSON files** in `fouadelwakil-debug/tax
 | Path | Encrypted | Written by | Read by | Notes |
 |---|---|---|---|---|
 | `version.json` | No | Admin release / force update | Portal, app | `{v: "YYYYMMDDHHmm", force: bool, sha}` |
+| `tablet-code.json` + `.sig` | No (names and SHA-256 hashes only; signed) | The `tablet-code` workflow on each change to the tablet's programs (CR-2026-419, ADR-0037) | The PC (to decide whether to send its programs), the tablet's fixed starter | `{kind: "tablet-code", v: "YYYYMMDDHHmm", files: {<name>: <sha256>}}`; `.sig` = base64 r‖s, ECDSA P-256 over the file's bytes, the platform's signing key |
 | `updates.json` | No (titles only) | Written with each change (CR-2026-405) | Control panel on the owner's PC | `{note, updates: [{v, cr, d: "YYYY-MM-DD", on: app/server/tablet/tools, ar}]}`: one Arabic line per change, newest first; no figures, names or secrets |
 | `app.html`, `app-v2.html` | No (code) | Build | Portal | Currently identical files; portal picks one by `tl_ui` |
 | `vault.json` | Partly (see §2) | Admin publish | App | Access list + platform data + settings |

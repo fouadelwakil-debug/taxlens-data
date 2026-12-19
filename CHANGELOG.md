@@ -2,6 +2,22 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-419 · The tablet's programs updated inside the signed package (server, tablet app; one last app file)
+- **Date:** 2026-12-19 · **Class:** Architectural (code signing and a new trust path for programs; a new published file; the release workflows) · **IDs:** ADR-0037 (new), ADR-0030 (amended), RISK-44 (new), data model · **Request:** in the review of 19 December the owner approved moving the tablet's programs into the package («أنا موافق علي كل المقترحات»), was told it needs one last app file, and said «تمام كمل».
+- **Changed:**
+  - `server/boot.js` (new, inside the app file only): the fixed starter of ADR-0037 (install from the waiting room, checks at every start, three early stops and the set is dropped).
+  - `server/tablet-code.js` (new): the list of programs, its version from git, signature check, and `manifest` / `check` commands.
+  - `server/tablet-pack.js`: a `code/<name>` path in the package (the PC's server folder there, `private/code-in/` on the tablet); the PC adds the list and the programs only for a tablet that said it takes them, with a list signed by a key of the start page, and only when its own programs are the listed ones (`codeState`); the answer carries `cap`, `cv`, `cb`; the history counts programs as their own kind.
+  - `server/sync-from-github.js`: `tablet-code.json` and its `.sig` are part of the published copy.
+  - `server/tablet-app.js`: its status says which programs run.
+  - `server/control.js`, `server/control.html`: the tablet's card shows «برامجه: <version>»; «فحص شامل» names a PC whose programs are not the published ones, a list that fails its signature, and a tablet still on older programs.
+  - `server/android-app/`: `make-assets.js` packs `boot.js`, `tablet-code.js`, `code.json` (version and list) and `code-keys.json` (the start page's public keys); `NodeRunner.java` starts `boot.js`.
+  - `.github/workflows/tablet-code.yml` (new): on a change to one of the programs, writes, signs (release key), checks against the start page's keys and publishes `tablet-code.json` and `.sig`.
+- **Checks:** `design/tablet-app/tests/t_code.py` (new, 27 checks): no failure. `tools/run_all_tests.sh --quick`: every test passed (the server and panel tests, `test_tablet`, every tablet, mail and drive test, `t_app` and `t_cycle` on the programs the new app file carries).
+- **Not checked:** the new app file on a real tablet; the first signed list (it is made by the workflow on this push); the PC (not reachable today: its server files and the app file go there when it is back).
+- **Owner action:** install the new `TaxLens.apk` on each tablet once, over the earlier one.
+- **Docs:** ADR-0037, ADR-0030, threat model RISK-44, architecture, data model, runbook, `updates.json`.
+
 ## CR-2026-418 · «فحص شامل» in the server control panel (server only)
 - **Date:** 2026-12-19 · **Class:** Minor (one read-only function of the control panel; no app, tablet-app, key, vault-schema or deployment change; no new outside address: the published vault's number is read from the same public address as `version.json`) · **IDs:** ADR-0028 (unchanged) · **Request:** after the full review of 19 December the owner approved every suggestion («أنا موافق علي كل المقترحات»), then «نفّذ وانشر».
 - **Changed:**
