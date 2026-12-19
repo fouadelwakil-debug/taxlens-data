@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612151700`.
+Priority: all listed requirements are **implemented** in build `202612191730`.
 
 
 ## Portal
@@ -70,6 +70,7 @@ Priority: all listed requirements are **implemented** in build `202612151700`.
 |---|---|---|
 | **FR-UX-70** | «اسأل عن بياناتك» shall not be offered to any user, on the home screen or in any system: not in the top bar, as a floating button, in a system's toolbar, in the side rail or in the phone sheet; the phone's search button no longer names it. The assistant's code stays (ASK_OFF) so it can return. The interactive map's own question box is not part of it. | Sign in on a desktop in each design and on a phone, open the home screen and the four systems: no visible control names «اسأل البيانات» (design/ui-391/tests/t_391.py) |
 | **FR-UX-71** | The «موجز القيادة» card shall not be drawn for any user, in Transactions (leadership page) or in Facilitation (overview); the facts it was written from stay available to the stories. The code stays so it can return. | Open the leadership page of Transactions and the overview of Facilitation: no card titled «موجز القيادة» |
+| **FR-UX-72** | The greeting after sign-in and the daily summary shall appear only on the home screen; when the user has already opened a system or the admin screen they shall wait for the home screen (the greeting up to a minute, the summary up to 10 minutes) and never cover another screen. | Sign in and open the admin screen within 2 s: no greeting covers it for 16 s; go back home: the greeting shows (CR-2026-416) |
 
 ## Access
 

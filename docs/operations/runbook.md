@@ -16,7 +16,7 @@ Automatic since 2026-12-11 (ADR-0020). Works the same from a phone or a computer
 
 0. Work only in the private source repo `fouadelwakil-debug/taxlens-src`. Before any edit, run `tools/verify_build.sh <published app.html>` and confirm it prints `IDENTICAL`.
 1. Change the source, bump `var MY='YYYYMMDDHHmm'` in `web/tl_version.js` (later than the published version), build and test locally.
-2. Push to `main` of `taxlens-src` (put `[urgent]` in the commit message to publish with `force:true`). The `release` workflow builds `app.html` with the same inputs as `verify_build.sh`, syntax-checks it, walks every platform of a test build in Chromium (`tools/ci_test.sh`; any page error or CSP block stops the release, CR-2026-341), runs `check_docs.py` against it, signs `app.html` and `app-v2.html` with the CI key, verifies the signatures against the portal's `PUBKEYS`, commits app + `.sig` + `lib/` to `taxlens-data`, then commits `version.json` pinned to that commit.
+2. Push to `main` of `taxlens-src` (put `[urgent]` in the commit message to publish with `force:true`). The `release` workflow builds `app.html` with the same inputs as `verify_build.sh`, syntax-checks it, walks every platform of a test build in Chromium, then opens the admin screen and the studio through their own buttons (`tools/ci_test.sh`; a button it cannot find fails the release, CR-2026-416; any page error or CSP block stops the release, CR-2026-341), runs `check_docs.py` against it, signs `app.html` and `app-v2.html` with the CI key, verifies the signatures against the portal's `PUBKEYS`, commits app + `.sig` + `lib/` to `taxlens-data`, then commits `version.json` pinned to that commit.
 3. Check that the two commits by "TAX Lens release" appeared in `taxlens-data`. If they did not, open the Actions tab of `taxlens-src` (`release` run) for the reason.
 4. Then commit the docs (requirements, `check_docs.py --generate`, CHANGELOG with the CR) to `taxlens-data` and confirm the docs-check passed.
 5. When a change adds or changes a library (a new file name under `lib/`), copy the file from the build (or from `taxlens-data/lib/` after the release) to `lib/` of `etax-taxlens/etax-taxlens.github.io` in the same change; the release stops with «is not on the portal» until it is there (CR-2026-367, ADR-0026).
@@ -94,6 +94,8 @@ Data already published under the old key stays readable in Git history to anyone
 | Data freshness alert on home screen | Daily |
 | GitHub commits list (only expected publishes) | Weekly |
 | `check_docs.py` | Every release |
+| «فحص شامل» in the server control panel (CR-2026-418): every line green, or press what each line says | Weekly, and after any trouble |
+| `tools/run_all_tests.sh` in `taxlens-src` (CR-2026-417): every local test on made-up files, with a summary; `--quick` leaves out the platform walk | Before a release that touches the server, the tablet app or the drive |
 | Bundle size (< 5.5 MB alert) | Every release |
 
 ## Transactions weekly source (CR-2026-386)

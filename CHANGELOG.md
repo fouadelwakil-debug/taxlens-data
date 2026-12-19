@@ -2,6 +2,36 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-418 · «فحص شامل» in the server control panel (server only)
+- **Date:** 2026-12-19 · **Class:** Minor (one read-only function of the control panel; no app, tablet-app, key, vault-schema or deployment change; no new outside address: the published vault's number is read from the same public address as `version.json`) · **IDs:** ADR-0028 (unchanged) · **Request:** after the full review of 19 December the owner approved every suggestion («أنا موافق علي كل المقترحات»), then «نفّذ وانشر».
+- **Changed:**
+  - `server/control.js`: `/api/health` (session only). It reads, and changes nothing: the server answering (or slow); the platform here against the published version; the signature of `app.html` and `app-v2.html` here against the keys of the start page here; the vault number here against the published one; the last automatic sync; each paired tablet's last answer, a failed sending, refused answers this week and pairings that do not open; whether this copy is the standby; free disk space; the age of the last backup; today's wrong sign-ins and failed saves. One line each in Arabic and English, problems first, each with the press that fixes it. Tablets are named by the name the owner gave them; no mailbox, password, key or code is in the answer. The panel log records `HEALTH bad=<n> warn=<n>`.
+  - `server/control.html`: «فحص شامل» in the top bar opens the list; «افحص تاني» runs it again. Arabic and English.
+- **Checks:** `server/test_control.py`: no failure; new checks: refused without a session, at least six lines, every line with a state and both languages, problems first, nothing secret in the answer, the tablets listed, the dialog opens from the top bar, sums up and closes. On a copy of the published site (published app, vault and start page, with the real version address): version, signature and data «ok» (202612151700, vault 33); one added byte in `app.html` turns the signature line to «bad».
+- **Not checked:** on the owner's PC (Windows; free space is read with `fs.statfsSync` and left out where that Node has none).
+- **Docs:** runbook (§7, control panel), `updates.json`.
+
+## CR-2026-417 · Every local test with one command; the stale tests fixed (tests only)
+- **Date:** 2026-12-19 · **Class:** Minor (test tools only; nothing the owner or a user runs changes) · **IDs:** RISK-06 (unchanged) · **Request:** the review of 19 December found tests that no longer ran by themselves; approved with the other suggestions.
+- **Found:** `server/test_server.py` was written before the sign-in gate and read a 401 as a failure (the server was right: data needs a session); `server/test_gate.py` needed a build script that was never kept; `t_bio.py` ran on a page built on 13 December; `t_app.py` and `t_cycle.py` ran on programs taken from the 13 December app file, not on this repository; `t_cycle.py` needs `t_app.py` before it; `t_tablet.py` stops every test mail service on purpose, so `t_multi.py` after it found its second mailbox dead; `t_tabpage2.py` ran on an old panel and a stub that was never kept.
+- **Changed:**
+  - `tools/run_all_tests.sh` (new): the published copy (`verify_build.sh`, `check_docs.py`), the platform walk, the server and panel tests, then the tablet, mail and drive tests in the order they need, each on fresh made-up files and a fresh test mail service; a summary of passed and failed with a log for each. `--quick` leaves out the platform walk.
+  - `server/make_test_site.sh` (new): the made-up signed site of `test_gate.py` and `test_server.py` (dummy data, two throwaway accounts, a signing key made for the run whose private half is deleted, the start page's keys replaced by its public half).
+  - `server/test_server.py`: on that site, with the gate: data before sign-in is 401, a path outside the lists is 401 or 404.
+  - `design/tablet-app/tests/make_bio.sh` (new): the page of `t_bio.py` from this repository. The emulated app of `t_app.py` and `t_cycle.py` is made by `server/android-app/make-assets.js` from this repository, so they test what the next app file would carry.
+  - `t_tabpage2.py` removed (`server/test_control.py` covers «التابلتات»).
+  - `t_cycle.py`: the vault number it expects is read from the copy it runs on (it was fixed at 23, the copy of 13 December).
+- **Checks:** `tools/run_all_tests.sh` before the release: 19 passed; `t_cycle.py` failed only on the fixed number above and passes after the fix; `verify_build` and `check_docs` fail by design until this release is published (the source is one release ahead and FR-UX-72's anchor is not yet in the published app). The «Terminated» lines in its output are the test mail services being restarted.
+- **Docs:** runbook §7, `design/tablet-app/tests/README.md`.
+
+## CR-2026-416 · The greeting no longer covers another screen; the release walk opens admin and the studio (202612191730)
+- **Date:** 2026-12-19 · **Class:** Minor (when an existing greeting shows; the release test; no key, encryption, vault or outside-service change) · **IDs:** FR-UX-72 (new), RISK-06 · **Found in the review of 19 December:** (1) the greeting after sign-in («أهلاً يا …») and the daily summary were drawn on a timer, so a user who opened a system or the admin screen in the first seconds had them over that screen until a press; (2) the release's platform walk looked for the admin entry by a label that is not on screen after the walk, recorded it as «skipped» and passed, so the admin screen and the studio were not opened before any release since the menu changed.
+- **Changed:**
+  - `web/tl_global.js`: the greeting and the summary show only while the home screen is showing; otherwise they wait for it (the greeting up to a minute, the summary up to 10 minutes) and are dropped after that.
+  - `tools/ci_regress.py`: back to the home screen through the app's own «back», then admin and the studio through their own buttons; a button that is not found fails the walk instead of being skipped.
+- **Checks (test build, dummy data, Chromium):** `tools/ci_test.sh`: both accounts, 97 and 75 steps, 0 page errors, 0 CSP blocks, no secret in storage; admin and studio opened in both. Sign in, open admin at once: no greeting over it for 16 s; back home: the greeting shows. Admin tabs and the four systems at phone (390) and tablet (1180) sizes: no page error, no sideways scroll.
+- **Docs:** FR-UX-72, runbook §2, `updates.json`.
+
 ## CR-2026-415 · A new pairing code for a tablet that has not taken its pairing yet (server only)
 - **Date:** 2026-12-17 · **Class:** Major (how a pairing's key and mailbox sign-in reach the tablet; the same file format and code as before, no new key, no app or tablet-app change) · **IDs:** ADR-0031 (amended), RISK-40 (amended) · **Request:** the owner paired «تابلت فؤاد», the code appeared, and he closed the screen before typing it into the tablet. Told that the way out was to unpair and pair again: «انا مش موافق ان دة يكون الحل اني افصل واعمل كل الاجرائات دي تاني».
 - **Corrected on the way:** the first answer to him read an «ANSWER seq 18» line in the tablets' log as coming from the new tablet and said it was probably paired. That line was the older tablet answering a package sent two days before; the log line does not name the tablet. The new tablet had not answered.
