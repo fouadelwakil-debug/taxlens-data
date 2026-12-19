@@ -37,7 +37,7 @@ All tax data is published as **encrypted JSON files** in `fouadelwakil-debug/tax
 vault.json
 ├── built        string ISO-8601  time of last publish
 ├── access
-│   ├── groups   { <groupId>: { name, platforms: [id|'*'], admin?: bool, off?: [item ids] } }   off = items of Transactions, Facilitation and the home screen switched off for the group's members (CR-2026-364; ids from TL_PERM_CAT, no figures)
+│   ├── groups   { <groupId>: { name, platforms: [id|'*'], admin?: bool, off?: [item ids], dc?: 1 } }   dc = a data-centre work group: no dashboards (platforms is empty); its members are data owners of the platforms picked per member (CR-2026-428); the mark only shapes the admin screen and gives no key;   off = items of Transactions, Facilitation and the home screen switched off for the group's members (CR-2026-364; ids from TL_PERM_CAT, no figures)
 │   ├── gate     { <userHash>: SHA-256 hex of the user's gate secret }   internal server sign-in gate (CR-2026-375, ADR-0027); the secret itself is only inside the bundle (g) and the sealed directory (gk)
 │   ├── gw       [ <userHash> ]   who may write on the internal server (admins and data uploaders)
 │   ├── writers  { <platform>: { <kid>: { kty, crv, x, y } } }   public halves of the personal signing keys allowed to sign that platform's data file `data/<platform>.json`: its data owners and the admins; a key may carry `a: 1` (an admin's) or `ap: 1` (an approver's, CR-2026-427); kid = first 16 hex of SHA-256("tl-w:"+x+"."+y) (CR-2026-424, ADR-0040)

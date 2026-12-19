@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612192139`.
+Priority: all listed requirements are **implemented** in build `202612192203`.
 
 
 ## Portal
@@ -414,6 +414,7 @@ Priority: all listed requirements are **implemented** in build `202612192139`.
 | ID | Requirement | Acceptance check |
 |---|---|---|
 | **FR-ADM-22** | The admin screen's publish bar (with «نشر التغييرات») shall show whenever something waits to be published, including the one-time security refresh whose message has no count. | Local test: a build with one bundle missing the gate secret shows «تحديث أمان بانتظار النشر» and a visible «نشر التغييرات» at 1440×900, 800×1280 and 430×900. |
+| **FR-ADM-26** | The groups card shall offer a data-centre work group: a group marked dc with no dashboards (access.groups[g] = {name, platforms: [], dc: 1}), made with «📥 أنشئ مجموعة «مركز البيانات»» or by ticking «مجموعة مركز بيانات» when adding a group. For a member of such a group the editor shall show only the platforms to update, with «كل المنصات», and no dashboards, administration, reports or upload switches; a member with no platform to update shall be refused; adding a user to the group shall open that editor at once; moving a user into the group shall clear their dashboards. What a member can do stays what the data owner role gives (FR-DATA-14): the group adds no key (CR-2026-428). | server/test_dc_group.py (18 checks): the shortcut makes the group and goes away; a new member's editor shows only the four platforms and «كل المنصات»; no platform is refused; after publish the vault holds the group with dc and no platforms, the member may write only the picked platforms on the server and their key is listed for those only; the member signs in with no dashboards, token or admin key and lands on the Data Centre; an existing user moved in loses the dashboards choice |
 
 ## UX
 
