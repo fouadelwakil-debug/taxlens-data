@@ -2,6 +2,27 @@
  "note": "One plain Egyptian-Arabic line per published change, newest first, for the owner's control panel (CR-2026-405). Titles only: no figures, no names, no secrets. on: app (a new platform version, v = its number), server, tablet, tools.",
  "updates": [
   {
+   "v": "202612202005",
+   "cr": "CR-2026-437",
+   "d": "2026-12-20",
+   "on": "app",
+   "ar": "فحص الملفات: شيت اسمه اتغيّر (زي Rejection بدل rejected) بيتقترح وتأكده بعلامة. وتقارير اتحدّثت قبل كده ما بتظهرش «جديدة» على جهاز تاني"
+  },
+  {
+   "v": "202612202005",
+   "cr": "CR-2026-436",
+   "d": "2026-12-20",
+   "on": "app",
+   "ar": "التسهيلات من غير EXcel DATA: آخر نسخة منه بتتحفظ متشفّرة كأساس، وملف Template الأسبوع بيكمّل عليه. أول مرة بس محتاج آخر EXcel DATA من حساب الأدمن"
+  },
+  {
+   "v": "202612202005",
+   "cr": "CR-2026-435",
+   "d": "2026-12-20",
+   "on": "app",
+   "ar": "تحديث البيانات من أي جهاز: المصادر اللي ما اخترتش ملفاتها بقت سطر واحد عادي بدل «مش موجود في الملفات» بالأحمر"
+  },
+  {
    "v": "202612201915",
    "cr": "CR-2026-434",
    "d": "2026-12-20",

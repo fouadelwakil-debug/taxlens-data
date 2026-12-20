@@ -24,3 +24,8 @@ The owner wants to update the platform from any ordinary device, without the adm
 - Encrypt with the Facilitation key: rejected; every Facilitation user could decrypt the full list.
 - Keep Facilitation on the admin PC only: rejected by the owner.
 - Central folder on a network share or approved cloud: rejected by the owner (wants any ordinary device).
+
+## Amendment 2026-12-20 (CR-2026-436): the base of Excel requests is kept too
+**Context.** The Excel platform no longer sends `EXcel DATA.xlsx`. Each week a `Template` file arrives with that week's new requests only, to be added on top of the last copy. The archive above keeps only those weekly files, so without the last `EXcel DATA` the Excel figures cannot be computed away from the folder that still holds it.
+**Decision (owner, 2026-12-20: «موافق»).** The history also keeps `base`: the rows of the last `EXcel DATA` read, with the same five columns, de-duplicated, and `baseAt` (its date). It is written whenever a Facilitation update read an `EXcel DATA` file, and kept as it is otherwise. A Facilitation update needs the SAP file; `EXcel DATA` is optional: without it the saved base is used, the archive and the new `Template` files are added as before. With neither, the update stops and says to update once from the admin account with the last `EXcel DATA`. Same encryption and key as above; Facilitation users and data owners still cannot read it.
+**Consequences.** The file grows by the base once (five columns per Excel request). RISK-17 covers it. A data owner without the admin key still needs `EXcel DATA` in their own folder.
