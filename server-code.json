@@ -1,14 +1,14 @@
 {
  "kind": "server-code",
- "v": "202612201607",
- "size": 547869,
- "sha": "92079ba53428a1646c0c50ff283507397b764c1aec689c57caff428cb3c0050f",
- "iv": "mMzvA6UQc6k8NgVI",
- "tag": "TS2RCrImVdLRETZznIjE6w==",
+ "v": "202612202023",
+ "size": 553295,
+ "sha": "219e01943af2a90199bf71b99c2d9f580ac3866bffbf819e9bd5185c3b4edf7d",
+ "iv": "GibJIJ1Yik8Z7CLw",
+ "tag": "l1MKoleIpiZU8kfZ8656Cw==",
  "keys": [
   {
    "kid": "2b07049169ad3ddf",
-   "wk": "LJ1qdQBeANoDkPl1V6w3R+YZKBPm2B9FPl/rMnALJPUuhsIv23ro91/vN7A+kXIOAlWsF8VyDD4I8n4XM/xtlNkXUE7kAXHTUi2DAYkBkIrlIb4lP4xvsTQcLlolv1mhxSjBWt8MAaVvKN53ogGo35ZqS5xcDPiFl5qNnGCsyRF8WHgqbXPS7llTQmlfgq1+cGSokykS+G7Qtud/eA0PmMpVJkxOfcz5rkR+pREMY/f6yVjVIIc8bp45bDu2xsKMTgJYgsDLPDNy9h9p4MO5QYIC/UjlUNFeLmMZ2HH8+1vY7FhlFZ9+4Wu7aQUmI6jgCebg21vcgzDVPj/ApcrMZbr5wGRul4SqBsj3ZYO8FOXd5YlXmkxlsa97UAZTbRNWUVsseCkuymTI1zyx5b5fIJamQHSNotRHePWenzUtLlA44GbiSnDZ+SxvV7NsfV2/xR2uuOY5e1WjRlV/xINWFMfd7ZNIJhhMeq+ukpkzXiO8VSDO55cM8X8oiPPWOSij"
+   "wk": "UdF4jrVdHt/rteKY4cWSQ05exDz1yPhAad4YQqWI6PWS5wxHmZE+a2CXsymCebRAtgu2RCsacVMMmAjw26CHjYK0aInSAupZMxUxhzEPZnuOGpBpioeU7nwiqqQ3xUQ/XX6Vgsz99vuK2/ZGI8SOSTbciLeGeeYwxi5mrOCaYhWyINBpQcwgVrXhBRLzhhT/7NzYZC5WSY88xu72n1NZ6CYPQqdCWIMqJwU1tnfct7jYVCqMsIcdolTK5BinNI1T7/k24j7t3CKL/aw6/rGOwX8DF5t7OiWbYIofTnyg6V+GuGCqc2OJxYQTeRTRUah4DyDd0a+iLKszVTtoOs2/ayE7w0fXBDCUTT7xetzsy33dtGCYdek7ub4nnFpP1bM9utOpN2l6pglMJ7FkSF0PwO4RHDAlDFc2RGEBIFi9myoHWkCrCoyYO2MYUolBqlOIJcYmOWIe7NT0b15XfxSYb4P7PgkbeIzvPXOEOL1QXNlKuF297+MYQuGJHs1TqWZp"
   }
  ],
  "files": {
@@ -26,13 +26,13 @@
   "activate.js": "1ef89ff64379e1cd8dbf861a2d068066a76ce8820f4551363f50fdc86f62239f",
   "boot.js": "30076ee0e2f6363c3312e447ce7d5d5c79510913d78baa8b76f01c0aae953df9",
   "config.example.json": "77470629b658544686d958a693e08964489453f11ad742c36bbd5f786b4e4dc5",
-  "control.html": "d39a561aa9f62bbc861491db85a19d720d8f6859e9f99addcfa12fc6782f3a36",
+  "control.html": "2328dced8f2dc8ea2bc476e8e40c3c657bc0e2283f65415b5b456154de1087c8",
   "control.js": "86099d5466877a646da9652dd5708a9f7c402828d108fc09a132e3fd20ee2fab",
   "ctl-cairo-arabic.woff2": "748022f50c427456ad66031e855349be3448ee1f05a5f1eb59574ebe0c686749",
   "ctl-cairo-latin.woff2": "82c13cbd1352d76e97c3d335caa912ae68fecdc3949a43cf8d149eb892384c1b",
   "ctl-three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
   "dfile-verify.js": "2a2ff8e3e78fc00d85df1fe21f7c9b0ca5580ef4e8f81484e786c5763c8c3201",
-  "lan-https.js": "28956620903ddb1aeee911206c14d191373fbcd44d3ab26535d03ab1136592a9",
+  "lan-https.js": "38d7000c5510ecd48ae603aadadbc1e31f009e36c7bd7e40de7225350b0200d4",
   "lan-pair.js": "0ae716b7a8be0a329a6d01d7d3070496175d3a3dce6de1ec8961ebd635a8967d",
   "portable.js": "e298d8c02e2420230c261fa32cae7d744055898c883ff67eef0204d64660f224",
   "run-control.cmd": "641784f0c395c31560bf3fd1dfeb4cd9041a8c30e220e1e9cc135739f6914e45",
