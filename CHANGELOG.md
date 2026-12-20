@@ -2,6 +2,13 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-440 · Control panel: the overview's sentence no longer runs into the scene (no app change)
+- **Date:** 2026-12-20 · **Class:** Minor (panel layout fix) · **IDs:** ADR-0028 (unchanged) · **Source:** owner's screenshot after CR-2026-439: «الكلام داخل في بعض».
+- **Seen:** on the owner's wide screen with the scene moved in, the globe sat behind the sentence and the server's label and a tablet label ran through its second line and its «التفاصيل» link. The sentence had been placed over the scene with nothing between them, and the test screens never had an item that high.
+- **Changed (`server/control.html`):** a soft band behind the sentence, in the middle only, fades and blurs the scene there; every 200 ms a label of the scene that falls under the sentence (or under its opened details, or under the buttons of the top bar) is hidden, and comes back when the camera moves it clear; a picked label stays. In the scene a waiting tablet reads «مستني رده» (the count that follows on its card is not shown there, so the dangling «من» goes).
+- **Checks:** `server/test_control.py` `fails []`, with a new check that no scene label shows under the sentence. Looked at in pictures from the test copy at 1900×945, light and dark, with the scene moved in: the server's label and the top-left label step aside. **Not run:** the owner's own screen.
+- **Reaches the PC** as a server-programs update (ADR-0039): «حدّث السيرفر».
+
 ## CR-2026-439 · Control panel: a calm overview, folded tablet cards, phone layout; the office door takes modern cipher suites only (no app change)
 - **Date:** 2026-12-20 · **Class:** Major (panel design; one TLS setting made stricter; no key, encryption-of-data, vault-schema, build or trust-boundary change) · **IDs:** ADR-0028, ADR-0041, RISK-50 (unchanged) · **Source:** owner: «شاشة السيرفر كلها محتاجة اعادة تصميم … ومايبقاش زحمه», chose «المشهد هو البطل» and «نفذ علي طول»; and his request for a security test of the office address.
 - **Number:** the source commit and the comments in the source say CR-2026-438; that number was taken in the same minutes by an app change, so this entry is 439.
