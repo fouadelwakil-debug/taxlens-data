@@ -2,6 +2,13 @@
  "note": "One plain Egyptian-Arabic line per published change, newest first, for the owner's control panel (CR-2026-405). Titles only: no figures, no names, no secrets. on: app (a new platform version, v = its number), server, tablet, tools.",
  "updates": [
   {
+   "v": "202612200150",
+   "cr": "CR-2026-431",
+   "d": "2026-12-20",
+   "on": "app",
+   "ar": "مركز البيانات: الملفات الناقصة في كل منصة، تنبيه بالملفات الجديدة في فولدر الجهاز، جولة لأول مرة، «اللي اتغيّر» في السجل، حارس بيعرف الحركة المعتادة، وتراجع عن آخر تحديث بدوسة"
+  },
+  {
    "v": "202612200048",
    "cr": "CR-2026-430",
    "d": "2026-12-20",
