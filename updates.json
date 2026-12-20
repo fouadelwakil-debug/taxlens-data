@@ -2,6 +2,13 @@
  "note": "One plain Egyptian-Arabic line per published change, newest first, for the owner's control panel (CR-2026-405). Titles only: no figures, no names, no secrets. on: app (a new platform version, v = its number), server, tablet, tools.",
  "updates": [
   {
+   "v": "202612201535",
+   "cr": "CR-2026-432",
+   "d": "2026-12-20",
+   "on": "app",
+   "ar": "شاشة المستخدمين: فورم «مجموعة جديدة» اتظبط، ونوع المجموعة (لوحات أو مركز بيانات) بقى اختيار واضح"
+  },
+  {
    "v": "202612200150",
    "cr": "CR-2026-431",
    "d": "2026-12-20",

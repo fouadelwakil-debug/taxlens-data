@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-432 · The admin screen's «مجموعة جديدة» form laid out clearly (app 202612201535)
+- **Date:** 2026-12-20 · **Class:** Minor (admin screen layout only; no data, key or schema change) · **IDs:** FR-ADM-26 (amended) · **Request:** the owner, 20 December, with a screenshot of the form: «ايه اللخبطة دي».
+- **Before:** the add-group fields sat in one grid; the long «مجموعة مركز بيانات» tick did not wrap, ran under the button and out of the card; the platform list showed even for a data-centre group, which takes none; the button said «إضافة مجموعة ونشر» but did not publish.
+- **Changed:** `build/remote_admin.js`: «مجموعة جديدة» in its own block: name and code, then «نوعها» as a choice («بتشوف لوحات» or «مركز بيانات»), the platform list only for a dashboards group, a line for a data-centre group saying each member's platforms are set when the member is added, then «أضيف المجموعة» and «📥 أنشئ مجموعة «مركز البيانات» جاهزة».
+- **Checks:** `server/test_dc_group.py` (18); the form looked at on a 1713-pixel and a 390-pixel screen, both kinds, nothing outside the card; the release's platform walk: see the release note.
+
 ## CR-2026-431 · The Data Centre: what's missing this period, new files noticed, first-visit tour, what changed, a guard that knows the usual moves, one-press undo (app 202612200150)
 - **Date:** 2026-12-20 · **Class:** Major (new behaviour; new fields inside the platform's encrypted box and log; no key, no new trust, no top-level schema, no new host) · **IDs:** FR-DATA-28, FR-DATA-29, FR-DATA-30, FR-DATA-31 (new), data model, runbook §1a · **Request:** the owner, 20 December, after seven proposals: «اعمل التعديلات والخطوه ٧ هنسيبها دلوقتي» (direct connection to source systems left for later).
 - **Changed:**
