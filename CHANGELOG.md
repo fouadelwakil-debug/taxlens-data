@@ -9,6 +9,11 @@ Format: `version` · date · CR · summary · IDs affected.
 - **Checks:** `server/test_control.py` `fails []`, with a new check that no scene label shows under the sentence. Looked at in pictures from the test copy at 1900×945, light and dark, with the scene moved in: the server's label and the top-left label step aside. **Not run:** the owner's own screen.
 - **Reaches the PC** as a server-programs update (ADR-0039): «حدّث السيرفر».
 
+## CR-2026-440 · The Data Centre: secondary actions folded, reports grouped, the main bar stays in view (app 202612202130)
+- **Date:** 2026-12-20 · **Class:** Minor (layout of the Data Centre screen) · **IDs:** FR-DATA-35 (same aim) · **Request:** the owner, 20 December, after seeing the new update dialog: «موافق اعملها».
+- **Changed:** `web/tl_datacenter.js`: in each card the guide, the dictionary, the settings, undo and going back sit under one line «⚙ الدليل والإعدادات والرجوع», which remembers per platform whether it was left open; the compliance record, the committee report, the e-mail summary and the tour sit under one section «📊 المتابعة والتقارير»; the bar with «حدّث البيانات» stays at the top while scrolling. `web/tl_update_center.js`: a file check dismissed quickly returns to the list reliably (it was detected by a timer).
+- **Checks:** `server/test_datacenter.py` (28), `test_dc_ux.py` (16), `test_dc_more.py` (13), `test_dc_admin.py` (24), `test_dc_group.py` (18), `test_dc_shape.py` (15, three runs), `test_dc_approval.py` (24), `test_dc_online.py` (14), `test_dc_simpnames.py` (9); the screen looked at on 1280 and 390 pixels. The tests keep the folded sections open through the remembered setting.
+
 ## CR-2026-439 · Control panel: a calm overview, folded tablet cards, phone layout; the office door takes modern cipher suites only (no app change)
 - **Date:** 2026-12-20 · **Class:** Major (panel design; one TLS setting made stricter; no key, encryption-of-data, vault-schema, build or trust-boundary change) · **IDs:** ADR-0028, ADR-0041, RISK-50 (unchanged) · **Source:** owner: «شاشة السيرفر كلها محتاجة اعادة تصميم … ومايبقاش زحمه», chose «المشهد هو البطل» and «نفذ علي طول»; and his request for a security test of the office address.
 - **Number:** the source commit and the comments in the source say CR-2026-438; that number was taken in the same minutes by an app change, so this entry is 439.
