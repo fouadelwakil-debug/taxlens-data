@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-438 · A source updated from another device is not «فيه تحديث» because of older files here (app 202612202020)
+- **Date:** 2026-12-20 · **Class:** Minor (the «فيه تحديث» mark for report folders; no data, key or schema change) · **IDs:** FR-DATA-01 · **Request:** the owner, 20 December: «حجز المواعيد» was updated from another device by a data owner, and on his own device, which holds only older files, it still showed «فيه تحديث».
+- **Cause:** each publish replaced the list of published report names with the files of that device, so the older files on another device were names never seen and counted as new (CR-2026-437 covered only the same name with an older time).
+- **Changed:** `web/tl_update_center.js`: a report whose name is not in the published list counts as new only when its modification time is later than the newest published report; the published list now keeps the names from every device (the newest 400) and the newest time. `server/test_datacenter.py`: the going-back step waits for the refreshed data before reading it (it read too early about half the time).
+- **Checks:** `server/test_datacenter.py` (28, three runs), `server/test_dc_ux.py` (16). Not checked in a browser: the rule itself for report folders. Known limit: a report received late whose file time is older than the newest published one is not marked by itself; tick the source by hand.
+
 ## CR-2026-437 · A renamed sheet is offered to confirm; an older copy of a published report is not «new» (app 202612202005)
 - **Date:** 2026-12-20 · **Class:** Minor (file check and the «فيه تحديث» mark; no data, key or schema change) · **IDs:** FR-DATA-22 (behaviour widened, CR-2026-429), FR-DATA-01 · **Request:** the owner, 20 December, updating from another device: the SAP file's sheet «rejected» arrived as «Rejection» and was reported missing; and «حجز المواعيد», already updated, showed «5 جديد أو متعدّل».
 - **Cause:** «Rejection» is three letters away from «rejected», past the spelling limit, so no guess was offered. Report files were «new» whenever their modification time differed from the published one, and the same files on another device carry another time (here older: 13 December against 20 December).
