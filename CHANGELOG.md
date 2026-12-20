@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-434 · Facilitation files with different names, from any device (app 202612201915)
+- **Date:** 2026-12-20 · **Class:** Minor (how chosen files are recognised; no data, key or schema change) · **IDs:** FR-DATA-32 (new) · **Request:** the owner, 20 December, updating Facilitation from another device: one of his two usual files had a different name, was not read, and «التسهيلات الضريبية» was not among the kinds to pick.
+- **Cause:** with «ملفات من أي جهاز» the Facilitation files were known only by their exact names (the folder mode already allowed near names since CR-2026-429), and the list of kinds for an unknown file had no Facilitation entry.
+- **Changed:** `web/tl_update_center.js`: a SAP file is known by its words written differently and takes its expected name with the date in its name (a date box lets it be changed); a name close to «EXcel DATA» or «income_districts» is placed as that file and asked about in «فحص الملفات»; the kind list offers «التسهيلات: ملف ساب / ملف اكسيل / income_districts / التقرير الأسبوعي»; the kind picked is kept for that name in the platform's dictionary.
+- **Checks:** `server/test_dc_simpnames.py` (5, new); `server/test_dc_shape.py` (15), `server/test_dc_ux.py` (16), `server/test_datacenter.py` (28; one step failed once on timing and passed on the rerun, and passes without this change), `tools/test_shape.js` (23). Not checked: a full Facilitation update from dropped files (the test files are not real SAP files).
+
 ## CR-2026-433 · The platform on the office network, over HTTPS, opened from the panel (ADR-0041; no app change)
 - **Date:** 2026-12-20 · **Class:** Architectural (trust boundary: the internal server answers beyond the PC itself; owner's go-ahead «عنوان جوه الشبكة», then «انشر») · **IDs:** ADR-0041 (new), ADR-0027, ADR-0028, ADR-0034, RISK-50 (new) · **Source:** owner's request: colleagues on the same network open the platform from his PC, with no change by the IT team.
 - **Why HTTPS:** the platform decrypts in the browser, which browsers allow only on a secure address; a plain port on the network would open the page and decrypt nothing.
