@@ -2,6 +2,13 @@
  "note": "One plain Egyptian-Arabic line per published change, newest first, for the owner's control panel (CR-2026-405). Titles only: no figures, no names, no secrets. on: app (a new platform version, v = its number), server, tablet, tools.",
  "updates": [
   {
+   "v": "202612202335",
+   "cr": "CR-2026-441",
+   "d": "2026-12-20",
+   "on": "app",
+   "ar": "الصفحة الرئيسية على الموبايل بقت بنفس شكل التابلت والكمبيوتر، و«استديو الحكايات» بقى زرار ظاهر فيها"
+  },
+  {
    "v": "202612202130",
    "cr": "CR-2026-440",
    "d": "2026-12-20",

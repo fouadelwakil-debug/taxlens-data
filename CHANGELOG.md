@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-441 · Phone home page: the tools look like the tablet and desktop, and the story studio is among them (app 202612202335)
+- **Date:** 2026-12-20 · **Class:** Minor (UI only) · **IDs:** FR-UX-73 (new); FR-UX-48 unchanged · **Source:** owner, from his phone: «تصميم المنصه نفسه مختلف… أشكال الزراير اللي باللوان ده مش موجود علي الجهاز ولا نسخه التابلت», then «عاوز نسخه الموبايل هي اللي تتغير» and «استديو الحكايات يكون ظاهر في الصفحه الرئيسيه».
+- **Seen:** on a phone the home tools kept the older solid red and navy blocks, while the tablet and desktop draw them as quiet white pills (HOME-D), so the phone read as another design. The story studio button is hidden from the phone's top bar (it is in the tools sheet, FR-UX-48) and was not on the home page.
+- **Changed:** `web/tl_im_shell.css`: up to 900px wide the home tools and the platform-admin link take the white pill of the wider screens. `web/tl_home2.js`: where the phone shell hides the top-bar studio button and the user has it, the home shows «استديو الحكايات» first among the tools; it presses the platform's own button. No data, key, permission or external host is touched.
+- **Checked:** on a test site with stand-in home figures at 390px and 1024px: the tools have the same background at both widths, the studio button shows on the phone only and opens the studio, no page errors; `tools/run_all_tests.sh`: 44 passed, among them the platform walk; 3 failed in parts this change does not ship (`test_tablet`: GitHub answered 403 before the wrong-key check; `t_pvpanel`: a control-panel button; `t_cycle`: files sent to the emulated tablet), not run again and their cause not established. **Not checked:** the owner's own account with real figures; the «حكاية القيادة» button (not present on the test site; it takes the same rule).
+
 ## CR-2026-440 · Control panel: the overview's sentence no longer runs into the scene (no app change)
 - **Date:** 2026-12-20 · **Class:** Minor (panel layout fix) · **IDs:** ADR-0028 (unchanged) · **Source:** owner's screenshot after CR-2026-439: «الكلام داخل في بعض».
 - **Seen:** on the owner's wide screen with the scene moved in, the globe sat behind the sentence and the server's label and a tablet label ran through its second line and its «التفاصيل» link. The sentence had been placed over the scene with nothing between them, and the test screens never had an item that high.
