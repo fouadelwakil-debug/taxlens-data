@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-448 · Transactions maps: the chosen governorate goes with the user to the next map screen (app 202612211424)
+- **Date:** 2026-12-21 · **Class:** Minor (one new module; a session value per platform; no formula, no key, no vault schema) · **IDs:** FR-GEO-40 (new) · **Request:** finding 13 of the owner's live review of 21 December; the owner's «كمل» then «انشر».
+- **Reproduced before the change (local test build with made-up governorates):** Alexandria chosen on «المحافظات والمأموريات», then «تفاعلية» opened on «كل المحافظات»: each map screen kept its own choice.
+- **Changed:** `web/tl_geo_carry.js` (new): reads the screen's governorate list when the user leaves through the side menu, the row, the tabs or the breadcrumb, and sets it on the next screen's list through that list's own change event. One carry per move; anything the user presses on the new screen first cancels it. No interval.
+- **Checks:** `design/tl3/tests/f13c.py` passed (four cases); platform walk 97 + 75 steps, no page errors. **Not checked:** the offices directory (no directory data in the test build), the maps by eye, Facilitation and Real-estate tax maps (not wired), a real device. **Left from finding 13:** crowded columns in the Delta and the tool names in the full-screen map.
+
 ## CR-2026-447 · The top date chip says when data is old; a weekly rate above 100% carries its reading (app 202612211401)
 - **Date:** 2026-12-21 · **Class:** Minor (a state on one chip and one sentence; no formula changed, no key, no vault schema) · **IDs:** FR-UX-76 (new); FR-UX-64 (the indicator dictionary, unchanged) · **Request:** findings 6 and 7 of the owner's live review of 21 December; the owner's «كمل» then «انشر».
 - **Found:** the dot of `#v2-asof` in the top bar was green whatever the date, while the page header chip and the home cards already mark old data (`TLX_INFO().old`).

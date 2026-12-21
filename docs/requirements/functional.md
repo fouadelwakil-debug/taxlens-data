@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612211401`.
+Priority: all listed requirements are **implemented** in build `202612211424`.
 
 
 ## Portal
@@ -354,6 +354,7 @@ Priority: all listed requirements are **implemented** in build `202612211401`.
 | **FR-GEO-37** | The interactive map shall offer no wall mode (removed by the owner's decision, 11 Dec 2026); a link that names it shall open the columns shape in the same state as a link that names the columns shape. The operations room's wall-screen behaviour (FR-GEO-34) is separate and unchanged. | Open a link ending #imap=<platform>|wall and sign in: the interactive map opens on the columns shape; no list of shapes offers a wall mode; «العرض» starts and Escape ends it |
 | **FR-GEO-38** | While the heat map of the interactive map is on, the zoom buttons shall not be shown (zoom has no effect on that shape) and no control shall sit over its grid on desktop or phone widths; the buttons shall return on every other shape. | Open the interactive map in the full view and choose «خريطة الحرارة»: no zoom buttons and nothing over the grid, also at phone width; choose another shape: the zoom buttons are back |
 | **FR-GEO-39** | On the Egypt map's weekly movers panel a governorate shall be listed under «نازلين» only when its change is negative; when fewer than three fell, the least-growing governorates shall be listed under «أقل نموًا» with a plus sign and an upward mark, and a change that rounds to zero percent shall be «ثابت». No governorate shall be listed twice, and every percentage shall carry its sign (CR-2026-444, finding 3 of the owner's live review of 21 December 2026). | tools/test_leadmap_split.js (7 cases: mixed, all positive, all negative, three or more falls, changes that round to zero, no repeats). |
+| **FR-GEO-40** | In Transactions, the governorate chosen on one map screen («المحافظات والمأموريات», «تفاعلية», «خريطة المأموريات») shall be the one the next map screen opens on, in both directions and whether it was chosen from the list, by pressing the map or from the ranking. The choice is kept for the session and per platform; it is applied once per move through the screen's own list, and a choice the user makes on the new screen first is kept. No timer runs for it while nothing is pressed (CR-2026-448, finding 13 of the owner's live review of 21 December 2026). | design/tl3/tests/f13c.py on a local test build with made-up governorates: list to «تفاعلية», back with another governorate, staying on return, and a governorate picked by pressing the map. The offices directory is wired the same way and was not run (no directory data in the test build). |
 
 ## Transactions
 
