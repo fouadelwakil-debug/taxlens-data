@@ -11873,7 +11873,7 @@ window.TL_DATACENTER={can:can,label:label,open:open,close:close,state:state,plat
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612211401',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612211424',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -23295,6 +23295,30 @@ window.TL_IM_TYPE={on:active};
 '}';
 (document.head||document.documentElement).appendChild(s)})();
 try{window.TL_EN_ADD&&window.TL_EN_ADD({"بيانات قديمة · لحد":"Old data · as of","النسبة فوق 100%: مدفوعات الأسبوع ممكن تخص مطالبات صدرت في أسابيع قبله. النسبة التراكمية من الإطلاق أدق للحكم.":"The rate is above 100%: a week's payments can belong to claims issued in earlier weeks. The cumulative rate since launch is the better guide."})}catch(e){}
+</script><script>/* CR-2026-448: the governorate picked on one map screen is the one the next map screen opens on (finding 13 of the owner's live
+   review, 21 December 2026). The choice is read when the user leaves a map screen (from its list, whatever way it was picked: the
+   list, the map or the ranking) and set on the next screen's list through that list's own change, so each screen draws it its own way.
+   Kept for the session only, per platform. Event-driven: no timer runs while nothing is pressed. */
+(function(){'use strict';
+var SEL='#tg-gsel,select.im-gsel,#ofcmap #s-g',busy=false;
+function plat(){var m=/[#&]p=([a-z]+)/.exec(location.hash||'');return m?m[1]:''}
+function key(){return'tl_geo_gov_'+plat()}
+function get(){try{return sessionStorage.getItem(key())||''}catch(e){return''}}
+function put(v){try{if(v)sessionStorage.setItem(key(),v)}catch(e){}}
+function vis(e){return!!(e&&(e.offsetWidth||e.offsetHeight))}
+function lists(){return [].filter.call(document.querySelectorAll(SEL),vis)}
+function has(s,v){return [].some.call(s.options,function(o){return o.value===v})}
+function read(){lists().forEach(function(s){if(s.value)put(s.value)})}
+function apply(){var g=get(),done=false;if(!g||!plat())return false;lists().forEach(function(s){if(s.value===g){done=true;return}if(!has(s,g))return;busy=true;try{s.value=g;s.dispatchEvent(new Event('change',{bubbles:true}));done=true}catch(e){}busy=false});return done}
+/* one carry per move: it stops once the list shows the choice, and anything the user does on the new screen first wins */
+var tok=0;
+document.addEventListener('change',function(e){var t=e.target;if(busy||!t||!t.matches||!t.matches(SEL))return;tok++;if(t.value)put(t.value)},true);
+function later(){var my=++tok;[400,1300,2600].forEach(function(ms){setTimeout(function(){if(my!==tok)return;if(apply())tok++},ms)})}
+document.addEventListener('pointerdown',function(e){var t=e.target;if(t&&t.closest&&!t.closest('nav.v2-side,.im-nav,.ex-tabs,#tlp-crumb,.v2-top'))tok++},true);
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('nav.v2-side,.im-nav,.ex-tabs,#tlp-crumb')){read();later()}},true);
+window.addEventListener('hashchange',later);window.addEventListener('popstate',later);
+window.TL_GEO_CARRY={get:get,apply:apply};
+})();
 </script>
 </body>
 </html>
