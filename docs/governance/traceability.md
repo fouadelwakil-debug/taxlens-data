@@ -210,6 +210,7 @@
 | FR-GEO-36 | Geography | `GIM-25: in the full view the top bar` | Choose English, open the interactive map in the full view and go through the shapes: no Arabic text remains; open «خريطة الحرارة» in Arabic and in English: every governorate name and date is readable and nothing of the grid sits under a control |  |
 | FR-GEO-37 | Geography | `GIM-26: the wall mode is gone` | Open a link ending #imap=<platform>|wall and sign in: the interactive map opens on the columns shape; no list of shapes offers a wall mode; «العرض» starts and Escape ends it |  |
 | FR-GEO-38 | Geography | `GIM-27: zoom has no effect on the heat map` | Open the interactive map in the full view and choose «خريطة الحرارة»: no zoom buttons and nothing over the grid, also at phone width; choose another shape: the zoom buttons are back |  |
+| FR-GEO-39 | Geography | `أقل نموًا` | tools/test_leadmap_split.js (7 cases: mixed, all positive, all negative, three or more falls, changes that round to zero, no repeats). |  |
 | FR-TSRF-14 | Transactions | `ids:['geo','imap','ofcmap','frn']` | Open the Map section: the switch lists the four views; Foreigners opens its page with Foreigners selected; Interactive shows no Foreigners switch in its top bar |  |
 | FR-GEO-10 | Geography | `غرفة العمليات الموحّدة` | Home → 🖥 غرفة العمليات; first sign-in of the day |  |
 | FR-GEO-11 | Geography | `من غير إحداثيات منشورة` | Egypt tax map: 📍 المأموريات |  |

@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612211006`.
+Priority: all listed requirements are **implemented** in build `202612211207`.
 
 
 ## Portal
@@ -350,6 +350,7 @@ Priority: all listed requirements are **implemented** in build `202612211006`.
 | **FR-GEO-36** | When English is chosen the interactive map shall show in English its explanatory lines and key lines, the labels written on the map (names with a rank, a figure or a percentage, and the arc labels), and the names the canvas draws on the circles shape, the heat map and every shape in a browser without WebGL. In the full view the heat map shall keep its grid, its dates and its governorate names clear of the top bar, the tools rail, the bottom bar and, from 700px wide, the zoom buttons. | Choose English, open the interactive map in the full view and go through the shapes: no Arabic text remains; open «خريطة الحرارة» in Arabic and in English: every governorate name and date is readable and nothing of the grid sits under a control |
 | **FR-GEO-37** | The interactive map shall offer no wall mode (removed by the owner's decision, 11 Dec 2026); a link that names it shall open the columns shape in the same state as a link that names the columns shape. The operations room's wall-screen behaviour (FR-GEO-34) is separate and unchanged. | Open a link ending #imap=<platform>|wall and sign in: the interactive map opens on the columns shape; no list of shapes offers a wall mode; «العرض» starts and Escape ends it |
 | **FR-GEO-38** | While the heat map of the interactive map is on, the zoom buttons shall not be shown (zoom has no effect on that shape) and no control shall sit over its grid on desktop or phone widths; the buttons shall return on every other shape. | Open the interactive map in the full view and choose «خريطة الحرارة»: no zoom buttons and nothing over the grid, also at phone width; choose another shape: the zoom buttons are back |
+| **FR-GEO-39** | On the Egypt map's weekly movers panel a governorate shall be listed under «نازلين» only when its change is negative; when fewer than three fell, the least-growing governorates shall be listed under «أقل نموًا» with a plus sign and an upward mark, and a change that rounds to zero percent shall be «ثابت». No governorate shall be listed twice, and every percentage shall carry its sign (CR-2026-444, finding 3 of the owner's live review of 21 December 2026). | tools/test_leadmap_split.js (7 cases: mixed, all positive, all negative, three or more falls, changes that round to zero, no repeats). |
 
 ## Transactions
 

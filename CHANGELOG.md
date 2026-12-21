@@ -2,6 +2,13 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-444 · The Egypt map: «نازلين» only for governorates that fell (app 202612211207)
+- **Date:** 2026-12-21 · **Class:** Minor (one panel's wording rule; no formula, no key, no vault schema) · **IDs:** FR-GEO-39 (new) · **Request:** finding 3 of the owner's live review of 21 December (governorates with positive growth shown under «نازلين» with a falling arrow); the owner's «ابدا» then «انشر».
+- **Cause:** `web/tl_leadmap.js` took the last three of the ranking as «نازلين» whatever their sign.
+- **Changed:** `splitMovers()` in `web/tl_leadmap.js`: risers are positive changes, «نازلين» negative ones; when fewer than three fell the least-growing are listed as «أقل نموًا» with a plus sign; a change that rounds to zero is «ثابت»; percentages carry their sign. The weekly change itself (daily rate of the last week against the week before) is not changed.
+- **Checks:** `tools/test_leadmap_split.js` (new, 7 cases passed); the platform walk (97 + 75 steps, no page errors) on made-up data. **Not checked:** the panel on screen with governorate data (the test data has no daily real-estate-tax series), a phone or tablet.
+- **Also recorded, not changed:** the same review's note on the loading bar belongs to the portal page (another repository, read-only for this work); the weekly collection rate above 100% is already explained in the indicator dictionary (payments of a week against claims of the same week), and showing that beside the figure is left for the leadership view's review.
+
 ## CR-2026-443 · The user editor in three parts; groups in their own view; Studio ready choices; the internal server sends files compressed (app 202612211006, server)
 - **Date:** 2026-12-21 · **Class:** Major (presentation of the admin screen and the Studio; a server behaviour; no key, no change in who may do what, no vault schema, no new host) · **IDs:** FR-ADM-27, FR-STORY-21 (new); ADR-0028, ADR-0041 (unchanged) · **Request:** the owner, 21 December: the users and rights screen «بقه كبيره جدا… ومش قادر افرق بينهم», and the Studio to be «اسهل واوضح وانجز»; then «نفذ كل التعديلات وانشرها».
 - **Changed:**
