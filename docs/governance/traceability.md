@@ -145,6 +145,7 @@
 | FR-MON-05 | Monitoring | `مواضيع الرصد` | Add topic; tab appears; run counter lists the topic; pause hides tab | ADR-0008 |
 | FR-MON-06 | Monitoring | `حكاية الرصد` | Open monitoring; click «حكاية الرصد»; scenes play with figures matching the monitoring tabs; no names shown. | ADR-0008 |
 | FR-MON-07 | Monitoring | `mon:{sel:'#plat-mon .mp-sv button[data-v]'` | Local synthetic build (no monitoring data, connection message only): five views on desktop and phone with no page error, two sections shown, a switched-off open view moves to the first offered, the story button goes, and in English no Arabic is left on the five views. | ADR-0008 |
+| FR-MON-08 | Monitoring | `شغّل رصد الآن` | Start a round: it closes as done with counts per topic; with Google News unreachable it still closes, keeps the YouTube and official items and its note says how many news requests did not answer; an older round left at «بيقرا الأخبار» shows «وقفت» after the next round starts | ADR-0008 |
 | FR-CHAT-01 | Collaboration | `المحادثات (Supabase)` | Send message between two users | ADR-0008, NFR-PRIV-02 |
 | FR-CHAT-02 | Collaboration | `محادثات فاضية أو مش متاحة` | Open 💬: the count matches the people's unread messages; open a channel with data-update notices: they are one line; on a 1920 screen the page moves beside the panel | ADR-0008, NFR-PRIV-02 |
 | FR-REP-01 | Reporting | `deck engine` | Generate; compare with original deck layout |  |
