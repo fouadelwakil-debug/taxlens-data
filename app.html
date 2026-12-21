@@ -6,6 +6,33 @@
 <script>/* CR-2026-311: سياسة أمان المحتوى (CSP). أي حاجة تتمنع بتتسجل في سجل النشاط مرة واحدة لكل نوع في الجلسة، علشان نعرف لو حاجة مشروعة محتاجة تتضاف. */
 (function(){var seen={};document.addEventListener('securitypolicyviolation',function(e){try{var u=String(e.blockedURI||''),h=u;try{h=new URL(u).host||u}catch(x){}var k=(e.effectiveDirective||e.violatedDirective||'')+' '+h;if(seen[k])return;seen[k]=1;if(window.console&&console.warn)console.warn('[TL_CSP] blocked',k);if(typeof window.TL_LOG==='function')window.TL_LOG('csp_block',k.slice(0,190))}catch(x){}})})();
 </script>
+<script>/* CR-2026-456: a write that changes nothing is dropped before it reaches the page.
+   Measured on an idle screen: about 55 attribute writes a second, nearly all of them the value already there (title, aria-label, class,
+   hidden) written again by timers. Each one woke the page's observers, whose passes wrote the same values again: a loop that kept the
+   processor busy 4 to 10% with nothing on screen changing (about 40% on a processor four times slower).
+   Only writes that are exact repeats are dropped, and only for attributes where a repeat has no effect of its own: never src, href,
+   value, style or anything that loads or runs. What the user sees does not change. */
+(function(){
+  try{
+    var SAFE=/^(title|hidden|class|role|dir|lang|tabindex|aria-[a-z]+|data-[a-z0-9_-]+)$/;
+    var EP=Element.prototype,sa=EP.setAttribute;
+    EP.setAttribute=function(n,v){if(arguments.length===2&&typeof n==='string'&&SAFE.test(n)&&this.getAttribute(n)===String(v))return;return sa.apply(this,arguments)};
+    var TP=DOMTokenList.prototype,ta=TP.add,tr=TP.remove,tt=TP.toggle;
+    TP.add=function(){for(var i=0;i<arguments.length;i++)if(!this.contains(arguments[i]))return ta.apply(this,arguments)};
+    TP.remove=function(){for(var i=0;i<arguments.length;i++)if(this.contains(arguments[i]))return tr.apply(this,arguments)};
+    TP.toggle=function(t,f){if(arguments.length>1&&f!==undefined&&this.contains(t)===!!f)return !!f;return tt.apply(this,arguments)};
+    var prop=function(P,name,same){var d=Object.getOwnPropertyDescriptor(P,name);if(!d||!d.set||!d.configurable)return;var set=d.set;
+      Object.defineProperty(P,name,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){try{if(same.call(this,v))return}catch(e){}return set.call(this,v)}})};
+    prop(HTMLElement.prototype,'title',function(v){return this.getAttribute('title')===String(v)});
+    prop(HTMLElement.prototype,'hidden',function(v){return typeof v==='boolean'&&this.hasAttribute('hidden')===v&&this.getAttribute('hidden')!=='until-found'});
+    prop(EP,'className',function(v){return this.getAttribute('class')===String(v)});
+    prop(EP,'ariaLabel',function(v){return v!=null&&this.getAttribute('aria-label')===String(v)});
+    prop(Node.prototype,'textContent',function(v){if(this.nodeType!==1)return false;var s=v==null?'':String(v),c=this.firstChild;
+      return c?(c===this.lastChild&&c.nodeType===3&&c.data===s):s===''});
+    window.TL_QUIET=1;
+  }catch(e){}
+})();
+</script>
 <script>/* CR-2026-320: ملفات الفهرس بتاعة التسهيلات (simpr/index.json، simpr20/index.json، simpx/meta.json) بتتشفر بمفتاح منصة التسهيلات زي باقي بياناتها.
    الملفات القديمة المكشوفة لسه بتتقري، وأول نشر بعد التحديث بيكتبها مشفرة. */
 (function(){
@@ -11958,7 +11985,7 @@ window.TL_DATACENTER={can:can,label:label,open:open,close:close,state:state,plat
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612211704',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612211821',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -22469,7 +22496,7 @@ function sub(S){var key=tr.p+'|'+S.k,d=SUB[key],sig=H.lang+'|'+S.views.map(funct
  if(!d){d=SUB[key]=h('div','ims-sub');d.dataset.k=S.k;d.appendChild(h('div','ims-subin'))}
  if(d.__sig!==sig){d.__sig=sig;d.firstChild.innerHTML='<i class="ims-sm" aria-hidden="true"></i>'+S.views.map(function(v,i){return'<button type="button" class="ims-si" data-id="'+esc(v.id)+'" style="--k:'+i+'">'+esc(v.n)+'</button>'}).join('')}
  return d}
-function follow(jump){cancelAnimationFrame(raf);var b=nav.querySelector('.im-sec.on');if(!b){act.hidden=true;return}act.hidden=false;var t0=performance.now();
+function follow(jump){cancelAnimationFrame(raf);var b=nav.querySelector('.im-sec.on');if(!b){act.hidden=true;follow.b=null;return}act.hidden=false;/* CR-2026-456: the menu's sync calls this twice a second; when the marker is already on the open section there is nothing to animate (it used to restart an 800 ms loop each time, so the loop never ended) */if(!jump&&follow.b===b&&Math.abs(b.offsetTop-cur)<=.4)return;follow.b=b;var t0=performance.now();
  (function f(){var y=b.offsetTop;if(jump||RM.matches)cur=y;else cur+=(y-cur)*.22;act.style.transform='translateY('+cur.toFixed(2)+'px)';if(performance.now()-t0<800||Math.abs(y-cur)>.4)raf=requestAnimationFrame(f);else{cur=y;act.style.transform='translateY('+y+'px)'}})()}
 function more(){cls(nav,'more',nav.scrollHeight-nav.clientHeight-nav.scrollTop>6)}
 function head(){var s=SYS[tr.p]||[tr.p,tr.p,'#4F8BFF','•','•'],a=D.getElementById('v2-asof'),fresh=a&&!a.hidden?a.textContent.replace(/\s+/g,' ').trim():'';
