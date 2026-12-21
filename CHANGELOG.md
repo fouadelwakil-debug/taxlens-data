@@ -2,6 +2,15 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-456 · Less work while a screen is idle (app 202612211821)
+- **Date:** 2026-12-21 · **Class:** Major (changes how every write to the page is handled; no data, no key, no vault schema, no external service) · **IDs:** FR-UX-80 (new) · **Request:** the owner chose performance with no change to the look, then wrote «انشر».
+- **Measured before (local test build, made-up data):** on an idle screen about 55 attribute writes a second repeated the value already there (title, aria-label, class, hidden) and woke the page's observers, which wrote the same values again; the side-menu marker restarted an 800 ms animation twice a second and never stopped. The earlier layout-shift figure of 0.665 was the measurement's own fault (moves without a press were counted as shifts); measured with a press before each move it is 0.002, so nothing was changed for it.
+- **Changed:** `web/tl_quiet.js` (new, loaded second): drops exact repeats of safe attributes, classList add/remove/toggle, title, hidden, className, ariaLabel and single-text-node textContent; `web/tl_im_side.js`: the marker returns when it is already on the open section; `web/index.html`: one script line (taking it out restores the old behaviour).
+- **Result:** idle processor work 3.8→2.2% (home), 7.1→3.9% (Transactions), 8.3→2.2% (Facilitation), 9.9→2.8% (Payroll); 41→9% on a four-times slower processor.
+- **Checks:** `fq.py` 11 checks; today's screen tests (`f13c`, `f13f`, `f14c`, `f15b`, `f16`, `f17b`) and the year-in-review test `hasad.py` passed with the guard on; `test_cr443`, `test_dc_admin`, `test_dc_group`, `test_datacenter`, `test_dc_more`, `test_dc_shape`, `test_dc_ux`, `test_gate`, `test_control` passed on fresh sites; platform walk 97 + 75 steps, no page errors. `test_dc_approval` times out with and without this change (not investigated). **Not checked:** the interactive map engine, a full story video, the operations room over a long run, real phones and tablets. A screen reader will not re-read a live message written twice with the same text.
+- **Left:** 74 polling timers still run (about 2% of the processor); fewer of them means edits across many files.
+- **Number:** prepared as CR-2026-455; another session published that number first.
+
 ## CR-2026-455 · The internal server's internet address (Tailscale Funnel) withdrawn (docs only; no app change)
 - **Date:** 2026-12-21 · **Class:** Architectural (a trust boundary and an outside service removed; the owner's own decision, recorded) · **IDs:** ADR-0027 (amended), RISK-37 (closed), trust boundary 6, ADR-0041, RISK-50
 - **Request:** «عاوز تحدث الخريطة المعمارية بناء علي اخر وضع وخلي بالك موضوع taiscale انا لغيته مابقاش شغال».
