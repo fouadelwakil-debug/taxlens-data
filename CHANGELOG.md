@@ -2,6 +2,15 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-454 · Figures at their final value; operations room references and backlog link; studio data date and leadership cut (app 202612211704)
+- **Date:** 2026-12-21 · **Class:** Minor (presentation and motion; no data, no calculation, no key, no vault schema) · **IDs:** FR-UX-78, FR-UX-79, FR-STORY-22 (new) · **Request:** findings 15, 16 and 17 of the owner's live review of 21 December; the owner asked for the three to go out in one release and wrote «انشر».
+- **Measured before the change (local test build):** while each platform opened, figures passed through other values: 14 in Payroll, 5 in Real-estate tax, 9 in Facilitation, 10 on the Transactions summary.
+- **Changed:** the count-up is switched off at its seven sources (`web/tl_motion.js`, `web/tsrf_motion.js`, `web/reta_app.js`, `web/tl_im_page.js`, `web/tl_lens_ux.js`, `web/tl_lens.js`, `web/tl_global.js`); `web/tl_leadmap.js` (the reference beside the status change, the backlog alert as a link that works with the summary's one-card-at-a-time list); `web/tl_studio.js` (data date of the story's sources under the download button, «نسخة القيادة» where the short version is over 90 s).
+- **Looked at and not built, because it is there:** Facilitation's period comparison already takes any two date ranges; the four single stories are already 60 to 71 s in their short version; every studio scene already has its own preview button.
+- **Not built, no data for it:** the age of the backlog and the owner of the action (the published data holds the total only).
+- **Checks:** `f15b.py` 28 checks, `f16.py` 6 checks (run three times), `f17b.py` on the five stories, `server/test_cr443.py`, and the tests of today's earlier releases (`f14c.py` 48, `f13f.py` 33) passed; platform walk 97 + 75 steps, no page errors, run again after two releases from another session were merged in. In the last run of `f15b.py` one check reported a week label changing from «WW16» to «الأسبوع 16»: a label being worded, not a figure. **Not checked:** real data, a real phone, the English interface, a screen reader, the room on a wall screen, a real video download with the leadership cut, the inner screens of Real-estate tax.
+- **Number:** prepared as CR-2026-452, then 453; both numbers were published first by another session, so it went out as 454.
+
 ## CR-2026-453 · «حصاد العام»: the eTax logo shows on the closing card (app 202612211653)
 - **Date:** 2026-12-21 · **Class:** Minor (one attribute on one image; no figure, key or schema) · **IDs:** FR-REP-03 (unchanged) · **Request:** the owner's screenshot of the live page: the partner badge on the closing card had its text and no logo; his «انشر».
 - **Cause:** `web/tl_powered.js` hides every image whose alt is exactly «eTax» outside the «Powered by» footer. The closing card's logo carried that alt, so it was hidden on the page (the image and PDF downloads are drawn off the page and were not affected).
