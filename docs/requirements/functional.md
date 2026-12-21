@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612211821`.
+Priority: all listed requirements are **implemented** in build `202612211941`.
 
 
 ## Portal
@@ -249,6 +249,20 @@ Priority: all listed requirements are **implemented** in build `202612211821`.
 | ID | Requirement | Acceptance check |
 |---|---|---|
 | **FR-PAY-01** | The payroll platform shall show obligation, registration, submission, regions, offices and forms, and stays hidden to all but the super-admin until released. | Non-super user cannot see card |
+
+## Core Taxation
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
+| **FR-CORE-01** | The Core Taxation platform («الميكنة الشاملة») shall show five screens from the forms and cases reports: an overview, forms by group, type and status, cases by type and status, offices with a profile per office, and data quality; tables sort, open a detail on press and export to Excel. | The five tabs draw with no page error and no sideways scroll at 1366 and 390 px; the overview totals equal the reports' totals |
+| **FR-CORE-02** | The Core Taxation key shall be made when an admin first gives the platform to a user and publishes users, shall be kept in the platform key box, and shall reach only the bundles of users given it by name: never a group of all platforms and never a data owner (ADR-0042). | After an admin ticks it for himself and publishes, his bundle has the key and a reader of all platforms has neither the key nor the card |
+| **FR-CORE-03** | Sign-in shall open only the platform boxes that exist; a platform whose key is given before its first update shall say that its data has not been loaded yet. | Sign-in with the Core Taxation key and no box succeeds and the platform shows the not-loaded message |
+| **FR-CORE-04** | The update dialog shall read the two Core Taxation reports from the «Core Taxation» folder, or as dropped files recognised by their columns, aggregate them on the device into counts per type, status and office, check each grand-total row against the sum of its rows, and show the forms and cases totals before and after for approval before publishing. | Two made-up reports dropped as files are recognised, the review shows both totals, and the published box equals the reference build |
+
+## Payroll
+
+| ID | Requirement | Acceptance check |
+|---|---|---|
 | **FR-PAY-03** | With the Intelligence in Motion design, Payroll shall follow the method of the other platforms: its 12 views in the six sections of FR-UX-28 (regions and offices as one map entry, headcount and insurance as one analysis, forecast and what-if as one entry; no reports section because it has no reports page), the compact header, the views as buttons, the phone dock and the shared page motion; item-by-item switches for 12 views, 29 analyses and 1 button (2 until CR-2026-398 took «اسأل البيانات» out) (FR-UX-62, FR-UX-63); and English through the portal's language switch. Payroll stays limited to the super administrator (CR-2026-313). | Local synthetic build with a super test administrator and invented payroll figures: 12 views on desktop and phone with no page error; five sections shown; a switched-off view, two analyses and the story button gone; in English no Arabic left on the 12 views. |
 | **FR-PAY-02** | Where a Payroll chart showed a second series on a second value axis (forms over time, integration, employees covered, tax due with net income), and on the foreign buyers chart of units by governorate, that series shall be drawn in its own captioned panel under the main chart on the same periods or governorates, with both value axes held at one width so the points line up. The figures are unchanged. | Local test with synthetic payroll and foreign-buyer figures: each of the five charts renders two canvases whose plot areas share the same left and right edges and whose points sit at the same horizontal positions, each with one value axis; desktop and phone, no page errors |
 

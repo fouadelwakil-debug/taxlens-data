@@ -49,7 +49,8 @@ vault.json
 │                rev increments on every admin change → triggers sign-out of open sessions
 │                vk = 1 when the bundle carries the vault signing key `vp` (CR-2026-342); a user publish rebuilds bundles without it
 │                cx = AES-GCM(boxKey, { cv: SHA-256(chat secret) hex, k: [platforms], a, x, name }) — the chat server's view of the user (CR-2026-326, ADR-0021); boxKey = HMAC(service-role key, "chatbox:v1") is known to the chat server and fetched by an admin when publishing users
-├── vault        { tsrf|reta|simp|pay: { iv, ct, at? } }   AES-GCM(platformKey, PlatformData); at = ISO time, written when a vault publish changed that box (since CR-2026-424), so a device can tell it from an older or newer data file (ADR-0040)
+├── vault        { tsrf|reta|simp|pay|core: { iv, ct, at? } }   core only after its first update (ADR-0042)
+│                  AES-GCM(platformKey, PlatformData); at = ISO time, written when a vault publish changed that box (since CR-2026-424), so a device can tell it from an older or newer data file (ADR-0040)
 ├── admin        { iv, ct }   AES-GCM(adminKey, directory of users: name, group, platforms, …)   a user record may hold xo = { on: [ids], off: [ids] }, its differences from its group (CR-2026-364)
 ├── pk           { iv, ct }   AES-GCM(adminKey, { <platform>: platformKey })  lets admins gain keys of new platforms
 ├── pwPub        JWK RSA-OAEP-256 public key   for password-change requests
@@ -111,6 +112,8 @@ Every platform blob decrypts to `{ <dataId>: dataset }`. Each dataset is registe
 
 **Per-year counts in the simp dataset: `actY` (CR-2026-450).** `actY` is `{ "<year>": { n, sap, xl, uniq, na, acts, top: [[activity, n, sap, xl], ...] } }`, keyed by the year of submission: requests, their SAP and Excel parts, distinct taxpayers, requests with no activity, the number of activities with 5 requests or more, and the 40 largest of them. Counts only; an activity with fewer than 5 requests is not written, and no identifier is. A dataset without `actY` was built before this change. **Dates in `simpx` records.** A form's `s` (submitted) and `m` (changed) are day serials read from a number, a text date (day-first or year-first) or a date cell; a record published between 20 December 2026 and the first update on this version may carry `s: null`.
 
+**Core Taxation box: `core` (CR-2026-457, ADR-0042).** The `core` platform decrypts to `{ core: "<JSON text>", _m? }`; the text is `{ v:1, asof, F:[[form, status, office, n]], C:[[caseType, status, office, n]], fc:[[code, description]], sc:[[code, status]], oc:[[code, name]], ct:[[code, description]], cs:[[code, description]], dq:{ forms:{rows, used, total, totalRow, totalOk, noStatus, noStatusN, noOffice, bad}, cases:{…, office:{code, codeN, name, nameN, cut, cutN, none, noneN, unmatched, unmatchedN}} } }`. `F` and `C` hold indexes into the code tables (`-1` = unknown office) and a count; `asof` is the newest source file date. Counts only: no taxpayer, no identifier.
+
 ### 2.3 Platform index files (CR-2026-320)
 
 `simpr/index.json`, `simpr20/index.json` and `simpx/meta.json` are `{ v: 2, iv, ct }`: AES-GCM with the simp platform key over the JSON the app uses (`list` of weekly reports with counts, or `weeks`, `asof`, `records`). The app also reads the older plain form (`v: 1`).
@@ -143,3 +146,4 @@ Every platform blob decrypts to `{ <dataId>: dataset }`. Each dataset is registe
 | simp | Weekly "ارقام_تسجيل_مقدمي_نموذج_المحاسبة_<date>.xlsx" | Same |
 | reta | RETA performance report `.pptx` | Same |
 | pay | Weekly "إحصائيات تشغيل المنظومة" PDF | Same |
+| core | The forms report (column «Form Bundle Type») and the cases report (column «Case type Description») from the Core Taxation system, Excel | «Core Taxation» folder of the same Data Source folder (ADR-0042) |

@@ -21,7 +21,8 @@ PORTAL = os.environ.get("TL_PORTAL_INDEX", os.path.join(ROOT, "..", "etax-taxlen
 DOCS = os.path.join(ROOT, "docs")
 # Documented schema: keep in sync with docs/data/data-model.md
 VAULT_KEYS = {"built", "access", "vault", "admin", "logUrl", "pwPub", "pwPriv", "notices", "uiAll", "story", "pk", "upd", "layout", "goals", "ops", "seq", "sig"}
-PLATFORMS = {"tsrf", "reta", "simp", "pay"}
+PLATFORMS = {"tsrf", "reta", "simp", "pay", "core"}
+PLATFORMS_LATER = {"core"}  # documented platforms whose box appears only after their first update (ADR-0042)
 
 
 def read(p):
@@ -92,7 +93,7 @@ def check():
     if new:
         errs.append("vault.json has undocumented keys: %s (update data-model.md and VAULT_KEYS)" % sorted(new))
     pl = set(vault.get("vault", {}))
-    if pl != PLATFORMS:
+    if not (PLATFORMS - PLATFORMS_LATER) <= pl <= PLATFORMS:
         errs.append("vault platforms changed: %s vs documented %s" % (sorted(pl), sorted(PLATFORMS)))
     text = ""
     for d, _, fs in os.walk(DOCS):

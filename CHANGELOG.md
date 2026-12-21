@@ -2,6 +2,15 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-457 · Core Taxation platform «الميكنة الشاملة», owner only (app 202612211941)
+
+- New platform `core` with its own AES key, made when an admin first gives it to a user and publishes users, kept in the platform key box; given by name only, never through «all platforms» and never to a data owner (ADR-0042).
+- Five screens: overview, forms, cases, offices (with a profile per office) and data quality; tables sort, open a detail and export to Excel.
+- «تحديث البيانات» reads the forms and cases reports from the «Core Taxation» folder, or as dropped files recognised by their columns, and aggregates them on the device; each grand-total row is checked against the sum of its rows. The guard shows forms and cases totals before and after.
+- Sign-in opens only the boxes that exist, so the key can be given before the first update.
+- Local test builds write a platform key box too. Tests: `server/test_core.py` (19), `design/tl3/tests/fcore.py` (35), made-up reports only.
+- IDs: FR-CORE-01..04, ADR-0042.
+
 ## CR-2026-456 · Less work while a screen is idle (app 202612211821)
 - **Date:** 2026-12-21 · **Class:** Major (changes how every write to the page is handled; no data, no key, no vault schema, no external service) · **IDs:** FR-UX-80 (new) · **Request:** the owner chose performance with no change to the look, then wrote «انشر».
 - **Measured before (local test build, made-up data):** on an idle screen about 55 attribute writes a second repeated the value already there (title, aria-label, class, hidden) and woke the page's observers, which wrote the same values again; the side-menu marker restarted an 800 ms animation twice a second and never stopped. The earlier layout-shift figure of 0.665 was the measurement's own fault (moves without a press were counted as shifts); measured with a press before each move it is 0.002, so nothing was changed for it.

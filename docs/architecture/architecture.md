@@ -16,6 +16,7 @@ Structure follows arc42. Diagrams follow the C4 model, written in Mermaid so the
 | `reta` | الضرائب العقارية | Real-Estate Tax Authority (e-declaration) | Live |
 | `simp` | التسهيلات الضريبية | Simplified Tax Regime registrations | Live |
 | `pay` | منظومة المرتبات | Payroll System | Built, hidden for everyone except super-admin |
+| `core` | الميكنة الشاملة | Core Taxation (forms and cases on the system, historical) | Built, given by name only; today the owner only (ADR-0042) |
 | `mon` | الرصد الإعلامي | Media & social monitoring | Live, granted per platform |
 | `soon` | منصة جديدة | Placeholder for future platforms | Placeholder |
 
