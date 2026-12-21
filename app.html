@@ -11871,7 +11871,7 @@ window.TL_DATACENTER={can:can,label:label,open:open,close:close,state:state,plat
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612211313',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612211330',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -23277,6 +23277,20 @@ try{
 }catch(e){off()}
 window.TL_IM_TYPE={on:active};
 })();
+</script><script>/* CR-2026-446: the first chart inside the first screen on a wide display (finding 12 of the owner's live review, 21 December 2026).
+   With the side menu open and wide enough, the horizontal row that repeats the open section's entries steps aside (every entry is
+   in the side menu), and the page header takes one band: the title with the data-date chip and the tools on one side, the figures
+   on the other. Nothing is removed: with the side menu folded, and under 1100px, the row and the tall header are as before. */
+(function(){'use strict';if(document.getElementById('tl-im-fold-css'))return;var s=document.createElement('style');s.id='tl-im-fold-css';s.textContent=
+'@media(min-width:1100px){'+
+'html body.ims-on.v2-has-side:not(.v2-mini) .im-nav{display:none!important}'+
+'html body.ims-on.v2-has-side:not(.v2-mini) .tlx-hero{grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:"row k" "bar k"!important;row-gap:6px!important;column-gap:24px!important;align-items:center!important;padding-top:12px!important;padding-bottom:10px!important}'+
+'html body.ims-on.v2-has-side:not(.v2-mini) .tlx-hero>.row{display:flex!important;flex-wrap:wrap;align-items:center!important;justify-content:flex-start!important;gap:6px 14px;margin:0!important}'+
+'html body.ims-on.v2-has-side:not(.v2-mini) .tlx-hero>.tlx-bar{justify-content:flex-start!important;margin:0!important}'+
+'html body.ims-on.v2-has-side:not(.v2-mini) .tlx-hero>.tlx-k{align-self:center!important;margin:0!important}'+
+'html body.ims-on.v2-has-side:not(.v2-mini) .tlx-hero+.ex,html body.ims-on.v2-has-side:not(.v2-mini) .im-nav+.ex{margin-top:8px!important}'+
+'}';
+(document.head||document.documentElement).appendChild(s)})();
 </script>
 </body>
 </html>
