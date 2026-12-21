@@ -253,7 +253,7 @@ window.TL_DF_PUBLISH=function(p,box,f){var priv=window.__TL_DSK;if(!priv)return 
     daily:{url:'data/daily.csv',fmt:'csv'},breakdowns:{url:'data/breakdowns.csv',fmt:'csv'},
     inspection_reasons:{url:'data/inspection_reasons.csv',fmt:'csv'},open_claims:{url:'data/open_claims.csv',fmt:'csv'},
     targets:{url:'data/targets.csv',fmt:'csv'},weekly_extra:{url:'data/weekly_extra.csv',fmt:'csv'},
-    reta_snapshots:{url:'data/reta_snapshots.json',fmt:'json'},reta_actions:{url:'data/reta_actions.json',fmt:'json'},simp:{url:'data/simp.json',fmt:'json'},pay:{url:'data/pay.json',fmt:'json'}
+    reta_snapshots:{url:'data/reta_snapshots.json',fmt:'json'},reta_actions:{url:'data/reta_actions.json',fmt:'json'},simp:{url:'data/simp.json',fmt:'json'},pay:{url:'data/pay.json',fmt:'json'},core:{url:'data/core.json',fmt:'json'}/* CR-2026-457 */
   };
   var store={},calcs={},calcCache={},subs=[],draws={},params={},ver=0,pending=false;
   function notify(){if(pending)return;pending=true;setTimeout(function(){pending=false;ver++;subs.forEach(function(f){try{f()}catch(e){console.error(e)}});Object.keys(draws).forEach(runDraw)},0)}
@@ -359,7 +359,7 @@ window.TL_GZ=function(bytes){if(!window.CompressionStream)return Promise.resolve
       return vt.then(function(t){/* CR-2026-342 (ADR-0023) */if(t==='bad'||t==='old'){window.TL_UNLOCK_ERR=t==='old'?'البيانات اللي نزلت أقدم من آخر نسخة شافها الجهاز ده، فاترفضت. بلّغ الأدمن.':'البيانات اللي نزلت مش موقّعة من المنصة، فاترفضت علشان أمانك. بلّغ الأدمن.';window.TL_LOG&&setTimeout(function(){window.TL_LOG('vault_rejected',t)},0);throw new Error('vault '+t)}
         window.TL_UNLOCK_ERR='';if(body&&(body.vs||body.vp)&&window.TL_VAULT_SETKEYS)window.TL_VAULT_SETKEYS(body.vs,body.vp);return FIN2(body)})}
     function FIN2(body){try{window.__TL_LASTBODY=JSON.parse(JSON.stringify(body))}catch(e){}try{if(body&&body.cs&&!(window.__TL_CHATCRED&&window.__TL_CHATCRED.cs))window.__TL_CHATCRED={u:u,cs:body.cs}}catch(e){}return Promise.resolve(body).then(function(body){/* سوبر أدمن: fouad بيشوف كل حاجة ومعاه كل الصلاحيات */var SUPER=!!body.a&&(body.sa===1||String(u).toLowerCase()==='fouad')/* CR-2026-313: علامة sa في الشنطة، والاسم احتياطي للشنط القديمة */;window.TL_SUPER=SUPER;if(SUPER){body.s=null;body.r=true;body.x=(Array.isArray(body.x)?body.x:[]).filter(function(g){return /^grant_/.test(g)}).concat(['grant_force','grant_announce','grant_mon_reta','grant_mon_tsrf','grant_mon_simp']).filter(function(g,i,a){return a.indexOf(g)===i})}/* CR-2026-395 (ADR-0033): payroll is no longer hidden from users who hold its key *//* CR-2026-061 closed Real-estate tax to everyone; CR-2026-394 opens it (owner's decision): who sees it is the key in each user's bundle again. A platform listed here stays closed even to the super administrator */var OFF=[];OFF.forEach(function(h){if(body.k)delete body.k[h]});window.TL_OFF=OFF;/* ADR-0025: Media Monitoring has a key of its own. It is not a data key (no box in the vault), so it leaves the key map here. Once the vault says the key is in force (access.mk), a user without it gets no monitoring */var MK=!!(body.k&&body.k.mon);if(body.k)delete body.k.mon;window.TL_MONKEY=MK;var MKON=!!((window.TL_ACCESS||{}).mk);var MPL=['reta','tsrf','simp'].filter(function(q){return OFF.indexOf(q)<0}),xs=Array.isArray(body.x)?body.x:[],mp=body.a?MPL.slice():(MKON&&!MK)?[]:MPL.filter(function(q){return (body.k&&body.k[q])||xs.indexOf('grant_mon_'+q)>=0});window.TL_MONPLATS=mp;window.TL_ACCESS.users[u]={name:body.name,group:body.group,platforms:Object.keys(body.k).concat(mp.length?['mon']:[])};window.TL_KEYS=body.k;window.TL_ADMINKEY=body.a||null;window.TL_UPLOAD=!!body.t&&!!(body.vs||body.a)/* CR-2026-425: مسؤول بيانات معاه مفتاح GitHub من غير مفتاح توقيع الخزنة مش «رافع» بالطريقة القديمة */;/* CR-2026-424 (ADR-0040): مسؤول البيانات: منصاته، ومفاتيح اللي مش بيشوف لوحتها (بتستخدمها شاشة مركز البيانات بس)، ومفتاح توقيعه في الذاكرة بس */window.TL_DP=Array.isArray(body.dp)?body.dp.slice():[];window.TL_DKEYS=body.dk||{};window.__TL_DSK=body.ds||null;window.TL_DALT=!!body.dalt/* CR-2026-430 */;/* CR-2026-044: تصميم واحد للكل (ADR-0009): الكل بيشتغل بـ lux. الاحتياطي: ui='legacy' للمستخدم من الإدارة، أو ?legacy في الرابط، أو localStorage tl_legacy=1 */window.TL_UIPREF=(function(u){var L=false;try{L=/[?&]legacy\b/.test(location.search);localStorage.removeItem('tl_legacy')}catch(e){}if(L)return '';return 'lux'})(body.ui||'')/* CR-2026-335: Motion فوق lux للكل؛ ?legacy في الرابط بس للطوارئ */;window.TL_UIRAW=body.ui||'';/* CR-2026-200: 'lens' = تصميم Lens (الموقف الحالي) بتحدده الإدارة للمستخدم */window.TL_SCREENS=body.s||null;window.TL_NOFEAT=body.x||[];window.TL_REPORTS=!!body.r;window.TL_GH_TOKEN=body.t||'';window.TL_LOGKEY=body.lk||'';window.TL_EL_KEY=body.el||'';window.TL_USER=u;/* CR-2026-309: المفاتيح مبتتحفظش على الجهاز. نسخة قديمة في localStorage تتستخدم للأدمن في الجلسة دي بس وتتمسح */try{[['tl_gh_token','TL_GH_TOKEN'],['tl_el_key','TL_EL_KEY'],['tl_log_key','TL_LOGKEY']].forEach(function(p){var v=localStorage.getItem(p[0]);if(v!==null){if(!window[p[1]]&&body.a)window[p[1]]=v;localStorage.removeItem(p[0])}})}catch(e){}
-        return Promise.all(Object.keys(body.k).map(function(pl){var v=window.TL_VAULT[pl];
+        return Promise.all(Object.keys(body.k).filter(function(pl){/* CR-2026-457: a platform whose key exists before its first data has no box to open yet */return !!(window.TL_VAULT&&window.TL_VAULT[pl])}).map(function(pl){var v=window.TL_VAULT[pl];
           return S.importKey('raw',ub(body.k[pl]),'AES-GCM',false,['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(v.iv)},k,ub(v.ct))}).then(function(b){return TL_UNZ(b,v)})
            .then(function(b){var d=JSON.parse(new TextDecoder().decode(b));if(d._ik){(window.TL_IKEYS=window.TL_IKEYS||{})[pl]=d._ik;delete d._ik/* CR-2026-344 */}if(d._m){try{(window.TL_DMETA=window.TL_DMETA||{})[pl]=typeof d._m==='string'?JSON.parse(d._m):d._m}catch(e){}delete d._m/* CR-2026-424: سجل تحديثات المنصة (مين وإمتى)، مش بيانات لوحة */}(window.TL_PLATKEYS=window.TL_PLATKEYS||{})[pl]=Object.keys(d);Object.keys(d).forEach(function(id){window.TL_DATA[id]=d[id]})})}))
         .then(function(){window.dispatchEvent(new Event('tl-data'));setTimeout(function(){window.dispatchEvent(new Event('tl-unlocked'))},0);return body.k})})}
@@ -374,7 +374,7 @@ window.TL_GZ=function(bytes){if(!window.CompressionStream)return Promise.resolve
     if(e!==myEntry){myEntry=null;window.TL_LOG&&window.TL_LOG('forced_logout');alert('تم تحديث بيانات حسابك أو صلاحياتك من الإدارة. سجّل الدخول تاني.');window.TL_LOCK();return}
     liveApply(v)}).catch(function(){})}
   // live data refresh: new data published while the file is open is decrypted and redrawn in place
-  var NM={tsrf:'التصرفات العقارية',reta:'الضرائب العقارية',simp:'التسهيلات الضريبية',pay:'منظومة المرتبات'},JS={reta_snapshots:1,reta_actions:1,simp:1,pay:1,geo:1};
+  var NM={tsrf:'التصرفات العقارية',reta:'الضرائب العقارية',simp:'التسهيلات الضريبية',pay:'منظومة المرتبات',core:'الميكنة الشاملة'},JS={reta_snapshots:1,reta_actions:1,simp:1,pay:1,core:1,geo:1};
   function liveApply(v){var S=crypto.subtle,old=window.TL_VAULT||{},VV=v.__dv||v.vault/* CR-2026-424 */,ch=Object.keys(window.TL_KEYS||{}).filter(function(p){return VV&&VV[p]&&(!old[p]||old[p].ct!==VV[p].ct)});
     if(v.notices&&window.TL_NOTICES_SET)window.TL_NOTICES_SET(v.notices);window.TL_PWPUB=v.pwPub||window.TL_PWPUB;window.TL_PWPRIV_BOX=v.pwPriv||window.TL_PWPRIV_BOX;window.TL_BELL&&window.TL_BELL();
     if(!ch.length)return;
@@ -5445,6 +5445,7 @@ setInterval(function(){var s=document.getElementById('sim');if(!s||s.hidden||doc
 <section id="plat-simp" hidden></section>
 <section id="plat-mon" hidden></section>
 <section id="plat-pay" hidden></section>
+<section id="plat-core" hidden></section>
 <section id="plat-reta" hidden>
 <div class="reta-root" dir="rtl" lang="ar">
 <div class="wrap">
@@ -6608,6 +6609,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     {id:'reta',name:'الضرائب العقارية',en:'RETA',desc:'منظومة الإقرار الإلكتروني: الحسابات والإقرارات والوحدات والتحصيل بالمحافظات',mark:'ع'},
     {id:'simp',name:'التسهيلات الضريبية',en:'Simplified Regime',desc:'نماذج التسجيل في نظام المحاسبة المبسط: القبول والرفض وسرعة الإجراء والأنشطة',mark:'س'},
     {id:'pay',name:'منظومة المرتبات',en:'Payroll System',desc:'منظومة احتساب الأجور والمرتبات: الإلزام والتسجيل والتقديم والمناطق والمأموريات والنماذج',mark:'م'},
+    {id:'core',name:'الميكنة الشاملة',en:'Core Taxation',desc:'منظومة الميكنة الشاملة: النماذج والحالات على المنظومة حسب النوع والحالة والمأمورية',mark:'ش'},/* CR-2026-457 */
     {id:'mon',name:'الرصد الإعلامي',en:'Media Monitoring',desc:'رصد الأخبار ووسائل التواصل: النبرة والقضايا والشائعات وصوت الناس لكل موضوع',mark:'ر'},
     {id:'soon',name:'منصة جديدة',en:'Coming soon',desc:'تُضاف المنصات القادمة هنا بنفس الهيكل',mark:'+',soon:true}
   ];
@@ -6687,7 +6689,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script>/* TAX Lens · user management inside the shared file (admins only). Changes are published to GitHub so every copy updates. */
 (function(){
   var OWNER='fouadelwakil-debug',REPO='taxlens-data',FILE='vault.json';
-  var PLATS=[{id:'tsrf',name:'التصرفات العقارية'},{id:'reta',name:'الضرائب العقارية'},{id:'simp',name:'التسهيلات الضريبية'},{id:'pay',name:'منظومة المرتبات'},{id:'mon',name:'الرصد الإعلامي'}];/* MONKEY-1 (ADR-0025): Media Monitoring is a platform with a key of its own. It has no data box in the vault: its data lives in Supabase, and the server reads who holds the key from the sealed profile */
+  var PLATS=[{id:'tsrf',name:'التصرفات العقارية'},{id:'reta',name:'الضرائب العقارية'},{id:'simp',name:'التسهيلات الضريبية'},{id:'pay',name:'منظومة المرتبات'},{id:'core',name:'الميكنة الشاملة'}/* CR-2026-457 (ADR-0042) */,{id:'mon',name:'الرصد الإعلامي'}];/* MONKEY-1 (ADR-0025): Media Monitoring is a platform with a key of its own. It has no data box in the vault: its data lives in Supabase, and the server reads who holds the key from the sealed profile */
   var S=crypto.subtle,$=function(s,r){return(r||document).querySelector(s)};
   var b64=function(a){var s='';a=new Uint8Array(a);for(var i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)};
   var ub=function(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a};
@@ -6703,7 +6705,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function genPw(){var A='ABCDEFGHJKLMNPQRSTUVWXYZ',a='abcdefghijkmnpqrstuvwxyz',d='23456789',r=function(s){return s[crypto.getRandomValues(new Uint32Array(1))[0]%s.length]};/* CR-2026-312: كلمة سر جديدة أطول (16 حرف، حوالي 58 بت) */return r(A)+r(a)+r(a)+r(a)+r(a)+'-'+r(a)+r(a)+r(a)+r(a)+r(a)+'-'+r(d)+r(d)+r(d)+r(d)}
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   function clone(o){return JSON.parse(JSON.stringify(o))}
-  function groupPlats(g){var p=(GROUPS[g]||{}).platforms||[];/* CR-2026-404 (ADR-0033): a group with every platform («*») does not tick payroll by itself; payroll is ticked for each user on purpose, or named in the group */return PLATS.map(function(P){return P.id}).filter(function(id){return (id!=='mon'||monOn())&&(p.indexOf(id)>=0||(p.indexOf('*')>=0&&id!=='pay'))})}
+  function groupPlats(g){var p=(GROUPS[g]||{}).platforms||[];/* CR-2026-404 (ADR-0033): a group with every platform («*») does not tick payroll by itself; payroll is ticked for each user on purpose, or named in the group */return PLATS.map(function(P){return P.id}).filter(function(id){return (id!=='mon'||monOn())&&(p.indexOf(id)>=0||(p.indexOf('*')>=0&&id!=='pay'&&id!=='core'/* CR-2026-457: like payroll, Core Taxation is ticked for each user on purpose */))})}
   function groupPlatsFor(g,u){var ps=groupPlats(g),p=(GROUPS[g]||{}).platforms||[];if(p.indexOf('*')>=0&&String(u||'').toLowerCase()==='fouad'&&ps.indexOf('pay')<0)ps.push('pay');return ps}/* the super admin keeps payroll when his group is picked again */
   function platLabel(ids){if(!ids||!ids.length)return'—';if(ids.length===PLATS.length)return'كل المنصات';return ids.map(function(x){var q=PLATS.filter(function(P){return P.id===x})[0];return q?q.name:x}).join('، ')}
 
@@ -7034,7 +7036,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
         var rl=el('label','chk');var rx=el('input');rx.type='checkbox';rx.dataset.e='reports';rx.checked=!!r.reports;rl.append(rx,document.createTextNode('عرض وتحميل التقارير (PowerPoint / PDF)'));pl.appendChild(rl);
         var ul=el('label','chk');var ux=el('input');ux.type='checkbox';ux.dataset.e='upload';ux.checked=!!r.upload;ul.append(ux,document.createTextNode('رفع وتحديث البيانات (المنصات المتاحة له)'));pl.appendChild(ul);
         /* CR-2026-424 (ADR-0040): مسؤول بيانات: بيحدّث منصاته من «مركز البيانات» بس، من غير مفتاح GitHub ولا مفتاح توقيع الخزنة */
-        var dpb=el('div');dpb.dataset.e='dpbox';dpb.style.cssText='flex-basis:100%;border:1px dashed var(--l);border-radius:8px;padding:6px 8px;margin-top:4px';dpb.appendChild(el('b',null,'📥 مسؤول بيانات (مركز البيانات) لـ: '));PLV().forEach(function(P){if(P.id==='mon')return;var l=el('label','chk');var x=el('input');x.type='checkbox';x.value=P.id;x.dataset.e='dp';x.checked=(r.dp||[]).indexOf(P.id)>=0;l.append(x,document.createTextNode(P.name));dpb.appendChild(l)});dpb.appendChild(el('div','sub','بيرفع ملفات المنصة من جهازه ويحدّثها. لو مش معلَّم له المنصة فوق، مش هيشوف لوحتها، هيشوف مركز البيانات بس.'));
+        var dpb=el('div');dpb.dataset.e='dpbox';dpb.style.cssText='flex-basis:100%;border:1px dashed var(--l);border-radius:8px;padding:6px 8px;margin-top:4px';dpb.appendChild(el('b',null,'📥 مسؤول بيانات (مركز البيانات) لـ: '));PLV().forEach(function(P){if(P.id==='mon'||P.id==='core')return;/* CR-2026-457: الميكنة الشاملة مالهاش مسؤول بيانات: بياناتها بتدخل من جهاز صاحب المنصة بس */var l=el('label','chk');var x=el('input');x.type='checkbox';x.value=P.id;x.dataset.e='dp';x.checked=(r.dp||[]).indexOf(P.id)>=0;l.append(x,document.createTextNode(P.name));dpb.appendChild(l)});dpb.appendChild(el('div','sub','بيرفع ملفات المنصة من جهازه ويحدّثها. لو مش معلَّم له المنصة فوق، مش هيشوف لوحتها، هيشوف مركز البيانات بس.'));
         /* CR-2026-425: «يحدّث من النسخة الأونلاين»: بياخد مفتاح GitHub (من غير مفتاح توقيع الخزنة)، فتحديثه يتنشر على GitHub ومن أي مكان */
         var gl=el('label','chk');gl.style.display='block';var gx=el('input');gx.type='checkbox';gx.dataset.e='dgh';gx.checked=!!r.dgh;gl.append(gx,document.createTextNode('يحدّث من النسخة الأونلاين كمان (بياخد مفتاح GitHub؛ من غيرها بيحدّث من السيرفر الداخلي بس)'));dpb.appendChild(gl);
         /* CR-2026-426: «معتمِد»: يعتمد تحديثات المسؤولين التانيين لنفس منصاته، في المنصات اللي تحديثاتها بتستنى اعتماد */
@@ -7139,6 +7141,12 @@ var box=el('div','tlst-grid');c.appendChild(box);
       if(all.mon){ALLK=Object.assign({},ALLK||{},all);return}
       all.mon=b64(crypto.getRandomValues(new Uint8Array(32)));var iv=crypto.getRandomValues(new Uint8Array(12));
       return aKey(['encrypt']).then(function(k){return S.encrypt({name:'AES-GCM',iv:iv},k,enc(JSON.stringify(all)))}).then(function(ct){V.pk={iv:b64(iv),ct:b64(ct)};window.TL_PK_BOX=V.pk;ALLK=Object.assign({},ALLK||{},all)})})}
+  /* CR-2026-457: the same as ensureMonKey for any platform: read the key box from the vault being published, add a fresh AES-256 key for p if it has none, seal it back */
+  function ensurePlatKey(V,p){if(!V.pk||!window.TL_ADMINKEY)return Promise.reject(new Error('صندوق مفاتيح المنصات مش موجود، فمفتاح '+p+' ما اتعملش. اقفل الشاشة وافتحها تاني'));
+    return aKey(['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(V.pk.iv)},k,ub(V.pk.ct))}).then(function(b){var all=JSON.parse(new TextDecoder().decode(b));
+      if(all[p]){ALLK=Object.assign({},ALLK||{},all);return}
+      all[p]=b64(crypto.getRandomValues(new Uint8Array(32)));var iv=crypto.getRandomValues(new Uint8Array(12));
+      return aKey(['encrypt']).then(function(k){return S.encrypt({name:'AES-GCM',iv:iv},k,enc(JSON.stringify(all)))}).then(function(ct){V.pk={iv:b64(iv),ct:b64(ct)};window.TL_PK_BOX=V.pk;ALLK=Object.assign({},ALLK||{},all)})})}
   function monCard(m){if((window.TL_ACCESS||{}).mk)return;var bx=el('div');bx.id='tla-monkey';bx.style.cssText='border:1px solid #C9D4E6;border-inline-start:4px solid #14306A;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#F6F9FE';
     var n=Object.keys(WORK||{}).filter(function(u){return monSees(WORK[u])}).length,h=el('div',null,'مفتاح الرصد الإعلامي');h.style.cssText='font-weight:800;color:#14306A;margin-bottom:4px';bx.appendChild(h);
     if(!state.monOn){bx.appendChild(el('div','sub','الرصد الإعلامي بقى منصة بمفتاحها. النهارده بيتفتح لوحده لأي حد عنده التصرفات أو التسهيلات. لما تفعّل المفتاح: العلامة بتتحط لكل اللي شايفين الرصد دلوقتي ('+n+')، تشيلها عن اللي مش عايزه يشوفه، وتنشر. بعد النشر اللي من غير علامة مش هيشوف الرصد، واللي اتغيّرت صلاحياته هيتطلب منه يدخل تاني مرة واحدة.'));
@@ -7199,7 +7207,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
     Object.keys(DIR).forEach(function(u){if(!Object.keys(WORK).some(function(k){return(WORK[k]._orig||k)===u}))deleted[u]=1});
     /* CR-2026-326: مفتاح السيرفر اللي بيتشفر بيه ملف الشات لكل مستخدم، بيجي من حساب الأدمن في الشات (في الذاكرة بس) */
     var KBOX=null;(window.TL_CHAT_BOXKEY?window.TL_CHAT_BOXKEY().catch(function(){return null}):Promise.resolve(null)).then(function(kb){KBOX=kb||null;return gh('GET',null,tok)}).then(function(j){fileSha=j.sha;return ghRaw(tok,j.sha)})
-    .then(function(v){return window.TL_VAULT_CHECKPUB?window.TL_VAULT_CHECKPUB(v):v}).then(function(v){V=v;MK0=!!(V.access&&V.access.mk);return ensureOps(V)}).then(function(){return (MK0||state.monOn)?ensureMonKey(V):null}).then(function(){V.logUrl=(R('logu').value||'').trim()||V.logUrl||'';V.uiAll='v2';return decDir(V)})
+    .then(function(v){return window.TL_VAULT_CHECKPUB?window.TL_VAULT_CHECKPUB(v):v}).then(function(v){V=v;MK0=!!(V.access&&V.access.mk);return ensureOps(V)}).then(function(){return (MK0||state.monOn)?ensureMonKey(V):null}).then(function(){/* CR-2026-457 (ADR-0042): the Core Taxation key is made at the first publish where someone holds the platform, the same way as the monitoring key */return Object.keys(WORK||{}).some(function(u){return !WORK[u].disabled&&(WORK[u].platforms||[]).indexOf('core')>=0})?ensurePlatKey(V,'core'):null}).then(function(){V.logUrl=(R('logu').value||'').trim()||V.logUrl||'';V.uiAll='v2';return decDir(V)})
     .then(function(theirs){theirs=normDir(theirs||clone(DIR));var oldUsers=(V.access&&V.access.users)||{};
       /* دمج: اللي غيّرته انت بيتطبق، والباقي بيفضل زي آخر نسخة منشورة (حتى لو أدمن تاني غيّرها) */
       Object.keys(theirs).forEach(function(u){if(!deleted[u])dir[u]=theirs[u]});
@@ -7904,7 +7912,7 @@ var box=el('div','tlst-grid');c.appendChild(box);
   /* ---------- Excel export for every table on the two platforms ---------- */
   function csvOf(t){return'﻿'+[].map.call(t.rows,function(r){return[].map.call(r.cells,function(c){var v=c.innerText.replace(/\s+/g,' ').trim();return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\r\n')}
   function nameOf(t){var n=t,h=null;for(var i=0;i<6&&n&&!h;i++){n=n.parentElement;if(n){h=n.querySelector('h2,h3,.ttl')}}return((h&&h.textContent)||'TAX_Lens_table').trim().replace(/[\\/:*?"<>|]+/g,'').slice(0,60)}
-  function addXl(){document.querySelectorAll('#plat-tsrf table, #plat-reta table, #plat-simp table, #plat-pay table').forEach(function(t){if(t.dataset.tlx||t.rows.length<3||t.closest('.rp-ov'))return;t.dataset.tlx=1;
+  function addXl(){document.querySelectorAll('#plat-tsrf table, #plat-reta table, #plat-simp table, #plat-pay table, #plat-core table').forEach(function(t){if(t.dataset.tlx||t.rows.length<3||t.closest('.rp-ov'))return;t.dataset.tlx=1;
     var w=el('div','tlx-xl'),b=el('button',null,'⤓ Excel');b.type='button';b.title='تحميل الجدول كملف Excel';b.onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvOf(t)],{type:'text/csv;charset=utf-8'}));a.download=nameOf(t)+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},2000);window.TL_LOG&&window.TL_LOG('table_export',nameOf(t))};w.appendChild(b);
     var host=t.parentElement&&/tbl|scroll|wrap/i.test(t.parentElement.className)&&t.parentElement.children.length===1?t.parentElement:t;var pd=host.parentNode&&getComputedStyle(host.parentNode).display;if(host!==t&&/grid|flex/.test(pd||''))host.insertBefore(w,t);else host.parentNode.insertBefore(w,host)})}
 
@@ -11193,7 +11201,7 @@ if(typeof window!=='undefined')window.__TLU_SIMPX_SRC='('+__tlSimpx.toString()+'
 ;(function(root){
 'use strict';
 var NAMES={daily:'الأرقام اليومية',breakdowns:'التفصيلات',inspection_reasons:'أسباب التحويل للفحص',open_claims:'المطالبات المفتوحة',targets:'المستهدفات',weekly_extra:'بيانات أسبوعية إضافية',
-  reta_snapshots:'تقارير الضرائب العقارية',reta_actions:'إجراءات العقارية',simp:'التسهيلات الضريبية',pay:'منظومة المرتبات',tsrf_appts:'حجز المواعيد',geo:'دليل المأموريات والخرائط'};
+  reta_snapshots:'تقارير الضرائب العقارية',reta_actions:'إجراءات العقارية',simp:'التسهيلات الضريبية',pay:'منظومة المرتبات',tsrf_appts:'حجز المواعيد',core:'الميكنة الشاملة',geo:'دليل المأموريات والخرائط'};
 var DATE=/^(\d{4})-(\d{2})-(\d{2})/,DKEY=/^(d|date|day|asof|as_of|at|report_date|to|week|w|iso|snapshot|snap_date)$/i;
 function isNum(v){return typeof v==='number'?isFinite(v):(typeof v==='string'&&v.trim()!==''&&isFinite(+v.replace(/,/g,'')))}
 function num(v){return typeof v==='number'?v:+String(v).replace(/,/g,'')}
@@ -11217,7 +11225,7 @@ function ofObject(o){var p={kind:'object',rows:null,date:null,sums:{},parts:{}};
   if(p.msums){Object.keys(p.msums).forEach(function(k){if(!(k in p.sums))p.sums[p.main+' · '+k]=p.msums[k]});delete p.msums}return p}
 /* ملخّص جدول واحد من بيانات المنصة (نص CSV أو JSON) */
 function profile(val){if(val==null||val==='')return{kind:'empty',rows:0,date:null,sums:{}};var t=typeof val==='string'?val:JSON.stringify(val),s=t.replace(/^\ufeff/,'').trim();
-  if(s[0]==='['||s[0]==='{'){var j;try{j=JSON.parse(s)}catch(e){return{kind:'bad',rows:0,date:null,sums:{}}}return Array.isArray(j)?ofArray(j):ofObject(j)}
+  if(s[0]==='['||s[0]==='{'){var j;try{j=JSON.parse(s)}catch(e){return{kind:'bad',rows:0,date:null,sums:{}}}/* CR-2026-457: الميكنة الشاملة: إجمالي النماذج والحالات من فحص التقرير نفسه، مش عدد صفوف */if(j&&j.dq&&j.dq.forms&&j.dq.cases&&Array.isArray(j.F))return{kind:'core',rows:null,date:j.asof||null,sums:{'النماذج':+j.dq.forms.total||0,'الحالات':+j.dq.cases.total||0}};return Array.isArray(j)?ofArray(j):ofObject(j)}
   var R=csvRows(s);if(!R.length)return{kind:'empty',rows:0,date:null,sums:{}};var head=R[0].map(function(h){return String(h).trim()}),recs=R.slice(1).map(function(r){var o={};head.forEach(function(h,i){o[h]=r[i]});return o});return ofTable(head,recs)}
 /* CR-2026-431: الحركة دي معتادة للجدول ده؟ H = إجماليات آخر تحديثات (لحد 8): [{at,r,s:{عمود:إجمالي}}].
    معتادة = الجدول اتحرك قبل كده 3 مرات على الأقل، ومنهم حركة في نفس الاتجاه قريبة منها (الحركة الجديدة مش أكبر منها بأكتر من الخُمس).
@@ -11329,8 +11337,9 @@ var SRC=[
  {id:'simp',hint:'ملف ساب اسمه «مقدمي نموذج المحاسبة المبسط» وبعده التاريخ (يوم.شهر.سنة)، وملف Template الأسبوع (بيكمّل على أساس اكسيل المحفوظ). EXcel DATA مطلوب مرة واحدة بس لحد ما الأساس يتحفظ.',plat:'simp',name:'التسهيلات الضريبية (ساب + اكسيل)',path:['Simplified regestration'],simp:1,ready:1},
  {id:'reta',hint:'تقارير RETA بصيغة PowerPoint: اسم الملف فيه till وبيخلص بـ report.pptx.',plat:'reta',name:'الضرائب العقارية (تقارير RETA)',path:['RETA'],dir:1,pat:/till.*report\.pptx$/i,ready:1},
  {id:'pay',hint:'التقرير الأسبوعي PDF، جوه فولدر باسم تاريخ التقرير (سنة-شهر-يوم).',plat:'pay',name:'منظومة المرتبات (التقرير الأسبوعي PDF)',path:['payroll'],sub:1,ready:1},
+ {id:'core',hint:'تقريرين Excel: «النماذج المتواجدة بالمنظومة» و«الحالات المتواجدة على المنظومة». كل ملفات Excel في الفولدر بتتقري، والمنصة بتعرف كل ملف من أعمدته.',plat:'core',name:'الميكنة الشاملة (النماذج والحالات)',path:['Core Taxation'],dir:1,pat:/\.(xlsx|xls)$/i,ready:1},/* CR-2026-457 */
  {id:'maps',plat:'tsrf',name:'دليل المأموريات والخرائط',ready:0}];
-var PN={tsrf:'التصرفات',simp:'التسهيلات',reta:'العقارية',pay:'المرتبات'};
+var PN={tsrf:'التصرفات',simp:'التسهيلات',reta:'العقارية',pay:'المرتبات',core:'الميكنة الشاملة'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ub(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 function b64(u){u=new Uint8Array(u);var s='',C=0x8000;for(var i=0;i<u.length;i+=C)s+=String.fromCharCode.apply(null,u.subarray(i,i+C));return btoa(s)}
@@ -11434,7 +11443,7 @@ function getVault(){/* CR-2026-424: مسؤول البيانات بيقرا آخ�
  var t=tok();var H={'Accept':'application/vnd.github.raw+json'};if(t)H.Authorization='Bearer '+t;
  return fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+VF+'?t='+Date.now(),{headers:H,cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('مقدرتش أقرا البيانات الحالية من GitHub ('+r.status+')');return r.json()}).then(function(V){return window.TL_VAULT_CHECKPUB?window.TL_VAULT_CHECKPUB(V):V/* CR-2026-342 */}).then(function(V){return window.TL_VAULT_OPEN?window.TL_VAULT_OPEN(V):V/* CR-2026-325: upd والإشعارات بتتفك هنا وبتتشفر تاني قبل النشر */})}
 function dec(V,pl){var kb=KEYS()[pl];if(!kb)throw new Error('مفيش صلاحية على منصة '+(PN[pl]||pl));var S=crypto.subtle;
- return S.importKey('raw',ub(kb),'AES-GCM',false,['decrypt','encrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:ub(V.vault[pl].iv)},k,ub(V.vault[pl].ct)).then(function(b){return window.TL_UNZ?TL_UNZ(b,V.vault[pl]):b}).then(function(b){var d=JSON.parse(new TextDecoder().decode(b));if(d._ik&&!(window.TL_IKEYS||{})[pl])(window.TL_IKEYS=window.TL_IKEYS||{})[pl]=d._ik;return{k:k,d:d}})})}
+ return S.importKey('raw',ub(kb),'AES-GCM',false,['decrypt','encrypt']).then(function(k){/* CR-2026-457: a new platform's first data: no box yet, start from nothing */if(!V.vault||!V.vault[pl]){V.vault=V.vault||{};return{k:k,d:{}}}return S.decrypt({name:'AES-GCM',iv:ub(V.vault[pl].iv)},k,ub(V.vault[pl].ct)).then(function(b){return window.TL_UNZ?TL_UNZ(b,V.vault[pl]):b}).then(function(b){var d=JSON.parse(new TextDecoder().decode(b));if(d._ik&&!(window.TL_IKEYS||{})[pl])(window.TL_IKEYS=window.TL_IKEYS||{})[pl]=d._ik;return{k:k,d:d}})})}
 function enc(k,obj){var iv=crypto.getRandomValues(new Uint8Array(12)),raw=new TextEncoder().encode(JSON.stringify(obj));return(window.TL_GZ?TL_GZ(raw):Promise.resolve(null)).then(function(z){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,z||raw).then(function(ct){var o={iv:b64(iv),ct:b64(ct)};if(z)o.z=1;return o})})}
 function xlsxLib(){return(window.XLSX?Promise.resolve():TL_LIB('xlsx').catch(function(){throw new Error('مكتبة قراءة الإكسل مش قادرة تتحمّل')})).then(function(){if(SH&&window.XLSX)SH.wrap(XLSX,function(){return ACTIVE})})}
 /* المعالجات */
@@ -11481,6 +11490,14 @@ var PROC={tsrf:function(file,pay,files,P){return readWB(file,{sheets:['Daily Dat
       cur=cur.filter(function(r){return r.report_date!==d}).concat(IP.R5.map(function(r){return{report_date:d,reason:r,count:v[r],total_inspections:tot.insp,total_sales:tot.sales}}));have[d]=1;added.push(d)})})})})})})},Promise.resolve())}).then(function(){
    if(warn.length)P('⚠ '+warn.join(' · '));cur.sort(function(a,b){return a.report_date<b.report_date?-1:a.report_date>b.report_date?1:IP.R5.indexOf(a.reason)-IP.R5.indexOf(b.reason)});var csv=IP.csvRows(cur);if(added.length)pay.inspection_reasons=csv;
    return{keys:added.length?['inspection_reasons']:[],files:fm,note:added.length?'اتحدّثت أسباب التحويل للفحص لحد '+added.sort().pop()+'.':'',check:function(p2){return!added.length||p2.inspection_reasons===csv}}})},
+ /* CR-2026-457: Core Taxation. Both reports are already counts; each Excel file is told apart by its columns. One picture without dates: a new upload replaces the last one */
+ core:function(file,pay,files,P){var CP=window.TL_UPD_PROC.core,got={forms:null,cases:null},names={},mt=0;
+  return files.reduce(function(pr,f){return pr.then(function(){P('بيقرا '+f.name+'…');mt=Math.max(mt,f.lastModified||0);return readWB(f).then(function(wb){wb.SheetNames.forEach(function(sn){var A=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:null,raw:true}),k=CP.kind(A);if(k&&!got[k]){got[k]=A;names[k]=f.name}})})})},Promise.resolve()).then(function(){
+   if(!got.forms&&!got.cases)throw new Error('مالقيتش في الفولدر تقرير النماذج (عمود Form Bundle Type) ولا تقرير الحالات (عمود Case type Description)');
+   var old=null;try{old=pay.core?JSON.parse(pay.core):null}catch(e){}var m=CP.build(got.forms,got.cases,{asof:mt?new Date(mt).toISOString().slice(0,10):new Date().toISOString().slice(0,10)});
+   /* a report that is not in the folder this time keeps what was published before */if(!got.forms&&old){m.F=old.F;m.fc=old.fc;m.sc=old.sc;m.dq.forms=old.dq.forms}if(!got.cases&&old){m.C=old.C;m.ct=old.ct;m.cs=old.cs;m.dq.cases=old.dq.cases}
+   var s=JSON.stringify(m),same=pay.core===s;pay.core=s;var w=[];if(m.dq.forms.totalOk===false)w.push('إجمالي النماذج في الملف مش مطابق لمجموع السطور');if(m.dq.cases.totalOk===false)w.push('إجمالي الحالات في الملف مش مطابق لمجموع السطور');if(w.length)P('⚠ '+w.join(' · '));
+   return{keys:same?[]:['core'],note:same?'':'اتحدّثت بيانات الميكنة الشاملة: '+m.dq.forms.total.toLocaleString('en-US')+' نموذج و'+m.dq.cases.total.toLocaleString('en-US')+' حالة'+(names.forms?' (من '+names.forms+(names.cases?' و'+names.cases:'')+')':'')+'.',check:function(p2){try{var x=JSON.parse(p2.core);return x.F.length===m.F.length&&x.C.length===m.C.length}catch(e){return false}}}})},
  pay:function(file,pay,files,P){var PP=window.TL_UPD_PROC.pay,D=JSON.parse(pay.pay),last=D.series[D.series.length-1].d,seen={};D.series.forEach(function(r){seen[r.reg+'|'+r.sub]=1});
   var by={};files.forEach(function(f){if(f.__d>last)(by[f.__d]=by[f.__d]||[]).push(f)});var days=Object.keys(by).sort();if(!days.length){return Promise.resolve({keys:[],note:'',check:function(){return true}})}
   return(window.pdfjsLib?Promise.resolve():TL_LIB('pdfjs').then(function(){return TL_LIBTEXT('pdfwork')}).then(function(w){pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([w],{type:'text/javascript'}))}).catch(function(){throw new Error('مكتبة قراءة PDF مش قادرة تتحمّل')})).then(function(){
@@ -11571,7 +11588,7 @@ function vdirH(name){var K=new Map();return{kind:'directory',name:name,__v:1,K:K
  queryPermission:function(o){return Promise.resolve(o&&o.mode==='readwrite'?'denied':'granted')},requestPermission:function(o){return Promise.resolve(o&&o.mode==='readwrite'?'denied':'granted')},
  getDirectoryHandle:function(){return Promise.reject(new Error('الملفات المسحوبة للقراية بس'))},getFileHandle:function(){return Promise.reject(new Error('الملفات المسحوبة للقراية بس'))}}}
 function vput(root,path,f,as){var d=root;path.forEach(function(nm){var k=String(nm).trim().toLowerCase(),x=d.K.get(k);if(!x||x.kind!=='directory'){x=vdirH(nm);d.K.set(k,x)}d=x});var h=vfileH(f);if(as)h.name=as;/* CR-2026-429: ملف اسمه مكتوب بشكل مختلف بيتحط باسمه المتوقع */d.K.set((as||f.name).trim().toLowerCase(),h)}
-var VTOPS=['rta','reta','payroll','simplified regestration'];
+var VTOPS=['rta','reta','payroll','simplified regestration','core taxation']/* CR-2026-457 */;
 function dateIn(n){var m=/(\d{4})-(\d{1,2})-(\d{1,2})/.exec(n);if(m)return m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2);m=/(\d{1,2})[.\-_](\d{1,2})[.\-_](\d{4})/.exec(n);if(m)return m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);return null}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 /* بيتعرّف على الملف من مكانه جوه فولدر (لو اتسحب فولدر) أو من اسمه */
@@ -11591,15 +11608,15 @@ function vplace(f,rel){var known=null;if(SH){var nk=nameKey(f.name);SRC.forEach(
  if(/till.*report\.pptx$/i.test(n))return{path:['RETA'],src:'reta'};
  if(/\.pdf$/i.test(n)&&/مرتب|payroll|salar/i.test(n))return{path:['payroll',dateIn(n)||today()],src:'pay',pd:1};
  return null}
-var VOPT=[['','اختار نوع الملف…'],['pay','تقرير المرتبات (PDF)'],['insp','أسباب التحويل للفحص (PDF)'],['appts','حجز المواعيد'],['reg','تحليل المسجلين أو العمليات'],['tsrf','الأرقام اليومية (tasrofat)'],['reta','تقرير الضرائب العقارية'],['ssap','التسهيلات: ملف ساب (مقدمي نموذج المحاسبة المبسط)'],['sxl','التسهيلات: ملف اكسيل (EXcel DATA)'],['sdist','التسهيلات: income_districts'],['swk','التسهيلات: التقرير الأسبوعي (أرقام التسجيل)'],['skip','تجاهل الملف ده']];
+var VOPT=[['','اختار نوع الملف…'],['pay','تقرير المرتبات (PDF)'],['insp','أسباب التحويل للفحص (PDF)'],['appts','حجز المواعيد'],['reg','تحليل المسجلين أو العمليات'],['tsrf','الأرقام اليومية (tasrofat)'],['reta','تقرير الضرائب العقارية'],['ssap','التسهيلات: ملف ساب (مقدمي نموذج المحاسبة المبسط)'],['sxl','التسهيلات: ملف اكسيل (EXcel DATA)'],['sdist','التسهيلات: income_districts'],['swk','التسهيلات: التقرير الأسبوعي (أرقام التسجيل)'],['core','الميكنة الشاملة: تقرير النماذج أو الحالات'],['skip','تجاهل الملف ده']];
 /* CR-2026-434: أنواع ملفات التسهيلات: كل واحد بيتحط في مكانه وباسمه المتوقع. ملف ساب بيتسمّى بتاريخه (من اسمه، أو اللي تكتبه) */
 var VSIMP={sxl:{path:['Simplified regestration'],as:'EXcel DATA.xlsx'},sdist:{path:['Simplified regestration'],as:'income_districts.xlsx'},swk:{path:['Simplified regestration','weekly report']}};
 function SAPLOOSE(n){var t=SH?SH.norm(n):String(n);return /نموذج/.test(t)&&/مبسط/.test(t)}
 function sapName(iso){var p=String(iso||'').split('-');return 'مقدمي نموذج المحاسبة المبسط '+p[2]+'.'+p[1]+'.'+p[0]+'.xlsx'}
-function vByChoice(v,f){if(v==='ssap'){var dd=dateIn(f.name)||today();return{path:['Simplified regestration'],src:'simp',as:sapName(dd),sd:1,d:dd}}if(VSIMP[v])return{path:VSIMP[v].path,src:'simp',as:VSIMP[v].as};var P={insp:['RTA','الفحص'],appts:['RTA','Appointments'],reg:['RTA','تحليل بيانات التسجيل'],tsrf:['RTA'],reta:['RETA']};if(v==='pay')return{path:['payroll',dateIn(f.name)||today()],src:'pay',pd:1};return P[v]?(v==='tsrf'?{path:P[v],src:v,as:'tasrofat.xlsx'}:{path:P[v],src:v}):null}
+function vByChoice(v,f){if(v==='ssap'){var dd=dateIn(f.name)||today();return{path:['Simplified regestration'],src:'simp',as:sapName(dd),sd:1,d:dd}}if(VSIMP[v])return{path:VSIMP[v].path,src:'simp',as:VSIMP[v].as};if(v==='core')return{path:['Core Taxation'],src:'core'}/* CR-2026-457 */;var P={insp:['RTA','الفحص'],appts:['RTA','Appointments'],reg:['RTA','تحليل بيانات التسجيل'],tsrf:['RTA'],reta:['RETA']};if(v==='pay')return{path:['payroll',dateIn(f.name)||today()],src:'pay',pd:1};return P[v]?(v==='tsrf'?{path:P[v],src:v,as:'tasrofat.xlsx'}:{path:P[v],src:v}):null}
 function vAdd(list){list.forEach(function(x){var f=x.f;if(VFS.some(function(y){return y.f.name===f.name&&y.f.size===f.size}))return;var it={f:f,rel:x.rel,pl:vplace(f,x.rel)};VFS.push(it);if(!it.pl&&isSheetFile(f))vGuess(it)});vBuild()}
 /* CR-2026-429: ملف اسمه مش معروف: بنفتح أول صف فيه ونشوف أعمدته شبه أنهي مصدر. اللي يتعرف كده بيتأكد في «فحص الملفات» */
-function vGuess(it){if(!SH)return;xlsxLib().then(function(){return headsOf(it.f)}).then(function(H){if(it.pl)return;var best=null,bo=0;['tsrf','appts','reg'].forEach(function(id){['f','reg','tx'].forEach(function(k){var B=baseOf(id,k);Object.keys(B).forEach(function(S){Object.keys(H).forEach(function(n){var o=SH.overlap(B[S],H[n]);if(o>bo){bo=o;best=id}})})})});
+function vGuess(it){if(!SH)return;xlsxLib().then(function(){return headsOf(it.f)}).then(function(H){if(it.pl)return;var best=null,bo=0;/* CR-2026-457: تقارير الميكنة الشاملة بتتعرف من عمود Form Bundle Type أو Case type */var CK=window.TL_UPD_PROC&&window.TL_UPD_PROC.core;if(CK&&Object.keys(H).some(function(n){return CK.kind([H[n]])})){it.pl=vByChoice('core',it.f);it.f.__guess=1;vBuild();if(M)draw();return}['tsrf','appts','reg'].forEach(function(id){['f','reg','tx'].forEach(function(k){var B=baseOf(id,k);Object.keys(B).forEach(function(S){Object.keys(H).forEach(function(n){var o=SH.overlap(B[S],H[n]);if(o>bo){bo=o;best=id}})})})});
   if(best&&bo>=0.6){it.pl=vByChoice(best,it.f);it.f.__guess=1;vBuild();if(M)draw()}}).catch(function(){})}
 function vBuild(){var root=vdirH('الملفات اللي اخترتها');VFS.forEach(function(x){if(x.pl&&x.pl.path)vput(root,x.pl.path,x.f,x.pl.as)});DIR=VFS.length?root:null}
 /* قراية فولدر اتسحب (Chrome/Edge/Firefox/Safari) */
@@ -11985,7 +12002,7 @@ window.TL_DATACENTER={can:can,label:label,open:open,close:close,state:state,plat
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612211821',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612211941',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -13966,18 +13983,19 @@ window.TL_MOF_BRAND=function(on){try{localStorage.setItem('tl_mof_brand',on?'1':
 <script>/* TAX Lens v2 shell: builds the unified top bar and side navigation over the existing platform pages. */
 (function(){
   if(window.TL_UI_VERSION!=='v2')return;
-  var ACC={reta:'#1F4C9A',tsrf:'#0D7C77',simp:'#5B3FA8',pay:'#0E7490',mon:'#1F4C9A'/* CR-2026-373: monitoring has a colour of its own to choose, like the others (its default is the shell's own blue, so nothing changes until the user picks) */},SW=['#1F4C9A','#0D7C77','#5B3FA8','#0E7490','#3949AB','#B45309','#86198F','#475569'],CN={'#1F4C9A':'أزرق','#0D7C77':'فيروزي','#5B3FA8':'بنفسجي','#0E7490':'سماوي','#3949AB':'نيلي','#B45309':'برتقالي','#86198F':'أرجواني','#475569':'رمادي'};
-  var NAME={reta:'الضرائب العقارية',tsrf:'التصرفات العقارية',simp:'التسهيلات الضريبية',pay:'منظومة المرتبات',mon:'الرصد الإعلامي'};
+  var ACC={reta:'#1F4C9A',tsrf:'#0D7C77',simp:'#5B3FA8',pay:'#0E7490',core:'#7A4B12',mon:'#1F4C9A'/* CR-2026-373: monitoring has a colour of its own to choose, like the others (its default is the shell's own blue, so nothing changes until the user picks) */},SW=['#1F4C9A','#0D7C77','#5B3FA8','#0E7490','#3949AB','#B45309','#86198F','#475569'],CN={'#1F4C9A':'أزرق','#0D7C77':'فيروزي','#5B3FA8':'بنفسجي','#0E7490':'سماوي','#3949AB':'نيلي','#B45309':'برتقالي','#86198F':'أرجواني','#475569':'رمادي'};
+  var NAME={reta:'الضرائب العقارية',tsrf:'التصرفات العقارية',simp:'التسهيلات الضريبية',pay:'منظومة المرتبات',core:'الميكنة الشاملة',mon:'الرصد الإعلامي'};
   var GROUPS={tsrf:[['نظرة عامة',['leaders','summary']],['التحليل',['weekly','monthly','chn','geo','frn','imap','compare','reasons','readings','story']],['الأدوات',['sim','collection','detail']]],
     reta:[['نظرة عامة',['p0','p1','p10','p20']],['التحليل',['p2','p13','p7','p4','p3','p5','p12','p14']],['الأدوات',['p8','p9','p6','p11']]],
     simp:[['نظرة عامة',['s0','s19','s1','s14']],['التحليل',['s2','s3','s4','s5','s6','s9','s12']],['المراجعة والمخاطر',['s7','s8','s10']],['الأدوات',['s11','s13']]],
-    pay:[['نظرة عامة',['y0','y1','y9']],['التحليل',['y2','y3','y4','y5','y6','y10','y11']],['الأدوات',['y7','y8']]]};
+    pay:[['نظرة عامة',['y0','y1','y9']],['التحليل',['y2','y3','y4','y5','y6','y10','y11']],['الأدوات',['y7','y8']]],
+    core:[['نظرة عامة',['c0']],['التحليل',['c1','c2','c3']],['البيانات',['c4']]]};
   var ICON={s14:'M4 6h7v12H4zM13 6h7v12h-7z',y10:'M12 2l9 4v6c0 5-4 9-9 10-5-1-9-5-9-10V6z',y11:'M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6',y0:'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',y1:'M3 4h18l-7 8v6l-4 2v-8z',y2:'M3 17l6-6 4 4 8-8',y3:'M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z',y4:'M3 21h18M5 21V9l7-5 7 5v12',y5:'M5 4h14v16H5zM9 9h6M9 13h6',y6:'M12 8a4 4 0 100 8 4 4 0 000-8zM4 21a8 8 0 0116 0',y7:'M3 3v18h18M7 14l4-4 3 3 5-6',y8:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3',y9:'M4 19V5l8 4 8-4v14',leaders:'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',summary:'M4 6h16M4 12h16M4 18h10',weekly:'M3 17l6-6 4 4 8-8',monthly:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',compare:'M8 3v18M16 3v18',reasons:'M12 3a9 9 0 109 9h-9z',readings:'M5 4h14v16H5zM9 9h6M9 13h6',story:'M4 19V5l8 4 8-4v14',sim:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3',collection:'M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6',detail:'M3 4h18v16H3zM3 10h18M9 4v16',
     p13:'M3 4h18l-7 8v6l-4 2v-8z',s0:'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',s1:'M3 4h18l-7 8v6l-4 2v-8z',s2:'M3 17l6-6 4 4 8-8',s3:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',s4:'M12 7v5l3 3M12 3a9 9 0 110 18 9 9 0 010-18',s5:'M4 6h16M4 12h10M4 18h6',s6:'M12 8a4 4 0 100 8 4 4 0 000-8zM4 21a8 8 0 0116 0',s8:'M12 2l9 4v6c0 5-4 9-9 10-5-1-9-5-9-10V6z',s9:'M4 6h16M4 12h10M4 18h6',s10:'M3 3v18h18M7 14l4-4 3 3 5-6',s11:'M8 3v18M16 3v18',s12:'M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6',s13:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3',s7:'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0',p0:'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',p1:'M4 6h16M4 12h16M4 18h10',p10:'M8 3v18M16 3v18',p2:'M3 21h18M5 21V9l7-5 7 5v12',p7:'M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z',p4:'M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6',p3:'M12 7v5l3 3M12 3a9 9 0 110 18 9 9 0 010-18',p5:'M3 17l6-6 4 4 8-8',p8:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3',p9:'M12 3a9 9 0 110 18 9 9 0 010-18M12 8a4 4 0 110 8 4 4 0 010-8',p6:'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0',p11:'M12 3v12M7 8l5-5 5 5M4 21h16',p12:'M4 19V5l8 4 8-4v14',p14:'M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13',imap:'M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13'};
   function svg(d,s){return'<svg width="'+(s||18)+'" height="'+(s||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'}
   function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
-  function cur(){var t=document.getElementById('plat-tsrf'),r=document.getElementById('plat-reta'),q=document.getElementById('plat-simp'),y=document.getElementById('plat-pay');return t&&!t.hidden?'tsrf':r&&!r.hidden?'reta':q&&!q.hidden?'simp':y&&!y.hidden?'pay':(function(){var m=document.getElementById('plat-mon');return m&&!m.hidden?'mon':null})()}
+  function cur(){var t=document.getElementById('plat-tsrf'),r=document.getElementById('plat-reta'),q=document.getElementById('plat-simp'),y=document.getElementById('plat-pay');return t&&!t.hidden?'tsrf':r&&!r.hidden?'reta':q&&!q.hidden?'simp':y&&!y.hidden?'pay':(function(){var c=document.getElementById('plat-core');return c&&!c.hidden?'core':null})()||(function(){var m=document.getElementById('plat-mon');return m&&!m.hidden?'mon':null})()}
   // theme
   function theme(t){document.documentElement.setAttribute('data-theme',t);ls('tl_theme2',t);var b=document.getElementById('v2-theme');if(b)b.innerHTML=svg(t==='dark'?'M12 7a5 5 0 100 10 5 5 0 000-10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4':'M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z',20)}
   theme(ls('tl_theme2')||'light');
@@ -14056,6 +14074,7 @@ window.TL_MOF_BRAND=function(on){try{localStorage.setItem('tl_mof_brand',on?'1':
       if(p==='tsrf'){var w=dash.data('weekly');if(w.status==='ok'){var L=w.data[w.data.length-1];txt='البيانات لحد '+fd(L.last_date)+' · '+L.week}}
       else if(p==='simp'){var q=window.SIMP_MODEL&&SIMP_MODEL();if(q)txt='البيانات لحد '+fd(q.R.asof)}
       else if(p==='pay'){var y=window.PAY_MODEL&&PAY_MODEL();if(y)txt='البيانات لحد '+fd(y.R.asof)}
+      else if(p==='core'){var cx=window.CORE_MODEL&&CORE_MODEL();if(cx&&cx.R.asof)txt='البيانات لحد '+fd(cx.R.asof)}
       else{var s=dash.data('reta_snapshots');if(s.status==='ok'){var d=s.data.map(function(x){return String(x.date).slice(0,10)}).sort().pop();txt='البيانات لحد '+fd(d)}}}catch(e){}
     /* CR-2026-447: the dot is green only while the data is within its usual age; older data shows an amber dot and the word «قديمة» (the same rule as the page header and the home cards: TLX_INFO().old) */var oldD=false;try{var II=window.TLX_INFO&&TLX_INFO(),ik=(p==='tsrf'||p==='simp'||p==='pay')?p:'reta';oldD=!!(txt&&II&&II[ik]&&II[ik].old)}catch(e){}c.classList.toggle('old',oldD);if(oldD)txt=txt.replace('البيانات لحد','بيانات قديمة · لحد');c.title=oldD?'البيانات أقدم من دورية تحديثها المعتادة':'';
     c.hidden=!txt;c.querySelector('span').textContent=txt;/* CR-2026-391: «اسأل عن بياناتك» is withdrawn for everyone; the button stays in the bar as the anchor other controls are placed by */document.getElementById('v2-ask').hidden=true}
@@ -14685,7 +14704,7 @@ function pinHook(){var log=document.getElementById('tla-log');if(!log||log.datas
     b.onclick=function(){var P=pins(),pp=document.getElementById('tla-p').dataset.p;if(!P.some(function(x){return x.q===q.textContent&&x.p===pp})){P.push({p:pp,q:q.textContent});savePins(P.slice(-8))}b.textContent='✓ اتثبّت في الشاشة الرئيسية';b.disabled=true};a.appendChild(b)})}).observe(log,{childList:true})}
 /* ٣. الروابط المباشرة: ‎#p=reta أو ‎#p=tsrf */
 function deep(){var m=/[#&]p=(reta|tsrf|simp|pay)/.exec(location.hash);if(!m||deep.done)return;var c=document.getElementById('card-'+m[1]);if(c&&!c.disabled){deep.done=1;c.click()}}
-function copyLink(){var p=null,r=document.getElementById('plat-reta'),t=document.getElementById('plat-tsrf');var sx=document.getElementById('plat-simp');if(r&&!r.hidden)p='reta';else if(t&&!t.hidden)p='tsrf';else if(sx&&!sx.hidden)p='simp';else{var py=document.getElementById('plat-pay');if(py&&!py.hidden)p='pay'}var base=/github\.io/.test(location.host)?location.origin+location.pathname:'https://etax-taxlens.github.io/';var u=base+(p?'#p='+p:'');
+function copyLink(){var p=null,r=document.getElementById('plat-reta'),t=document.getElementById('plat-tsrf');var sx=document.getElementById('plat-simp'),cx=document.getElementById('plat-core');if(cx&&!cx.hidden)p='core';else if(r&&!r.hidden)p='reta';else if(t&&!t.hidden)p='tsrf';else if(sx&&!sx.hidden)p='simp';else{var py=document.getElementById('plat-pay');if(py&&!py.hidden)p='pay'}var base=/github\.io/.test(location.host)?location.origin+location.pathname:'https://etax-taxlens.github.io/';var u=base+(p?'#p='+p:'');
   (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('اتنسخ الرابط: '+u)},function(){modal('رابط مباشر','<div dir="ltr" style="word-break:break-all">'+u+'</div>')})}
 function toast(t){if(window.TL_TOAST){TL_TOAST(t);return}var d=el('div',null,t);d.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:190;background:#14306A;color:#fff;padding:9px 16px;border-radius:10px;font:600 13px Cairo,Tahoma,sans-serif;direction:rtl;max-width:90vw';document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
 /* ٤. الجولة التعريفية — مرة واحدة لكل مستخدم ويمكن إعادتها */
@@ -20259,6 +20278,222 @@ var lastVis=false,lastTheme='';
 setInterval(function(){var r=document.getElementById('plat-pay');if(!r)return;mount();var v=!r.hidden,t=document.documentElement.getAttribute('data-theme');if(v&&(!lastVis||t!==lastTheme||(raw()&&!r.querySelector('.spane.on canvas, .spane.on .sp-hero, .spane.on .rf, .spane.on .sp-t, .spane.on .sp-ks, .spane.on .wk, .spane.on .sp-say'))))draw();lastVis=v;lastTheme=t},500);
 if(window.dash&&dash.onData)dash.onData(function(){CK='';var r=document.getElementById('plat-pay');if(r&&!r.hidden)draw()});
 })();
+</script><script>/* CR-2026-457: «الميكنة الشاملة» (Core Taxation). Reads the two reports the owner receives from the system, both already counts:
+   «النماذج المتواجدة بالمنظومة» (form type × form status × tax office → count) and «الحالات المتواجدة علي المنظومة»
+   (case type × case status × tax office → count). Nothing in them names a taxpayer. The model keeps the same counts in a compact
+   shape (indexes into name lists) and records what was dropped or could not be placed, so the platform can say so.
+   Runs in the browser (update centre) and in node (tests). Pure: rows in, model out. */
+(function(root){'use strict';
+function S(v){return v==null?'':String(v).replace(/[\u200e\u200f\u202a-\u202e\u061c]/g,'').replace(/\s+/g,' ').trim()}
+function N(s){return S(s).replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+  .replace(/^(ال)?(اداره|ادارة)\s+(العامه\s+)?(ل)?/,'').replace(/^(ال)?مأموري[هة]\s*|^(ال)?ماموري[هة]\s*/,'').replace(/^ضرا[ئي]ب\s*/,'').replace(/(^|\s)ثاني(?=\s|$)/g,'$1ثان').replace(/[^\u0600-\u06FF0-9]/g,'')}
+function num(v){if(typeof v==='number')return isFinite(v)?v:null;var s=S(v).replace(/,/g,'');return /^-?\d+(\.\d+)?$/.test(s)?+s:null}
+function head(rows,need){for(var i=0;i<Math.min(rows.length,15);i++){var h=(rows[i]||[]).map(function(c){return S(c).toLowerCase()});if(need.every(function(n){return h.some(function(x){return x.indexOf(n)>=0})}))return i}return -1}
+function col(h,names,skip){for(var i=0;i<h.length;i++){if(skip&&skip.indexOf(i)>=0)continue;var x=S(h[i]).toLowerCase();if(names.some(function(n){return x===n||x.indexOf(n)>=0}))return i}return -1}
+/* which report a sheet is: forms carry «Form Bundle Type», cases carry «Case type» */
+function kind(rows){if(head(rows,['form bundle type'])>=0)return'forms';if(head(rows,['case type'])>=0)return'cases';return null}
+function Dict(){var L=[],M={};return{L:L,id:function(k,v){if(!(k in M)){M[k]=L.length;L.push(v)}return M[k]}}}
+function build(formsRows,casesRows,opt){opt=opt||{};var out={v:1,asof:opt.asof||null,F:[],C:[],fc:[],sc:[],oc:[],ct:[],cs:[],dq:{}};
+  var OF=Dict(),byName={};
+  function office(code,name){code=S(code);name=S(name);var k=code||('n:'+N(name));var i=OF.id(k,[code,name]);if(name&&!OF.L[i][1])OF.L[i][1]=name;if(name)byName[N(name)]=i;return i}
+  /* a name that is the start of exactly one known office name (or the other way round) is that office: «مصر القديم» / «مصر القديمة» */
+  function near(k){var L=Object.keys(byName).filter(function(x){return x.length>=6&&k.length>=6&&(x.indexOf(k)===0||k.indexOf(x)===0)});return L.length===1?byName[L[0]]:-1}
+  /* ---- forms ---- */
+  var fq=out.dq.forms={rows:0,used:0,total:0,totalRow:null,noStatus:0,noStatusN:0,noOffice:0,bad:0};
+  if(formsRows&&formsRows.length){var hi=head(formsRows,['form bundle type']);if(hi<0)throw new Error('ملف النماذج: مش لاقي عمود «Form Bundle Type»');
+    var H=formsRows[hi],cF=col(H,['form bundle type']),cS=col(H,['form bundle user status']),cO=col(H,['كود المأمورية','tax office code','office code']),cN=col(H,['tax center','tax office']),cD=col(H,['arabic form description','form description']),cU=col(H,['user status'],[cS]),cT=col(H,['total','count']);
+    if([cF,cS,cO,cT].some(function(x){return x<0}))throw new Error('ملف النماذج: ناقص عمود من (Form Bundle Type، Form Bundle User Status، كود المأمورية، TOTAL)');
+    var FD=Dict(),SD=Dict();
+    for(var i=hi+1;i<formsRows.length;i++){var r=formsRows[i]||[];if(!r.some(function(c){return S(c)!==''}))continue;fq.rows++;var n=num(r[cT]),f=S(r[cF]);
+      if(!f){if(n!=null&&fq.totalRow==null)fq.totalRow=n;else fq.bad++;continue}
+      if(n==null||n<0){fq.bad++;continue}
+      var st=S(r[cS]);if(!st){fq.noStatus++;fq.noStatusN+=n}
+      var oc=S(r[cO]);if(!oc)fq.noOffice++;
+      var fi=FD.id(f,[f,S(r[cD])]),si=SD.id(st,[st,cU>=0?S(r[cU]):'']),oi=office(oc,cN>=0?r[cN]:'');
+      out.F.push([fi,si,oi,n]);fq.used++;fq.total+=n}
+    out.fc=FD.L;out.sc=SD.L}
+  /* ---- cases ---- */
+  var cq=out.dq.cases={rows:0,used:0,total:0,totalRow:null,office:{code:0,codeN:0,name:0,nameN:0,cut:0,cutN:0,none:0,noneN:0},bad:0};
+  if(casesRows&&casesRows.length){var hj=head(casesRows,['case type']);if(hj<0)throw new Error('ملف الحالات: مش لاقي عمود «Case type Description»');
+    var G=casesRows[hj],c0=col(G,['tax office code']),c1=col(G,['tax office code','tax office'],[c0]),cTy=col(G,['ty.','case type'],[]),cTd=col(G,['case type description']),cSt=col(G,['status'],[]),cSd=col(G,['status description']),cC=col(G,['count','total']);
+    if(cTy===cTd)cTy=col(G,['ty.']);if(cSt===cSd)cSt=G.findIndex(function(x){return S(x).toLowerCase()==='status'});
+    if([c0,cTd,cSd,cC].some(function(x){return x<0}))throw new Error('ملف الحالات: ناقص عمود من (Tax Office Code، Case type Description، Status Description، COUNT)');
+    var TD=Dict(),XD=Dict();
+    for(var j=hj+1;j<casesRows.length;j++){var q=casesRows[j]||[];if(!q.some(function(c){return S(c)!==''}))continue;cq.rows++;var m=num(q[cC]),td=S(q[cTd]),ty=cTy>=0?S(q[cTy]):'';
+      if(!td&&!ty){if(m!=null&&cq.totalRow==null)cq.totalRow=m;else cq.bad++;continue}
+      if(m==null||m<0){cq.bad++;continue}
+      var a=S(q[c0]),b=c1>=0?S(q[c1]):'',oi2=-1,O=cq.office;
+      /* the office: a code with its name (clean), a name written where the code goes (matched by name), or a cut word / nothing (unknown) */
+      if(/^[0-9A-Z]{2,4}$/i.test(a)&&/\d/.test(a)){oi2=office(a,b);O.code++;O.codeN+=m}
+      else if(a&&S(a).length>8&&N(a).length>=4){var k2=N(a),hit=(k2 in byName)?byName[k2]:near(k2);oi2=hit>=0?hit:office('',a);O.name++;O.nameN+=m;if(hit<0){O.unmatched=(O.unmatched||0)+1;O.unmatchedN=(O.unmatchedN||0)+m}}
+      else if(a){O.cut++;O.cutN+=m}else{O.none++;O.noneN+=m}
+      var ti=TD.id(ty||td,[ty,td]),xi=XD.id((ty||td)+'|'+(cSt>=0?S(q[cSt]):'')+'|'+S(q[cSd]),[cSt>=0?S(q[cSt]):'',S(q[cSd])]);
+      out.C.push([ti,xi,oi2,m]);cq.used++;cq.total+=m}
+    out.ct=TD.L;out.cs=XD.L}
+  out.oc=OF.L;
+  /* a total row that does not match the sum is reported, never used */
+  fq.totalOk=fq.totalRow==null?null:fq.totalRow===fq.total;cq.totalOk=cq.totalRow==null?null:cq.totalRow===cq.total;
+  return out}
+var API={build:build,kind:kind,norm:N};
+if(typeof module!=='undefined'&&module.exports)module.exports=API;
+root.TL_UPD_PROC=root.TL_UPD_PROC||{};root.TL_UPD_PROC.core=API;
+})(typeof window!=='undefined'?window:globalThis);
+</script><script>;(function(){/* CR-2026-457: «الميكنة الشاملة» (Core Taxation). One picture of the system from its start to the date of the files: forms by type,
+   status and tax office, and cases by type, status and tax office. Counts only (etl_core.js). The files carry no dates, so there is no
+   trend: every screen answers «where» and «in what state», never «when». */
+'use strict';
+var D=document;
+function el(t,c,h){var e=D.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fN(v){return Math.round(+v||0).toLocaleString('en-US')}
+function fC(v){var a=Math.abs(+v||0);return a>=1e6?(a/1e6).toFixed(2)+' مليون':a>=1e4?(a/1e3).toFixed(1)+' ألف':fN(a)}
+function p1(a,b){return b?(a/b*100).toFixed(1)+'%':'—'}
+function pv(a,b){return b?a/b*100:null}
+var M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function dY(s){var d=new Date(String(s).slice(0,10)+'T12:00:00');return isNaN(d)?'':d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear()}
+
+/* ---- the reading rules, written once and shown on the data-quality screen ---- */
+var FCLS=[['draft','مسودة عند الممول','#8A94A6'],['sub','اتقدّم','#1F4C9A'],['auto','موافقة آلية','#2E7D5B'],['ok','موافقة موظف','#0E7490'],['wait','في المراجعة أو مستني إجراء','#C98A00'],['rej','مرفوض','#D6202E'],['none','من غير حالة','#C3CAD6']];
+var FST={E0004:'draft',E0005:'sub',E0010:'sub',E0017:'sub',E0015:'auto',E0016:'auto',E0018:'ok',E0007:'ok',E0006:'ok',E0024:'ok',E0025:'ok',E0012:'wait',E0013:'wait',E0014:'wait',E0020:'wait',E0022:'wait',E0023:'wait',E0019:'rej',E0021:'rej',E0026:'rej',E0011:'rej'};
+function fcls(s){var c=FST[s[0]];if(c)return c;var t=String(s[1]||'').toLowerCase();if(!s[0]&&!t)return'none';
+  if(/reject/.test(t))return'rej';if(/auto/.test(t))return'auto';if(/approv/.test(t))return'ok';if(/draft/.test(t))return'draft';if(/waiting|review/.test(t))return'wait';if(/submi/.test(t))return'sub';return'none'}
+var GRP=[['vat','ضريبة القيمة المضافة',/^V[TA]/],['pay','المرتبات',/^PY/],['pit','دخل الأفراد',/^(PT|AU)/],['cit','دخل الأشخاص الاعتبارية',/^C[TG]/],['simp','المحاسبة المبسطة',/^SM/],
+  ['reg','التسجيل وتعديل البيانات',/^ZR/],['pmt','المدفوعات والشهادات',/^TP/],['wht','الخصم والتحصيل والمستقطعة',/^WH/],['adv','الدفعات المقدمة',/^AD/],['stamp','الدمغة',/^(SP|AA24)/],
+  ['dev','رسم التنمية',/^S[DT]/],['tb','أذون الخزانة',/^TB/],['tp','تسعير المعاملات',/^TR/],['ac','التسوية والتصحيح',/^AC/],['proc','الفحص والطعون والمتابعة',/^(O[A-Z]|AA|ZA|CC|CP)/],['other','أخرى',/./]];
+function grp(code){for(var i=0;i<GRP.length;i++)if(GRP[i][2].test(code))return GRP[i][0];return'other'}
+function gname(k){for(var i=0;i<GRP.length;i++)if(GRP[i][0]===k)return GRP[i][1];return k}
+function closed(desc){var t=String(desc||'').toLowerCase();return /pre-?closed/.test(t)?false:/clos|cancel/.test(t)}
+function oname(o){var n=String(o[1]||o[0]||'—');return n.replace(/^(ال)?[إا]دار[ةه] العام[ةه] ل?م[أا]موري[ةه]\s*/,'م. ').replace(/^(ال)?[إا]دار[ةه] المركزي[ةه]\s*/,'إ.م. ')}
+function fname(f){var d=String(f[1]||''),ar=/[\u0600-\u06FF]/.test(d);return ar?d:(d?f[0]+' · '+d:f[0])}
+
+/* ---- the model ---- */
+function raw(){var d=window.dash&&dash.data('core');return d&&d.status==='ok'&&d.data&&d.data.F?d.data:null}
+var CK='',CACHE=null;
+function model(){var R=raw();if(!R)return null;var k=(R.asof||'')+'|'+R.F.length+'|'+R.C.length;if(CK===k)return CACHE;
+  var cl=R.sc.map(fcls),tot=0,byC={},byF={},byG={},byO={};
+  FCLS.forEach(function(c){byC[c[0]]=0});
+  function bump(o,k,c,n){var x=o[k]||(o[k]={n:0});x.n+=n;x[c]=(x[c]||0)+n}
+  R.F.forEach(function(r){var c=cl[r[1]],n=r[3];tot+=n;byC[c]+=n;bump(byF,r[0],c,n);bump(byG,grp(R.fc[r[0]][0]),c,n);bump(byO,r[2],c,n)});
+  var ct=0,cc=0,byT={},byS={},byOC={},unk=0;
+  R.C.forEach(function(r){var n=r[3],s=R.cs[r[1]],isC=closed(s[1]);ct+=n;if(isC)cc+=n;var t=byT[r[0]]||(byT[r[0]]={n:0,c:0,st:{}});t.n+=n;if(isC)t.c+=n;t.st[r[1]]=(t.st[r[1]]||0)+n;
+    var q=byS[r[1]]||(byS[r[1]]={n:0,t:r[0],c:isC});q.n+=n;if(r[2]<0){unk+=n;return}var o=byOC[r[2]]||(byOC[r[2]]={n:0,c:0,t:{}});o.n+=n;if(isC)o.c+=n;o.t[r[0]]=(o.t[r[0]]||0)+n});
+  CACHE={R:R,cl:cl,tot:tot,byC:byC,byF:byF,byG:byG,byO:byO,ct:ct,cc:cc,byT:byT,byS:byS,byOC:byOC,unk:unk};CK=k;return CACHE}
+window.CORE_MODEL=model;
+function rates(x){var dec=(x.auto||0)+(x.ok||0)+(x.rej||0),ap=(x.auto||0)+(x.ok||0);return{dec:dec,rej:pv(x.rej||0,dec),auto:pv(x.auto||0,ap),draft:pv(x.draft||0,x.n)}}
+
+/* ---- small parts ---- */
+function card(h,sub){var c=el('div','cx-card');if(h)c.appendChild(el('h3',null,esc(h)));if(sub)c.appendChild(el('p','cx-sub',sub));return c}
+function kpi(l,b,s,t){var k=el('div','cx-k'+(t?' '+t:''));k.appendChild(el('div','l',esc(l)));k.appendChild(el('div','b',b));if(s)k.appendChild(el('div','s',s));return k}
+function say(h){return el('p','cx-say',h)}
+function stack(x,n){var w=el('div','cx-stack');w.setAttribute('role','img');var parts=[];FCLS.forEach(function(c){var v=x[c[0]]||0;if(!v)return;var i=el('i');i.style.width=(v/n*100)+'%';i.style.background=c[2];i.title=c[1]+': '+fN(v)+' ('+p1(v,n)+')';w.appendChild(i);parts.push(c[1]+' '+p1(v,n))});w.setAttribute('aria-label',parts.join('، '));return w}
+function legend(){var l=el('div','cx-leg');FCLS.forEach(function(c){l.appendChild(el('span',null,'<i style="background:'+c[2]+'"></i>'+c[1]))});return l}
+function bar(v,mx,color){var w=el('div','cx-bar');var i=el('i');i.style.width=(mx?v/mx*100:0)+'%';if(color)i.style.background=color;w.appendChild(i);return w}
+/* a table that sorts when a heading is pressed; cols: [label, value(row), show(row), numeric] */
+function table(cols,rows,opt){opt=opt||{};var wrap=el('div','cx-tw'),t=el('table','cx-t'),st={k:opt.sort==null?-1:opt.sort,d:-1};
+  function draw(){var rs=rows.slice();if(st.k>=0){var f=cols[st.k][1];rs.sort(function(a,b){var x=f(a),y=f(b);if(x==null)return 1;if(y==null)return -1;return (x<y?-1:x>y?1:0)*st.d})}
+    t.innerHTML='';var th=el('thead'),tr=el('tr');cols.forEach(function(c,i){var h=el('th');h.scope='col';var b=el('button',null,esc(c[0])+(st.k===i?(st.d<0?' ▾':' ▴'):''));b.type='button';b.onclick=function(){st.d=st.k===i?-st.d:-1;st.k=i;draw()};h.appendChild(b);h.setAttribute('aria-sort',st.k===i?(st.d<0?'descending':'ascending'):'none');tr.appendChild(h)});th.appendChild(tr);t.appendChild(th);
+    var tb=el('tbody');rs.slice(0,opt.max||rs.length).forEach(function(r){var tr2=el('tr');if(opt.onRow){tr2.className='lk';tr2.tabIndex=0;tr2.onclick=function(){opt.onRow(r)};tr2.onkeydown=function(e){if(e.key==='Enter')opt.onRow(r)}}
+      cols.forEach(function(c){var td=el('td',c[3]?'n':null);var v=c[2](r);if(v instanceof Node)td.appendChild(v);else td.innerHTML=v==null?'—':v;tr2.appendChild(td)});tb.appendChild(tr2)});t.appendChild(tb)}
+  draw();wrap.appendChild(t);return wrap}
+
+/* ---- screens ---- */
+function c0(P,X){var R=X.R,ap=X.byC.auto+X.byC.ok,dec=ap+X.byC.rej;
+  var ks=el('div','cx-ks');ks.append(kpi('النماذج على المنظومة',fC(X.tot),fN(X.tot)+' نموذج في '+fN(R.fc.length)+' نوع'),kpi('اتوافق عليها',p1(ap,X.tot),'منها '+p1(X.byC.auto,ap)+' موافقة آلية','g'),kpi('مرفوضة من اللي اتقرر فيها',p1(X.byC.rej,dec),fN(X.byC.rej)+' نموذج','r'),kpi('مسودة عند الممول',p1(X.byC.draft,X.tot),fN(X.byC.draft)+' نموذج ما اتقدمش'),kpi('الحالات',fC(X.ct),fN(X.ct)+' حالة في '+fN(R.ct.length)+' نوع'),kpi('الحالات المفتوحة',p1(X.ct-X.cc,X.ct),fN(X.ct-X.cc)+' حالة لسه ما اتقفلتش'));P.appendChild(ks);
+  var G=Object.keys(X.byG).map(function(k){return{k:k,x:X.byG[k]}}).sort(function(a,b){return b.x.n-a.x.n}),top=G[0],F=Object.keys(X.byF).map(function(i){return{f:R.fc[i],x:X.byF[i]}}).sort(function(a,b){return b.x.n-a.x.n});
+  P.appendChild(say('أكبر مجموعة نماذج على المنظومة هي <b>'+esc(gname(top.k))+'</b> بـ <b>'+p1(top.x.n,X.tot)+'</b> من كل النماذج، وأكبر نموذج لوحده <b>'+esc(fname(F[0].f))+'</b> ('+p1(F[0].x.n,X.tot)+'). '+p1(X.byC.auto,ap)+' من الموافقات كانت آلية من غير موظف.'));
+  var c=card('حالة النماذج','كل النماذج من بداية المنظومة لحد تاريخ الملفات، حسب آخر حالة لكل نموذج.');c.appendChild(stack(X.byC,X.tot));c.appendChild(legend());P.appendChild(c);
+  var g2=el('div','cx-g2'),a=card('أكبر 10 نماذج'),mx=F[0].x.n;F.slice(0,10).forEach(function(r){var row=el('div','cx-row');row.appendChild(el('span','t',esc(fname(r.f))));row.appendChild(bar(r.x.n,mx));row.appendChild(el('b','v',fC(r.x.n)));a.appendChild(row)});
+  var T=Object.keys(X.byT).map(function(i){return{t:R.ct[i],x:X.byT[i]}}).sort(function(a,b){return b.x.n-a.x.n}),b2=card('أكبر أنواع الحالات','الجزء الغامق مقفول، والفاتح لسه مفتوح.'),mt=T[0].x.n;
+  T.slice(0,10).forEach(function(r){var row=el('div','cx-row');row.appendChild(el('span','t',esc(r.t[1]||r.t[0])));var w=el('div','cx-bar two');var i1=el('i');i1.style.width=(r.x.c/mt*100)+'%';var i2=el('i','o');i2.style.width=((r.x.n-r.x.c)/mt*100)+'%';w.append(i1,i2);w.title='مقفولة '+fN(r.x.c)+' · مفتوحة '+fN(r.x.n-r.x.c);row.appendChild(w);row.appendChild(el('b','v',fC(r.x.n)));b2.appendChild(row)});
+  g2.append(a,b2);P.appendChild(g2)}
+
+var GSEL=null;
+function c1(P,X){var R=X.R;
+  var G=Object.keys(X.byG).map(function(k){return{k:k,x:X.byG[k],r:rates(X.byG[k])}});
+  var c=card('مجموعات النماذج','دوس على مجموعة تشوف نماذجها. «نسبة الرفض» = المرفوض ÷ (الموافق عليه + المرفوض). «آلية» = نصيب الموافقة الآلية من الموافقات.');
+  c.appendChild(table([['المجموعة',function(r){return gname(r.k)},function(r){return esc(gname(r.k))}],['النماذج',function(r){return r.x.n},function(r){return fN(r.x.n)},1],['من الكل',function(r){return r.x.n},function(r){return p1(r.x.n,X.tot)},1],
+    ['الحالة',function(r){return r.x.n},function(r){return stack(r.x,r.x.n)}],['نسبة الرفض',function(r){return r.r.rej},function(r){return r.r.rej==null?'—':r.r.rej.toFixed(1)+'%'},1],['آلية',function(r){return r.r.auto},function(r){return r.r.auto==null?'—':r.r.auto.toFixed(1)+'%'},1],['مسودة',function(r){return r.r.draft},function(r){return r.r.draft==null?'—':r.r.draft.toFixed(1)+'%'},1]],G,{sort:1,onRow:function(r){GSEL=r.k;draw();var s=D.getElementById('cx-gsel');s&&s.scrollIntoView({block:'start'})}}));
+  c.appendChild(legend());P.appendChild(c);
+  var F=Object.keys(X.byF).map(function(i){return{f:R.fc[i],x:X.byF[i],r:rates(X.byF[i])}}),sel=GSEL&&G.some(function(g){return g.k===GSEL})?GSEL:null,L=sel?F.filter(function(r){return grp(r.f[0])===sel}):F;
+  var c2=card(sel?'نماذج «'+gname(sel)+'»':'كل النماذج ('+fN(F.length)+')',sel?null:'اختار مجموعة من الجدول اللي فوق، أو رتّب الجدول ده بأي عمود.');c2.id='cx-gsel';
+  if(sel){var bk=el('button','cx-lnk','← كل النماذج');bk.type='button';bk.onclick=function(){GSEL=null;draw()};c2.appendChild(bk)}
+  c2.appendChild(table([['الكود',function(r){return r.f[0]},function(r){return '<code>'+esc(r.f[0])+'</code>'}],['النموذج',function(r){return fname(r.f)},function(r){return esc(String(r.f[1]||'—'))}],['العدد',function(r){return r.x.n},function(r){return fN(r.x.n)},1],['الحالة',function(r){return r.x.n},function(r){return stack(r.x,r.x.n)}],
+    ['نسبة الرفض',function(r){return r.r.dec>=100?r.r.rej:null},function(r){return r.r.dec>=100&&r.r.rej!=null?r.r.rej.toFixed(1)+'%':'—'},1],['مسودة',function(r){return r.r.draft},function(r){return r.r.draft==null?'—':r.r.draft.toFixed(1)+'%'},1]],L,{sort:2}));
+  c2.appendChild(el('p','cx-note','نسبة الرفض بتظهر بس للنماذج اللي اتقرر فيها 100 نموذج أو أكتر، علشان النسبة على أعداد صغيرة مضللة.'));P.appendChild(c2);
+  var hiR=F.filter(function(r){return r.r.dec>=1000&&r.r.rej!=null}).sort(function(a,b){return b.r.rej-a.r.rej}).slice(0,8);
+  if(hiR.length){var c3=card('أعلى النماذج في نسبة الرفض','من النماذج اللي اتقرر فيها 1,000 أو أكتر.');var m3=hiR[0].r.rej;hiR.forEach(function(r){var row=el('div','cx-row');row.appendChild(el('span','t',esc(fname(r.f))));row.appendChild(bar(r.r.rej,m3,'#D6202E'));row.appendChild(el('b','v',r.r.rej.toFixed(1)+'%'));c3.appendChild(row)});P.appendChild(c3)}}
+
+var TSEL=null;
+function c2(P,X){var R=X.R,T=Object.keys(X.byT).map(function(i){return{i:+i,t:R.ct[i],x:X.byT[i]}});
+  var c=card('أنواع الحالات','دوس على نوع تشوف حالاته. «مقفولة» = وصف الحالة فيه Closed أو Cancelled (من غير Pre-Closed)، وأي حاجة غير كده لسه شغالة.');
+  c.appendChild(table([['النوع',function(r){return r.t[1]||r.t[0]},function(r){return esc(r.t[1]||r.t[0])}],['الكود',function(r){return r.t[0]},function(r){return '<code>'+esc(r.t[0])+'</code>'}],['الحالات',function(r){return r.x.n},function(r){return fN(r.x.n)},1],['مقفولة',function(r){return r.x.c},function(r){return fN(r.x.c)},1],['مفتوحة',function(r){return r.x.n-r.x.c},function(r){return fN(r.x.n-r.x.c)},1],['نسبة المفتوح',function(r){return pv(r.x.n-r.x.c,r.x.n)},function(r){return p1(r.x.n-r.x.c,r.x.n)},1]],T,{sort:2,onRow:function(r){TSEL=r.i;draw();var s=D.getElementById('cx-tsel');s&&s.scrollIntoView({block:'start'})}}));P.appendChild(c);
+  var t=TSEL!=null&&X.byT[TSEL]?TSEL:T.sort(function(a,b){return b.x.n-a.x.n})[0].i,x=X.byT[t],S=Object.keys(x.st).map(function(k){return{s:R.cs[k],n:x.st[k],c:closed(R.cs[k][1])}}).sort(function(a,b){return b.n-a.n});
+  var c2=card('حالات «'+(R.ct[t][1]||R.ct[t][0])+'» حسب المرحلة',fN(x.n)+' حالة، منها '+fN(x.n-x.c)+' لسه مفتوحة ('+p1(x.n-x.c,x.n)+').');c2.id='cx-tsel';var mx=S[0].n;
+  S.slice(0,20).forEach(function(r){var row=el('div','cx-row');row.appendChild(el('span','t',esc(r.s[1])+(r.c?' <small>(مقفولة)</small>':'')));row.appendChild(bar(r.n,mx,r.c?'#8A94A6':'#C98A00'));row.appendChild(el('b','v',fN(r.n)));c2.appendChild(row)});
+  if(S.length>20)c2.appendChild(el('p','cx-note','وفيه '+(S.length-20)+' مرحلة تانية أصغر.'));P.appendChild(c2);
+  var O=Object.keys(X.byS).map(function(k){return{s:R.cs[k],x:X.byS[k]}}).filter(function(r){return!r.x.c}).sort(function(a,b){return b.x.n-a.x.n}).slice(0,12);
+  if(O.length){var c3=card('فين الحالات المفتوحة واقفة','أكبر 12 مرحلة لسه مفتوحة، من كل الأنواع.');var m3=O[0].x.n;O.forEach(function(r){var row=el('div','cx-row');row.appendChild(el('span','t',esc(r.s[1])+' <small>· '+esc(R.ct[r.x.t][1]||R.ct[r.x.t][0])+'</small>'));row.appendChild(bar(r.x.n,m3,'#C98A00'));row.appendChild(el('b','v',fN(r.x.n)));c3.appendChild(row)});P.appendChild(c3)}}
+
+var OSEL=null;
+function c3(P,X){var R=X.R,O=R.oc.map(function(o,i){var f=X.byO[i]||{n:0},c=X.byOC[i]||{n:0,c:0};return{i:i,o:o,f:f,c:c,r:rates(f)}}).filter(function(r){return r.f.n||r.c.n});
+  var c=card('المأموريات ('+O.length+')','دوس على مأمورية تشوف تفاصيلها. أرقام الحالات هنا هي اللي المأمورية بتاعتها مكتوبة في الملف بس ('+p1(X.ct-X.unk,X.ct)+' من الحالات).');
+  c.appendChild(table([['المأمورية',function(r){return oname(r.o)},function(r){return '<span title="'+esc(r.o[1]||'')+'">'+esc(oname(r.o))+'</span>'+(r.o[0]?' <small>'+esc(r.o[0])+'</small>':'')}],['النماذج',function(r){return r.f.n},function(r){return fN(r.f.n)},1],['من الكل',function(r){return r.f.n},function(r){return p1(r.f.n,X.tot)},1],
+    ['نسبة الرفض',function(r){return r.r.dec>=100?r.r.rej:null},function(r){return r.r.dec>=100&&r.r.rej!=null?r.r.rej.toFixed(1)+'%':'—'},1],['آلية',function(r){return r.r.auto},function(r){return r.r.auto==null?'—':r.r.auto.toFixed(1)+'%'},1],['مسودة',function(r){return r.r.draft},function(r){return r.r.draft==null?'—':r.r.draft.toFixed(1)+'%'},1],['الحالات',function(r){return r.c.n},function(r){return r.c.n?fN(r.c.n):'—'},1],['مفتوحة',function(r){return r.c.n?pv(r.c.n-r.c.c,r.c.n):null},function(r){return r.c.n?p1(r.c.n-r.c.c,r.c.n):'—'},1]],O,{sort:1,onRow:function(r){OSEL=r.i;draw();var s=D.getElementById('cx-osel');s&&s.scrollIntoView({block:'start'})}}));P.appendChild(c);
+  var sel=O.filter(function(r){return r.i===OSEL})[0];if(!sel)return;
+  var c2=card(sel.o[1]||sel.o[0]||'—');c2.id='cx-osel';var ks=el('div','cx-ks');ks.append(kpi('النماذج',fN(sel.f.n),p1(sel.f.n,X.tot)+' من كل المنظومة'),kpi('نسبة الرفض',sel.r.rej==null?'—':sel.r.rej.toFixed(1)+'%','من '+fN(sel.r.dec)+' اتقرر فيها','r'),kpi('مسودة عند الممول',sel.r.draft==null?'—':sel.r.draft.toFixed(1)+'%'),kpi('الحالات',sel.c.n?fN(sel.c.n):'—',sel.c.n?p1(sel.c.n-sel.c.c,sel.c.n)+' مفتوحة':'مفيش حالات مكتوب عليها المأمورية دي'));c2.appendChild(ks);
+  if(sel.f.n){c2.appendChild(stack(sel.f,sel.f.n));c2.appendChild(legend());var F=R.F.filter(function(r){return r[2]===sel.i}),by={};F.forEach(function(r){by[r[0]]=(by[r[0]]||0)+r[3]});var L=Object.keys(by).map(function(k){return{f:R.fc[k],n:by[k]}}).sort(function(a,b){return b.n-a.n}).slice(0,8),mx=L[0].n;
+    c2.appendChild(el('h4',null,'أكبر نماذجها'));L.forEach(function(r){var row=el('div','cx-row');row.appendChild(el('span','t',esc(fname(r.f))));row.appendChild(bar(r.n,mx));row.appendChild(el('b','v',fN(r.n)));c2.appendChild(row)})}
+  if(sel.c.n){var TT=Object.keys(sel.c.t).map(function(k){return{t:R.ct[k],n:sel.c.t[k]}}).sort(function(a,b){return b.n-a.n}).slice(0,8),m2=TT[0].n;c2.appendChild(el('h4',null,'أكبر أنواع حالاتها'));TT.forEach(function(r){var row=el('div','cx-row');row.appendChild(el('span','t',esc(r.t[1]||r.t[0])));row.appendChild(bar(r.n,m2,'#0E7490'));row.appendChild(el('b','v',fN(r.n)));c2.appendChild(row)})}
+  var x=el('button','cx-lnk','قفل التفاصيل');x.type='button';x.onclick=function(){OSEL=null;draw()};c2.appendChild(x);P.appendChild(c2)}
+
+function c4(P,X){var R=X.R,q=R.dq||{},f=q.forms||{},c=q.cases||{},o=c.office||{};
+  var a=card('اللي اتقرا من الملفات');a.appendChild(table([['الملف',function(r){return r[0]},function(r){return esc(r[0])}],['سطور',function(r){return r[1]},function(r){return fN(r[1])},1],['اتحسبت',function(r){return r[2]},function(r){return fN(r[2])},1],['المجموع',function(r){return r[3]},function(r){return fN(r[3])},1],['سطر الإجمالي في الملف',function(r){return r[4]},function(r){return r[4]==null?'مفيش':fN(r[4])+(r[5]?' ✓ مطابق':' ✕ مش مطابق')},1]],
+    [['النماذج المتواجدة بالمنظومة',f.rows,f.used,f.total,f.totalRow,f.totalOk],['الحالات المتواجدة على المنظومة',c.rows,c.used,c.total,c.totalRow,c.totalOk]]));
+  a.appendChild(el('p','cx-note','سطر الإجمالي اللي في آخر كل ملف ما بيتحسبش مع الأرقام، وبيتقارن بمجموعها بس.'));P.appendChild(a);
+  var b=card('ملاحظات على البيانات');var ul=el('ul','cx-ul');
+  ul.appendChild(el('li',null,'الملفات <b>من غير تواريخ</b>: كل الأرقام صورة واحدة من بداية المنظومة لحد '+(R.asof?dY(R.asof)+' (تاريخ الملفات)':'تاريخ الملفات')+'. مفيش اتجاه زمني ولا مقارنة فترات.'));
+  if(f.noStatusN)ul.appendChild(el('li',null,'<b>'+fN(f.noStatusN)+'</b> نموذج ('+f.noStatus+' سطر) من غير حالة في ملف النماذج. بيظهروا «من غير حالة».'));
+  var cut=(o.cutN||0)+(o.noneN||0);
+  if(c.total)ul.appendChild(el('li',null,'في ملف الحالات، المأمورية واضحة (كود واسم) في <b>'+p1(o.codeN||0,c.total)+'</b> من الحالات، ومكتوب اسمها بس في '+p1(o.nameN||0,c.total)+' (اتطابقت بالاسم'+(o.unmatched?'، و'+o.unmatched+' اسم ما اتطابقش وظهر لوحده':'')+'). الباقي <b>'+p1(cut,c.total)+'</b> ('+fN(cut)+' حالة) مكتوب فيه كلمة مقطوعة زي «الإدارة» و«مأمورية» أو فاضي، فمش معروف مأموريته: بيتحسب في الإجماليات وأنواع الحالات، ومش بيظهر في شاشة المأموريات.'));
+  ul.appendChild(el('li',null,'«مقفولة» في الحالات معناها إن وصف آخر مرحلة فيه Closed أو Cancelled. مراحل زي «Memo is approved» أو «Certificate approved» محسوبة مفتوحة، فنسبة المفتوح هنا أعلى من الحقيقة غالباً.'));
+  ul.appendChild(el('li',null,'تقسيم حالة النماذج: '+FCLS.map(function(x){return '<b>'+x[1]+'</b>'}).join('، ')+'. الأكواد اللي اتقرت: '+R.sc.map(function(s,i){return esc(s[0]||'—')+' '+esc(s[1]||'')+' → '+FCLS.filter(function(x){return x[0]===X.cl[i]})[0][1]}).join('؛ ')+'.'));
+  ul.appendChild(el('li',null,'مجموعات النماذج متقسمة بأول حرفين من كود النموذج (مثلاً VT للقيمة المضافة وPY للمرتبات).'));
+  b.appendChild(ul);P.appendChild(b)}
+
+var PANES=[['c0','نظرة عامة'],['c1','النماذج'],['c2','الحالات'],['c3','المأموريات'],['c4','جودة البيانات']],FN={c0:c0,c1:c1,c2:c2,c3:c3,c4:c4},CUR='c0';
+function draw(){var root=D.getElementById('plat-core');if(!root||root.hidden)return;var okB=[].filter.call(root.querySelectorAll('#core-tabs button[data-p]'),function(b){return!b.dataset.tlperm&&b.style.display!=='none'&&!b.hidden});if(okB.length&&!okB.some(function(b){return b.dataset.p===CUR}))CUR=okB[0].dataset.p;
+  var X=model(),body=root.querySelector('.cx-body');if(!body)return;
+  root.querySelectorAll('#core-tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.p===CUR)});
+  body.querySelectorAll('.spane').forEach(function(x){x.classList.toggle('on',x.id===CUR)});var P=body.querySelector('.spane#'+CUR);
+  if(!X){P.replaceChildren(el('div','cx-card','البيانات لسه ما اتحمّلتش. لو دي أول مرة: من «تحديث البيانات» اختار فولدر «Core Taxation» وانشر.'));return}
+  var hd=root.querySelector('.cx-asof');if(hd)hd.textContent='صورة واحدة من بداية المنظومة'+(X.R.asof?' لحد '+dY(X.R.asof):'')+' · '+fN(X.tot)+' نموذج و'+fN(X.ct)+' حالة';
+  P.replaceChildren();P.appendChild(el('div','cx-ph','<h2>'+PANES.filter(function(x){return x[0]===CUR})[0][1]+'</h2>'));
+  try{FN[CUR](P,X)}catch(e){console.error('core',e);P.appendChild(el('div','cx-card','حصلت مشكلة في عرض الشاشة دي.'))}}
+window.CORE_DRAW=draw;
+function mount(){var root=D.getElementById('plat-core');if(!root||root.dataset.m)return;root.dataset.m=1;
+  root.innerHTML='<div class="cx-wrap"><div class="cx-head"><div><h1>لوحة منظومة الميكنة الشاملة</h1><p class="cx-asof">—</p></div><div class="cx-acts ex-actions"></div></div><nav id="core-tabs" class="cx-tabs" aria-label="شاشات المنظومة"></nav><div class="cx-body"></div><p class="cx-foot">المصدر: تقريرا «النماذج المتواجدة بالمنظومة» و«الحالات المتواجدة على المنظومة» · أعداد مجمّعة على مستوى المأمورية، من غير بيانات ممولين</p></div>';
+  var tabs=root.querySelector('#core-tabs'),body=root.querySelector('.cx-body');
+  PANES.forEach(function(p){var b=el('button',null,p[1]);b.type='button';b.dataset.p=p[0];b.onclick=function(){CUR=p[0];draw();scrollTo({top:0})};tabs.appendChild(b);var s=el('section','spane');s.id=p[0];body.appendChild(s)})}
+var css=el('style');css.id='core-css';css.textContent=
+'#plat-core{--cx-card:#fff;--cx-line:#E1E7F0;--cx-ink:#1A202C;--cx-mute:#4A5875;background:#EEF3FA;min-height:100vh;color:var(--cx-ink);font-family:Cairo,Tahoma,sans-serif}'+
+'#plat-core .cx-wrap{max-width:1180px;margin:0 auto;padding:22px 18px 40px}#plat-core .cx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:3px solid #D6202E;padding-bottom:12px;margin-bottom:14px}#plat-core h1{margin:0;font-size:26px;color:#14306A}#plat-core .cx-asof{margin:4px 0 0;color:var(--cx-mute);font-size:14px}'+
+'#plat-core .cx-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}#plat-core .cx-tabs button{all:unset;cursor:pointer;padding:9px 16px;border-radius:999px;background:var(--cx-card);border:1px solid var(--cx-line);font-weight:700;font-size:14px;color:#14306A}#plat-core .cx-tabs button.on{background:#14306A;color:#fff}#plat-core .cx-tabs button:focus-visible{outline:2px solid #D6202E;outline-offset:2px}body.v2 #plat-core .cx-tabs{display:none}'+
+'#plat-core .spane{display:none}#plat-core .spane.on{display:block}#plat-core .cx-ph h2{margin:0 0 12px;font-size:22px;color:#14306A}'+
+'#plat-core .cx-card{background:var(--cx-card);border:1px solid var(--cx-line);border-radius:16px;padding:18px 20px;margin-bottom:14px;box-shadow:0 2px 8px rgba(20,48,106,.06)}#plat-core .cx-card h3{margin:0 0 4px;font-size:17px;color:#14306A}#plat-core .cx-card h4{margin:16px 0 8px;font-size:15px;color:#14306A}#plat-core .cx-sub{margin:0 0 12px;color:var(--cx-mute);font-size:13.5px;line-height:1.8}'+
+'#plat-core .cx-ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}#plat-core .cx-k{background:var(--cx-card);border:1px solid var(--cx-line);border-radius:14px;padding:14px 16px;border-inline-start:4px solid #14306A}#plat-core .cx-k.g{border-inline-start-color:#2E7D5B}#plat-core .cx-k.r{border-inline-start-color:#D6202E}#plat-core .cx-k .l{color:var(--cx-mute);font-size:13px;font-weight:700}#plat-core .cx-k .b{font-size:26px;font-weight:800;color:#14306A;font-variant-numeric:tabular-nums;unicode-bidi:plaintext;text-align:right}#plat-core .cx-k .s{font-size:12.5px;color:var(--cx-mute)}'+
+'#plat-core .cx-say{background:var(--cx-card);border:1px dashed var(--cx-line);border-radius:12px;padding:12px 16px;margin:0 0 14px;line-height:2;font-size:15px}#plat-core .cx-say b{color:#14306A}#plat-core .cx-note{font-size:12.5px;color:var(--cx-mute);margin:8px 0 0}'+
+'#plat-core .cx-stack{display:flex;height:22px;border-radius:6px;overflow:hidden;background:#E8EDF5;min-width:120px}#plat-core .cx-stack i{display:block;height:100%}#plat-core .cx-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--cx-mute)}#plat-core .cx-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:5px;vertical-align:middle}'+
+'#plat-core .cx-g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){#plat-core .cx-g2{grid-template-columns:1fr}#plat-core .cx-wrap{padding:14px 12px 30px}}'+
+'#plat-core .cx-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0;font-size:13.5px}#plat-core .cx-row .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#plat-core .cx-row small{color:var(--cx-mute)}#plat-core .cx-row .v{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;color:#14306A;min-width:64px;text-align:left}'+
+'#plat-core .cx-bar{height:10px;background:#E8EDF5;border-radius:5px;overflow:hidden;display:flex}#plat-core .cx-bar i{display:block;height:100%;background:#14306A}#plat-core .cx-bar.two i.o{background:#C98A00}'+
+'#plat-core .cx-tw{overflow:auto;max-height:560px;border:1px solid var(--cx-line);border-radius:10px}#plat-core .cx-t{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}#plat-core .cx-t th{position:sticky;top:0;background:#F4F7FB;z-index:1;text-align:right;border-bottom:1px solid var(--cx-line);padding:0}#plat-core .cx-t th button{all:unset;cursor:pointer;display:block;padding:9px 10px;font-weight:700;color:#14306A;white-space:nowrap}#plat-core .cx-t th button:focus-visible{outline:2px solid #D6202E}#plat-core .cx-t td{padding:8px 10px;border-bottom:1px solid var(--cx-line);vertical-align:middle}#plat-core .cx-t td.n{font-variant-numeric:tabular-nums;direction:ltr;text-align:right;unicode-bidi:isolate}#plat-core .cx-t td small{color:var(--cx-mute)}#plat-core .cx-t td:first-child{min-width:150px}#plat-core .cx-t tr.lk{cursor:pointer}#plat-core .cx-t tr.lk:hover td,#plat-core .cx-t tr.lk:focus td{background:#F1F5FB}#plat-core .cx-t .cx-stack{height:12px}#plat-core code{font-size:12px;background:#F1F4F9;padding:1px 5px;border-radius:4px}'+
+'#plat-core .cx-lnk{all:unset;cursor:pointer;color:#14306A;font-weight:700;font-size:14px;padding:8px 0;display:inline-block;text-decoration:underline;text-underline-offset:3px}#plat-core .cx-ul{margin:0;padding-inline-start:20px;line-height:2;font-size:14.5px}#plat-core .cx-ul li{margin-bottom:6px}#plat-core .cx-foot{color:var(--cx-mute);font-size:12px;margin-top:18px}'+
+'html[data-theme=dark] #plat-core{--cx-card:#14254A;--cx-line:#22355E;--cx-ink:#EEF3FA;--cx-mute:#B5C3DD;background:#0B1730}html[data-theme=dark] #plat-core h1,html[data-theme=dark] #plat-core .cx-ph h2,html[data-theme=dark] #plat-core .cx-card h3,html[data-theme=dark] #plat-core .cx-card h4,html[data-theme=dark] #plat-core .cx-k .b,html[data-theme=dark] #plat-core .cx-say b,html[data-theme=dark] #plat-core .cx-row .v,html[data-theme=dark] #plat-core .cx-t th button,html[data-theme=dark] #plat-core .cx-lnk{color:#9FBBEA}html[data-theme=dark] #plat-core .cx-t th{background:#0E1A36}html[data-theme=dark] #plat-core code{background:#0E1A36}';
+D.head.appendChild(css);
+var lastVis=false;
+setInterval(function(){var r=D.getElementById('plat-core');if(!r)return;mount();var v=!r.hidden;if(v&&(!lastVis||(raw()&&!r.querySelector('.spane.on .cx-card, .spane.on .cx-ks'))))draw();lastVis=v},700);
+if(window.dash&&dash.onData)dash.onData(function(){CK='';var r=D.getElementById('plat-core');if(r&&!r.hidden)draw()});
+})();
 </script><script>;(function(){/* TAX Lens · تصميم 2027 العالمي (ui=lux). بيتفعّل لكل مستخدم من إدارة المستخدمين.
    طبقة عرض بس فوق الواجهة v2: ما بتغيّرش أي حساب أو بيانات أو تبويب. كل زرار في الشريط الموحد بيضغط الزرار الأصلي في المنصة.
    ADR-0009 · FR-UX-06 (القالب الموحد) · FR-UX-07 (نظام الحركة) · FR-UX-08 (اختيار التصميم لكل مستخدم) */
@@ -22273,6 +22508,11 @@ var MAP={
   map:[{ids:['y3','y4'],ar:['المناطق','المأموريات'],en:['Regions','Tax offices']}],
   an:[{ids:['y1']},{ids:['y5']},{ids:['y6','y10'],name:['الموظفين','Employees'],ar:['العدد','التأمينات'],en:['Headcount','Insurance']},{ids:['y11']},{ids:['y9']}],
   fc:[{ids:['y7','y8'],ar:['التوقع','ماذا لو؟'],en:['Forecast','What if']}]},
+ /* CR-2026-457: Core Taxation: one picture without dates, so no trend, map or forecast section */
+ core:{sel:'#plat-core #core-tabs button[data-p]',key:'p',
+  ov:[{ids:['c0']}],
+  an:[{ids:['c1']},{ids:['c2']},{ids:['c3']}],
+  rp:[{ids:['c4']}]},
  /* CR-2026-370: Media monitoring's five views (its topic switch stays in the page) */
  mon:{sel:'#plat-mon .mp-sv button[data-v]',key:'v',
   ov:[{ids:['mon']}],
@@ -22390,7 +22630,7 @@ function on(){return H.getAttribute('data-im')==='1'&&MQ.matches&&!PH.matches&&!
 function h(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ico(d,c){return'<svg class="'+(c||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d.split(/(?=M)/).map(function(p){return'<path d="'+p+'"/>'}).join('')+'</svg>'}
-var SYS={tsrf:['التصرفات العقارية','Real Estate Transactions','#4F8BFF','ت','T'],simp:['التسهيلات الضريبية','Tax Facilitation','#19B37A','س','F'],reta:['الضرائب العقارية','Real Estate Tax','#B78AF7','ض','R'],pay:['منظومة المرتبات','Payroll','#F2B705','م','P'],mon:['الرصد الإعلامي','Media Monitoring','#E5484F','ر','M']};
+var SYS={tsrf:['التصرفات العقارية','Real Estate Transactions','#4F8BFF','ت','T'],simp:['التسهيلات الضريبية','Tax Facilitation','#19B37A','س','F'],reta:['الضرائب العقارية','Real Estate Tax','#B78AF7','ض','R'],pay:['منظومة المرتبات','Payroll','#F2B705','م','P'],core:['الميكنة الشاملة','Core Taxation','#E08A3C','ش','C'],mon:['الرصد الإعلامي','Media Monitoring','#E5484F','ر','M']};
 var P='html[data-im="1"] body nav.v2-side.ims',X=':not(#_):not(#__)',EO='cubic-bezier(.16,1,.3,1)';
 var css=[
 '@media (min-width:901px){body.ims-on{--v2-side:320px;--ims-gap:20px}body.ims-on.v2-mini{--v2-side:80px}}',
@@ -22709,10 +22949,10 @@ window.TL_IM_PAGE={state:function(){var p=plat(),pn=pane(p),b=p?blocks(pn||p):[]
    the Maps | Foreigners sub-view), written after navigation settles and read back by clicking the platform's own controls, so
    permissions, links and each platform's logic are untouched. The older tracker in tl_pro.js keeps serving its own design. */
 (function(){'use strict';
-var PL=['tsrf','simp','pay','reta','mon'],last='',target=null,tAt=0,tPush=false;
+var PL=['tsrf','simp','pay','core','reta','mon']/* CR-2026-457 */,last='',target=null,tAt=0,tPush=false;
 function pro(){try{return!!(window.TL_PRO&&TL_PRO())}catch(e){return false}}
 function cur(){for(var i=0;i<PL.length;i++){var e=document.getElementById('plat-'+PL[i]);if(e&&!e.hidden)return PL[i]}return null}
-function tabSel(p){return p==='simp'?'#simp-tabs':p==='pay'?'#pay-tabs':p==='reta'?'#plat-reta #tabs':null}
+function tabSel(p){return p==='simp'?'#simp-tabs':p==='pay'?'#pay-tabs':p==='core'?'#core-tabs':p==='reta'?'#plat-reta #tabs':null}
 function tabOf(p){if(p==='tsrf'){var sb=document.querySelector('#imap-sub:not([hidden]) button.on');if(sb)return sb.dataset.sub;var T=document.querySelectorAll('#plat-tsrf .ex-tab[aria-selected="true"]'),t=null;[].forEach.call(T,function(b){if(!b.hidden&&!t)t=b});t=t||T[0];return t?t.dataset.tab:''}
  if(p==='mon'){var mv=document.querySelector('#plat-mon .mp-sv:not([hidden]) button.on');return mv?mv.dataset.v||'mon':(document.querySelector('#plat-mon .mp-tp')?'cmp':'')}
  var q=tabSel(p),b=q&&document.querySelector(q+' button.on');return b?b.dataset.p||'':''}
@@ -23048,7 +23288,7 @@ window.TL_IM_DOCK={open:openSheet,close:closeSheet,state:function(){return{on:on
       a user's keys do not already open.
    Nothing here changes data, calculations or the platform's own handlers: controls are hidden, not rebuilt. */
 (function(){'use strict';
-var D=document,H=D.documentElement,PL=['tsrf','simp','reta','pay']/* CR-2026-368, CR-2026-369 */,last='';
+var D=document,H=D.documentElement,PL=['tsrf','simp','reta','pay','core']/* CR-2026-368, CR-2026-369 */,last='';
 function nf(f){return(window.TL_NOFEAT||[]).indexOf(f)>=0}
 function vis(e){return !!e&&!e.hidden&&e.offsetWidth>0}
 function cur(){for(var i=0;i<PL.length;i++){var s=D.getElementById('plat-'+PL[i]);if(s&&!s.hidden&&s.offsetWidth>0)return PL[i]}return''}
