@@ -2,6 +2,14 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-451 · Transactions offices directory: the full-screen tools carry names, the way out says «خروج» (app 202612211545)
+- **Date:** 2026-12-21 · **Class:** Minor (button presentation in one file; no data, no key, no vault schema) · **IDs:** FR-GEO-41 (new) · **Request:** finding 13 of the owner's live review of 21 December; the owner's «كمل» then «انشر».
+- **Reproduced before the change (local test build):** the directory opens in full screen, and up to 1700 px wide the seven tool names were hidden, leaving icons; the exit was «✕» alone.
+- **Changed:** `web/tsrf_ofcmap.js`: a short name under each icon in full screen (حدود، منطقة، قارن، ضغط، عرض، ضبط), an exit that reads «خروج» with a red outline as on the interactive map, English short names for the English interface.
+- **Checks:** `design/tl3/tests/f13f.py` 33 checks passed at 1366, 1024 and 390 px; platform walk 97 + 75 steps, no page errors. **Not checked:** the bar over a loaded map (the map does not load in the test environment), a real phone, the English interface.
+- **Not reproduced, not changed:** crossing Delta labels on the interactive map. The engine already rejects a label that would cross another label or column; the test environment draws the map with the fallback drawing, where three captures showed no two labels crossing. The engine drawing the owner sees was not run.
+- **Number:** written in the source as CR-2026-450 on the work branch, renumbered before release because another session published CR-2026-450 first.
+
 ## CR-2026-450 · Facilitation: requests, taxpayers and activities counted per year; the detailed records keep their submission dates (app 202612211514)
 - **Date:** 2026-12-21 · **Class:** Major (one new field inside the simp dataset, one reading rule in the data step; no key, no external service, no top-level vault key) · **IDs:** FR-SIMP-13 (new) · **Request:** the owner's year-in-review report needed the 2026 activities; the owner's «اه ابدا افي التعديل» then «انشر».
 - **Found before the change:** the dataset held activity counts for all time only (`actG`), so one year's activities could not be read from the platform. The detailed records published on 20 December carried no submission date on almost every SAP form: the data step kept a date only when the sheet cell was a number, and that file's dates arrived as text.
