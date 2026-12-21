@@ -2,6 +2,13 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-447 · The top date chip says when data is old; a weekly rate above 100% carries its reading (app 202612211401)
+- **Date:** 2026-12-21 · **Class:** Minor (a state on one chip and one sentence; no formula changed, no key, no vault schema) · **IDs:** FR-UX-76 (new); FR-UX-64 (the indicator dictionary, unchanged) · **Request:** findings 6 and 7 of the owner's live review of 21 December; the owner's «كمل» then «انشر».
+- **Found:** the dot of `#v2-asof` in the top bar was green whatever the date, while the page header chip and the home cards already mark old data (`TLX_INFO().old`).
+- **Changed:** `web/tl_v2.js` and `web/tl_v2.css`: the chip takes the same rule; old data gives an amber dot and «بيانات قديمة · لحد …». `web/tsrf_app.js`: when the last week's tax collection rate is above 100% the leadership sentence adds the dictionary's reading. The rate itself (week's payments ÷ week's claims) is not changed and is not capped.
+- **Wording choice:** «ممكن تخص» (can belong), not a cause: payments are not linked to their claims in the data.
+- **Checks:** `design/tl3/tests/f7.py` passed on a test build with a 116% last week and a date 16 days old; platform walk 97 + 75 steps, no page errors. **Not checked:** the green state by eye with fresh data, the chip on the home page with Real-estate tax data, the English interface, a real device.
+
 ## CR-2026-446 · Wide displays: the first chart inside the first screen (app 202612211330)
 - **Date:** 2026-12-21 · **Class:** Minor (layout rules in one new style module; no content removed, no formula, no key, no vault schema) · **IDs:** FR-UX-75 (new) · **Request:** finding 12 of the owner's live review of 21 December; the owner saw a before/after preview, then «انشر ونفذ», then «انشر» after the measured result.
 - **Measured before (local test build, made-up data, 1366×768):** «عرض القيادة» on screen twice (side menu and horizontal row); the first chart of the Transactions leadership view started at 808 px, under the whole screen.
