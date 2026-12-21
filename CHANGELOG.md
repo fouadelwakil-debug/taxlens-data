@@ -2,6 +2,14 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-455 · The internal server's internet address (Tailscale Funnel) withdrawn (docs only; no app change)
+- **Date:** 2026-12-21 · **Class:** Architectural (a trust boundary and an outside service removed; the owner's own decision, recorded) · **IDs:** ADR-0027 (amended), RISK-37 (closed), trust boundary 6, ADR-0041, RISK-50
+- **Request:** «عاوز تحدث الخريطة المعمارية بناء علي اخر وضع وخلي بالك موضوع taiscale انا لغيته مابقاش شغال».
+- **Changed (docs):** ADR-0027 status and an amendment; trust boundary 6 is now the office network; RISK-37 closed; the Tailscale row removed from integrations; runbook §1a and the internal server section.
+- **Not changed:** the programs. `6-funnel.cmd`, `7-funnel-off.cmd` and the panel's Funnel row stay, unused; the server keeps treating any proxied request as from outside.
+- **Not checked:** the Tailscale state on the owner's PC; this records the owner's statement.
+- **Also:** the architecture map artifact updated to the current state (office network, tablets, Data Centre, drive, signed code updates; no internet address).
+
 ## CR-2026-454 · Figures at their final value; operations room references and backlog link; studio data date and leadership cut (app 202612211704)
 - **Date:** 2026-12-21 · **Class:** Minor (presentation and motion; no data, no calculation, no key, no vault schema) · **IDs:** FR-UX-78, FR-UX-79, FR-STORY-22 (new) · **Request:** findings 15, 16 and 17 of the owner's live review of 21 December; the owner asked for the three to go out in one release and wrote «انشر».
 - **Measured before the change (local test build):** while each platform opened, figures passed through other values: 14 in Payroll, 5 in Real-estate tax, 9 in Facilitation, 10 on the Transactions summary.

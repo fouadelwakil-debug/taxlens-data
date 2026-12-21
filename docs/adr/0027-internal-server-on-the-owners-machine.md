@@ -1,6 +1,6 @@
 # ADR-0027: The platform also runs on an internal server (the owner's PC first), reached through Tailscale Funnel
 
-- **Status:** Accepted · stages 1, 2, 3 and 5 live since 2026-12-13 (CR-2026-375, CR-2026-376); GitHub kept side by side until the owner closes it
+- **Status:** Accepted · stages 1, 2, 3 and 5 live since 2026-12-13 (CR-2026-375, CR-2026-376); GitHub kept side by side until the owner closes it · **amended 2026-12-21 (CR-2026-455): stage 5 (Tailscale Funnel, the internet address) withdrawn by the owner**, see the amendment at the end
 - **Date:** 2026-12-13
 - **Deciders:** Owner («انا مش عاوز انشر اي بيانات اونلاين في الاساس وعاوز استخدم سيرفر داخلي…», «انا موافق علي ترشيحك ومش هنقفل GitHub لحد مااقولك», «حمل وانشر», 2026-12-13)
 - **Related:** ADR-0001, ADR-0004, ADR-0005, ADR-0017, ADR-0020, ADR-0023, FR-AUTH-19, FR-AUTH-20, RISK-36, RISK-37, CR-2026-375; design `taxlens-src/docs/superpowers/specs/2026-12-13-internal-server-design.md`
@@ -23,3 +23,10 @@ The owner does not want the platform's data stored with a third party. The encry
 
 ## Alternatives considered
 Cloudflare Tunnel (needs a domain; Cloudflare terminates TLS), router port forwarding (the PC directly on the internet, rejected), VPN only (safest, every user installs an app first). See the design document, §4.
+
+## Amendment 2026-12-21: the internet address withdrawn (CR-2026-455)
+- **Owner:** «موضوع taiscale انا لغيته مابقاش شغال» (21 December 2026).
+- **Now:** the internal server has no internet address. It answers on the PC (`127.0.0.1:8787`) and, when the owner opens it from the panel, on the office network over HTTPS (ADR-0041, RISK-50). Outside the office, people use the GitHub edition. Tablets are unaffected: they never used the internet address (packages by mail, ADR-0030; pairing on the office network, ADR-0038).
+- **RISK-37 closed.** Trust boundary 6 is now the office network.
+- **Left in the programs, unused:** `6-funnel.cmd`, `7-funnel-off.cmd`, the panel's Funnel row and the server's handling of proxy headers (they make any request that comes through a proxy count as from outside, which stays correct). Removing them is a separate change if the owner wants it.
+- Not checked from here: the Tailscale state on the owner's PC (the session cannot see it); this records the owner's statement.
