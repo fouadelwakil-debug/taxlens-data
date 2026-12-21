@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-449 · Transactions: same-days comparison for a partial period; what-if difference strip and full reset (app 202612211508)
+- **Date:** 2026-12-21 · **Class:** Minor (a new reading of day-level rows already in the bundle; no formula changed, no key, no vault schema) · **IDs:** FR-UX-77 (new) · **Request:** finding 14 of the owner's live review of 21 December; the owner's «كمل» then «انشر».
+- **Found before the change:** the difference of each what-if result from the baseline was already on every tile, so that part of the finding was not a gap. Two things were: the «الأساس» button put the sliders back and left the duration, and under 900 px the tiles sit under the sliders, out of sight while a slider is moved.
+- **Changed:** `web/tsrf_app.js` (same-days switch beside the partial-period note, for months and weeks; headings and table heads name the periods), `web/tsrf_extras.js` (strip of the scenario against the baseline, shown through an IntersectionObserver only while the sliders are on screen and the tiles are not, kept above the phone bar; «رجّع كل الاختيارات»), `web/index.html`, `web/style_10.css`, `web/tl_im_fold.js` (English strings).
+- **Checks:** `design/tl3/tests/f14c.py` 48 checks passed at 1366 and 390 px; platform walk 97 + 75 steps, no page errors. **Not checked:** real data, a real phone, the English interface, the downloaded file itself (the table rows it is written from were checked). Facilitation has its own comparison and what-if screens and was not changed.
+
 ## CR-2026-448 · Transactions maps: the chosen governorate goes with the user to the next map screen (app 202612211424)
 - **Date:** 2026-12-21 · **Class:** Minor (one new module; a session value per platform; no formula, no key, no vault schema) · **IDs:** FR-GEO-40 (new) · **Request:** finding 13 of the owner's live review of 21 December; the owner's «كمل» then «انشر».
 - **Reproduced before the change (local test build with made-up governorates):** Alexandria chosen on «المحافظات والمأموريات», then «تفاعلية» opened on «كل المحافظات»: each map screen kept its own choice.

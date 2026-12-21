@@ -2,6 +2,13 @@
  "note": "One plain Egyptian-Arabic line per published change, newest first, for the owner's control panel (CR-2026-405). Titles only: no figures, no names, no secrets. on: app (a new platform version, v = its number), server, tablet, tools.",
  "updates": [
   {
+   "v": "202612211508",
+   "cr": "CR-2026-449",
+   "d": "2026-12-21",
+   "on": "app",
+   "ar": "التصرفات: مقارنة «نفس الأيام» لما الفترة الأحدث ناقصة، وشريط فرق السيناريو عن الأساس وزرار «رجّع كل الاختيارات» في المحاكاة"
+  },
+  {
    "v": "202612211424",
    "cr": "CR-2026-448",
    "d": "2026-12-21",
