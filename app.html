@@ -2118,6 +2118,7 @@ html[lang=en] .tlp-cpanel .tlp-ci[aria-current]{box-shadow:inset 3px 0 0 #D6202E
       <p class="ex-note">نموذج للمنظومة كاملة: التسجيل ← عمليات التصرف ← الفحص ← المطالبات ← السداد. نقطة البداية هي متوسط آخر 4 أسابيع («الأساس»)، وكل مؤشر تحرّكه يغيّر ما بعده.</p>
       <div class="ex-sim-bar">
         <div class="ex-chips" id="sim-presets"><button class="ex-chip" data-p="low">سيناريو متحفظ</button><button class="ex-chip" data-p="base" aria-pressed="true">الأساس</button><button class="ex-chip" data-p="high">سيناريو طموح</button></div>
+        <button type="button" class="ex-chip" id="sim-reset" hidden>رجّع كل الاختيارات</button>
         <label class="ex-sim-h">المدة <select id="sim-h" aria-label="مدة المحاكاة"><option value="4">4 أسابيع</option><option value="8">8 أسابيع</option><option value="13">13 أسبوعاً</option><option value="26">26 أسبوعاً</option></select></label>
       </div>
       <div class="ex-sim">
@@ -2126,6 +2127,7 @@ html[lang=en] .tlp-cpanel .tlp-ci[aria-current]{box-shadow:inset 3px 0 0 #D6202E
           <div class="ex-sim-out" id="sim-out"></div>
         </div>
       </div>
+      <div class="ex-sim-strip" id="sim-strip" role="status" hidden></div>
     </div>
     <div class="ex-card ex-span" id="sim-lab" style="margin-top:20px">
       <h3>معمل السيناريوهات</h3>
@@ -2306,7 +2308,7 @@ html[lang=en] .tlp-cpanel .tlp-ci[aria-current]{box-shadow:inset 3px 0 0 #D6202E
       <div class="ex-cmp-head"><span class="ex-cmp-a">—</span><span class="vs">مقابل</span><span class="ex-cmp-b">—</span></div>
       <p class="ex-note">التغير = الفترة الأحدث مقارنة بالأقدم (النسب: الفرق بالنقاط).</p>
       <p class="ex-pending" data-for="same" hidden>اختر فترتين مختلفتين.</p>
-      <p class="ex-note ex-cmp-part" hidden><b>تنبيه:</b> الفترة الأحدث لم تكتمل بياناتها بعد، فالمقارنة بفترة كاملة مؤقتة.</p>
+      <p class="ex-note ex-cmp-part" hidden><b>تنبيه:</b> <span class="ex-cmp-part-t">الفترة الأحدث لم تكتمل بياناتها بعد، فالمقارنة بفترة كاملة مؤقتة.</span> <button type="button" class="ex-chip" id="c-same" aria-pressed="false" hidden>قارن نفس الأيام</button></p>
       <p class="ex-note ex-slopes-lg" hidden>في كل مربع: النقطة اليسرى الفترة الأقدم واليمنى الحمراء الفترة الأحدث. كل المربعات تبدأ من الصفر، فميل الخط يعبّر عن نسبة التغير بنفس المقياس في كل المؤشرات.</p>
       <div class="ex-slopes" id="cmp-slopes" role="list"></div>
       <div class="ex-tbl">
@@ -3187,6 +3189,7 @@ dash.calc('quality', {
   cmpLevel.addEventListener('change', () => { cmp = { level: cmpLevel.value }; render(); });
   const onCmp = () => { cmp = { level: cmpLevel.value, a: cmpA.value, b: cmpB.value }; render(); };
   cmpA.addEventListener('change', onCmp); cmpB.addEventListener('change', onCmp);
+  root.addEventListener('click', (ev) => { if (ev.target.closest && ev.target.closest('#c-same')) { cmp = { level: cmpLevel.value, a: cmpA.value, b: cmpB.value, same: !(cmp && cmp.same) }; render(); } });
   let dim = null;
   root.querySelector('#b-dims').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-dim]'); if (b) { dim = b.dataset.dim; render(); } });
   const setOptions = (sel, items, value) => {
@@ -3531,8 +3534,36 @@ dash.calc('quality', {
       const [A, B] = ia <= ib ? [a, b] : [b, a];
       const lab = (v) => (list.find((x) => x[0] === v) || [, v])[1];
       fill('.ex-cmp-a', lab(A)); fill('.ex-cmp-b', lab(B));
-      const rows = A === B ? [] : CP.data.filter((r) => r.level === level && r.a === A && r.b === B);
+      let rows = A === B ? [] : CP.data.filter((r) => r.level === level && r.a === A && r.b === B);
       pending('same', A === B);
+      // CR-2026-449: when the later period is not complete yet, the earlier one can be cut at the same day (1–19 against 1–19),
+      // summed from the same day-level rows the weekly and monthly totals are built from. The pair table itself is not changed.
+      const tl0 = has(T) ? String(T.data[0].last_date || '').slice(0, 10) : '', DY = dash.data('daily');
+      let sameN = 0, sA = '', sB = '';
+      if (tl0 && A !== B && has(DY)) {
+        if (level === 'm') { if (B === M.data[M.data.length - 1].month) { sA = String(A).slice(0, 7) + '-01'; sB = String(B).slice(0, 7) + '-01'; } }
+        else { const lw = W.data[W.data.length - 1], wa = W.data.find((r) => r.week === A); if (B === lw.week && wa) { sA = String(wa.week_start).slice(0, 10); sB = String(lw.week_start).slice(0, 10); } }
+        if (sB && tl0 >= sB) sameN = Math.round((pd(tl0) - pd(sB)) / 864e5) + 1;
+      }
+      const sameOn = !!(cmp && cmp.same && sameN > 0);
+      let rng = null;
+      if (sameOn) {
+        const SK = ['registered', 'disposers', 'disposals', 'inspections', 'paid_claims', 'tax_claims', 'tax_paid', 'penalty_claims', 'penalty_paid'];
+        const sum = (key, s) => { const end = addDays(s, sameN - 1), o = Object.fromEntries(SK.map((k) => [k, 0]));
+          DY.data.forEach((r) => { const d = String(r.date).slice(0, 10); if (d < s || d > end) return;
+            if (level === 'm' ? String(r.month).slice(0, 7) !== String(key).slice(0, 7) : String(r.week_start).slice(0, 10) !== s) return;
+            SK.forEach((k) => { o[k] += Number(r[k]) || 0; }); });
+          o.collection_rate = o.tax_claims ? o.tax_paid / o.tax_claims : null; return o; };
+        const SA = sum(A, sA), SB = sum(B, sB);
+        rows = rows.map((r) => { const va = SA[r.metric], vb = SB[r.metric], rate = r.metric.endsWith('_rate');
+          return { ...r, va, vb, change: va == null || vb == null ? null : rate ? vb - va : va ? vb / va - 1 : null }; });
+        rng = level === 'm' ? (x) => (sameN > 1 ? '1–' + sameN : '1') + ' ' + AR_M[pd(x).getUTCMonth()] : (x) => (sameN > 1 ? dLabel(x) + ' – ' + dLabel(addDays(x, sameN - 1)) : dLabel(x));
+        const hd = (v, x) => (level === 'm' ? rng(x) + ' ' + pd(x).getUTCFullYear() : String(lab(v)).split(' · ')[0] + ' · ' + rng(x));
+        fill('.ex-cmp-a', hd(A, sA)); fill('.ex-cmp-b', hd(B, sB));
+      }
+      root.querySelectorAll('#t-compare th[data-field="va"], #t-compare th[data-field="vb"]').forEach((th) => { let sp = th.querySelector('small');
+        if (!sp) { sp = document.createElement('small'); sp.className = 'ex-cmp-th'; th.appendChild(sp); }
+        const v = th.dataset.field === 'va' ? A : B; sp.textContent = A === B ? '' : ' (' + (rng ? rng(th.dataset.field === 'va' ? sA : sB) + ' ' + pd(th.dataset.field === 'va' ? sA : sB).getUTCFullYear() : lab(v)) + ')'; });
       table(root.querySelector('#t-compare'), rows, ['metric', 'va', 'vb', 'change'], {
         noSort: true, keys: ['level', 'a', 'b', 'metric'],
         cell: (r, col, i) => (i === 0 ? LABELS[r.metric] : fmtCell(r, col)),
@@ -3546,7 +3577,10 @@ dash.calc('quality', {
         if (level === 'm') { const k = String(B).slice(0, 7); part = B === M.data[M.data.length - 1].month && tl.slice(0, 7) === k && tl < addDays(k + '-01', new Date(Date.UTC(+k.slice(0, 4), +k.slice(5, 7), 0)).getUTCDate() - 1); }
         else { const lw = W.data[W.data.length - 1]; part = B === lw.week && tl < addDays(lw.week_start, 6); }
       }
-      if (pn) pn.hidden = !part;
+      if (pn) { pn.hidden = !part;
+        const tx = pn.querySelector('.ex-cmp-part-t'), sb = pn.querySelector('#c-same');
+        if (tx) tx.textContent = sameOn ? 'المقارنة على نفس الأيام من الفترتين: ' + (sameN === 1 ? 'أول يوم' : sameN === 2 ? 'أول يومين' : 'أول ' + sameN + (sameN <= 10 ? ' أيام' : ' يوم')) + ' من كل فترة.' : 'الفترة الأحدث لم تكتمل بياناتها بعد، فالمقارنة بفترة كاملة مؤقتة.';
+        if (sb) { sb.hidden = !(part && sameN > 0); sb.setAttribute('aria-pressed', String(sameOn)); sb.textContent = sameOn ? 'ارجع للفترة كاملة' : 'قارن نفس الأيام'; } }
     }
 
     if (tab === 'collection') {
@@ -3805,6 +3839,20 @@ dash.calc('quality', {
   .ex-show-ctrl button { font-size: 13px; padding: 5px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .ex-show-slide, .ex-show-list li { animation: none; } .ex-step-card { transition: none; } }
+
+/* CR-2026-449: scenario against the baseline, kept in view under the what-if card; same-days switch in the comparison */
+.ex-sim-strip { position: fixed; bottom: 10px; z-index: 40; box-sizing: border-box; display: none; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 9px 14px; border-radius: 12px; background: var(--ex-navy, #14306A); color: #fff; box-shadow: 0 8px 22px rgba(10, 22, 52, .28); font-size: 14px; }
+.ex-sim-strip.on:not([hidden]) { display: flex; }
+.ex-sim-st { font-weight: 800; }
+.ex-sim-si { display: inline-flex; gap: 6px; align-items: baseline; white-space: nowrap; }
+.ex-sim-si > span { opacity: .82; }
+.ex-sim-si b { font-variant-numeric: tabular-nums; }
+.ex-sim-si b.up { color: #8FE3B4; } .ex-sim-si b.down { color: #FFB3B3; }
+#sim-reset { margin-inline-start: auto; }
+#sim-reset[hidden], #c-same[hidden] { display: none; }
+.ex-cmp-part #c-same { margin-inline-start: 8px; }
+.ex-cmp-th { font-weight: 500; opacity: .8; white-space: nowrap; }
+@media (max-width: 600px) { .ex-sim-strip { font-size: 12.5px; gap: 3px 12px; padding: 7px 10px; } }
 </style>
 <script>// Motion layer for the eTax disposals dashboard.
 // The full entrance plays once per tab (first visit); going back to a tab already seen is a quick fade only.
@@ -4280,6 +4328,7 @@ window.TL_MOTION.home=home;window.TL_MOTION.play=function(k){var c=P[k];c&&play(
   // =====================================================================
   const SIM_DEF = { g: 0, ratio: 0, insp: null, claim: 0, rate: null, rec: 0, h: 8 };
   let sim = { ...SIM_DEF }, simMetric = 'disposals';
+  let simStrip = null;
   const simBase = () => {
     const W = get('weekly'), T = get('totals'); if (!W || !T) return null;
     const l4 = W.slice(-4), S = (k) => l4.reduce((a, w) => a + (w[k] || 0), 0);
@@ -4398,6 +4447,22 @@ window.TL_MOTION.home=home;window.TL_MOTION.play=function(k){var c=P[k];c&&play(
       tile.append(el('div', 'ex-sim-tl', lbl), el('div', 'ex-sim-tv', f(scen[k])), el('div', 'ex-sim-tb', 'الأساس ' + f(base[k])), dd);
       out.appendChild(tile);
     });
+    // CR-2026-449: what the scenario changes against the baseline stays in view while the sliders are moved (the tiles are
+    // under the sliders on a narrow screen), and one button puts every input back, the duration included.
+    const strip = simStrip || (simStrip = q('#sim-strip')), rs = q('#sim-reset'), moved = ['g', 'ratio', 'claim', 'rec'].some((k) => Math.abs(sim[k]) > 1e-9) || sim.insp != null || sim.rate != null;
+    if (rs) rs.hidden = !(moved || sim.h !== SIM_DEF.h);
+    if (strip && !strip.dataset.io && window.IntersectionObserver) { strip.dataset.io = '1';
+      // shown only while the sliders are on screen and the result tiles are not (no timer, no scroll listener)
+      const st = { c: false, o: 1 }, card = strip.closest('.ex-card'), place = () => { const r = card.getBoundingClientRect(); strip.style.left = Math.max(8, r.left) + 'px'; strip.style.width = Math.min(r.width, window.innerWidth - 16) + 'px'; const nb = document.querySelector('nav.mg-bar'), nc = nb ? getComputedStyle(nb) : null; strip.style.bottom = (nc && nc.display !== 'none' && nc.position === 'fixed' ? nb.offsetHeight + (parseFloat(nc.bottom) || 0) + 8 : 10) + 'px'; /* the phone bar hides and returns on scroll: stay above its resting place */ strip.classList.toggle('on', st.c && st.o < 0.6); };
+      const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.target.id === 'sim-ctrls') st.c = e.isIntersecting; else st.o = e.isIntersecting ? e.intersectionRatio : 0; }); place(); }, { threshold: [0, 0.3, 0.6, 0.9] });
+      io.observe(q('#sim-ctrls')); io.observe(q('#sim-out')); strip._place = place; document.body.appendChild(strip); /* a transformed ancestor would pin it to the page, not the window */ }
+    if (strip && strip._place) strip._place();
+    if (strip) { strip.replaceChildren(); strip.hidden = !moved;
+      if (moved) { strip.appendChild(el('b', 'ex-sim-st', 'عن الأساس:'));
+        [['paid', 'مدفوعات الضريبة', money], ['claims', 'مطالبات الضريبة', money], ['backlog', 'لم تُفحص', rint, true], ['rate', 'نسبة التحصيل التراكمية', pct]].forEach(([k, lbl, f, low]) => {
+          const d = k === 'rate' ? scen[k] - base[k] : base[k] ? scen[k] / base[k] - 1 : 0, it = el('span', 'ex-sim-si'), dv = el('b', null, Math.abs(d) < 0.0005 ? 'مثل الأساس' : chg(d, k === 'rate'));
+          if (Math.abs(d) >= 0.0005) dv.className = (d > 0) !== !!low ? 'up' : 'down';
+          it.append(el('span', null, lbl), dv); it.title = lbl + ': ' + f(scen[k]) + ' · الأساس ' + f(base[k]); strip.appendChild(it); }); } }
     drawLab(scen, base);
     // chart: actual history + scenario vs baseline
     q('#sim-chips').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === simMetric)));
@@ -4467,6 +4532,7 @@ window.TL_MOTION.home=home;window.TL_MOTION.play=function(k){var c=P[k];c&&play(
       q('#sim-presets').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === pb)));
       renderSim();
     }
+    if (ev.target.closest('#sim-reset') && simB) { sim = { ...SIM_DEF }; q('#sim-presets').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === 'base'))); renderSim(); }
     const mc = ev.target.closest('#sim-chips button'); if (mc) { simMetric = mc.dataset.m; renderSim(); }
     const ls = ev.target.closest('#lab-save');
     if (ls && simB) { const msg = q('#lab-msg');
@@ -11873,7 +11939,7 @@ window.TL_DATACENTER={can:can,label:label,open:open,close:close,state:state,plat
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612211424',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612211508',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -23294,7 +23360,7 @@ window.TL_IM_TYPE={on:active};
 'html body.ims-on.v2-has-side:not(.v2-mini) .tlx-hero+.ex,html body.ims-on.v2-has-side:not(.v2-mini) .im-nav+.ex{margin-top:8px!important}'+
 '}';
 (document.head||document.documentElement).appendChild(s)})();
-try{window.TL_EN_ADD&&window.TL_EN_ADD({"بيانات قديمة · لحد":"Old data · as of","النسبة فوق 100%: مدفوعات الأسبوع ممكن تخص مطالبات صدرت في أسابيع قبله. النسبة التراكمية من الإطلاق أدق للحكم.":"The rate is above 100%: a week's payments can belong to claims issued in earlier weeks. The cumulative rate since launch is the better guide."})}catch(e){}
+try{window.TL_EN_ADD&&window.TL_EN_ADD({"قارن نفس الأيام":"Compare the same days","ارجع للفترة كاملة":"Back to the full period","رجّع كل الاختيارات":"Reset every input","عن الأساس:":"Against the baseline:","بيانات قديمة · لحد":"Old data · as of","النسبة فوق 100%: مدفوعات الأسبوع ممكن تخص مطالبات صدرت في أسابيع قبله. النسبة التراكمية من الإطلاق أدق للحكم.":"The rate is above 100%: a week's payments can belong to claims issued in earlier weeks. The cumulative rate since launch is the better guide."})}catch(e){}
 </script><script>/* CR-2026-448: the governorate picked on one map screen is the one the next map screen opens on (finding 13 of the owner's live
    review, 21 December 2026). The choice is read when the user leaves a map screen (from its list, whatever way it was picked: the
    list, the map or the ranking) and set on the next screen's list through that list's own change, so each screen draws it its own way.
