@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-453 · «حصاد العام»: the eTax logo shows on the closing card (app 202612211653)
+- **Date:** 2026-12-21 · **Class:** Minor (one attribute on one image; no figure, key or schema) · **IDs:** FR-REP-03 (unchanged) · **Request:** the owner's screenshot of the live page: the partner badge on the closing card had its text and no logo; his «انشر».
+- **Cause:** `web/tl_powered.js` hides every image whose alt is exactly «eTax» outside the «Powered by» footer. The closing card's logo carried that alt, so it was hidden on the page (the image and PDF downloads are drawn off the page and were not affected).
+- **Changed:** `web/tl_hasad.js`: the logo's alt is «شعار إيتاكس» / «eTax logo». `design/tl3/tests/hasad.py`: a check on the page itself that the closing card shows the eTax logo and both seals (the earlier test rendered each card in a page of its own and so missed this).
+- **Checks:** the page test passed with the new check. **Not checked:** the live page with real data.
+
 ## CR-2026-452 · «حصاد العام»: a year-in-review report on the home page, built from the platforms' aggregates (app 202612211636)
 - **Date:** 2026-12-21 · **Class:** Major (one new page and one home button; no key, no external service or host, no vault schema, no build change) · **IDs:** FR-REP-03 (new); FR-SIMP-13 (read for the year's activities and taxpayers) · **Request:** the owner asked for his «حصاد عام 2026» report to live on the platform, update itself, follow a year he picks, cover the systems he ticks (Transactions, Facilitation, Payroll; Real-estate tax left out by his decision) and keep money figures out unless he turns them on; his «ابدا» twice, then «انشر».
 - **Changed:** `web/tl_hasad.js` (new): the page, the three card sets and the downloads. `web/tl_hasad_bg.js` (new): three card backgrounds and the Cairo font the repo already carried for the server panel, embedded (about 0.5 MB) so the cards look the same on screen, as an image and in the PDF with no network. `web/tl_home2.js`: the «🏆 حصاد العام» button. `web/tl_perm.js`: the `home_hasad` switch. `web/tl_en.js`: the English interface leaves the cards alone (they carry their own language). `web/index.html`: two script tags.
