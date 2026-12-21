@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612211207`.
+Priority: all listed requirements are **implemented** in build `202612211313`.
 
 
 ## Portal
@@ -72,6 +72,7 @@ Priority: all listed requirements are **implemented** in build `202612211207`.
 | **FR-UX-71** | The «موجز القيادة» card shall not be drawn for any user, in Transactions (leadership page) or in Facilitation (overview); the facts it was written from stay available to the stories. The code stays so it can return. | Open the leadership page of Transactions and the overview of Facilitation: no card titled «موجز القيادة» |
 | **FR-UX-72** | The greeting after sign-in and the daily summary shall appear only on the home screen; when the user has already opened a system or the admin screen they shall wait for the home screen (the greeting up to a minute, the summary up to 10 minutes) and never cover another screen. | Sign in and open the admin screen within 2 s: no greeting covers it for 16 s; go back home: the greeting shows (CR-2026-416) |
 | **FR-UX-73** | In the Intelligence in Motion design, on phones the home page tools (leadership story, tax map, data status, operations room, Data Centre, update data, update for everyone) and the platform-admin link shall take the same quiet white pill the tablet and the desktop draw, not the older solid red and navy blocks. Where the phone shell hides the top-bar «استديو الحكايات» button, the home page shall show it as the first of those tools for a user who has the studio; it presses the platform's own button, so the permission is unchanged. Wider screens and users without the design are not affected (CR-2026-441). | On a phone with the design on, signed in as a user with the studio: the home tools are white pills with navy text like on a tablet, «استديو الحكايات» is the first of them and opens the studio; a user without the studio does not see it; on a tablet or desktop the home and the top bar are as before |
+| **FR-UX-74** | While the daily summary is open no notice shall be shown: notices raised meanwhile shall wait (up to twelve) and be shown after it closes, so none lands on its buttons. The summary shall have a close button fixed at the top besides «يلا نبدأ», Escape and a press outside, and its figures shall be shown at their final value at once, without counting up (CR-2026-445, findings 9 and 15 of the owner's live review of 21 December 2026). | design/tl3/tests/f9c.py on a local test build at 768 and 560 px height: the figures do not change after they appear; three notices raised while the summary is open do not show and the button under them stays the top element; the buttons are inside the screen; one press on the top close shuts the summary and the three notices then appear. |
 
 ## Access
 

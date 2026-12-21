@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-445 · The daily summary: notices wait until it closes; a close button at the top; figures shown at once (app 202612211313)
+- **Date:** 2026-12-21 · **Class:** Minor (one screen's behaviour; no formula, no key, no vault schema) · **IDs:** FR-UX-74 (new) · **Request:** findings 9 and 15 of the owner's live review of 21 December; the owner's «كمل» then «انشر».
+- **Reproduced before the change (local test build, made-up data):** three notices raised while the summary was open were drawn above it (their layer is higher) at the bottom centre, and the element under the pointer at «يلا نبدأ» was a notice, not the button.
+- **Changed:** `web/tl_global.js`: `notify()` keeps notices (up to twelve) while a daily summary is on screen and releases them when it closes; the summary has a close button fixed at the top; its figures no longer count up from zero; the summary's inner block keeps within the screen height.
+- **Checks:** `design/tl3/tests/f9c.py` at 768 and 560 px height, all passed. **Not checked:** a real phone or tablet, a very long summary, the short welcome (unchanged, it still counts up), counters inside the platforms (the rest of finding 15).
+
 ## CR-2026-444 · The Egypt map: «نازلين» only for governorates that fell (app 202612211207)
 - **Date:** 2026-12-21 · **Class:** Minor (one panel's wording rule; no formula, no key, no vault schema) · **IDs:** FR-GEO-39 (new) · **Request:** finding 3 of the owner's live review of 21 December (governorates with positive growth shown under «نازلين» with a falling arrow); the owner's «ابدا» then «انشر».
 - **Cause:** `web/tl_leadmap.js` took the last three of the ranking as «نازلين» whatever their sign.
