@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612211545`.
+Priority: all listed requirements are **implemented** in build `202612211636`.
 
 
 ## Portal
@@ -274,6 +274,7 @@ Priority: all listed requirements are **implemented** in build `202612211545`.
 | ID | Requirement | Acceptance check |
 |---|---|---|
 | **FR-REP-01** | Users with report permission shall generate the RETA performance report (19 slides) and the disposals weekly operating report (11 slides) from live data, preview them, and download as PowerPoint or PDF. | Generate; compare with original deck layout |
+| **FR-REP-03** | The home page shall offer «حصاد العام»: a year-in-review report drawn as cards from the platforms' aggregates when it is opened, for a year chosen from the years the data holds, in Arabic or English, for the systems the user ticks among those whose key is in his bundle (Transactions, Facilitation, Payroll). Money figures shall be left out unless a user allowed the studio's internal edition turns them on. Each card shall download as an image and the report as one PDF. The cards carry counts only and do not name the two source systems of Facilitation. | Local test design/tl3/tests/hasad.py on made-up data: year figures equal the daily tables; the default report and every choice (year, language, systems, money) give the expected cards; with money off no card carries collections wording; no card carries an identifier-like number or a source-system name; every card fits its frame; image and PDF download; the home_hasad switch hides the page; a system without its key is not offered |
 | **FR-REP-02** | Every table on the platforms shall be exportable to Excel. | Export a table |
 
 ## Analytics

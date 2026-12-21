@@ -154,6 +154,7 @@
 | FR-CHAT-01 | Collaboration | `المحادثات (Supabase)` | Send message between two users | ADR-0008, NFR-PRIV-02 |
 | FR-CHAT-02 | Collaboration | `محادثات فاضية أو مش متاحة` | Open 💬: the count matches the people's unread messages; open a channel with data-update notices: they are one line; on a 1920 screen the page moves beside the panel | ADR-0008, NFR-PRIV-02 |
 | FR-REP-01 | Reporting | `deck engine` | Generate; compare with original deck layout |  |
+| FR-REP-03 | Reporting | `window.TL_HASAD={` | Local test design/tl3/tests/hasad.py on made-up data: year figures equal the daily tables; the default report and every choice (year, language, systems, money) give the expected cards; with money off no card carries collections wording; no card carries an identifier-like number or a source-system name; every card fits its frame; image and PDF download; the home_hasad switch hides the page; a system without its key is not offered |  |
 | FR-REP-02 | Reporting | `Excel export for every table` | Export a table |  |
 | FR-AN-01 | Analytics | `اسأل عن بياناتك` | Ask a supported question |  |
 | FR-AN-02 | Analytics | `موديلات التحليل العشرة` | Enable a model; output shown |  |
