@@ -2,6 +2,13 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-446 · Wide displays: the first chart inside the first screen (app 202612211330)
+- **Date:** 2026-12-21 · **Class:** Minor (layout rules in one new style module; no content removed, no formula, no key, no vault schema) · **IDs:** FR-UX-75 (new) · **Request:** finding 12 of the owner's live review of 21 December; the owner saw a before/after preview, then «انشر ونفذ», then «انشر» after the measured result.
+- **Measured before (local test build, made-up data, 1366×768):** «عرض القيادة» on screen twice (side menu and horizontal row); the first chart of the Transactions leadership view started at 808 px, under the whole screen.
+- **Changed:** `web/tl_im_fold.js` (new, styles only): from 1100px with the side menu open, the `.im-nav` row is not shown and `.tlx-hero` is one band (title, date chip and tools on one side, figures on the other). With the menu folded or under 1100px nothing changes.
+- **Differs from the preview shown to the owner:** the breadcrumb and the data-date chip stay (the chip is what turns amber for old data); the chip moved beside the title.
+- **Checks:** `design/tl3/tests/f12e.py`: Transactions 672 / 714 / 645 / 571 px and Facilitation 435 / 468 / 419 / 386 px at 1366×768, 1280×800, 1440×900, 1920×1080; no header overlap, no horizontal scroll; the row is back at 1024px and with the menu folded. Platform walk 97 + 75 steps, no page errors. **Not checked:** Real-estate tax, Payroll and Monitoring by eye (empty test data), the English interface, a real device.
+
 ## CR-2026-445 · The daily summary: notices wait until it closes; a close button at the top; figures shown at once (app 202612211313)
 - **Date:** 2026-12-21 · **Class:** Minor (one screen's behaviour; no formula, no key, no vault schema) · **IDs:** FR-UX-74 (new) · **Request:** findings 9 and 15 of the owner's live review of 21 December; the owner's «كمل» then «انشر».
 - **Reproduced before the change (local test build, made-up data):** three notices raised while the summary was open were drawn above it (their layer is higher) at the bottom centre, and the element under the pointer at «يلا نبدأ» was a notice, not the button.
