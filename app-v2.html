@@ -690,7 +690,7 @@ html[data-theme=dark] .v2-top{background:#0D1F47;border-bottom:1px solid #22355E
 .v2-btn.solid{background:#fff;color:#14306A;border:0;font-weight:700}
 .v2-dot{width:10px;height:10px;border-radius:3px;background:var(--acc)}
 .v2-chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;font-weight:600;white-space:nowrap}
-.v2-chip i{width:8px;height:8px;border-radius:50%;background:#4ADE80}
+.v2-chip i{width:8px;height:8px;border-radius:50%;background:#4ADE80}.v2-chip.old{background:rgba(247,144,9,.18)}.v2-chip.old i{background:#F79009}
 .v2-sp{flex:1}
 .v2-logo{background:#fff;border-radius:8px;padding:4px 8px;display:flex}.v2-logo img{height:26px;width:auto}
 .v2-top .tl-bell{background:rgba(255,255,255,.08)!important;border:0!important;color:#fff;width:40px;height:40px;border-radius:10px;margin:0}
@@ -3331,7 +3331,9 @@ dash.calc('quality', {
           const pp = q.change == null ? null : Math.round(Math.abs(q.change) * 1000) / 10, end = String(k.last_date || '').slice(0, 10), part = !!(end && k.week_start && end < addDays(k.week_start, 6));
           say.append(tx('نسبة تحصيل الضريبة '), sp(pct(q.last)), tx(' '), sp('في آخر أسبوع (' + dLabel(k.week_start) + ' – ' + dLabel(end || addDays(k.week_start, 6)) + ')', 'w'));
           if (pp != null) say.append(tx('، '), pp === 0 ? sp('زي الأسبوع اللي قبله', 'w') : sp((q.change > 0 ? '▲ أعلى بـ ' : '▼ أقل بـ ') + pp.toFixed(1) + ' نقطة مئوية من الأسبوع اللي قبله', q.change > 0 ? 'up' : 'dn'));
-          say.append(tx('.')); if (part) say.append(tx(' '), sp('الأسبوع ده لسه جاري.', 'w')); } }
+          say.append(tx('.')); if (part) say.append(tx(' '), sp('الأسبوع ده لسه جاري.', 'w'));
+          /* CR-2026-447: a weekly rate above 100% carries its reading beside it (the dictionary's own note, FR-UX-64): the figure is not capped */
+          if (q.last > 1) say.append(tx(' '), sp('النسبة فوق 100%: مدفوعات الأسبوع ممكن تخص مطالبات صدرت في أسابيع قبله. النسبة التراكمية من الإطلاق أدق للحكم.', 'w')); } }
       root.querySelectorAll('[data-good="down"].up, [data-good="down"].down').forEach((e) => { const up = e.classList.contains('up'); e.classList.toggle('up', !up); e.classList.toggle('down', up); });
     }
 
@@ -11871,7 +11873,7 @@ window.TL_DATACENTER={can:can,label:label,open:open,close:close,state:state,plat
 </script>
 <script>/* App version check, refresh without re-login, admin force-update */
 (function(){
- var MY='202612211330',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
+ var MY='202612211401',VURL='https://raw.githubusercontent.com/fouadelwakil-debug/taxlens-data/main/version.json',T0=Date.now(),bar=null,cd=null;
  function css(){if(document.getElementById('tlv-css'))return;var st=document.createElement('style');st.id='tlv-css';st.textContent='.tlv-bar{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;gap:12px;align-items:center;justify-content:center;padding:9px 14px;background:#12306b;color:#fff;font:inherit;font-size:14px;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tlv-bar button{border:0;border-radius:8px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.tlv-go{background:#fff;color:#12306b}.tlv-x{background:transparent;color:#cfd8ee}';document.head.appendChild(st)}
  function where(){var o={};document.querySelectorAll('[id^="plat-"]').forEach(function(x){if(!x.hidden&&x.offsetParent!==null)o.plat=x.id.slice(5)});if(o.plat){var t=document.querySelector('#plat-'+o.plat+' .ex-tab.on,#plat-'+o.plat+' .ex-tab.active,#plat-'+o.plat+' [aria-selected="true"][data-tab]');if(t)o.tab=t.getAttribute('data-tab')}o.y=window.scrollY||0;return o}
  function reloadNow(){/* CR-2026-307: لو غرفة العمليات مفتوحة، علامة بوقتها علشان ترجع تتفتح بعد التحديث */try{if(document.querySelector('.tlq.ops'))sessionStorage.setItem('tl_ops',String(Date.now()))}catch(e){}var go=function(){var u=new URL(location.href);u.searchParams.set('v',String(Date.now()));location.replace(u.toString())};
@@ -13939,6 +13941,7 @@ window.TL_MOF_BRAND=function(on){try{localStorage.setItem('tl_mof_brand',on?'1':
       else if(p==='simp'){var q=window.SIMP_MODEL&&SIMP_MODEL();if(q)txt='البيانات لحد '+fd(q.R.asof)}
       else if(p==='pay'){var y=window.PAY_MODEL&&PAY_MODEL();if(y)txt='البيانات لحد '+fd(y.R.asof)}
       else{var s=dash.data('reta_snapshots');if(s.status==='ok'){var d=s.data.map(function(x){return String(x.date).slice(0,10)}).sort().pop();txt='البيانات لحد '+fd(d)}}}catch(e){}
+    /* CR-2026-447: the dot is green only while the data is within its usual age; older data shows an amber dot and the word «قديمة» (the same rule as the page header and the home cards: TLX_INFO().old) */var oldD=false;try{var II=window.TLX_INFO&&TLX_INFO(),ik=(p==='tsrf'||p==='simp'||p==='pay')?p:'reta';oldD=!!(txt&&II&&II[ik]&&II[ik].old)}catch(e){}c.classList.toggle('old',oldD);if(oldD)txt=txt.replace('البيانات لحد','بيانات قديمة · لحد');c.title=oldD?'البيانات أقدم من دورية تحديثها المعتادة':'';
     c.hidden=!txt;c.querySelector('span').textContent=txt;/* CR-2026-391: «اسأل عن بياناتك» is withdrawn for everyone; the button stays in the bar as the anchor other controls are placed by */document.getElementById('v2-ask').hidden=true}
   var M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];function fd(s){var d=new Date(String(s).slice(0,10)+'T12:00:00');return d.getDate()+' '+M[d.getMonth()]}
   window.TL_V2_SYNC=function(){try{sync()}catch(e){}};
@@ -23291,6 +23294,7 @@ window.TL_IM_TYPE={on:active};
 'html body.ims-on.v2-has-side:not(.v2-mini) .tlx-hero+.ex,html body.ims-on.v2-has-side:not(.v2-mini) .im-nav+.ex{margin-top:8px!important}'+
 '}';
 (document.head||document.documentElement).appendChild(s)})();
+try{window.TL_EN_ADD&&window.TL_EN_ADD({"بيانات قديمة · لحد":"Old data · as of","النسبة فوق 100%: مدفوعات الأسبوع ممكن تخص مطالبات صدرت في أسابيع قبله. النسبة التراكمية من الإطلاق أدق للحكم.":"The rate is above 100%: a week's payments can belong to claims issued in earlier weeks. The cumulative rate since launch is the better guide."})}catch(e){}
 </script>
 </body>
 </html>
