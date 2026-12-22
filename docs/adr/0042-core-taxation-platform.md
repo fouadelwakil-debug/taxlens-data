@@ -28,3 +28,9 @@ The owner received two reports from the Core Taxation system: the forms on the s
 ## Alternatives considered
 - **Put the reports under an existing platform.** Rejected: it would give the figures to everyone with that platform's key (rule 2, ADR-0006).
 - **A separate page outside the app.** Rejected: it would sit outside the sign-in, the keys and the signed vault.
+
+## Amendment (CR-2026-459, 2026-12-22)
+At the owner's request the platform has a card on the home page, eleven screens in place of five, and no system code on any screen.
+- **Home card.** Its figures come from `window.CORE_HOME()`, kept apart from `TLX_INFO`, which shared stories, summaries and messages read. They therefore cannot carry Core Taxation figures by accident. The card needs the platform key, as the platform does.
+- **Codes.** The box still holds the code tables (they join the counts to names and sort statuses into classes); the screens cut codes out of names and merge entries that then read the same. The box is unchanged.
+- **New analyses** use the same box. No new data, key, permission or service.

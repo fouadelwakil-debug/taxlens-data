@@ -2,6 +2,13 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-459 · Core Taxation: a card on the home page, no system codes, six new analyses (app 202612221729)
+- **Date:** 2026-12-22 · **Class:** Minor (presentation and calculations on data already in the box; no key, permission, vault schema or external service) · **IDs:** FR-CORE-05, 06, 07 (new); FR-CORE-01 (amended); ADR-0042 (amendment) · **Request:** the owner asked for the missing home card, for no code to show anywhere, and for more analysis.
+- **Home card** for a user who has the key; its figures are kept out of shared stories, summaries, the week's news and messages.
+- **Codes** are cut out of form, case, status and office names; types that then read the same are shown as one; a type with no name says so.
+- **New screens:** the journey of a form, rejection, automatic approval with a what-if, work standing still, fair comparison of offices, one office against another; and a list of the first things to know on the overview.
+- **Checked** on made-up reports: `design/tl3/tests/core/fcore_site.py` (desktop and phone), `tools/ci_test.sh`. Not checked: the real form and case names.
+
 ## CR-2026-458 · The look developed: charts at their real scale, one opening, a new operations room, four movements (app 202612221343)
 - **Date:** 2026-12-22 · **Class:** Major (presentation only; no data, calculation, key, permission, vault schema or external service) · **IDs:** FR-UX-81, 82, 83, 84 (new); FR-UX-33, 46, 47, 49, 58, 75, 79, FR-GEO-10, 14, 33 (amended); ADR-0016 (amendment) · **Request:** the look development plan the owner approved, published once at its end; the turning platform cards on the home page stay as they are.
 - **Charts.** Payroll: failed forms by sector moved from a compressed to an even axis with the values written; weekly increase drawn as two named lines instead of 76 bars; amounts and counts start at zero; sectors in three steps of navy. Facilitation: the «what if» distribution, on a compressed axis, is drawn as dots. Transactions: the latest week is dark and the others light. Real Estate Tax: overlapping names on the scatter charts are left out, and the peak-hour sentence no longer prints «undefined» when an hour has no name. Every chart whose axis does not start at zero, or is compressed, says so under it. Platform colours on the side menu, Egypt map, operations room, leadership page and customised page follow the home cards; the story films keep their own colours. A governorate change below -100% is written «الإجمالي اتراجع».

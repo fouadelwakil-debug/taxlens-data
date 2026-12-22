@@ -148,10 +148,13 @@
 | FR-SIMP-13 | Simplified regime | `R.actY={}` | Local test tools/test_simp_year.js on made-up rows: the per-year totals equal the daily tables, a taxpayer with several requests in a year counts once, an activity with 4 requests is absent, no registration number appears in the table, and a form's date survives as number, day-first text, year-first text and date cell while a non-date stays empty | NFR-PRIV-01, ADR-0007 |
 | FR-TSRF-SIM-02 | Real estate disposals | `«التوسّع لمحافظات جديدة»: محاكي تشغيل التصرفات في محافظات تانية` | Pick 2 governorates at 60%; totals match per-governorate rows |  |
 | FR-PAY-01 | Payroll | `«منظومة المرتبات»` | Non-super user cannot see card | RISK-03 |
-| FR-CORE-01 | Core Taxation | `core-tabs` | The five tabs draw with no page error and no sideways scroll at 1366 and 390 px; the overview totals equal the reports' totals |  |
+| FR-CORE-01 | Core Taxation | `core-tabs` | The eleven tabs draw with no page error and no sideways scroll at 1366 and 390 px; the overview totals equal the reports' totals |  |
 | FR-CORE-02 | Core Taxation | `ensurePlatKey` | After an admin ticks it for himself and publishes, his bundle has the key and a reader of all platforms has neither the key nor the card |  |
 | FR-CORE-03 | Core Taxation | `TL_VAULT[pl]` | Sign-in with the Core Taxation key and no box succeeds and the platform shows the not-loaded message |  |
 | FR-CORE-04 | Core Taxation | `Core Taxation` | Two made-up reports dropped as files are recognised, the review shows both totals, and the published box equals the reference build |  |
+| FR-CORE-05 | Core Taxation | `CORE_HOME` | The card shows and opens the platform for a user given it by name; TLX_INFO has no core entry; a reader of all platforms has no card |  |
+| FR-CORE-06 | Core Taxation | `function nocode` | A search of the text, hints, labels and lists of the eleven screens for every code of the test reports finds none |  |
+| FR-CORE-07 | Core Taxation | `function fair` | The journey steps, the fair comparison of every office and the what-if figure equal a separate calculation from the same made-up reports |  |
 | FR-PAY-03 | Payroll | `pay:{sel:'#plat-pay #pay-tabs button[data-p]'` | Local synthetic build with a super test administrator and invented payroll figures: 12 views on desktop and phone with no page error; five sections shown; a switched-off view, two analyses and the story button gone; in English no Arabic left on the 12 views. | RISK-03 |
 | FR-PAY-02 | Payroll | `CR-2026-262 (P-19, part 3): a series that used a second value axis` | Local test with synthetic payroll and foreign-buyer figures: each of the five charts renders two canvases whose plot areas share the same left and right edges and whose points sit at the same horizontal positions, each with one value axis; desktop and phone, no page errors | RISK-03 |
 | FR-MON-01 | Monitoring | `تبويب «رصد»` | Grant monitoring; tab appears | ADR-0008 |
