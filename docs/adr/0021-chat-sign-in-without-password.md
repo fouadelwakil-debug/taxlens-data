@@ -2,6 +2,7 @@
 
 - **Status:** Accepted (2026-12-11, owner's approval «ابدأ الإصلاحات بالكامل»)
 - **Deciders:** Platform owner
+- **Amended by:** ADR-0043 (the owner's signed sign-in when his profile is missing)
 - **Related:** ADR-0003, ADR-0008, RISK-12, RISK-22, RISK-26, FR-AUTH-14, CR-2026-326
 
 ## Context

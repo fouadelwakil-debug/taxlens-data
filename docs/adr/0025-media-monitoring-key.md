@@ -1,6 +1,6 @@
 # ADR-0025: Media Monitoring gets a platform key of its own
 
-- **Status:** Accepted (2026-12-12, owner's words «خلي منصة رصد زي المرتبات والعقارية وليها مفتاح لوحدها» and «نفذ مفتاح الرصد»)
+- **Status:** Accepted; decision 4 (server not locked) and the switching-on card superseded by ADR-0043 on 2026-12-22 (2026-12-12, owner's words «خلي منصة رصد زي المرتبات والعقارية وليها مفتاح لوحدها» and «نفذ مفتاح الرصد»)
 - **Deciders:** Platform owner
 - **Related:** ADR-0006, ADR-0008, ADR-0024, FR-MON-01, FR-ADM-17, RISK-12
 

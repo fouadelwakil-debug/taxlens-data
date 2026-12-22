@@ -2,6 +2,14 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-460 · Chat and Media Monitoring belong to the owner, opened by him per user; his chat sign-in repaired (app 202612221811)
+- **Date:** 2026-12-22 · **Class:** Architectural (who gets a chat-server session, and the owner's signed sign-in) · **IDs:** ADR-0043 (new); ADR-0021, ADR-0025 (amended); FR-ADM-28, 29, FR-AUTH-23 (new); FR-ADM-17, FR-MON-01, FR-CHAT-01 (amended); RISK-12 (closed) · **Request:** the owner approved the change to `provision` and asked for chat and monitoring to be his alone, closed for everyone else, with a switch in the platform settings.
+- **Server (live since 2026-12-22, before the app):** `provision` version 9 and migration `20261222_chat_monitoring_owner_only`. Five members were closed; no message, task or monitoring item was deleted.
+- **App.** A card in «إدارة المنصة» ← «المنصة» with two switches per user. Monitoring no longer comes with being an administrator or with a group.
+- **Repair.** A users publish made without the chat had dropped the owner's chat profile, and the edit had changed his chat secret. He now gets in with his signature, and his next publish makes the missing profiles.
+- **Prevention.** Publishing without the chat stops once and warns; editing a user keeps his secrets.
+- **Checked** on made-up accounts: `backend/supabase/tests/provision_test.mjs`, `design/chat/tests/owner_rights.py`, `tools/ci_test.sh`. Not checked: the owner's real sign-in.
+
 ## CR-2026-459 · Core Taxation: a card on the home page, no system codes, six new analyses (app 202612221729)
 - **Date:** 2026-12-22 · **Class:** Minor (presentation and calculations on data already in the box; no key, permission, vault schema or external service) · **IDs:** FR-CORE-05, 06, 07 (new); FR-CORE-01 (amended); ADR-0042 (amendment) · **Request:** the owner asked for the missing home card, for no code to show anywhere, and for more analysis.
 - **Home card** for a user who has the key; its figures are kept out of shared stories, summaries, the week's news and messages.
