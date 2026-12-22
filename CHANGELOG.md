@@ -2,6 +2,16 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-458 · The look developed: charts at their real scale, one opening, a new operations room, four movements (app 202612221343)
+- **Date:** 2026-12-22 · **Class:** Major (presentation only; no data, calculation, key, permission, vault schema or external service) · **IDs:** FR-UX-81, 82, 83, 84 (new); FR-UX-33, 46, 47, 49, 58, 75, 79, FR-GEO-10, 14, 33 (amended); ADR-0016 (amendment) · **Request:** the look development plan the owner approved, published once at its end; the turning platform cards on the home page stay as they are.
+- **Charts.** Payroll: failed forms by sector moved from a compressed to an even axis with the values written; weekly increase drawn as two named lines instead of 76 bars; amounts and counts start at zero; sectors in three steps of navy. Facilitation: the «what if» distribution, on a compressed axis, is drawn as dots. Transactions: the latest week is dark and the others light. Real Estate Tax: overlapping names on the scatter charts are left out, and the peak-hour sentence no longer prints «undefined» when an hour has no name. Every chart whose axis does not start at zero, or is compressed, says so under it. Platform colours on the side menu, Egypt map, operations room, leadership page and customised page follow the home cards; the story films keep their own colours. A governorate change below -100% is written «الإجمالي اتراجع».
+- **Opening.** Five platforms open the same way (name and date, one sentence, main figure in brackets, three figures); other views keep one line. The white strip beside the side menu is gone. Home tools in two named groups. Dates and clocks use the same digits as the figures.
+- **Operations room.** The whole of Egypt with nothing over it, the system in turn on one side and all systems on the other; one alert at a time; a phone gets the same parts in one column. A system without figures by governorate is no longer skipped. The status scene shows the same payroll figure as the map scene. An alert's card stays on screen (it could jump back to the top of the page). On the Egypt map page the left cards no longer overlap.
+- **Movement.** Four uses only (FR-UX-84). Endless pulses, the shine on headers, rising blocks, the navy disc and the word-by-word title are gone.
+- **Checked:** 72 charts before and after with no figure changed, home cards identical, `fcharts.py`, `fopen.py`, `tools/ci_test.sh`, desktop, tablet and phone widths, English.
+- **Release note:** the first release run stopped at the docs check, before signing, because FR-UX-47 named code that this change removes; its anchor was moved to the page layer and the run repeated.
+- **Known:** Core Taxation screens are still mostly in Arabic when English is chosen; Media Monitoring keeps its own header. The Transactions sentence with the average collected per hour and per day stood in the old counter card and is not shown on the leadership view any more.
+
 ## CR-2026-457 · Core Taxation platform «الميكنة الشاملة», owner only (app 202612211941)
 
 - New platform `core` with its own AES key, made when an admin first gives it to a user and publishes users, kept in the platform key box; given by name only, never through «all platforms» and never to a data owner (ADR-0042).

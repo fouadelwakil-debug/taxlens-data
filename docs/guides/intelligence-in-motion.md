@@ -27,6 +27,9 @@ The assignment travels in the user bundle field `ui` (`motion`); it is a display
 | `web/tl_im_auth.css` | sign-in screen |
 | `web/tl_im_shell.css` | top bar, home, platform pages, content surfaces, phones, English left-to-right frame, overlays, page arrival |
 | `web/tl_im_motion.js` | `window.TL_IM`: Web Animations helpers, per-user switch, home trend line, English text-alignment mirroring |
+| `web/tl_im_page.js` | the four movements (FR-UX-84): brackets on opening, a chart's single opening; the menu marker is in `web/tl_im_side.js` |
+| `web/tl_open.js` | the unified opening of a platform (FR-UX-82) |
+| `web/tl_opsmap.js` | the operations room's map scene (FR-UX-83) |
 | `web/tl_im_nav.js` | `window.TL_IM_NAV`: the six-section menu, analyses row and cut switch |
 
 The platform's own `window.TL_MOTION` (`web/tl_motion.js`) is separate and unchanged.

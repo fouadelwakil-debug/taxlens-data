@@ -27,3 +27,6 @@ The platform draws maps with four different engines (SVG strings, a hand-written
 - three.js only with a hand-written camera, picking and labelling: rejected, it rebuilds what the engine already provides.
 - MapLibre with a tile provider: rejected, external service and trust boundary.
 - Deck.gl or Cesium: rejected for size and, for Cesium, the need for terrain and imagery services.
+
+## Amendment (2026-12-22, CR-2026-458)
+The map scene of the operations room (`web/tl_opsmap.js`, FR-UX-83) is a still picture: it has no pan, zoom, camera or tiles. It is drawn as SVG straight from the same embedded boundaries (`TL_EG_GEO`), with the Nile from Natural Earth river centre lines (public domain) embedded as one path, and the engine is not started for it. Every map a reader can move stays on the one engine. No new service, library or host.
