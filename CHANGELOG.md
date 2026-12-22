@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-461 · The milestones scene shows the last milestone, the one the narrator names (app 202612230055)
+- **Date:** 2026-12-23 · **Class:** Minor (one story scene; no figure, narration, key, permission, vault schema or external service) · **IDs:** FR-STORY-13 (amended) · **Request:** the owner asked for the fix («صلحها») after hearing that the scene drew seven milestones while the narrator named an eighth.
+- **Cause.** The internal Transactions story can reach eight milestones; the scene kept the first seven, so «1 مليار جنيه متحصلات» was spoken and never shown.
+- **Fix.** All eight are drawn, in Arabic and in the other languages, in the Transactions story and in the leadership story that reuses the scene. The narration text is unchanged, so nothing is recorded again. Videos already downloaded keep the old scene.
+- **Checked** on made-up data: `design/cinematic-form/tests/miles_all.py` (fails on the previous source, passes now) and `tools/ci_test.sh`.
+
 ## CR-2026-460 · Chat and Media Monitoring belong to the owner, opened by him per user; his chat sign-in repaired (app 202612221811)
 - **Date:** 2026-12-22 · **Class:** Architectural (who gets a chat-server session, and the owner's signed sign-in) · **IDs:** ADR-0043 (new); ADR-0021, ADR-0025 (amended); FR-ADM-28, 29, FR-AUTH-23 (new); FR-ADM-17, FR-MON-01, FR-CHAT-01 (amended); RISK-12 (closed) · **Request:** the owner approved the change to `provision` and asked for chat and monitoring to be his alone, closed for everyone else, with a switch in the platform settings.
 - **Server (live since 2026-12-22, before the app):** `provision` version 9 and migration `20261222_chat_monitoring_owner_only`. Five members were closed; no message, task or monitoring item was deleted.
