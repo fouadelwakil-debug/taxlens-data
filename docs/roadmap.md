@@ -15,6 +15,7 @@
 | 9 | WhatsApp notifications via Kapso (template, opt-in numbers) | Feature | 2 days |
 | 10 | Migrate the bundle to modular sources with a bundler | RISK-06 | 2–3 weeks |
 | 11 | Bind biometric sign-in to the authenticator (WebAuthn PRF) on devices that support it; try it on iPhone, Android, Windows Hello and Mac. In the tablet app, the same with an Android keystore key that opens only after the fingerprint | RISK-32, RISK-41 | 3 days |
+| 12 | **Proposed, waits for the owner (2026-12-23):** a new tablet with no pairing: the online edition on the tablet's home screen, opened by a QR code from «أضف تابلت», ready after its first visit (NFR-AVL-02), with every file the user may open kept for use without a connection. The figures a data owner publishes on the internal server only must reach the online edition too (ADR-0040). The Android app and its packages stay for the tablets that have them | ADR-0030, NFR-AVL-02, RISK-39, RISK-40 | — |
 
 ## Open questions for the owner (`<!-- VERIFY -->` items)
 

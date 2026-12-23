@@ -45,7 +45,7 @@ Organised by ISO/IEC 25010 quality characteristics. **Status** gives today's mea
 | ID | Requirement | Target | Status |
 |---|---|---|---|
 | **NFR-AVL-01** | Service availability | Inherits GitHub Pages / API (~99.9%) | Met |
-| **NFR-AVL-02** | Offline use | Last app + vault usable with no connection, with a banner | Met |
+| **NFR-AVL-02** | Offline use | Last app + vault usable with no connection, with a banner | Met from the second visit on a device. Found 2026-12-23 on the live portal: a first visit keeps the app under the name of the first design, the next one looks for the second, so a device opened once does not open without a connection (roadmap 12) |
 | **NFR-AVL-03** | Fallback paths | Contents API → raw host → cache | Met |
 | **NFR-REL-01** | Recoverable releases | Previous stable app restorable ≤ 15 min | Met (Git revert to an earlier signed release with `force:true`; the unsigned `backup/` copy was removed in CR-2026-365 because the portal refuses an unsigned app) |
 | **NFR-REL-02** | Concurrent admin publishes do not lose changes | Merge-on-publish + verify | Met |
