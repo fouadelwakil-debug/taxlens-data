@@ -1,6 +1,6 @@
 # ADR-0030: The tablet as an Android app, updated by locked packages through a dedicated mailbox
 
-- **Status:** Accepted · built 2026-12-13 (CR-2026-388); install and pairing on the tablet are the owner's (the session cannot reach the tablet) · amended by ADR-0037 (the app's programs updated inside the signed package, CR-2026-419)
+- **Status:** Accepted · built 2026-12-13 (CR-2026-388); install and pairing on the tablet are the owner's (the session cannot reach the tablet) · amended by ADR-0037 (the app's programs updated inside the signed package, CR-2026-419) · amended 2026-12-23 (CR-2026-463): a tablet that was away
 - **Date:** 2026-12-13
 - **Deciders:** Owner («عاوز طريقة… ابعت بيها البيانات الخام كملفات للتابلت علشان يحدث نفسه بنفسه… ومن غير ما احتاج ادوات بفلوس», «ماينفعش من صفحتي كادمن اخرج نسخة بيانات مشفرة وابعتها بالايميل… والتابلت نفسه ياخد الملف دة من الايميل اوتوماتيك», chose «الأوتوماتيك الكامل بصندوق بريد مخصص», «عاوزك تطلعلي apk للمنصة», chose «البيانات جوه التطبيق», agreed to the Android SDK licence for the build, 2026-12-13)
 - **Related:** ADR-0031 (several tablets; fingerprint and downloads in the app), ADR-0029 (read-only copy, Termux), ADR-0028 (control panel), ADR-0027 (internal server), ADR-0023 (signed vault), RISK-39, RISK-40, CR-2026-388
@@ -28,3 +28,14 @@ The owner wants the tablet to run its own copy with no connection (ADR-0029 did 
 - The tablet pulling from the PC over Wi-Fi: needs the PC on and a shared network, and opens the PC server to the local network.
 - Raw Excel files to the tablet, processed there: refused; raw files never leave the admin device.
 - A Java port of the server for the app (smaller APK): two code bases that must agree; nodejs-mobile runs the tested programs unchanged.
+
+## Amendment 2026-12-23: a tablet that was away (CR-2026-463)
+Two tablets had not taken anything for days. From the PC's record: 34 and 19 packages unanswered, one of them answered with «a file outside the copy: refused», and 695 sendings failed since 14 December while reading the same mailbox worked.
+- **What a tablet is sent is what its programs take.** The files the first app file (13 December) knew go to every tablet. A place added to the copy later is listed with the version of the programs that first took it (`SINCE` in `tablet-pack.js`; today `data/data/`, from 202612192050) and goes only to a tablet whose answer names that version or a later one. A place in neither list goes only to a tablet that runs the newest programs. A new folder can no longer lock a tablet out of everything else.
+- **One package waits.** Each package holds everything since the tablet's last answer, so once a newer one is in the mailbox the PC clears the ones before it, by the rules of CR-2026-397 (only this tablet's own subjects, only messages it recognises, the newest always kept).
+- **A sending that is cut goes on.** The PC remembers how many of the package's messages the mailbox has taken; the next round sends the rest under the same number when the copy is unchanged (the same files give the same bytes), and otherwise all of it under a new number, so parts of two packages are never joined; the tablet joins only parts that name the same whole.
+- **The tablet asks for the subjects first** and downloads only the newest package whose parts are all there. A part it already holds is not fetched again. A message that does not open with its key is not looked at twice.
+- **Port 465 stopped, 993 open.** When no connection for sending can be made at all, the message is put in the same mailbox over IMAP (`APPEND`), from the PC and from the tablet: same account, same provider, same sealed package. A mailbox that answers and refuses is told as it is.
+- **Silence** is counted from the first update that waits for the tablet, and a newer sending does not move it. After a day of silence the rounds renew the waiting package every twelve hours; «ابعت دلوقتي» sends at once.
+- **The cable file** is written even when the mailbox cannot be reached, as one file, and does not change what the mail rounds go by.
+- **What stays with an old app file:** a tablet whose app file is from before 19 December takes the platform and the data, not updates of its own programs (ADR-0037) and not the Data Centre's separate files; for those it shows the figures of the vault. The panel names such a tablet.

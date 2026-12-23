@@ -1,6 +1,6 @@
 # ADR-0039: The PC's server programs updated with one press
 
-- **Status:** Accepted · built 2026-12-19 (CR-2026-423); turned on for a PC once its key is added to `server/update-keys.json`
+- **Status:** Accepted · built 2026-12-19 (CR-2026-423); turned on for a PC once its key is added to `server/update-keys.json` · amended 2026-12-23 (CR-2026-463): one press, and the page comes back by itself
 - **Date:** 2026-12-19
 - **Deciders:** Owner (Fouad El Wakil), architect
 - **Related:** ADR-0017 (app signing), ADR-0020 (automatic release), ADR-0027 (internal server), ADR-0028 (control panel), ADR-0034 (PC secrets locked), ADR-0035 (portable drive), ADR-0037 (tablet programs), RISK-46, CR-2026-423
@@ -22,7 +22,7 @@ The server's source is private and stays private. The PC cannot read the private
 - After the key is added once, a server change reaches the PC with one press, with no session that can reach the PC.
 - One more key to keep: if the PC's secrets do not open (another Windows account), the update is not offered; the programs keep running as they are.
 - A copy on the drive has no key of its own unless one is made there; it gets the programs at the next «خد الشغل على الهارد» as before.
-- The owner restarts the panel's page from its icon after an update (the panel's session is in the memory of the program that was replaced).
+- The page comes back by itself after an update, signed in with a one-time ticket the panel hands it (ADR-0028, amendment of CR-2026-463); before that change the owner opened the panel again from its icon. When the new programs do not answer and the ones of before come back, the page comes back on those and says so.
 
 ## Alternatives considered
 - **Publishing the programs as they are.** Puts the private server code in the public repository. Rejected.
