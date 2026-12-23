@@ -1,6 +1,6 @@
 # ADR-0028: A local control panel for the internal server
 
-- **Status:** Accepted · built and delivered to the owner's PC 2026-12-13 (CR-2026-379); first run on Windows is the owner's
+- **Status:** Accepted · built and delivered to the owner's PC 2026-12-13 (CR-2026-379); first run on Windows is the owner's · **amended 2026-12-23 (CR-2026-462): the internet address out of the panel, the page redesigned**
 - **Date:** 2026-12-13
 - **Deciders:** Owner («هو انا اقدر ابني صفحة مربوطه بالوظائف بتاعه السيرفر… كانها صفحة ادمن للسيرفر», «عاوزك كخبير ادمن لسيرفرات تصممها… اقدر اشغله منها», «واعمل صفحة الادمن دلوقتي», 2026-12-13)
 - **Related:** ADR-0027, RISK-36, RISK-37, RISK-38, CR-2026-379; preview canvas «لوحة تحكم سيرفر TAX Lens»
@@ -28,3 +28,11 @@ The internal server (ADR-0027) is run with one-click `.cmd` files: start, stop, 
 - The panel inside the platform's admin screen: rejected, it would put machine control behind the internet address and a password.
 - The panel as the server's supervisor (it starts the server as its child): rejected for now, it would replace a start-up chain that is live for users; the additive form has no effect on the platform if the panel fails.
 - A password or PIN for the panel: rejected by the owner's standing decision; the ticket from the desktop icon gives the same boundary (the owner's Windows session).
+
+## Amendment 2026-12-23: the internet address out of the panel, a work screen first (CR-2026-462)
+- **Owner:** «انا عاوز اعمل اعادة تصميم بالكامل للوحة»; design «تمام», look «موافق» (23 December 2026).
+- **Actions.** Funnel on / off are gone, and with them the elevated run of `6-funnel.cmd` / `7-funnel-off.cmd` and every call of the Tailscale program. An order by either name is refused like any unknown one. The emergency lock restarts the server (everyone is signed out) and closes the office-network door (ADR-0041); when the setting cannot be written it answers that the door is still open. All other actions, and the questions before them, are as they were.
+- **Unchanged protection.** Host, loopback and proxy-header checks (`tailscale-funnel-request` included), the one-time ticket, the cookie, the panel's own `Origin` and header, the page policy, the record of every action.
+- **The page.** One sentence says the state of the whole system and offers at most one button; each state is worked out in one place, so two parts of the page cannot disagree, and the sentence is never calmer than a row under it. A tablet is green only when it answered well and lacks neither the platform nor the data. Colour marks a state and nothing else, and each state also has its own shape.
+- **The live scene** is a page of its own; its library (600 KB) is asked for from the panel only when that page opens. This replaces the owner's earlier choice of the scene as the first page (CR-2026-408).
+- **Consequence.** The panel no longer shows whether Tailscale Funnel is on. The owner withdrew it (ADR-0027, amendment of 2026-12-21); if it was ever left on, `7-funnel-off.cmd` closes it.

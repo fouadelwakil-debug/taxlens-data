@@ -2,6 +2,16 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-462 · The server control panel redesigned: a work screen first; the withdrawn internet address out of it (no app change)
+- **Date:** 2026-12-23 · **Class:** Major (the panel's look and arrangement) · **IDs:** ADR-0028 (amended); ADR-0027, ADR-0041, RISK-38, RISK-50 (text) · **Request:** «انا عاوز اعمل اعادة تصميم بالكامل للوحة»; the design was approved in words («تمام») and the look on a clickable model («موافق»).
+- **First page.** One band whose colour is the state of the whole system (calm, needs a look, stopped, an order running), one sentence and at most one button; under it, the path of the latest publish (online edition, server, each tablet), filled in as each takes it; then five rows (server, office network, tablets, portable drive, data and backups), what is coming up and the last events. The band is never calmer than a row under it.
+- **Pages.** Eight became five: Home, Tablets, Updates and backups, Access and security, Portable drive. The 3D scene has a page of its own («عرض حي») and its library is loaded only when that page is opened. The log opens from the side on any page. Addresses of before (`#net`, `#boot`, `#backup`, `#log`) still lead to their place.
+- **A tablet is green only when nothing of the latest publish is missing on it.** Before, a card was lit while its own line said the platform and the data had not arrived.
+- **Internet address (Tailscale) out of the panel:** its row, its part of the scene and the orders `net-on` / `net-off`. The emergency lock signs everyone out and closes the office-network door, as before; now it says so plainly when it could not close it.
+- **Repaired:** «ابعت للتابلتات» sent to the first tablet only, now to every tablet that lacks something, one after the other; dates and times on the Arabic page followed the browser's language; the light theme lost some colours. The full check names the buttons as the page does and says its counts in proper Arabic.
+- **Unchanged:** every other order and the question before it, who may open the panel, what it records, no outside address.
+- **Checked** on a made-up site: `server/test_control.py` (all pass; new checks for each point above), `test_lan.py`, `test_lan_security.py`, `test_srvupd.py`; every page looked at in light and dark, Arabic and English, at 1440, about 1000 and 390 wide. **Not checked:** the owner's own computer, where it arrives with «حدّث السيرفر».
+
 ## CR-2026-461 · The milestones scene shows the last milestone, the one the narrator names (app 202612230055)
 - **Date:** 2026-12-23 · **Class:** Minor (one story scene; no figure, narration, key, permission, vault schema or external service) · **IDs:** FR-STORY-13 (amended) · **Request:** the owner asked for the fix («صلحها») after hearing that the scene drew seven milestones while the narrator named an eighth.
 - **Cause.** The internal Transactions story can reach eight milestones; the scene kept the first seven, so «1 مليار جنيه متحصلات» was spoken and never shown.

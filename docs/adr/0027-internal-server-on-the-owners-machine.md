@@ -28,5 +28,5 @@ Cloudflare Tunnel (needs a domain; Cloudflare terminates TLS), router port forwa
 - **Owner:** «موضوع taiscale انا لغيته مابقاش شغال» (21 December 2026).
 - **Now:** the internal server has no internet address. It answers on the PC (`127.0.0.1:8787`) and, when the owner opens it from the panel, on the office network over HTTPS (ADR-0041, RISK-50). Outside the office, people use the GitHub edition. Tablets are unaffected: they never used the internet address (packages by mail, ADR-0030; pairing on the office network, ADR-0038).
 - **RISK-37 closed.** Trust boundary 6 is now the office network.
-- **Left in the programs, unused:** `6-funnel.cmd`, `7-funnel-off.cmd`, the panel's Funnel row and the server's handling of proxy headers (they make any request that comes through a proxy count as from outside, which stays correct). Removing them is a separate change if the owner wants it.
+- **Left in the programs, unused:** `6-funnel.cmd`, `7-funnel-off.cmd` and the server's handling of proxy headers (they make any request that comes through a proxy count as from outside, which stays correct). Removing them is a separate change if the owner wants it. The panel's Funnel row and orders were removed on 2026-12-23 (CR-2026-462).
 - Not checked from here: the Tailscale state on the owner's PC (the session cannot see it); this records the owner's statement.
