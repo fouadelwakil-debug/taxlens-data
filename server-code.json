@@ -1,14 +1,14 @@
 {
  "kind": "server-code",
- "v": "202612211005",
- "size": 555368,
- "sha": "cd35bae281949d4200982d560044c35964bf6f045cc11ecd44803008fe28be5a",
- "iv": "5qQPEIz0Bpli/voG",
- "tag": "xR5QF87JwX3tga28ohmlWQ==",
+ "v": "202612231908",
+ "size": 545182,
+ "sha": "f7b4891a45b93b1b87eb480830ab7abc2d0688cff3cfa88575a1b12fcc63fd7f",
+ "iv": "6fcu/kq+gR1sY93n",
+ "tag": "7oLFhtl2CiAPpTJqUKaj6g==",
  "keys": [
   {
    "kid": "2b07049169ad3ddf",
-   "wk": "Ia2RdygE4C8HU7UsCES4+PEt2AUXmX6L5HrOVplvBsiBERJpxGFhMUwTwix+DmtPwH8mW4cyY8011L0Kj5m/fzBGG4cGhh/jGNyVnrYM314Fpu5qM/42Ste2U2WeikawDQi2EUbOMXvETmgJjaNxozexbiUYNJyuRBFIdDpRiKVPkhKsf9pHftMamvmpHYe39Pon1PMYZG+jB9uvUkiWG6lf9bjtTmDrls1m8LItdP3S1JJiP43sU4q0uFM6VKCyC0dODfxBmijx+AK4qFjqDEBkZyLMBR1mfw2Z4Om+ydLVNEkC3fM2DTIBvREGTGlIoarfIZ3J19scKNgFn8EaHdI0Uo8GuGYHm8lRrRf+Io2X9hnl1v/9/1Po+TMkc5cO3PeDyF3S1kDtUN875PshqnZJSzvEEy9Iow2AW5B3PoJ4e24s0TVzzbxITtweXHK/nsAlv81vm6CwrF3ZD+n7Y01ig+JzLx7nR01rCltdcjSY9r1kcqXi894oPnQMAivU"
+   "wk": "XhVLbeggm5hGMEoilVoAnBtD4IORxpWMRkJQ0QD3ivAwaNIQftk4aTWmqXdjyRE/+PZ4l49xRRQ/LSfpgB2dg1duQuMtoVdmDVd0JZXCzCF4vlpXtd5x2qx+INXQAnV+LpUMcHFfRheSerZ+kCuBQyz4awcmGAeJuU24pjUnhJS8xbaXEz1h2oD6N9dvY0cWnTAa4g7DUQ9j67K6GYnrtyIjAOPZVCE1MSr9logO/99os0d4IZw9I2ESbJk0kci/dGjMEJn/YgMRnn/wSHiapdXB/P3BqR7ov21I5PfyPbg2UXuCP+ZxJKD7PzAtq0RE6BmqoTWpH19zmeltHFPRGeFb7SQUmSTImkkUtQYtxt4/K54mYRxj7jHg1Yzjj5ANe6ssvpymwPd45Jljr1Nij+fiP6N7/BM1yztsA8lh6inlE2UOiXf5HYTTb8qjam6NLfdjGK5OoCyUnznt0GrXUyjLJmIw3sofGYz+9DZBkjTmFm/gAaAH+Lg1oW5x4CLv"
   }
  ],
  "files": {
@@ -21,13 +21,13 @@
   "7-funnel-off.cmd": "9850ba042a8e2098f83f5c9ed73b2a2aa36af1d561315948f2d194c79f96ced5",
   "8-control-install.cmd": "6d3d909a3a4e8331d913a402c6d5be7a445258319202f934e152b1276455c108",
   "9-control.cmd": "fa60340d80492751ef33d53f840c6a2ef69ec97a7efe0649cf63116bd88eaba3",
-  "README-AR.txt": "26084d47e6a4607b2a93f3b15433d1ef1bff9ac6e033eda6782ca72e6befe786",
-  "README-CONTROL-AR.txt": "0c73b9939cb0a201528e5af5a23a8b8ef08c28096965c76d502c6094fc2041b4",
+  "README-AR.txt": "3ed34f24b7e49bff13eea74c51d779a1c737b2dde95c7b3c223970e42cebf8e6",
+  "README-CONTROL-AR.txt": "aa8208a96a60b9bd19c56be2fbd21d82e55789cfda16868b2a29e43361b1cf61",
   "activate.js": "1ef89ff64379e1cd8dbf861a2d068066a76ce8820f4551363f50fdc86f62239f",
   "boot.js": "30076ee0e2f6363c3312e447ce7d5d5c79510913d78baa8b76f01c0aae953df9",
   "config.example.json": "77470629b658544686d958a693e08964489453f11ad742c36bbd5f786b4e4dc5",
-  "control.html": "2057aa90f073715a3e0856f7071088eb5598da25ee1baac3d483b5d89dfe7809",
-  "control.js": "86099d5466877a646da9652dd5708a9f7c402828d108fc09a132e3fd20ee2fab",
+  "control.html": "aa2e69f9ac0cd50dd1fa18324858121b8ce6ce92a00acaebf731c4cf41a1d07e",
+  "control.js": "25d51edc10d3b9ed64591d90384133eb1b2d27604e0746c260715e748c36d7a0",
   "ctl-cairo-arabic.woff2": "748022f50c427456ad66031e855349be3448ee1f05a5f1eb59574ebe0c686749",
   "ctl-cairo-latin.woff2": "82c13cbd1352d76e97c3d335caa912ae68fecdc3949a43cf8d149eb892384c1b",
   "ctl-three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
