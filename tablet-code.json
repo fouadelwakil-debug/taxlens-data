@@ -1,13 +1,13 @@
 {
  "kind": "tablet-code",
- "v": "202612240808",
+ "v": "202612250106",
  "files": {
-  "tablet-app.js": "ccd4bebc70a7d36968234d165cbe4818e7c6fff189a96a33f7978d32ba491d5c",
+  "tablet-app.js": "6540bc8db89da9d2757bdd973b3221f53cdfbfa16988befbec5384f01b18b0de",
   "taxlens-server.js": "317b43cbfa7de0da66f1efb060c10fb03d0a661b8bff4de056f13289b351c4a9",
-  "tablet-pack.js": "8822988e58e02557b54900637fd55a2ed4c8235791f2358d928492b950a23618",
-  "tablet-mail.js": "ed5d0f77670cbe619517c0cdcb1d5aef17bc61af5fc51e505c48c38bebbb4ca3",
+  "tablet-pack.js": "6d205b864109a29173809d33b1a04a095b597371423e2209bdb59cfd46bd4021",
+  "tablet-mail.js": "bd65a4d3679c769ceb60166e44f2068680d297bdb3cc68152f48137f4c58bf33",
   "secret-lock.js": "ba5ff9c8fdf881e18dc8358d2bfbb9403671f1e16936a38da04446bd48857885",
-  "sync-from-github.js": "8faaa6ed5654866672cc1314d08aa42c7653723eb2662149f509e44ce677f745",
+  "sync-from-github.js": "9f6e9b2273cfb13e5abba9813fd6f537cf05b0ab5fe9ab07c15db5c35386c7f6",
   "dfile-verify.js": "2a2ff8e3e78fc00d85df1fe21f7c9b0ca5580ef4e8f81484e786c5763c8c3201",
   "tablet-code.js": "3630991f0abbdf11e3a0d5a65e75a2c6de078773c5ce33138fcd3322ab0c7d5e",
   "lan-pair.js": "0ae716b7a8be0a329a6d01d7d3070496175d3a3dce6de1ec8961ebd635a8967d",
