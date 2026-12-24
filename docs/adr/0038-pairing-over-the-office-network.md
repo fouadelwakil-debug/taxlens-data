@@ -1,6 +1,6 @@
 # ADR-0038: Pairing a tablet over the office network with the code only
 
-- **Status:** Accepted · unchanged; since CR-2026-464 (ADR-0044) there is a second way beside it, by one scan
+- **Status:** Accepted · unchanged; since CR-2026-464 (ADR-0044) there is a second way beside it, by one scan; and since CR-2026-465 (ADR-0045) a third, for a tablet on another network
 - **Date:** 2026-12-19
 - **Deciders:** Owner (Fouad El Wakil), architect
 - **Related:** ADR-0028 (control panel), ADR-0030 (tablet app and packages by mail), ADR-0031 (several tablets), ADR-0037 (tablet programs in the package), RISK-40, RISK-45, CR-2026-415, CR-2026-422

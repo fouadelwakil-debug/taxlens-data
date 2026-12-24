@@ -15,9 +15,10 @@
 | 9 | WhatsApp notifications via Kapso (template, opt-in numbers) | Feature | 2 days |
 | 10 | Migrate the bundle to modular sources with a bundler | RISK-06 | 2–3 weeks |
 | 11 | Bind biometric sign-in to the authenticator (WebAuthn PRF) on devices that support it; try it on iPhone, Android, Windows Hello and Mac. In the tablet app, the same with an Android keystore key that opens only after the fingerprint | RISK-32, RISK-41 | 3 days |
-| 12 | ✅ Done 2026-12-24 (CR-2026-464, ADR-0044): a second way of adding a tablet, by one scan of a square on the panel; the first way is unchanged. Still to do by the owner: scan the tablets whose app file is old once in his office | ADR-0044, RISK-51 | — |
+| 12 | ✅ Done 2026-12-24 (CR-2026-464, ADR-0044): a second way of adding a tablet, by one scan of a square on the panel; the first way is unchanged. The next day (CR-2026-465, ADR-0045) a third one: a square that is taken along, for a tablet on any network. Still to do by the owner: renew the app of the tablets whose app file is old, by either | ADR-0044, ADR-0045, RISK-51, RISK-52 | — |
 | 13 | The online edition: ready to open without a connection after the first visit on a device, not the second (NFR-AVL-02) | NFR-AVL-02, FR-PORT-01 | — |
 | 14 | Register the tablet app with Google as its developer before the rule for apps installed from outside the Play store reaches Egypt (announced for 2027) | ADR-0044 | — |
+| 15 | Sign the start page that travels inside the tablets' packages (as the tablet's programs are, ADR-0037), so that whoever gets hold of a pairing cannot give a tablet a false one | RISK-40, RISK-52 | 1–2 days |
 
 ## Open questions for the owner (`<!-- VERIFY -->` items)
 

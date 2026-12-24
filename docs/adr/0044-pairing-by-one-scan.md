@@ -1,6 +1,6 @@
 # ADR-0044: Adding a tablet by one scan, and an app that takes what waits before it opens
 
-- **Status:** Accepted
+- **Status:** Accepted · beside it, since CR-2026-465, a third way for a tablet on another network (ADR-0045); the form of this one also takes a new mailbox, so point 6 no longer needs one that is registered
 - **Date:** 2026-12-24
 - **Deciders:** Owner (Fouad El Wakil), architect
 - **Related:** ADR-0030 (tablet app and packages by mail), ADR-0031 (several tablets), ADR-0034 (secrets at rest), ADR-0037 (tablet programs), ADR-0038 (pairing with the code over the office network), ADR-0039 (server programs), RISK-40, RISK-45, RISK-51, CR-2026-464

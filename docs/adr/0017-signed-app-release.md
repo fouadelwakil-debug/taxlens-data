@@ -1,6 +1,6 @@
 # ADR-0017: Signed app releases, checked by the portal
 
-- **Status:** Accepted (2026-12-10); in force once the owner's public key is set in the portal
+- **Status:** Accepted (2026-12-10); in force once the owner's public key is set in the portal · since CR-2026-465 (ADR-0045) the portal also holds the page that hands the tablets their app file: it is there because the token that publishes data cannot write to it
 - **Deciders:** Platform owner
 - **Related:** NFR-SEC-06, FR-PORT-04, RISK-02, RISK-05, ADR-0001, ADR-0004, CR-2026-314
 

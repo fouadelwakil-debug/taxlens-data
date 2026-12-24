@@ -101,8 +101,9 @@ flowchart LR
 flowchart TB
   subgraph Pages["etax-taxlens.github.io (GitHub Pages)"]
     P[Portal loader<br/>index.html]
-    SW[Service worker sw.js<br/>shell cache tl-shell-v3]
+    SW[Service worker sw.js<br/>shell cache tl-shell-v7]
     M[manifest.webmanifest<br/>PWA]
+    TP[t/<br/>gives a tablet its app, ADR-0045]
   end
   subgraph Repo["fouadelwakil-debug/taxlens-data (public repo)"]
     V[version.json]
@@ -210,7 +211,7 @@ sequenceDiagram
 
 | Node | Content | Notes |
 |---|---|---|
-| GitHub Pages `etax-taxlens.github.io` | Portal, service worker, manifest, icons, org logos | Changes rarely. Tells you which app file to load (v1/v2 via `localStorage.tl_ui`) |
+| GitHub Pages `etax-taxlens.github.io` | Portal, service worker, manifest, icons, org logos; `/t/`, the page a tablet opens to get the app (ADR-0045), which the service worker leaves alone | Changes rarely. Tells you which app file to load (v1/v2 via `localStorage.tl_ui`) |
 | GitHub repo `fouadelwakil-debug/taxlens-data` (public, `main`) | App bundle, encrypted data, geometry, audio, backups | Every publish is a commit, so Git history = audit trail of data releases |
 | Supabase project | Chat tables, `monitor_items`, edge functions `provision`, `monitor_ingest` | Separate trust zone, see [integrations](../integrations/integrations.md) |
 | Google Apps Script web app (`TAX_Lens_Log.gs` + Google Sheet) | Activity log, presence, password-change queue, e-mail notifications | Deployment *TAX Lens* (v6, 9 Nov), access *Anyone*. Restored on 2026-11-30 (RISK-08) |
@@ -219,10 +220,11 @@ sequenceDiagram
 | Tablet programs (ADR-0037) | A fixed starter (`boot.js`) inside the app file picks the programs: those of the app file, or a newer set received in the package whose list (`tablet-code.json`, names and hashes only) is signed by the release workflow with the platform's signing key | The list is published beside the copy; the programs travel from the PC's server folder in the package, only when they match the signed list; a set that stops early three times is dropped |
 | Pairing window (ADR-0038) | The panel opens, for one tablet and ten minutes at most, UDP 8796 and TCP 8795 on the office network: the tablet finds the PC and fetches the pairing file locked with the code shown on the PC | The only thing the PC ever answers on the network; the platform and the data stay on 127.0.0.1 |
 | Scan window (ADR-0044) | The panel shows a QR code and opens, for one tablet and ten minutes without use, TCP 8797 on the PC's private addresses (`server/scan-pair.js`): a page, the tablets' app file (`server/app-file.js`, published locked as `tablet-app.bin`), and a sealed talk that gives the app its pairing and the whole copy | The second way of adding a tablet, beside the pairing window; the platform, the data and the panel are not on it. The app opens on its own page (`/tl-open`), which takes the update that waits before the platform opens |
+| Square for any network (ADR-0045) | The panel makes a link shown as a QR code (`server/net-pair.js`) that the owner takes along, and mails the PC's list of its copy. The page behind it (`/t/` on the portal) gives the tablet the app; the app asks for the owner's six-digit number, finds the list in the mailbox and takes the files from the public address, each checked against the list | The third way of adding a tablet. Nothing of the PC answers on the internet; the PC may be off and learns of the tablet from the mailbox. The square's key gives way to a key of the tablet's own at its first answer |
 | Office-network door (ADR-0041) | With `"lan": true` the PC's server also answers over HTTPS on port 8443, on the PC's private addresses only, with a certificate made on the PC (`server/lan-https.js`); requests through it are treated as from outside (sign-in gate, sessions). Off by default; opened and closed from the panel; never on a read-only copy. |
 | Server programs (ADR-0039) | The `server-code` workflow publishes the server folder as a bundle locked to each PC's public key, with a signed list; the panel applies it with one press and keeps the programs of before | The PC's private key never leaves it; a panel that does not answer after an update brings the programs of before back by itself |
 | Platform data files (ADR-0040) | `data/<platform>.json` on the internal server: the platform's box signed by a data owner's personal key; the vault names the keys allowed per platform; the app and the server check the signature, the server holds no key | Updating figures without the admin: a data owner's account can change one platform's figures and nothing else |
-| Owner's tablets (ADR-0031, ADR-0044) | Any number of tablets with the app, each paired with its own key; a mailbox of its own, or one it shares with tablets already registered | Each follows the PC through its mailbox and opens only what was made with its key; one tablet off does not hold back the others; users and permissions are the signed vault. The page reaches the device only through a channel the app hands its main frame: the fingerprint check and saving files to Downloads (RISK-41) |
+| Owner's tablets (ADR-0031, ADR-0044, ADR-0045) | Any number of tablets with the app, each paired with its own key; a mailbox of its own, or one it shares with tablets already registered | Each follows the PC through its mailbox and opens only what was made with its key; one tablet off does not hold back the others; users and permissions are the signed vault. The page reaches the device only through a channel the app hands its main frame: the fingerprint check and saving files to Downloads (RISK-41) |
 | Encrypted external drive (ADR-0035) | A copy of the internal server: server, published copy, locked tablet secrets, portable Node; raw files when the PC has a source folder set (ADR-0036) | BitLocker To Go, opened on the owner's own Windows machines; the tablet secrets open with a drive password typed at start; one copy (PC or drive) is active and sends to the tablets, the others are standby |
 
 **Build.** `build_single.js` concatenates the web sources (`web/`, `web2/`), `access.json`, `credentials.csv`, `keys.json` into one HTML file and an encrypted vault. **These sources are not in any repository.** The owner's PC (`Desktop\TAX_Lens\local`) holds older sources: `web/` (9 Nov), `tools/` (build, unlock, remote_admin, ETL scripts, Apps Script) and source snapshots dated 10 and 16 Nov. The live build (30 Nov) is newer than all of them. See the [source map](source-map.md) and [RISK-01](../security/threat-model.md).
