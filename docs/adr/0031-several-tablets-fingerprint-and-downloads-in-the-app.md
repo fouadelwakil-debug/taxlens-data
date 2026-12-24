@@ -1,6 +1,6 @@
 # ADR-0031: Several tablets, each with its own mailbox; fingerprint and downloads inside the app
 
-- **Status:** Accepted · built 2026-12-13 (CR-2026-389); the app part needs a new APK and a test on the owner's tablet (the session cannot reach a tablet or an emulator)
+- **Status:** Accepted · built 2026-12-13 (CR-2026-389); the app part needs a new APK and a test on the owner's tablet (the session cannot reach a tablet or an emulator) · amended by ADR-0044 (CR-2026-464): tablets may share a mailbox; one pairing and one key per tablet as before
 - **Date:** 2026-12-13
 - **Deciders:** Owner («انا هيكون عندي اكتر من تابلت وكل تابلت ليه ايميل منفصل … وهبقة عاوز الدخول بالبصمة يشتغل ومن استديو الحكايات لازم يكون متاح تنزيل الحكاية زي ما هي شغاله دلوقتي», then «ابدا»)
 - **Related:** ADR-0030 (tablet app and packages by mail), ADR-0022 (biometric sign-in), ADR-0023 (signed vault), ADR-0028 (control panel), RISK-32, RISK-40, RISK-41, FR-AUTH-16, FR-AUTH-21, FR-STORY-16
@@ -21,7 +21,7 @@ ADR-0030 paired one tablet with one mailbox. The owner will run several tablets,
 **Negative / risks.** The fingerprint in the app is a gate on the device like the web's (RISK-32), now through the app's channel (RISK-41). Each tablet's mailbox password is one more secret on the PC (RISK-40 per tablet).
 
 ## Alternatives considered
-- One shared mailbox for all tablets: each tablet would read every other tablet's packages and answers; refused for separation, and the owner has one mailbox per tablet.
+- One shared mailbox for all tablets: each tablet would read every other tablet's packages and answers; refused for separation, and the owner has one mailbox per tablet. *(Allowed since CR-2026-464, ADR-0044, so that adding a tablet needs no new Google account: a package still opens only with its own tablet's key, a tablet reads and clears only the subjects that carry its own id, and a new app password reaches every tablet on the mailbox by itself.)*
 - `addJavascriptInterface`: it reaches every frame of the page, including frames from other sites; the message channel reaches the main frame of the app's own address only.
 - The AndroidX WebAuthn support for WebView: needs the AndroidX libraries and a Gradle build, and a recent WebView on the tablet; the system prompt works from Android 9 with no new library.
 - Leaving downloads to the browser: the copy lives inside the app, so the browser cannot reach `127.0.0.1:8790` once the app is in the background.

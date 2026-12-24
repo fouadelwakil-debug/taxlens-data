@@ -1,6 +1,6 @@
 # ADR-0030: The tablet as an Android app, updated by locked packages through a dedicated mailbox
 
-- **Status:** Accepted · built 2026-12-13 (CR-2026-388); install and pairing on the tablet are the owner's (the session cannot reach the tablet) · amended by ADR-0037 (the app's programs updated inside the signed package, CR-2026-419) · amended 2026-12-23 (CR-2026-463): a tablet that was away
+- **Status:** Accepted · built 2026-12-13 (CR-2026-388); install and pairing on the tablet are the owner's (the session cannot reach the tablet) · amended by ADR-0037 (the app's programs updated inside the signed package, CR-2026-419) · amended 2026-12-23 (CR-2026-463): a tablet that was away · amended by ADR-0044 (CR-2026-464): a second way of adding a tablet, by one scan, with an app file that holds no copy; the app opens on its own page and takes what waits first; a mailbox may serve several tablets
 - **Date:** 2026-12-13
 - **Deciders:** Owner («عاوز طريقة… ابعت بيها البيانات الخام كملفات للتابلت علشان يحدث نفسه بنفسه… ومن غير ما احتاج ادوات بفلوس», «ماينفعش من صفحتي كادمن اخرج نسخة بيانات مشفرة وابعتها بالايميل… والتابلت نفسه ياخد الملف دة من الايميل اوتوماتيك», chose «الأوتوماتيك الكامل بصندوق بريد مخصص», «عاوزك تطلعلي apk للمنصة», chose «البيانات جوه التطبيق», agreed to the Android SDK licence for the build, 2026-12-13)
 - **Related:** ADR-0031 (several tablets; fingerprint and downloads in the app), ADR-0029 (read-only copy, Termux), ADR-0028 (control panel), ADR-0027 (internal server), ADR-0023 (signed vault), RISK-39, RISK-40, CR-2026-388
