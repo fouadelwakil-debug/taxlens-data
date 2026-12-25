@@ -1,14 +1,14 @@
 {
  "kind": "server-code",
- "v": "202612250106",
- "size": 657065,
- "sha": "440d39263b27f26ee66ed58dae0dea2d397d0431391ba2827e8df82ea2fd5d83",
- "iv": "ZgVQ1dPXMBRXmS1g",
- "tag": "8dk8cO3eXPYImH4NHKy+Pw==",
+ "v": "202612250420",
+ "size": 664435,
+ "sha": "ff612e953f704dc105b00f55a3179591af1cad1ec8e44b9bc0201980df84a729",
+ "iv": "kCfTQp0cc2S5/OTa",
+ "tag": "8tIplr0yPG0Fey6oGJ/ZLQ==",
  "keys": [
   {
    "kid": "2b07049169ad3ddf",
-   "wk": "INwgSzjqZYzhmWbLdevwZShUT0F936UlgjfRoVlP9MAJ6QITGFbj4GfZ/nxSHJe9Rpd6SfUtTL/LCj51C+ncRF1GSij+VwfM4r1buGL6UL7UyIXbD94kBXSq0Uu+7hQztwIeB8Ri4SsZ0WSA4ZC3edFvLC8wI5NWDpzjUyPByFm99YGINmWrEdO6SZ3jKrZj1BQJihyIoFkG+QmjXbn7526WuhEkUXI0ZfAaH5xiau0ey26uDqpiTx0kIULQefrenNaDmz0HxgniKhGJHNWK0Y73oNvbR2gshaoosxKY0Kio2GRrhYPHXKzT9O7Ghkka84XKJjqBW2VVwhuqYMJxXPc8AkI1B8loiCicAZZl5t2HnzWAEOSOHMoPfdrTaAIyi9mTOPmcYfDVKfO2D42p865rQ4U8IS2r7bUuNxszYrf7/WIWSat0NlnvVoLMlAEhxM8NntmxLcQPce3r/K3G4DNDKXoW/LGbfroq0fIVuxYhvXjtK1Ovx8qLKAvW04CC"
+   "wk": "Cvb3z3DUJ9lbZIsmyyPXaDDt7mycnYLl2tgHILc7ftd8re7LcbcYqjTKEM3sIVPjmHg9xLD1+cQUdPbaBj5KPLiLvmdMjPdfTkGnSdVYBMHDp43EH2IwLTD4gFptKpnNoGX5xPh0qUQuhzX0R8nZxEQhTXA56zRvTI1sz8/NVEn60R3CSAN5NWONCO73LyiafCwy4wp8rkBKOE6SksSBYhNxgsNKnqdz4FdlE9Q0JWZVZLa6VsGxhCvc0RCfgwqAEV0GPx7hKY+128PNrKZnjrfIgH/2ZSDuHO3T8zWsoRVd14SYMd3bTguh6m6bxuqVHjElxeqazqZm71iWgId7TLqI9AbSsZb0RfrxUbhTsuevrXl7jMSFHaIqziuU7O9l/3kN23lVNW37bGOyClvaR9Mdwm4sA0MsSgE49952rgKD4ElN1ORwEwIswLyYYoWjVlhbdm7ad0stLPUjp8fKwo0xih0iwKGJPTr6g8uEemY5KTbnIj1twIU+Dpwcj9oR"
   }
  ],
  "files": {
@@ -22,7 +22,8 @@
   "8-control-install.cmd": "6d3d909a3a4e8331d913a402c6d5be7a445258319202f934e152b1276455c108",
   "9-control.cmd": "fa60340d80492751ef33d53f840c6a2ef69ec97a7efe0649cf63116bd88eaba3",
   "README-AR.txt": "3ed34f24b7e49bff13eea74c51d779a1c737b2dde95c7b3c223970e42cebf8e6",
-  "README-CONTROL-AR.txt": "d07fa74a826dd5cad9cafd8c123ea436241588c101ac529adabf6ee5a21bc706",
+  "README-CONTROL-AR.txt": "d279c2ca1fa7a6a3579a59e3addbbdbe421f912b58e95185b2f3aad1ec7bbf6c",
+  "README-TABLET-AR.txt": "4cfa77561ece0b1e181cd1afacf7d5777a88acd84bb35a9df61ef66b869a9d8d",
   "activate.js": "1ef89ff64379e1cd8dbf861a2d068066a76ce8820f4551363f50fdc86f62239f",
   "app-file.js": "67d36c09f4e1c8587c7d6b05aaa19e85099e2f4afe1ce34caa86d5374ce90682",
   "boot.js": "30076ee0e2f6363c3312e447ce7d5d5c79510913d78baa8b76f01c0aae953df9",
@@ -52,7 +53,7 @@
   "tablet-app.json": "f96b9b20124c576e3e864a3f7257791889ba7619e7e448c254fedbf20c227550",
   "tablet-code.js": "3630991f0abbdf11e3a0d5a65e75a2c6de078773c5ce33138fcd3322ab0c7d5e",
   "tablet-mail.js": "bd65a4d3679c769ceb60166e44f2068680d297bdb3cc68152f48137f4c58bf33",
-  "tablet-pack.js": "6d205b864109a29173809d33b1a04a095b597371423e2209bdb59cfd46bd4021",
+  "tablet-pack.js": "184b73b4bb4d893b08021b5ccba0cfed6f12b0c65dcb7cef8cd304f5b38e05d5",
   "taxlens-server.js": "317b43cbfa7de0da66f1efb060c10fb03d0a661b8bff4de056f13289b351c4a9",
   "tl-install.js": "2493076e0ed725d21eebb35a1dca6362da202f5a5b245ad55656610dd1aab306",
   "tl-server.js": "24b3ecd99601b719802f88d16b2a26d445d44a682df64f04c716b90024f5d300",
