@@ -131,7 +131,7 @@ The bundle has **95 inline scripts** and 21 style blocks. Grouped by responsibil
 | **Runtime** | `dash` API: data registry, events, redraw on show | `TAX Lens web runtime` |
 | **Security** | Unlock, vault fetch, key unwrapping, session, remember-me, password change | `Single-file mode: unlock data` · `TL_UNLOCK` |
 | **Shell** | Sign-in screen, platform registry, cards, switching | `TAX Lens shell: sign-in, platform registry` |
-| **Shell v2** | Unified top bar + side navigation, "clean" theme, Ctrl+K | `TAX Lens v2 shell` · `TL_CMDK` |
+| **Shell v2** | Unified top bar + side navigation over the first shell's own controls, Ctrl+K | `TAX Lens v2 shell` · `TL_CMDK` |
 | **Admin** | User management, publishing, story settings, scheduled report | `user management inside the shared file` |
 | **Data update centre** | Reads admin's local source folder, aggregates, encrypts, publishes | `مركز تحديث البيانات` |
 | **ETL adapters** | `tsrf` daily sheet, appointments, `simp` (port of `simp_prep.py`/`simp_xl.py`), `reta` (port of `reta_update.js`), `pay` (port of `run2.py`/`build.py`) | see [traceability](../governance/traceability.md) |
@@ -246,7 +246,7 @@ sequenceDiagram
 | **Data-driven UI** | `dash.data(id)` registry + `dash.onData`. Modules draw when their data is present |
 | **Chart guard** | Prevents any empty chart rendering on any platform |
 | **i18n** | Arabic primary, RTL. English via a phrase dictionary with number and month templates (`TL_EN`) |
-| **UI versions** | v1 (classic), v2 (new shell), `clean` theme. The admin chooses per user or for everyone (`uiAll`) |
+| **One design** | Intelligence in Motion for everyone, on the second shell; no choice per user or per group (ADR-0009, CR-2026-467) |
 | **Offline** | Last vault + app kept in Cache Storage. Offline banner shown |
 | **Accessibility** | `prefers-reduced-motion` respected, adjustable font size, focus styles |
 | **Notifications** | `notices` in vault (data / message types, 30-day window), bell, dismissals kept in localStorage + IndexedDB |

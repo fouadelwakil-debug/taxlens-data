@@ -47,3 +47,11 @@ The owner chose Intelligence in Motion (`tl_im_*`, on top of `lux`) as the singl
 - Lens is no longer assigned to users (admins can still preview with `?lens`); per-user `legacy` is retired, `?legacy` stays for emergencies.
 - `tl_clean.js`, `tl_clean2.js` and `tl_pro.js` are removed; the one rule they applied to everyone (no dark mode) moved to `tl_theme.js`.
 - Next step (25 Dec 2026): remove the `current` fallback, the Lens files (`tl_lens*.js`) and the v1 shell, after checking that no other file depends on them.
+
+## Update 2026-12-25 (CR-2026-467): the other designs are gone
+The two weeks of the fallback are over and the owner approved the clean-up («تمام نفذ», 25 December 2026).
+- **One design.** Intelligence in Motion is on for every user and on the sign-in screen, from the first paint. The admin screens offer no choice of design, for a user or for a group. `ui` in a user's bundle is neither read nor written, and what a device remembered (`tl_im`, `tl_lens*`) is removed when the app opens. A user still on `current` gets Intelligence in Motion at the next sign-in.
+- **Lens is removed** (`tl_lens.js`, `tl_lens_plat.js`, `tl_lens_ux.js`), and with it the executive view «الموقف الحالي» that administrators could preview with `?lens`. The files stay in the source repository's history.
+- **The switch between two shells is removed** from `build/unlock.js`. It had not run since the second shell became the only one, but at each sign-in it still kept the typed password in the page's memory for a hand-over that never came.
+- **What stays, and why.** The first shell's page is the ground the present shell is built on: its menu and buttons press the first shell's own controls, so it is not a separate thing to delete. `app-v2.html` stays as a second name of the same file, because portals, the offline copy, the internal server and the tablets ask for it. The layer `lux` stays: Motion stands on it. `?nomotion` (one page) and `?legacy` (emergency) stay in the address only.
+- **Retired requirements** (the numbers are not used again): **FR-UX-08**, **FR-UX-12**, **FR-UX-13**, **FR-UX-14**, **FR-UX-15**, **FR-AN-20**, **FR-ADM-04**.

@@ -38,10 +38,10 @@ TAX Lens بوابة تحليلات واحدة لمتابعة تشغيل المن
 | 10 | [Change Process](governance/change-process.md) | How any change is assessed and recorded | — |
 | 11 | [Traceability Matrix](governance/traceability.md) | Requirement → code anchor → verification | — |
 | 12 | [Glossary](glossary.md) | Shared vocabulary, Arabic ↔ English | — |
-| 13 | [Lens voice, terms and motion](guides/lens-voice-and-motion.md) | Words and motion rules for the Lens presentation layer | — |
+| 13 | [Voice and terms](guides/voice-and-terms.md) | The words the platform uses, Arabic and English | — |
 | 13 | [Roadmap & Open Questions](roadmap.md) | Planned work, items needing owner confirmation | — |
 | 14 | [Source Map](architecture/source-map.md) | Each live script → its source file, or *missing* | — |
-| 15 | [Intelligence in Motion design](guides/intelligence-in-motion.md) | The opt-in third design: how users get it, files, coverage, technology decisions, what was verified | — |
+| 15 | [Intelligence in Motion design](guides/intelligence-in-motion.md) | The platform's design: files, coverage, the one menu, technology decisions, what was verified | — |
 | 16 | [Transformation record](guides/transformation-record.md) | Where the Intelligence in Motion transformation stands: direction chosen, screens done and remaining, next steps | — |
 
 ## How these docs are tied to the code

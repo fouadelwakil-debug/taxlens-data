@@ -1,23 +1,12 @@
-# Intelligence in Motion: the opt-in design
+# Intelligence in Motion: the platform's design
 
-Status: live, opt-in per user. Decision record: ADR-0009 (design system). Requirements: FR-UX-17 to FR-UX-28.
+Status: live, for everyone, since CR-2026-335; the only design since CR-2026-467. Decision record: ADR-0009 (design system). Requirements: FR-UX-17 to FR-UX-43.
 
 ## What it is
 
-A third, independent look for the whole platform, built as a CSS and motion layer on top of the current app. Nothing in the data, keys, permissions or business logic changes. Identity: large type and one red signal line; where a page has data the line is the real series (the home stage shows the first platform's 12-week series). No lens artwork, no WebGL.
+The look of the whole platform: a CSS and motion layer on top of the `lux` layer and the shell. Nothing in the data, keys, permissions or business logic depends on it. Identity: large type and one red signal line; where a page has data the line is the real series (the home stage shows the first platform's 12-week series). No lens artwork, no WebGL.
 
-Every rule is scoped to `html[data-im="1"]`, so a user without the design gets the current app unchanged.
-
-## How a user gets it
-
-| Path | Who | Effect |
-|---|---|---|
-| Admin > user form > Design > "Intelligence in Motion" | assigned user | on after sign-in, remembered on that device for the sign-in screen |
-| Admin > group > apply to members | group members | same as above |
-| `?motion` in the address | admins only | preview for this device |
-| `?nomotion` in the address | anyone | off for this page |
-
-The assignment travels in the user bundle field `ui` (`motion`); it is a display preference, not a permission (rule 2 is untouched).
+Every rule is scoped to `html[data-im="1"]`, which `web/index.html` sets before the first paint and `web/tl_im_motion.js` keeps. There is no choice per user, per group or per device. `?nomotion` in the address turns the layer off for that page, for support.
 
 ## Files
 
@@ -26,7 +15,7 @@ The assignment travels in the user bundle field `ui` (`motion`); it is a display
 | `web/tl_tokens.css` | colour, type, spacing, radius and motion tokens (`--im-*`) |
 | `web/tl_im_auth.css` | sign-in screen |
 | `web/tl_im_shell.css` | top bar, home, platform pages, content surfaces, phones, English left-to-right frame, overlays, page arrival |
-| `web/tl_im_motion.js` | `window.TL_IM`: Web Animations helpers, per-user switch, home trend line, English text-alignment mirroring |
+| `web/tl_im_motion.js` | `window.TL_IM`: Web Animations helpers, home trend line, English text-alignment mirroring |
 | `web/tl_im_page.js` | the four movements (FR-UX-84): brackets on opening, a chart's single opening; the menu marker is in `web/tl_im_side.js` |
 | `web/tl_open.js` | the unified opening of a platform (FR-UX-82) |
 | `web/tl_opsmap.js` | the operations room's map scene (FR-UX-83) |
@@ -42,7 +31,7 @@ The platform's own `window.TL_MOTION` (`web/tl_motion.js`) is separate and uncha
 | Home (stage, real trend, platform index, tiles) | done, desktop and phone |
 | Platform page frame (header, KPI row, tools, tabs, side menu) | done, desktop and phone |
 | Transactions, Facilitation, Media Monitoring content surfaces | done |
-| English | reads left to right with the design on (FR-UX-26) |
+| English | reads left to right (FR-UX-26) |
 | Menus, tips, reminder, page arrival | done (FR-UX-27) |
 | Interactive maps (full-screen 3D stage) | left as is until moved to the one map engine (ADR-0016); the governorate map of Transactions moved first (CR-2026-264) |
 | Admin pages | not restyled; not reviewed by screenshot (the page holds a password field) |
@@ -50,7 +39,7 @@ The platform's own `window.TL_MOTION` (`web/tl_motion.js`) is separate and uncha
 
 ## One menu shape (FR-UX-28)
 
-With the design on, Transactions and Facilitation share six sections in the same order. `web/tl_im_nav.js` holds the map; every entry clicks the platform's own tab, so links, favourites, stories and per-screen permissions are untouched, and a tab the map does not know lands under Analyses.
+Transactions and Facilitation share six sections in the same order. `web/tl_im_nav.js` holds the map; every entry clicks the platform's own tab, so links, favourites, stories and per-screen permissions are untouched, and a tab the map does not know lands under Analyses.
 
 | Section | Transactions | Facilitation |
 |---|---|---|
@@ -61,7 +50,7 @@ With the design on, Transactions and Facilitation share six sections in the same
 | Forecast and what-if | what-if simulation | review load and forecast, what-if |
 | Reports and data | story of the week, detail table (when visible) | registration number lookup |
 
-The same menu is not yet applied to users on the other designs, nor to the reta and Payments platforms.
+Real-estate tax, Payroll and Media monitoring have the same menu since CR-2026-368, 369 and 370.
 
 ### Parity between the two platforms
 
@@ -88,6 +77,8 @@ The same menu is not yet applied to users on the other designs, nor to the reta 
 
 ## Verification
 
-Checked on the live platform with real data, admin session, design on: home, Transactions, Facilitation and Media Monitoring at 1366x768 and 390x844, Arabic and English; no clipped figure, no sideways scroll. Checked locally with a test build: an assigned user and an unassigned user (the unassigned user's screens are unchanged), reduced motion.
+When the design was made (December 2026): checked on the live platform with real data, admin session: home, Transactions, Facilitation and Media Monitoring at 1366x768 and 390x844, Arabic and English; no clipped figure, no sideways scroll.
 
-Not checked: an assigned non-admin user on the live platform, the admin option by clicking, a screen reader, a physical phone, the Payments and reta platforms.
+When it became the only one (CR-2026-467), on local builds with made-up figures: every screen of an ordinary user on a wide screen and on a phone, and of an administrator on a wide screen, compared picture by picture with the version before; every screen of a user whose bundle still says `ui=current`, compared with the ordinary user's.
+
+Not checked: a screen reader, a physical phone.
