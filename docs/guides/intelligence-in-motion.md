@@ -19,6 +19,9 @@ Every rule is scoped to `html[data-im="1"]`, which `web/index.html` sets before 
 | `web/tl_im_page.js` | the four movements (FR-UX-84): brackets on opening, a chart's single opening; the menu marker is in `web/tl_im_side.js` |
 | `web/tl_open.js` | the unified opening of a platform (FR-UX-82) |
 | `web/tl_opsmap.js` | the operations room's map scene (FR-UX-83) |
+| `web/tl_scale.css` | one size and one colour for the buttons, choices and fields of every screen (FR-UX-85) |
+| `web/tl_admin.css`, `web/tl_studio.css` | the look of «إدارة المنصة» and «استديو الحكايات» (FR-ADM-07 to 14, FR-STORY-21) |
+| `web/tl_font.js` | Cairo, carried inside the app |
 | `web/tl_im_nav.js` | `window.TL_IM_NAV`: the six-section menu, analyses row and cut switch |
 
 The platform's own `window.TL_MOTION` (`web/tl_motion.js`) is separate and unchanged.
@@ -33,9 +36,31 @@ The platform's own `window.TL_MOTION` (`web/tl_motion.js`) is separate and uncha
 | Transactions, Facilitation, Media Monitoring content surfaces | done |
 | English | reads left to right (FR-UX-26) |
 | Menus, tips, reminder, page arrival | done (FR-UX-27) |
-| Interactive maps (full-screen 3D stage) | left as is until moved to the one map engine (ADR-0016); the governorate map of Transactions moved first (CR-2026-264) |
-| Admin pages | not restyled; not reviewed by screenshot (the page holds a password field) |
-| Payments and Real Estate Tax (reta) platforms | not reviewed: no access from the test account; reta is not to be reopened |
+| Interactive maps (full-screen 3D stage) | on the one map engine (ADR-0016); on phones the map keeps the larger part of the screen since CR-2026-468 |
+| Admin page and Story Studio | rebuilt in CR-2026-468: one list and one panel; four questions beside one preview |
+| Payroll, Real-estate tax and Core platform | the same parts as the rest since CR-2026-468 (reviewed on made-up data) |
+
+## One scale (FR-UX-85)
+
+Every new screen takes its sizes from here. `tools/check_scale.py` reads the source and stops a release that brings a text size or a font from outside.
+
+| What | Sizes | Use |
+|---|---|---|
+| Text | 13 · 14 · 16 · 18 · 20 · 24 px | 13 for notes, axis words and table heads; 14 for the body, buttons and tables; 16 for sentences to read, and for fields on a phone; 18 and 20 for card and section heads; 24 for the page's title |
+| Figures | from 24 px up | free: the figure is the picture |
+| Buttons, choices, fields | small 32 · normal 40 · large 48 px (under a finger 40 · 44 · 48) | small inside a table or beside a heading; large for the one main action of a screen |
+
+| Shape or colour | Meaning |
+|---|---|
+| Rounded rectangle | an action |
+| Pill | one choice of several |
+| Navy with white words | what is chosen, and the main action |
+| Red | the brand's line, stopping and deleting; a figure that got worse |
+| Green | a figure that got better |
+
+Icons are drawn lines in the colour of the words beside them (`window.TL_ICO(name)`); no emoji in the interface. The stories and films keep their own stage of 1280 px, scaled as a whole.
+
+Look at every new screen at 1440x900, 1366x768, 1024x768, 800x1280, 390x844 and 844x390; `design/screens-468/tests/walk.py` photographs and measures them all. A window no taller than about 540 px is a phone held on its side: what stands above one another elsewhere stands beside one another there.
 
 ## One menu shape (FR-UX-28)
 

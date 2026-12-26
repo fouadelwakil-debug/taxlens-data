@@ -4,6 +4,8 @@
 - **Deciders:** Platform owner
 - **Related:** ADR-0002, ADR-0006, ADR-0007, ADR-0014, ADR-0023, FR-ADM-15, RISK-10, runbook §5, CR-2026-344
 
+> Since CR-2026-468 the card is the row «تغيير مفاتيح المنصات» in «إدارة المنصة» ← «الإعدادات»; what it does is unchanged.
+
 ## Context
 Each platform has one AES key (ADR-0006), copied into the bundle of every user who may see it. Someone who leaves can keep a copy of that key. Because the repository is public, they can then read everything published under it later. The runbook asked for a rotation after removing anyone and at least once a year, but the steps ran on the owner's computer and the runbook itself was not sure the admin screen could do it. No rotation had ever been recorded.
 

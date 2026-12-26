@@ -58,7 +58,7 @@ Organised by ISO/IEC 25010 quality characteristics. **Status** gives today's mea
 | **NFR-USE-01** | Arabic-first, RTL, Egyptian-friendly wording | All screens RTL; Arabic numerals and months | Met |
 | **NFR-USE-02** | English available | Language switch on every page | Met |
 | **NFR-USE-03** | Responsive | Usable at 360 px width | Met (responsive safety net) |
-| **NFR-ACC-01** | Accessibility | Reduced-motion respected; font size adjustable; WCAG 2.1 AA contrast | Partial (contrast not audited) |
+| **NFR-ACC-01** | Accessibility | Reduced-motion respected; font size adjustable; WCAG 2.1 AA contrast; no text under 13 px; controls of 32 px or more (under a finger 40, and 36 inside a row of choices) | Met on made-up data (CR-2026-468): 132 screens measured on the picture itself on a computer and as many on a phone, and axe-core on 37 pages with no finding; not tried with a screen reader |
 
 ## Maintainability and portability
 

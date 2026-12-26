@@ -11,8 +11,8 @@
 **If figures look wrong:** do not publish again on top. Restore the previous `vault.json` from Git history (§4), fix, then publish.
 
 ## 1a. Data owners and the Data Centre (ADR-0040, CR-2026-424)
-- **A work group for it (CR-2026-428; form laid out in CR-2026-432):** admin screen → «الناس» → «المجموعات» → «📥 أنشئ مجموعة «مركز البيانات»». Then «أضيف مستخدم» with that group: the editor opens and asks only which platforms the member updates («كل المنصات» or some) → «تطبيق» → «نشر التغييرات». An existing user can be moved into the group from «تعديل».
-- **Give the role:** admin screen → «أعدّل مستخدم أو صلاحية» → the user → «📥 مسؤول بيانات (مركز البيانات) لـ» → tick the platforms → «تطبيق» → «نشر التغييرات». Leave the platform itself unticked above if the user should see the Data Centre only. The old «رفع وتحديث البيانات» switch gives the GitHub token and the vault key: take it off users who only update.
+- **A work group for it (CR-2026-428, CR-2026-468):** «إدارة المنصة» → «المستخدمين» → «المجموعات» → «مجموعة جديدة» → the kind «مركز بيانات». Then «مستخدم جديد» with that group: the panel opens and asks only which platforms the member updates («كل المنصات» or some) → «تطبيق» → «نشر التغييرات». An existing user can be moved into the group from his own panel (press his line).
+- **Give the role:** «إدارة المنصة» → «المستخدمين» → the user → «مسؤول بيانات» → tick the platforms → «تطبيق» → «نشر التغييرات». Leave the platform itself unticked above if the user should see the Data Centre only. The old «رفع وتحديث البيانات» switch gives the GitHub token and the vault key: take it off users who only update.
 - **Where they work:** the internal server's address (on the PC or on the office network; the Tailscale address was withdrawn on 2026-12-21), signed in with their own account. From the GitHub portal the Data Centre shows the state but does not publish, unless the admin ticked «يحدّث من النسخة الأونلاين كمان» for that user (CR-2026-425): then they publish from the portal or the server alike and the update reaches both. That switch puts the GitHub token in their bundle (not the vault key): give it only where needed.
 - **After a new GitHub token (§6):** publish users once so data owners with the online switch receive it.
 - **An update:** «مركز البيانات» → «حدّث البيانات» → the device's folder or dropped files → the guard's «قبل وبعد» → «انشر التحديث». A stop (⛔) means the file looks wrong: fix the file; only an admin can publish past a stop.
@@ -42,9 +42,9 @@ Automatic since 2026-12-11 (ADR-0020). Works the same from a phone or a computer
 
 | Task | Steps |
 |---|---|
-| Vault signing key (once, after CR-2026-342) | Admin → users: the bar says «تحديث أمان بانتظار النشر» → press **نشر التغييرات**. Every bundle gets the public key, publishers get the private key |
-| Rename or remove a group | Admin → users → groups: edit the name and press «غيّر الاسم», or «احذف المجموعة» (only when it has no members; the group with code `admin` gives platform administration and cannot be deleted), then «نشر التغييرات». Moving a user to another group resets their platforms and flags to that group's defaults, and only the `admin` group gives «إدارة المنصة»: check the user's boxes before «تطبيق ونشر» (CR-2026-359) |
-| Add user | Admin → users → add; set group, platforms, screens, features; publish; give the password through a separate channel |
+| Vault signing key (once, after CR-2026-342) | «إدارة المنصة» → «المستخدمين»: the line above the list says «تحديث أمان مستني النشر» → press **انشر دلوقتي**. Every bundle gets the public key, publishers get the private key |
+| Rename or remove a group | «إدارة المنصة» → «المستخدمين» → «المجموعات»: open the group, change the name and press «تطبيق», or «احذف المجموعة» (only when it has no members; the group with code `admin` gives platform administration and cannot be deleted), then «نشر التغييرات». Moving a user to another group resets their platforms and flags to that group's defaults, and only the `admin` group gives «إدارة المنصة»: check the user's boxes before «تطبيق ونشر» (CR-2026-359) |
+| Add user | «إدارة المنصة» → «المستخدمين» → «مستخدم جديد»; name, sign-in name, group; then his platforms, screens and rights in the panel; publish; give the password through a separate channel |
 | Disable user | Toggle disabled → publish. Their session ends ≤ 2 min. If they held platform keys that must stay secret, rotate keys (§5) |
 | Reset password | Set a new password → publish. Or approve the user's encrypted change request in the users screen |
 | Grant monitoring | Add `grant_mon_<platform>` |
@@ -55,19 +55,19 @@ Automatic since 2026-12-11 (ADR-0020). Works the same from a phone or a computer
 | What | How |
 |---|---|
 | App | `git checkout <prev> -- app.html app-v2.html`, bump `version.json` with `force:true`. The older app must keep its own `.sig` (restore `app.html.sig` and `app-v2.html.sig` from the same commit); an unsigned copy is refused by the portal (CR-2026-365 removed `backup/`) |
-| Data | Prefer **Admin → history → رجوع** (it re-signs). By hand: `git checkout <prev> -- vault.json` (and affected sidecar folders), commit, push, **then publish once from the admin screen** (any change, e.g. a notice) and confirm the security prompt: devices refuse an older or unsigned vault until it is re-signed with a newer `seq` (ADR-0023) |
+| Data | Prefer **«إدارة المنصة» → «الإعدادات» → «رجوع لبيانات سابقة»** (it re-signs). By hand: `git checkout <prev> -- vault.json` (and affected sidecar folders), commit, push, **then publish once from the admin screen** (any change, e.g. a notice) and confirm the security prompt: devices refuse an older or unsigned vault until it is re-signed with a newer `seq` (ADR-0023) |
 | Portal | Revert commit in `etax-taxlens.github.io`; bump `CACHE` name in `sw.js` |
-| Chat and monitoring database | Admin → «المنصة» → «نسخة احتياطية للمحادثات» → «استرجع من نسخة» with the latest `.tlbak` (it adds missing rows only). After a total loss, publish users first so the chat accounts exist again, then restore. If Supabase paused the project, restore it from the Supabase dashboard; no data is lost (CR-2026-366) |
+| Chat and monitoring database | «إدارة المنصة» → «الإعدادات» → «نسخة احتياطية للمحادثات والرصد» → «استرجع من نسخة» with the latest `.tlbak` (it adds missing rows only). After a total loss, publish users first so the chat accounts exist again, then restore. If Supabase paused the project, restore it from the Supabase dashboard; no data is lost (CR-2026-366) |
 
 ## 5. Platform key rotation
 
 **When:** after removing anyone who held a platform key, after any suspected leak, and at least once a year for every platform.
 
-From CR-2026-344 (ADR-0024) this is one click: **Admin → «تدوير مفاتيح المنصات» → «دوّر المفتاح»** next to the platform. It works from any device; keep the page open for the few minutes it takes.
+From CR-2026-344 (ADR-0024) this is one click: **«إدارة المنصة» → «الإعدادات» → «تغيير مفاتيح المنصات» → the platform's button.** It works from any device; keep the page open for the few minutes it takes.
 
 1. The tool saves the new key first, then moves the platform's side files (story audio; for Facilitation also `simpr/`, `simpr20/`, `simpx/`, `simpp/`) to the new key and checks each one, then publishes the vault with the new key, new bundles and the date.
 2. Users of that platform and the other admins sign in again within two minutes.
-3. If the message says some story scenes need narration again, regenerate them from «ضبط الحكاية».
+3. If the message says some story scenes need narration again, regenerate them from «الإعدادات» → «الحكايات».
 4. If it stops halfway, the button turns into «كمّل التدوير»; press it and it continues with the same key.
 
 Data already published under the old key stays readable in Git history to anyone who kept that key (accepted, RISK-10). The old key is kept only in the admins' box so «رجوع» to an older version still works. The table in the card shows the last rotation and when the next is due; the record below is kept for reference.
