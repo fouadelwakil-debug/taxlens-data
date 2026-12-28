@@ -2,6 +2,13 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-472 · On a phone the bar at the foot of the page stands still (app 202612281926)
+- **Date:** 2026-12-28 · **Class:** Minor (display only: no key, right, trust boundary, external service or vault schema) · **IDs:** FR-UX-48 (amended) · **Request:** a recording from the owner's phone: «الشريط اللي تحت ده عمال يتحرك وفيه رعشه»
+- **What was wrong:** the bar left the screen when the page went down more than 6 pixels between two scroll events, and came back when it went less. A page that slows down by itself after a push of the finger crosses that line again and again, so the bar jumped up and down many times a second.
+- **Now** it stays in its place all the time. The end of every page stays clear above it, as before.
+- **So it does not come back:** `tools/ci_phone.py` scrolls a page that slows down and stops the release when the bar moves; on the version before this one it finds the bar in 26 places.
+- **Checked** in Safari's engine at the size of the owner's phone (440 by 956), in three systems, and in Chrome's. **Not checked:** a real phone.
+
 ## CR-2026-471 · On a phone every button that is seen can be pressed, and the story is in reach (app 202612281900)
 - **Date:** 2026-12-28 · **Class:** Minor (display and touch only: no key, right, trust boundary, external service or vault schema) · **IDs:** FR-UX-89 (new); FR-UX-50 (amended) · **Request:** «عندي مشكله كبيره جدا ان التطبيق علي الموبايل مش بيشتغل بشكل سليم ولا كل الزراير بتبقه شغاله وحتي الحكايه مش ظاهره علي الموبايل»
 - **The row of analyses** (registration channels, processing speed, activities, the week's story and the rest, in Transactions, Facilitation, Real-estate tax and Payroll) could be seen on a phone and not pressed, in every browser, since the header of 12 and 13 December (CR-2026-348, 368 and 369): the band it stands in lets a finger through to the page, and only the row beside it had been given its touch back. A computer never showed it, because there the analyses are in the side menu.
