@@ -2,6 +2,12 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-470 · The weekly pace of the payroll screens is right where a report is missing (app 202612281720)
+- **Date:** 2026-12-28 · **Class:** Minor (one calculation; no key, right, trust boundary, external service or vault schema) · **IDs:** FR-PAY-04 (new) · **Request:** «صلح منصه المرتبات», after the difference was found while the figures of a story were being checked and put to the owner
+- **What was wrong:** the pace is taken over the last eight periods between two reports, and each period counted once whatever its length. Where a report was missing, two weeks weighed as one, so the pace leaned to the shorter periods.
+- **Now:** each period weighs as many days as it lasted. With a report every seven days the figures are what they were (a figure may move by one where the clock changed in the period, because days are now whole days). It is stated on «التطور», «النماذج والتكامل», «التوقع» and «قصة الأسبوع», and the forecasts there are made from it. The bars of each period, the other platforms and the films are not touched.
+- **Verified:** see FR-PAY-04.
+
 ## CR-2026-468 · Every screen on one scale of sizes and colours; «إدارة المنصة» and «استديو الحكايات» rebuilt so nobody gets lost in them (app 202612261230)
 - **Date:** 2026-12-26 · **Class:** Major (display and use only: no key, right, trust boundary, external service or vault schema) · **IDs:** FR-UX-85 to 88 (new); FR-ADM-07 to 16, 18 to 23, 25 to 28, FR-STORY-17, 21, 22, FR-UX-31, 49, 55, 60, 67, FR-GEO-10, 17, 18, FR-DATA-14, NFR-ACC-01 (rewritten or measured); ADR-0024, ADR-0043 (where the screens are now) · **Request:** «عاوزك بصفتك خبير في المنصات دي تراجع الشكل لكل الشاشات والمقاسات والالوان… وعاوز صفحة ادارة المستخدمين واستديوا الحكايات تتراجع كويس جدا لانها كبيرة جدا وماليان خصائص كتيرة وبتوه وانا بستخدمها». He saw the pictures before and after, and published after his yes.
 - **«إدارة المنصة»** opens on the users: one search, one list, one line a user. A press opens him beside the list, in two short questions, «بيشوف إيه» and «بيعمل إيه»; the screens of one platform open as a second step. About forty controls are in view where there were 342. One bar at the bottom says who was changed and publishes. Four tabs in place of eleven cards: users, activity, messages, settings (one row each, one open at a time). Every field of the older form is still there, and what is read and saved is the same.

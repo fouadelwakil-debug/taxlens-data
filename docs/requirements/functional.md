@@ -2,7 +2,7 @@
 
 > Generated from `tools/requirements.py`. Edit there, then run `python3 tools/check_docs.py --generate`.
 
-Priority: all listed requirements are **implemented** in build `202612261230`.
+Priority: all listed requirements are **implemented** in build `202612281720`.
 
 
 ## Portal
@@ -276,6 +276,7 @@ Priority: all listed requirements are **implemented** in build `202612261230`.
 |---|---|---|
 | **FR-PAY-03** | With the Intelligence in Motion design, Payroll shall follow the method of the other platforms: its 12 views in the six sections of FR-UX-28 (regions and offices as one map entry, headcount and insurance as one analysis, forecast and what-if as one entry; no reports section because it has no reports page), the compact header, the views as buttons, the phone dock and the shared page motion; item-by-item switches for 12 views, 29 analyses and 1 button (2 until CR-2026-398 took «اسأل البيانات» out) (FR-UX-62, FR-UX-63); and English through the portal's language switch. Payroll stays limited to the super administrator (CR-2026-313). | Local synthetic build with a super test administrator and invented payroll figures: 12 views on desktop and phone with no page error; five sections shown; a switched-off view, two analyses and the story button gone; in English no Arabic left on the 12 views. |
 | **FR-PAY-02** | Where a Payroll chart showed a second series on a second value axis (forms over time, integration, employees covered, tax due with net income), and on the foreign buyers chart of units by governorate, that series shall be drawn in its own captioned panel under the main chart on the same periods or governorates, with both value axes held at one width so the points line up. The figures are unchanged. | Local test with synthetic payroll and foreign-buyer figures: each of the five charts renders two canvases whose plot areas share the same left and right edges and whose points sit at the same horizontal positions, each with one value axis; desktop and phone, no page errors |
+| **FR-PAY-04** | The weekly pace the payroll screens state (registered, filing, monthly forms and stopped forms a week, and every forecast made from it) shall be what was added over the last eight periods between two reports, divided by the days those periods lasted: a period weighs as many days as it lasted, so a missing report does not lean the pace; a period in which the obliged were counted again is left out, as before; days are whole days. With a report every seven days it is the plain mean of eight weeks. The bars of each period and the original films are unchanged. | `tools/test_pay_rate.js` in the source repository, run by the release before signing: weekly reports, each of the last seven reports missing in turn, three missing in a row, a recount, a missing figure, the week the clock moves, one report only; and a browser check of the four screens that state it on invented figures, desktop and phone, with weekly and with uneven reports |
 
 ## Monitoring
 
