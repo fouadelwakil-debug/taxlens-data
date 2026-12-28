@@ -2,6 +2,14 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-471 · On a phone every button that is seen can be pressed, and the story is in reach (app 202612281900)
+- **Date:** 2026-12-28 · **Class:** Minor (display and touch only: no key, right, trust boundary, external service or vault schema) · **IDs:** FR-UX-89 (new); FR-UX-50 (amended) · **Request:** «عندي مشكله كبيره جدا ان التطبيق علي الموبايل مش بيشتغل بشكل سليم ولا كل الزراير بتبقه شغاله وحتي الحكايه مش ظاهره علي الموبايل»
+- **The row of analyses** (registration channels, processing speed, activities, the week's story and the rest, in Transactions, Facilitation, Real-estate tax and Payroll) could be seen on a phone and not pressed, in every browser, since the header of 12 and 13 December (CR-2026-348, 368 and 369): the band it stands in lets a finger through to the page, and only the row beside it had been given its touch back. A computer never showed it, because there the analyses are in the side menu.
+- **«الحكاية»** inside a system stood on a phone only at the end of the sheet behind the lens. It now stands under the name of the system, on every page of it, for whoever may play it. On a computer nothing changes.
+- **On an iPhone** the slider of the interactive maps lay over the speed button and the forecast tick; the button «يلا نبدأ» of the daily summary fell under the edge of a small screen, where nothing could be scrolled; and in the administration the words of the studio's button were cut. All three are right.
+- **So it does not come back:** `tools/ci_phone.py` opens every view of every system at the size of a phone, with touch, before each release, and stops it when a button that is seen cannot be pressed. It finds 40 faults in the version before this one.
+- **Checked** on made-up data, in Safari's engine (iPhone 15, 8 and SE, iPad Mini) and in Chrome's: every button of the four systems, the home page, its menus, the studio and the administration was pressed. **Not checked:** a real phone, the maps with the network, and the pages with the owner's data.
+
 ## CR-2026-469 · «الحكاية السينمائية»: a second, optional way to film a story, beside the films as they are (app 202612281814)
 - **Date:** 2026-12-28 · **Class:** Major (display and use only; one library added to the lazy list of ADR-0011; no key, right, trust boundary, external service or vault schema) · **IDs:** FR-STORY-23, 24 (new); FR-STORY-13, 21 (amended); ADR-0013 (amended) · **Request:** the owner's written directive of 28 December 2026: a complete second film experience, optional, with the original films untouched and still the default
 - **«استديو الحكايات»** asks one more question after the story: «أسلوب الإخراج». «الحكاية الأصلية» is what was there, and stays the default. «الحكاية السينمائية» has its own preview, scenes, three lengths, files and saved choices, for the four systems and the leadership story, in the languages of each story.
