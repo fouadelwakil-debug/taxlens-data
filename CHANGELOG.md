@@ -8,7 +8,7 @@ Format: `version` · date · CR · summary · IDs affected.
 - **On the laptop:** a double click on «TAX Lens» on the flash: the copy goes into the user's own folder, the platform opens in a window of its own, and an icon stays on the desktop. It works with no connection and takes what is published when there is one. No administrator rights, nothing at start-up.
 - **Simpler than the plan he approved:** no number and no mailbox. The laptop reads what the online edition reads, so there is no secret on the flash or on the laptop.
 - **When a laptop refuses a program from a flash,** the online edition opens by itself.
-- **Phones and tablets with Android** need nothing new: the square that is taken along (ADR-0045) serves both. Looked at again at the size of a phone.
+- **Phones and tablets with Android** need nothing new: the square that is taken along (ADR-0045) serves both. Its pages were looked at in a browser at the size of a phone; the app itself has run on tablets only, not yet on a phone.
 - **Tests:** `laptop/tests/t_laptop.py`, on made-up files and throwaway accounts: 63 checks here, 70 on a real Windows (Windows Server 2025, Edge; new workflow `laptop-test`): the flash and what is on it, the first and the second start, the icon, sign-in, who may ask for what, a newer publication, a forged and an older vault, no connection, a flash taken out, changed or older, another program in its place, an antivirus that holds files, taking it off, the page on the PC. The 23 tests of the tablets, the mail and the drive on the published version: 22 passed; `test_tablet` stopped on GitHub's limit for questions from this machine.
 
 ## CR-2026-474 · The five stories filmed, made in the Studio from the week's own figures (app 202612301742)
