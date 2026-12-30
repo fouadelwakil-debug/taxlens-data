@@ -47,6 +47,7 @@ Organised by ISO/IEC 25010 quality characteristics. **Status** gives today's mea
 | **NFR-AVL-01** | Service availability | Inherits GitHub Pages / API (~99.9%) | Met |
 | **NFR-AVL-02** | Offline use | Last app + vault usable with no connection, with a banner | Met from the second visit on a device. Found 2026-12-23 on the live portal: a first visit keeps the app under the name of the first design, the next one looks for the second, so a device opened once does not open without a connection (roadmap 13) |
 | **NFR-AVL-03** | Fallback paths | Contents API → raw host → cache | Met |
+| **NFR-AVL-04** | A Windows laptop outside the office opens the platform with no connection | From a copy of its own, after one double click on a flash drive; ready on the first visit | Met (ADR-0047, CR-2026-475): `laptop/tests/t_laptop.py`, 70 checks on a real Windows, on made-up files |
 | **NFR-REL-01** | Recoverable releases | Previous stable app restorable ≤ 15 min | Met (Git revert to an earlier signed release with `force:true`; the unsigned `backup/` copy was removed in CR-2026-365 because the portal refuses an unsigned app) |
 | **NFR-REL-02** | Concurrent admin publishes do not lose changes | Merge-on-publish + verify | Met |
 | **NFR-REL-03** | Data backups | Vault snapshot before each schema change; Git history | Partial (one manual backup, 2026-11-09) |
