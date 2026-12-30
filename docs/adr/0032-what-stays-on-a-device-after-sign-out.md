@@ -19,6 +19,8 @@
 **Positive.** Sign-out no longer costs the user their fingerprint sign-in or their name; «تذكرني» behaves the way phone apps do.
 **Negative / risks.** On a device where fingerprint sign-in is on, the encrypted record now outlives a sign-out, so RISK-32's residual (the check is a gate made by the page; someone with the unlocked browser profile and developer tools can skip it) holds after sign-out too. On a shared computer a user should turn fingerprint sign-in off rather than only sign out; the account menu says which state it is in. The user name stays visible on the sign-in screen of that device.
 
+**Amendment (CR-2026-474).** The sealed picture packages of the filmed stories (Cache API, `tl-film`, 25 to 46 MB for each film that was opened) also stay after a sign-out. They hold no figure and cannot be opened without the key that lies in the platform's data (ADR-0046).
+
 ## Alternatives considered
 - Keep everything, with «متابعة كـ» after sign-out: anyone holding the open device would get in; declined by the owner.
 - Leave as it was: the owner's report is that it does not serve daily use.

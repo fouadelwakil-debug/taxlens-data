@@ -19,6 +19,8 @@ Narration is published as encrypted sidecar files (`story/<story>[-<lang>].json`
 
 **Negative / risks.** Earlier versions of `story/lead*.json` remain in the public repository history, encrypted with the Transactions key; a Transactions key holder who reads that history can still hear the Facilitation figures as they were before 2026-12-08 (RISK-16, accepted: historical aggregates only). Scenes that mix platforms need both keys, so a user with one key hears less.
 
+**Amendment (CR-2026-474).** The pictures of the filmed stories follow the same rule in another way: each film has a content key of its own, carried inside the sealed data of its platform, and the leadership film's with Transactions (ADR-0046). It holds pictures and no figure, so unlike the narration it needs no key for each scene: a figure of a platform can only be drawn when that platform's own data are open. Their narrator (FR-STORY-26) follows this decision as it stands: `story/<film>-ci.json`, version 2, a key specification for every line; a line that says no figure takes the key of its film (Transactions for the leadership film).
+
 ## Alternatives considered
 - Separate narration files per platform for the leadership story: rejected; it splits one story across files and complicates caching and greetings.
 - Keep one key and remove Facilitation figures from the narration: rejected; the leadership story is meant to speak them.

@@ -67,7 +67,7 @@ From CR-2026-344 (ADR-0024) this is one click: **«إدارة المنصة» →
 
 1. The tool saves the new key first, then moves the platform's side files (story audio; for Facilitation also `simpr/`, `simpr20/`, `simpx/`, `simpp/`) to the new key and checks each one, then publishes the vault with the new key, new bundles and the date.
 2. Users of that platform and the other admins sign in again within two minutes.
-3. If the message says some story scenes need narration again, regenerate them from «الإعدادات» → «الحكايات».
+3. If the message says some story scenes need narration again, regenerate them from «الإعدادات» → «الحكايات». The narrator of the filmed stories records itself again when automatic recording is on; if not, open «استديو الحكايات», choose «الحكاية السينمائية» and press «سجّلها دلوقتي» for each story.
 4. If it stops halfway, the button turns into «كمّل التدوير»; press it and it continues with the same key.
 
 Data already published under the old key stays readable in Git history to anyone who kept that key (accepted, RISK-10). The old key is kept only in the admins' box so «رجوع» to an older version still works. The table in the card shows the last rotation and when the next is due; the record below is kept for reference.
@@ -159,3 +159,11 @@ On the owner's PC in `Documents\TaxLens\` (outside OneDrive). Instructions in Ar
 - **Updating data while working from the drive (CR-2026-411):** «Start TAX Lens» opens the control panel and the platform. Sign in as admin, update the data from the new source files and publish as usual; this needs the internet on that computer, because publishing goes to GitHub and is copied to the drive's server, and it works whether the drive is the active copy or a standby one. Keep the new source files in `TaxLens\raw\Data Source\` on the drive. Back at the PC: if the drive was the active copy, «خلّي النسخة دي الشغالة» brings what was published and the new source files to the PC at once, and what it replaced on the PC is under `backups\handover-<time>`. If the drive stayed a standby copy, the PC gets what was published at its next automatic sync, and new source files on the drive are copied to the PC by hand. The control panel has «افتح المنصة» at the top on every copy.
 - **Two copies both say active (CR-2026-412):** this happens when «النسخة الشغالة ضاعت: اشتغل من دي» was pressed on the PC while the drive was only unplugged, not lost. Do not start the drive. Plug it into the PC, unlock it, open «الهارد المحمول» → «دوّر على الهاردات»: the alert shows, and the drive's row has «خلّي الهارد ده احتياطي». Press it and confirm, then «حدّث النسخة». From now on the panel refuses that take-over while the active drive is plugged in and open, and says to use «خلّي النسخة دي الشغالة».
 
+## Films of the stories: their pictures and keys (ADR-0046, CR-2026-474)
+**Once after the first release:** open «استديو الحكايات» with an administrator account that has the publishing key, choose a story, and press «ركّب أفلام الحكايات». The keys are added to the data of each platform and the vault is published by the usual path. The button goes away when every film can be opened; users who are signed in find the films after their next sign-in or refresh.
+
+**If «الحكاية السينمائية» says «الأفلام محتاجة تتركّب مرة واحدة من حسابك» again:** the platform's data were replaced from an older file and the key is missing. The same button is there again for the administrator: press it.
+
+**A new version of a film's pictures:** seal it with `tools/film_pack.py` (the content keys lie outside every repository), put its new name, size and prints in `web/ci/08_packs.js`, add the `.bin` file to `film/`, take the old one away, release. The key does not change, so nothing is pressed again. **If a content key was lost or leaked:** make a new one, seal the package again, run `tools/film_keys.py` on the live `vault.json`, release, and press the button.
+
+**To withdraw the second form:** `cinematicStoriesEnabled=false` in `web/tl_ci_gate.js`, then release. The original films are not affected.

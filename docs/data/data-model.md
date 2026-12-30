@@ -24,7 +24,9 @@ All tax data is published as **encrypted JSON files** in `fouadelwakil-debug/tax
 | `simpp/00..63.json` | Yes, gzip then AES-GCM (`z:1`), `simp` key | Admin, «المسجلين في الفاتورة» tab | `simp` lookup + tab export | Same blind ids as simpx; only simp taxpayers found on the e-invoice/e-receipt portal: `{id:[creationDay, delegates 1/0, office]}` (ADR-0012) |
 | `simpp/stats.json` | Yes, gzip then AES-GCM (`z:1`), `simp` key | Admin | «المسجلين في الفاتورة» tab | Aggregates only: totals, by status, source, type, turnover band, office, activity, timing |
 | `story/<plat>[-<lang>].json` (`lead`, `tsrf`, `reta`, `simp`, `pay`, `film`) | Scene audio yes | Admin story tools | Story player, studio | `{v, made, voice, lang, k, scenes:{id:{h, k, iv, ct}}}`; `h` = text hash, which shows when narration is stale; `k` (per scene, v2) = key spec of the platform whose figures the scene speaks, `tsrf+simp` for both (layers in order, `iv` = `iv1.iv2`); pack `k` is the default (ADR-0014) |
-| `story/<plat>-ci[-<lang>].json` (`tsrf`, `simp`, `pay`, `reta`, `lead`) | Scene audio yes | Admin, from «استديو الحكايات» on request | Cinematic edition of the stories (CR-2026-469) | Same format as the pack above, for the texts of the second form: `{v, made, voice, lang, k, scenes:{id:{h, k, iv, ct}}}`; `id~2` = another wording of the same scene (edition or cut); a scene that speaks of several systems is locked with all their keys in turn |
+| `film/<film>-<print>.bin` (`tsrf`, `simp`, `pay`, `reta`, `lead`) | Yes, AES-GCM with a content key of its own | Release of a film's pictures (`tools/film_pack.py`) | «الحكاية السينمائية» in the Studio | Moving shots, stills and real sounds of one film; no figure (2.4, ADR-0046). Never holds speech |
+| `story/<film>-ci.json` (`tsrf`, `simp`, `pay`, `reta`, `lead`) | Yes, each line with the keys of the systems it speaks of | By itself after the data change, on an administrator's device; or the Studio | «الحكاية السينمائية»: preview and file | The narrator of the filmed stories, Arabic only (FR-STORY-26). Same shape as the row above; a scene whose words differ outside has a second line (`<scene>~2`). About 1 to 1.6 MB a film |
+| `film/keys.json` | Yes, for administrators only | `tools/film_keys.py` | «ركّب أفلام الحكايات», once | The content keys of the films, sealed with the vault's `pwPub` (2.4) |
 | `story/audio/*.mp3` | No | Asset | Story player | Music and sound effects |
 | `TAX Lens - نسخة المحادثات - <date>.tlbak` (admin device only, never published) | Yes (AES-GCM with the admin key, gzip) | «إدارة المنصة» → «الإعدادات» → «نسخة احتياطية للمحادثات والرصد» (CR-2026-366) | Restore on the same card | `{app:'taxlens-chat-backup', v:1, at, iv, ct, z}`; inside: `{v:1, app:'taxlens-chat', at, counts, tables:{<table>:[rows]}}` from the Supabase function `tl_backup_export` |
 | IndexedDB `tl_studio` (admin device only, never published) | No (local browser storage) | Story studio recorder | «استديو الحكايات» tab | `{id, at, p, lang, ed, ratio, dur, size, name, blob, style}`; `style` = `classic` or `ci` (none on older videos = the original form); last 12 videos; download or share by hand (ADR-0013) |
@@ -102,7 +104,7 @@ vault.json
 
 ### 2.2 PlatformData (decrypted)
 
-Every platform blob decrypts to `{ <dataId>: dataset }`. Each dataset is registered in `window.TL_DATA` and read by modules through `dash.data(id)`. Known data ids: `daily` (tsrf daily sheet), `tsrf_appts`, `reta_snapshots`, `reta_actions`, `geo`. <!-- VERIFY: complete list per platform by decrypting a sample in the admin console with `TL_PLATKEYS` -->
+Every platform blob decrypts to `{ <dataId>: dataset }`. Each dataset is registered in `window.TL_DATA` and read by modules through `dash.data(id)`. Known data ids: `daily` (tsrf daily sheet), `tsrf_appts`, `reta_snapshots`, `reta_actions`, `geo`, and `film_tsrf`, `film_simp`, `film_pay`, `film_reta`, `film_lead` (below). <!-- VERIFY: complete list per platform by decrypting a sample in the admin console with `TL_PLATKEYS` -->
 
 **Interactive maps (CR-2026-269).** The interactive maps of every platform draw these same boundaries (`TL_EG_GEO`), projected into the renderer's frame; the earlier hand-drawn paths (`TL_EG_PATHS_FB`) are a fallback only. Shapes are for display; figures are joined by governorate name. Known limit of the source file: Luxor is drawn at about 589 km2 (the valley strip), far below the area in the governorate profile of the planning ministry (5,428 km2); a newer official boundary file would be needed to change it. <!-- VERIFY Luxor extent -->
 
@@ -116,9 +118,15 @@ Every platform blob decrypts to `{ <dataId>: dataset }`. Each dataset is registe
 
 **Core Taxation box: `core` (CR-2026-457, ADR-0042).** The `core` platform decrypts to `{ core: "<JSON text>", _m? }`; the text is `{ v:1, asof, F:[[form, status, office, n]], C:[[caseType, status, office, n]], fc:[[code, description]], sc:[[code, status]], oc:[[code, name]], ct:[[code, description]], cs:[[code, description]], dq:{ forms:{rows, used, total, totalRow, totalOk, noStatus, noStatusN, noOffice, bad}, cases:{…, office:{code, codeN, name, nameN, cut, cutN, none, noneN, unmatched, unmatchedN}} } }`. `F` and `C` hold indexes into the code tables (`-1` = unknown office) and a count; `asof` is the newest source file date. Counts only: no taxpayer, no identifier.
 
+**Keys of the filmed stories: `film_<film>` (CR-2026-474, ADR-0046).** `"{\"k\":\"<base64, 32 bytes>\"}"`: the content key of the sealed picture package of one film. Each lies in the box of its platform; `film_lead` lies in the `tsrf` box. Not a dataset: `dash` does not read it, and `TL_ENCRYPT_PLATFORM` keeps it when a screen writes the whole box again.
+
 ### 2.3 Platform index files (CR-2026-320)
 
 `simpr/index.json`, `simpr20/index.json` and `simpx/meta.json` are `{ v: 2, iv, ct }`: AES-GCM with the simp platform key over the JSON the app uses (`list` of weekly reports with counts, or `weeks`, `asof`, `records`). The app also reads the older plain form (`v: 1`).
+
+### 2.4 Picture packages of the filmed stories (CR-2026-474, ADR-0046)
+
+`film/<film>-<first 12 of its SHA-256>.bin` is `iv` (12 bytes) + AES-256-GCM ciphertext of: `TLFP`, the length of the table (u32, little endian), the table (JSON: for each part `n` name, `k` `v` moving shot / `i` still / `a` sound, `o` where it begins, `z` its size, or the size of each picture of a shot, `key` its whole pictures, `c` codec, `d` its avcC), then the parts. Shots are H.264, 1920 by 1080, 24 pictures a second. The app names each file with its size, SHA-256 and the print of its key (`web/ci/08_packs.js`). `film/keys.json` is `{ v:1, ek, iv, ct }`: the five content keys as JSON, sealed with a one-time AES key, itself sealed (RSA-OAEP, SHA-256) with the vault's `pwPub`. Made by `tools/film_pack.py` and `tools/film_keys.py`; the open keys are in no repository.
 
 ## 3. Client-side storage
 
@@ -126,6 +134,7 @@ Every platform blob decrypts to `{ <dataId>: dataset }`. Each dataset is registe
 |---|---|---|
 | Cache Storage `tl-v1` | `app-v1`, `app-v2`, `vault` | Cached app and last vault (offline) |
 | Cache Storage `tl-shell-v3` | portal shell files | Service worker |
+| Cache Storage `tl-film` | `film/<film>-<print>.bin` | The sealed picture package of each film that was opened (ADR-0046); an earlier one of the same film is removed |
 | localStorage | `tl_ci_style` (the style chosen in «استديو الحكايات», its quality and hidden scenes; not secret, CR-2026-469); `tl_vpk` (public key that signs the vault) and `tl_vseq` (highest vault `seq` this device accepted), not secret (ADR-0023); `tl_ui`, `tl_sz`, `tl_cv_<ui>`, `tl_sig_<ui>` (signature of the cached app, ADR-0017), dismissed notices | Preferences, cached version. Never tokens or service keys: `tl_gh_token`, `tl_el_key` and `tl_log_key` are removed at sign-in (CR-2026-309); the chat refresh token lives in memory only and old `tlchat_rt_*` entries are removed (CR-2026-327) |
 | sessionStorage | `tl_resume` (only for the reload after an app update) | `{u, iv, ct, plat, tab, y, ts}`: the session bundle encrypted with a one-time non-extractable key from IndexedDB `tl_resume`; both are deleted on the next load (CR-2026-327). A plain copy is never written or accepted |
 | IndexedDB | remember-me key + encrypted password; one-time resume key `tl_resume` (CR-2026-327); folder handle for data update centre; dismissed notices | Non-extractable keys |
