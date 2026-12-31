@@ -20,7 +20,7 @@
 | 14 | Register the tablet app with Google as its developer before the rule for apps installed from outside the Play store reaches Egypt (announced for 2027) | ADR-0044 | — |
 | 15 | Sign the start page that travels inside the tablets' packages (as the tablet's programs are, ADR-0037), so that whoever gets hold of a pairing cannot give a tablet a false one | RISK-40, RISK-52 | 1–2 days |
 | 16 | The online edition kept whole by the browser on request («نسخة كاملة على الجهاز ده»), so that a laptop, an iPhone or an iPad works without a connection with no program and no flash drive. It goes with item 13 | NFR-AVL-02, NFR-AVL-04, ADR-0047 | 3 days |
-| 17 | «فلاشة اللابتوب» as a page of the control panel, so that its programs come with «حدّث السيرفر» like the others | ADR-0047 | 1 day |
+| 17 | «ربط جهاز» (CR-2026-476) as a page of the control panel, so that its programs come with «حدّث السيرفر» like the others; and the lock of the laptop's secrets (`laptop/keep.js`) inside the tablets' programs | ADR-0047, ADR-0048, RISK-55 | 1–2 days |
 | 18 | The tablets' app on phones: try it on a real Android phone; and renew its engine (`libnode.so` of nodejs-mobile 18.20.4 is built for memory pages of 4 KB, read from the package on 2026-12-31), so that it also suits devices with pages of 16 KB, where Android warns about such an app or may not open it | ADR-0030, ADR-0045 | 1–2 days |
 
 ## Open questions for the owner (`<!-- VERIFY -->` items)

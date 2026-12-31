@@ -1,6 +1,6 @@
 # ADR-0047: A read-only copy on a Windows laptop, brought on a flash drive
 
-- **Status:** Accepted
+- **Status:** Accepted; points 3 and 5 amended by ADR-0048 on the same day (a laptop can be linked by mail)
 - **Date:** 2026-12-31
 - **Deciders:** Owner (Fouad El Wakil), architect
 - **Related:** ADR-0017 (signed releases), ADR-0023 (signed vault), ADR-0027 (internal server), ADR-0030 (the read-only copy, the tablets' app), ADR-0035 (the server on an external drive), ADR-0041 (office network), ADR-0045 (a tablet linked from any network), RISK-39, RISK-54, CR-2026-475
