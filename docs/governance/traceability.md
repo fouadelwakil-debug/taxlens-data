@@ -9,7 +9,7 @@
 | FR-PORT-03 | Portal | `index.html:manifest.webmanifest` | Install on Android/desktop; airplane mode | NFR-PERF-01, NFR-AVL-02, ADR-0004 |
 | FR-AUTH-01 | Access | `TL_UNLOCK=function` | Wrong password shows error; network tab shows no credential | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-AUTH-02 | Access | `TAX Lens shell: sign-in, platform registry` | Sign in as single-platform user | NFR-SEC-01..05, ADR-0002, RISK-02 |
-| FR-AUTH-03 | Access | `re-check every 2 minutes` | Disable a signed-in user; they are signed out within 2 min | NFR-SEC-01..05, ADR-0002, RISK-02 |
+| FR-AUTH-03 | Access | `re-check every 2 minutes` | Disable a signed-in user; they are signed out within 2 min. `design/official-480/tests/session.py`: 19 checks, in Chrome's and Safari's engines | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-AUTH-04 | Access | `automatic sign-out after 30 idle minutes` | Leave idle 30 min | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-AUTH-05 | Access | `Remember me: the password is kept encrypted` | Inspect IndexedDB; change password | NFR-SEC-01..05, ADR-0002, RISK-02 |
 | FR-AUTH-06 | Access | `Change my password: the request is encrypted` | Request change; admin opens users; new password works | NFR-SEC-01..05, ADR-0002, RISK-02 |
@@ -77,7 +77,7 @@
 | FR-NOT-02 | Notifications | `function nPump` | Raise ten mixed messages within half a second at 390 and 1440 px: no card overlaps another, the limit holds, failures are visible at once; hover a card past its time: it stays |  |
 | FR-NOT-03 | Notifications | `TL_NOTIFY_CLOSE` | Print the Transactions report where printing is blocked: one preparing card in the shared place, gone when the final message arrives; the final message can be closed |  |
 | FR-UX-38 | UX | `tl-overlay` | On a phone open Transactions, switch to Facilitations and tap the second dock item: Facilitations changes page; press Escape with the switcher open: it closes and its button has the focus |  |
-| FR-UX-39 | UX | `TL_NAV_HIST` | Open Transactions, two pages, then Facilitations: Back walks the same places in reverse down to the home page; Forward returns |  |
+| FR-UX-39 | UX | `TL_NAV_HIST` | Open Transactions, two pages, then Facilitations: Back walks the same places in reverse down to the home page; Forward returns. `design/official-480/tests/back.py`, also on a phone slowed six times |  |
 | FR-UX-40 | UX | `TL_IMAP_LINK` | Paste #p=simp&t=<page> before sign-in: that page opens and Back goes to the home page; a link to a system the user does not hold opens nothing; reload on a page returns to it |  |
 | FR-UX-41 | UX | `crumbCover` | Press the system part of the path: the other systems are listed and choosing one opens it; open a header menu with the keyboard and move with the arrows; open the offices map in full screen: Tab does not reach the path |  |
 | FR-UX-42 | UX | `tly-ov` | Open the portal: the name is drawn; enter a wrong password: the name and the card shake; enter the right one: the screen zooms into T and the home opens; with reduced motion the name is simply there; on a slow connection the first thing shown is already the navy screen with the glass card, never an older sign-in screen |  |
@@ -136,6 +136,7 @@
 | FR-RETA-01 | RETA | `RETA runtime adapter` | Open RETA; all sections render |  |
 | FR-RETA-03 | RETA | `reta:{sel:'#plat-reta .reta-root nav.tabs button[data-p]'` | Local synthetic build with the platform opened for the test only: 16 views on desktop and phone with no overflow or page error, six sections, three switched-off analyses, a view and three buttons gone for the user, and in English no Arabic left on the 16 views apart from action titles typed by users. |  |
 | FR-RETA-02 | RETA | `النسخة الجديدة` | Compare one day manually |  |
+| FR-RETA-05 | RETA | `window.RETA_START` | `design/official-480/tests/reta_true.py`: 16 checks, on the usual figures and on changed ones; `years.py`: the same pages as of January |  |
 | FR-RETA-04 | RETA | `var OFF=[]` | design/cinematic-form/tests/reta_link.py on the synthetic build (CX_SUPER=1): #p=reta and #p=reta&t=p7 open on the asked view at 1440 and 390 px, longest block about 0.15 s, no page error; tools/ci_test.sh, which now opens the platform with placeholder data: 0 page errors, 0 CSP blocks (it stopped with 'R.slice is not a function' before the empty-data message). |  |
 | FR-SIMP-01 | Simplified regime | `«التسهيلات الضريبية»: نماذج التسجيل` | Totals equal simpr/index.json st counts | NFR-PRIV-01, ADR-0007 |
 | FR-SIMP-02 | Simplified regime | `لوحة متابعة التسهيلات الضريبية` | Open #p=simp&t=s15: the leadership view opens and no lookup tab shows | NFR-PRIV-01, ADR-0007 |
@@ -172,16 +173,16 @@
 | FR-MON-08 | Monitoring | `شغّل رصد الآن` | Start a round: it closes as done with counts per topic; with Google News unreachable it still closes, keeps the YouTube and official items and its note says how many news requests did not answer; an older round left at «بيقرا الأخبار» shows «وقفت» after the next round starts | ADR-0008 |
 | FR-CHAT-01 | Collaboration | `المحادثات (Supabase)` | Send message between two users | ADR-0008, NFR-PRIV-02 |
 | FR-CHAT-02 | Collaboration | `محادثات فاضية أو مش متاحة` | Open 💬: the count matches the people's unread messages; open a channel with data-update notices: they are one line; on a 1920 screen the page moves beside the panel | ADR-0008, NFR-PRIV-02 |
-| FR-REP-01 | Reporting | `deck engine` | Generate; compare with original deck layout |  |
+| FR-REP-01 | Reporting | `deck engine` | Generate; compare with original deck layout. `design/official-480/tests/files.py` |  |
 | FR-REP-03 | Reporting | `window.TL_HASAD={` | Local test design/tl3/tests/hasad.py on made-up data: year figures equal the daily tables; the default report and every choice (year, language, systems, money) give the expected cards; with money off no card carries collections wording; no card carries an identifier-like number or a source-system name; every card fits its frame; image and PDF download; the home_hasad switch hides the page; a system without its key is not offered |  |
-| FR-REP-02 | Reporting | `Excel export for every table` | Export a table: the name of the file is the title of its table. `design/faults-473/tests/names.py` lists the name of every table of a system |  |
+| FR-REP-02 | Reporting | `Excel export for every table` | Export a table: the name of the file is the title of its table. `design/faults-473/tests/names.py` lists the name of every table of a system; `design/official-480/tests/core_files.py` reads the 64 files |  |
 | FR-AN-01 | Analytics | `اسأل عن بياناتك` | Ask a supported question |  |
 | FR-AN-02 | Analytics | `موديلات التحليل العشرة` | Enable a model; output shown |  |
 | FR-AN-03 | Analytics | `freshness, leadership summary and alerts` | Stale data produces an alert |  |
 | FR-UX-01 | Experience | `ملخص الصباح، لوحتي` | Use each |  |
 | FR-UX-02 | Experience | `زرار اللغة في أول كل صفحة` | Switch to English |  |
 | FR-UX-16 | Experience | `CR-2026-201: نصوص الواجهة اللي كانت لسه عربي` | Switch to English on every screen and check no Arabic interface text remains; switch back to Arabic on the same screen |  |
-| FR-UX-03 | Experience | `TAX Lens v2 shell` | Press Ctrl+K |  |
+| FR-UX-03 | Experience | `TAX Lens v2 shell` | Press Ctrl+K; `design/official-480/tests/search.py`: 18 checks |  |
 | FR-UX-04 | Experience | `metric help` | Hover ⓘ |  |
 | FR-UX-05 | Experience | `حارس الرسومات` | Load platform with missing series |  |
 | FR-STORY-01 | Story | `«مصر بتنوّر»` | Play story | RISK-02 |
@@ -276,6 +277,10 @@
 | FR-UX-89 | UX | `CR-2026-471: the band lets a finger through` | `tools/ci_phone.py` in the source repository, run by the release before signing: every view of every system at the size of a phone, with touch; it finds 40 faults in version 202612281814 and none after. By hand in Safari's engine at the size of an iPhone: another analysis opens at a press in the four systems, and the forecast tick and the speed button of the map answer |  |
 | FR-UX-90 | UX | `window.TL_EN6=` | `design/faults-473/tests/english.py`: with English chosen no Arabic is left in either screen except the names of files; the texts that show only during an update are read through the same dictionary |  |
 | FR-UX-91 | UX | `stayed 0 wide for ever` | `design/faults-473/tests/width.py` in Safari's engine at the size of an iPhone, every view of every system: 57 views hold a chart narrower than its box in version 202612281926 (most charts of Real-estate tax are 0 wide), none after |  |
+| FR-UX-93 | UX | `window.TL_COUNT=` | `design/official-480/tests/words.py`: every page of the five systems |  |
+| FR-UX-94 | UX | `window.TL_CONFIRM=` | `design/official-480/tests/windows.py`: 49 checks, 10 windows |  |
+| FR-UX-95 | UX | `(orientation:landscape) and (max-height:520px)` | Turn a phone on its side: the dock is at the foot and the page scrolls between the two bars |  |
+| FR-UX-96 | UX | `window.TL_EN_CTX=` | `design/official-480/tests/words.py` and `files.py`, the English part |  |
 | FR-UX-92 | UX | `window.TLA_LEAVE=` | `design/faults-473/tests/faults.py` part admin, on iPhone, Android, tablet and computer sizes |  |
 | FR-UX-51 | UX | `imt-css` | Local test design/interface-tidy/tests/tidy1.py at 800x1280, 1280x800, 1440x900 and 390x800: fails [] |  |
 | FR-UX-59 | UX | `imt-ov` | Local probe at 1440x900: the weekly page starts about 134px higher; tidy1 and qa4 pass |  |

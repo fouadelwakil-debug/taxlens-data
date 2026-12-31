@@ -131,15 +131,16 @@ The bundle has **95 inline scripts** and 21 style blocks. Grouped by responsibil
 | **Runtime** | `dash` API: data registry, events, redraw on show | `TAX Lens web runtime` |
 | **Security** | Unlock, vault fetch, key unwrapping, session, remember-me, password change | `Single-file mode: unlock data` · `TL_UNLOCK` |
 | **Shell** | Sign-in screen, platform registry, cards, switching | `TAX Lens shell: sign-in, platform registry` |
-| **Shell v2** | Unified top bar + side navigation over the first shell's own controls, Ctrl+K | `TAX Lens v2 shell` · `TL_CMDK` |
+| **Shell v2** | Unified top bar + side navigation over the first shell's own controls; one search of platforms and pages (Ctrl+K, in `tl_global.js`; the older `tl_cmdk.js` left with CR-2026-480) | `TAX Lens v2 shell` · `TL_CMDK` |
 | **Admin** | User management, publishing, story settings, scheduled report | `user management inside the shared file` |
 | **Data update centre** | Reads admin's local source folder, aggregates, encrypts, publishes | `مركز تحديث البيانات` |
 | **ETL adapters** | `tsrf` daily sheet, appointments, `simp` (port of `simp_prep.py`/`simp_xl.py`), `reta` (port of `reta_update.js`), `pay` (port of `run2.py`/`build.py`) | see [traceability](../governance/traceability.md) |
 | **Platform modules** | `tsrf` tabs, `reta` app (`RETA_START`), `simp`, `pay`, `mon` | `<section id="plat-*">` |
 | **Analytics** | Ask-your-data (local engine), 10 analysis models, what-if simulation | `Phase 7` · `Phase 8` |
-| **Reporting** | Deck engine → PPTX (PptxGenJS) / PDF (jsPDF); RETA 19-slide and disposals 11-slide reports | `deck engine` |
+| **Reporting** | Deck engine → PPTX (PptxGenJS) / PDF (jsPDF); RETA 18-page and disposals 12-page reports | `deck engine` |
 | **Story** | Narrated weekly story with encrypted audio, "Egypt lights up" finale, personal welcome | `TL_STORY_*` |
 | **Collaboration** | Chat, DMs, announcements, tasks, weekly summary (Supabase) | `المحادثات (Supabase)` |
+| **Words** | The noun follows its number (`tl_count.js`), English of what is worked out from figures (`tl_en7.js`) and of pictures for downloading (`TL_EN_CTX`); windows and questions before deleting (`tl_dialog.js`) | `TL_COUNT` · `TL_EN` · `TL_CONFIRM` |
 | **Monitoring** | Media monitoring tabs, analysis, video room, report, run trigger | `تبويب «رصد»` |
 | **Geo** | Egypt geometry, offices directory, interactive maps, full-screen maps | `TL_EG_PATHS` · `TL_OFFICES` |
 | **Cross-cutting** | Version check & force update, chart guard, i18n AR/EN, motion (script-driven motion goes through `TL_IM`; how a page arrives and how a chart opens is `tl_im_page.js`, FR-UX-47 and FR-UX-84), the unified opening of a platform (`tl_open.js`, FR-UX-82), the operations room's still map (`tl_opsmap.js`, FR-UX-83), responsive net, a11y | `App version check` · `TL_CHARTGUARD` · `TL_EN` · `TL_IM_PAGE` |

@@ -2,6 +2,29 @@
 
 Format: `version` · date · CR · summary · IDs affected.
 
+## CR-2026-480 · The full review before the official opening (app 202612310439)
+- **Date:** 2026-12-31 · **Class:** Minor (what is shown, said and pressed: no key, right, published figure, trust boundary, external service or vault schema) · **IDs:** FR-UX-93, FR-UX-94, FR-UX-95, FR-UX-96, FR-RETA-05 (new); FR-AUTH-03, FR-AUTH-04, FR-UX-03, FR-UX-39, FR-REP-01, FR-REP-02 (amended) · **Request:** «أنا عاوز تراجع التطبيق كله مراجعه دقيقه لكل الوظائف والعمليات والخصائص والشاشات والحركات … علشان هيشتغل رسمي خلاص»
+- **How it was looked at:** every page of the five systems, the home page, the windows, the administration page and the first visit, at the sizes of a computer, a laptop, an iPhone, an Android phone, a small phone, a phone on its side and a tablet, in Arabic and English; every button pressed; the same pages with other figures (what stays the same was written by hand) and with the calendar moved to January; the files the platform gives, opened and read.
+- **Real-estate tax said things its figures did not say.** Two charts («القنوات», «تصنيف الوحدات») changed their words and not their picture when their buttons were pressed, because Core Taxation carries parts of the same name. «الحمل حسب القناة» drew three figures typed into the program. Sentences, notes, recommendations and the dates of the goals named channels, governorates, hours and days that were true of one old report. All are now worked out from the open report, on the pages and in its PowerPoint and PDF.
+- **Deleting a saved report or an action** happened for every user at one press; it now asks first, and says so when it could not be done.
+- **The daily report of Real-estate tax could not be opened from anywhere** since 12 December; its button is back on «تحديث البيانات», in both languages.
+- **PowerPoint files:** the paragraphs had no direction of their own, so a sentence that starts with a number («187 يوماً منذ الانطلاق») or ends with a stop was in the wrong order; signs stand before their numbers; axis numbers and narrow columns are no longer cut.
+- **An open page whose access was changed** stayed on show behind a browser's box until somebody pressed OK; it now closes at once, and the sign-in page says why. The same for the half hour without use.
+- **Less from the internet:** the repeated check brought down the whole data file every minute (about 180 MB in a working day on each device); it now asks whether it is the same.
+- **Counted words** follow their number everywhere («يومين», «5 محافظات», «20 يوم»).
+- **Back and Forward** drew the side menu twice, one over the other, and on a slow phone Back could go to a home page nobody had opened.
+- **A phone on its side** got the wide layout in the height of a phone; it now gets the phone's.
+- **Pictures for downloading:** that of «خريطة مصر الضريبية» came out empty; those of the maps stayed in Arabic in an English page.
+- **Search** opened with «no result» before anything was typed and did not know a word without its hamza; it is one search now, of platforms and pages.
+- **Windows** take the focus, keep it and close on Escape (several did not). The closed chats panel is out of the keyboard's way. «تحديث البيانات» is not offered to an account that may not update.
+- **English:** Core Taxation, the daily summary, the charts, the year report and the sentences worked out from figures are complete; opening Core Taxation no longer stops the English of the home page.
+- **Administration page:** the browser can no longer put the account's saved password in the fields of the GitHub key and of the log's key.
+- **Small:** a change that rounds to nothing has no sign («-0.0%»); «قصة الأسبوع» keeps its chart on a phone; the search box of «لوحة النهارده» hides what does not match; exported tables have every column; the operations room and the interactive map no longer put one thing over another; two missing placeholder files of the data folder; the owner's list of changes has its missing lines since CR-2026-469.
+- **The number:** 475 and 476 went to the laptop copy, which was being made at the same time; 477 to 479 are left free for it.
+- **Removed:** `tl_cmdk.js` (the older command bar; the search took its place).
+- **Tests:** `design/official-480/tests/` (11 files), now part of `tools/run_all_tests.sh`; each fault was seen on version 202612301742 first.
+- **Not checked:** a real iPhone, iPad or Mac, the owner's own accounts and figures, sound by ear, and paper.
+
 ## CR-2026-476 · «ربط جهاز»: one place to link a laptop, a phone or a tablet, and the laptop linked by mail (no change in the app, the vault or the PC's server programs)
 - **Date:** 2026-12-31 · **Class:** Architectural (a mailbox password on a kind of machine that had none; no change to encryption, keys, users, permissions, the vault or the services used) · **IDs:** ADR-0048 (new), ADR-0047 (amended), RISK-55 (new), RISK-54 (amended), NFR-AVL-04 (amended), ADR-0045 (unchanged, used for the laptop too), RISK-52; roadmap 17 (rewritten) · **Request:** «نعمل برنامج صغير كدة لعمليات الربط … ويعمل خطوات الربط بالكامل من جهازي»; one mailbox for a person's three devices, with a choice of what to let go; «لا نسخة اللاب توب تشتغل بالايميل بردة»
 - **On the PC:** the icon «ربط جهاز». A name, a Gmail address, its 16 letters from Google and a number, once; a tick on laptop, phone, tablet; «جهّز». It makes the flash and rehearses it, makes the squares, and walks through each device's steps with a picture of its screen, saying when the device has answered.
